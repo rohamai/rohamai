@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="رهام AI — گفت‌وگو، تصویر و کدنویسی.">
 <meta name="theme-color" content="#071018">
+<script>
+(function () {
+  var theme = "";
+  try { theme = (JSON.parse(localStorage.getItem("roham_prefs") || "{}").theme) || ""; } catch (e) {}
+  if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
 <title>رهام AI</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='16' width='64' height='64' fill='%23071018'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%233ddec0'/%3E%3C/svg%3E">
 <style>
@@ -191,6 +199,10 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .menu{display:none}
 @media(max-width:980px){
+  .land-header{height:auto;min-height:var(--header)}
+  .land-inner{height:auto;min-height:64px;flex-wrap:wrap;padding:8px 0}
+  .actions{margin-inline-start:auto;flex-wrap:wrap;justify-content:flex-end}
+  .brand small{display:none}
   .land-nav{display:none}.land-nav.open{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);inset-inline:16px;background:#0d1a22f2;border:1px solid var(--line-strong);border-radius:18px;padding:12px;z-index:50}
   .menu{display:inline-flex}
   .shell{grid-template-columns:1fr}
@@ -212,6 +224,32 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
   .step{grid-template-columns:1fr;text-align:start}
   .foot-grid{grid-template-columns:1.3fr .7fr .8fr}
 }
+html[data-theme="light"]{
+  --bg:#f4f7f8;--text:#071018;--secondary:#2c4656;--muted:#3e5968;
+  --line:#07101818;--line-strong:#07101833;color-scheme:light;
+}
+html[data-theme="light"] .sky{background:
+  radial-gradient(58% 62% at 18% 38%, rgba(61,222,192,.16), transparent 72%),
+  radial-gradient(48% 46% at 86% 8%, rgba(155,140,255,.14), transparent 74%),
+  var(--bg)}
+html[data-theme="light"] .dots{background-image:radial-gradient(rgba(7,16,24,.12) 1px, transparent 1px)}
+html[data-theme="light"] .land-header,html[data-theme="light"] .mute{background:#f4f7f8ee}
+html[data-theme="light"] .side{background:#f7fafb}
+html[data-theme="light"] .card{background:linear-gradient(180deg,#ffffff,#f3f7f8);box-shadow:0 18px 40px -28px #07101833, inset 0 1px #ffffff}
+html[data-theme="light"] input,html[data-theme="light"] textarea,html[data-theme="light"] .country-btn,html[data-theme="light"] .country-panel,html[data-theme="light"] .shot,html[data-theme="light"] .toast{background:#ffffff;color:var(--text)}
+html[data-theme="light"] .btn.ghost{background:#07101808;color:var(--text)}
+html[data-theme="light"] .btn.ghost:hover{background:#07101810;border-color:#07101844}
+html[data-theme="light"] .chip,html[data-theme="light"] .land-nav.open{background:#f7fafbf2;color:var(--text)}
+html[data-theme="light"] .side button.navitem:hover,html[data-theme="light"] .eye:hover{background:#0710180c}
+html[data-theme="light"] .terms{background:#07101808}
+.theme-toggle{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden;background:transparent}
+.theme-toggle button{min-height:40px;padding:0 10px;border:0;background:transparent;color:var(--secondary);font-size:13px;font-weight:700}
+.theme-toggle button.on{background:var(--accent);color:var(--ink)}
+.who{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:0;background:transparent;color:inherit;font-weight:700;padding:0 4px;border-radius:14px}
+.who:hover{background:#ffffff10}
+html[data-theme="light"] .who:hover{background:#0710180c}
+.ava{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--accent),var(--iris));color:var(--ink);font-weight:800;flex:none}
+.side-who{width:100%;justify-content:flex-start;padding:6px 8px}
 @media(prefers-reduced-motion:reduce){
   .aura,.hero-slot,.track,.reveal,.panel.on,.auth-card{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
@@ -234,6 +272,10 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
       <a href="#faq" data-scroll="faq">پرسش‌ها</a>
     </nav>
     <div class="actions">
+      <span class="theme-toggle" role="group" aria-label="پوسته">
+        <button type="button" data-act="theme" data-theme="light">روشن</button>
+        <button type="button" data-act="theme" data-theme="dark">تیره</button>
+      </span>
       <button type="button" class="icon-btn" data-act="toggle-glow" aria-label="شدت درخشش پس‌زمینه">☾</button>
       <button type="button" class="menu icon-btn" data-act="toggle-land-nav" aria-label="منو">☰</button>
       <button type="button" class="btn mint pill" data-act="show-signin">ثبت‌نام / ورود</button>
@@ -423,6 +465,7 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
       <button type="button" class="navitem" data-act="open-panel" data-panel="settings" data-tour="settings">⚙ تنظیمات</button>
     </nav>
     <div class="spacer"></div>
+    <button type="button" class="who side-who" data-act="open-panel" data-panel="profile"><span class="ava" id="side-ava">ر</span><span id="side-name">پروفایل</span></button>
     <button type="button" class="btn ghost full" data-act="go-landing">صفحهٔ معرفی</button>
     <button type="button" class="btn ghost full" data-act="logout">خروج</button>
   </aside>
@@ -431,7 +474,7 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
       <button type="button" class="menu icon-btn" data-act="toggle-side" aria-label="منوی برنامه">☰</button>
       <h1 id="app-title">خانه</h1>
       <button type="button" class="btn mint" id="admin-entry" data-act="open-panel" data-panel="admin" data-tour="admin" hidden>مدیریت</button>
-      <span id="who" class="muted"></span>
+      <button type="button" class="who" id="who-btn" data-act="open-panel" data-panel="profile" hidden><span class="ava" id="who-ava">ر</span><span id="who"></span></button>
     </header>
     <section class="panel on" data-panel="home">
       <div class="card hello"><p class="kicker" id="greet-kicker">سلام</p><h2 id="greet">به رهام خوش آمدی</h2><p class="muted">از نوار کناری یک ایستگاه را باز کن، یا یکی از کارت‌ها را بزن.</p></div>
@@ -478,6 +521,7 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
     <section class="panel" data-panel="settings" hidden>
       <div class="card pad stack">
         <h2>تنظیمات</h2>
+        <div class="row-between"><span>پوسته</span><span class="theme-toggle" role="group" aria-label="پوسته"><button type="button" data-act="theme" data-theme="light">روشن</button><button type="button" data-act="theme" data-theme="dark">تیره</button></span></div>
         <label class="check"><input id="set-calm" type="checkbox"> درخشش پس‌زمینه آرام‌تر شود</label>
         <label class="check"><input id="set-tips" type="checkbox"> نکته‌ها را نشان بده</label>
         <button type="button" class="btn ghost" data-act="replay-tour">دیدن دوبارهٔ راهنما</button>
@@ -605,8 +649,29 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
     const code = which === 2 ? dial2 : dial;
     return national ? code + national : "";
   }
+  let prefs = { theme: "" };
+  function chosenTheme() {
+    return prefs.theme === "light" || prefs.theme === "dark" ? prefs.theme : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  }
+  function applyTheme() {
+    const theme = chosenTheme();
+    document.documentElement.dataset.theme = theme;
+    const meta = document.querySelector("meta[name='theme-color']");
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f4f7f8" : "#071018");
+    document.querySelectorAll("[data-act='theme']").forEach((b) => b.classList.toggle("on", b.dataset.theme === theme));
+  }
+  function savePrefs() { try { localStorage.setItem("roham_prefs", JSON.stringify(prefs)); } catch (e) {} applyTheme(); }
+  function loadPrefs() {
+    try { const saved = JSON.parse(localStorage.getItem("roham_prefs") || "{}"); if (saved && (saved.theme === "light" || saved.theme === "dark")) prefs.theme = saved.theme; } catch (e) {}
+    applyTheme();
+  }
+  function initials(name) { return ((name || "ر").trim().slice(0, 1)) || "ر"; }
   function paintWho() {
-    $("who").textContent = session ? session.name : "";
+    const name = session ? session.name : "";
+    $("who").textContent = name;
+    const side = $("side-name"); if (side) side.textContent = name || "پروفایل";
+    ["who-ava", "side-ava"].forEach((id) => { const el = $(id); if (el) el.textContent = initials(name); });
+    const btn = $("who-btn"); if (btn) btn.hidden = !session;
     $("admin-entry").hidden = !(session && session.role === "admin");
     $("greet").textContent = session ? session.name + "، از کجا شروع می‌کنی؟" : "به رهام خوش آمدی";
   }
@@ -636,8 +701,11 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
     paintWho();
     if (startTour && !tourSeen()) beginTour();
   }
+  function guestName() {
+    try { return localStorage.getItem("roham_guest_name") || "مهمان"; } catch (e) { return "مهمان"; }
+  }
   function guest() {
-    session = { role: "guest", name: "مهمان", email: "", phone: "", plan: "رایگان" };
+    session = { role: "guest", name: guestName(), email: "", phone: "", plan: "رایگان" };
     saveSession(); enterApp(true); toast("به عنوان مهمان وارد شدی.");
   }
   async function submitLogin() {
@@ -859,6 +927,7 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
     else if (act === "to-top") window.scrollTo({ top: 0, behavior: "smooth" });
     else if (act === "show-signin") { showScreen("signin"); setChannel(channel); }
     else if (act === "show-signup") showScreen("signup");
+    else if (act === "theme") { prefs.theme = node.dataset.theme === "light" ? "light" : "dark"; savePrefs(); toast(prefs.theme === "light" ? "پوستهٔ روشن" : "پوستهٔ تیره"); }
     else if (act === "guest") guest();
     else if (act === "mute-hero") {
       const v = $("hero-visual");
@@ -926,10 +995,18 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
   $("code-form").addEventListener("submit", (e) => { e.preventDefault(); codeAnswer($("code-prompt").value.trim()); });
   $("profile-form").addEventListener("submit", (e) => {
     e.preventDefault();
+    if (!session) { toast("اول وارد شو."); return; }
     const name = $("profile-name").value.trim();
     if (!name) { toast("نام را بنویس."); return; }
-    if (session.role === "user") { const u = byEmail(session.email); if (u) { u.name = name; persist(); } }
-    session.name = name; saveSession(); paintWho(); toast("نام ذخیره شد.");
+    if (session.role === "user") {
+      const u = byEmail(session.email) || byPhone(session.phone);
+      if (!u) { toast("حساب پیدا نشد."); return; }
+      u.name = name;
+      if (!persist()) { toast("ذخیره در این مرورگر ممکن نشد."); return; }
+    } else if (session.role === "guest") {
+      try { localStorage.setItem("roham_guest_name", name); } catch (err) { toast("ذخیره در این مرورگر ممکن نشد."); return; }
+    }
+    session.name = name; saveSession(); paintWho(); paintProfile(); toast("نام ذخیره شد.");
   });
   $("su-pass").addEventListener("input", paintRules);
   $("su-phone").addEventListener("input", paintRules);
@@ -970,6 +1047,10 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
   }
   document.querySelectorAll("#hero-visual, .auth-mascot").forEach(attachMascot);
   renderBlogs(); renderScenes(); renderFaq(); setChannel("phone"); fillCountries("country-list", "country-search", 1);
+  loadPrefs();
+  const themeQuery = window.matchMedia("(prefers-color-scheme: light)");
+  const onScheme = () => { if (prefs.theme !== "light" && prefs.theme !== "dark") applyTheme(); };
+  if (themeQuery.addEventListener) themeQuery.addEventListener("change", onScheme);
   loadUsers().then(() => {
     try {
       const raw = JSON.parse(sessionStorage.getItem(SESSION) || "null");
