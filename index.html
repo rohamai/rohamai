@@ -503,6 +503,38 @@ input:focus,textarea:focus{border-color:#5B91A3;box-shadow:0 0 0 3px #5B91A355}
 .ava{background:#5B91A3;color:#131B2B}
 .product-side span.on,.num,.scene span{background:#131B2B;color:#CFEAE0;border-color:#5B91A3}
 .card:before{display:none}
+.sky{background:radial-gradient(42% 34% at 8% 0%, rgba(91,145,163,.42), transparent 70%), radial-gradient(36% 30% at 100% 8%, rgba(47,74,99,.9), transparent 68%), #131B2B}
+body.light .sky{background:radial-gradient(40% 32% at 0% 0%, rgba(159,161,255,.55), transparent 68%), radial-gradient(34% 28% at 100% 12%, rgba(174,226,253,.95), transparent 70%), #D9F9DF}
+.card,.mock,.auth-card,.land-header,.side,.tabbar,.toast,.country-panel,.product,.gen,.snippet,.shot,.terms{
+  background:rgba(47,74,99,.5);
+  backdrop-filter:blur(18px) saturate(1.2);
+  -webkit-backdrop-filter:blur(18px) saturate(1.2);
+  border:1px solid rgba(207,234,224,.3);
+  box-shadow:inset 0 1px 0 rgba(207,234,224,.32), 0 20px 44px -28px rgba(19,27,43,.9);
+}
+body,body:not(.light){font-size:15px;line-height:1.7;font-weight:400}
+.hero h1{font-size:clamp(26px,5.2vw,36px);line-height:1.45;font-weight:700}
+h2.display,.legal h1,.app-top h1,.auth-card h1,.closing h2{font-size:clamp(20px,2.4vw,26px);line-height:1.45;font-weight:700}
+.pain h3,.benefit h3,.step h3,.mock-title,h3{font-size:16px;line-height:1.5;font-weight:600}
+.lede,p,.features,.faq p,.faq summary,.field span,.land-nav a,.btn,.navitem,button{font-size:15px;line-height:1.7;font-weight:400}
+.kicker,.tag,.price small,.mock-list em,.rules li{font-size:13px;line-height:1.55;font-weight:600}
+.price{font-size:26px;font-weight:700;line-height:1.3}
+.btn,.btn.pill,.btn.mint,.btn.ghost,.btn.full{min-height:44px;font-size:15px;font-weight:600}
+#auth{position:relative;z-index:3}
+.auth-card{width:min(440px,100%)}
+body.light .card,body.light .mock,body.light .auth-card,body.light .land-header,body.light .side,body.light .tabbar,body.light .toast,body.light .product,body.light .gen,body.light .snippet,body.light .shot,body.light .terms,body.light .country-panel,body.light .mock-stage,body.light .chips button,body.light .msg.bot,body.light .msg.user,body.light .bubble.user,body.light .bubble.bot{
+  background:rgba(174,226,253,.52);
+  border-color:rgba(19,27,43,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 16px 36px -26px rgba(47,74,99,.35);
+  color:#131B2B;
+}
+body.light,body.light h1,body.light h2,body.light h3,body.light p,body.light li,body.light label,body.light .lede,body.light .hero h1,body.light h2.display,body.light .price,body.light .auth-card h1,body.light .closing h2{color:#131B2B}
+body.light .kicker,body.light .muted,body.light .land-nav a{color:#2F4A63}
+@media(max-width:980px){
+  .hero h1{font-size:28px}
+  h2.display,.app-top h1,.auth-card h1{font-size:22px}
+  .land-nav a{font-size:16px}
+}
 
 </style>
 </head>
@@ -1046,7 +1078,17 @@ input:focus,textarea:focus{border-color:#5B91A3;box-shadow:0 0 0 3px #5B91A355}
     users = next; persist();
   }
   function byEmail(email) { const k = String(email||"").trim().toLowerCase(); return users.find((u) => u.email.toLowerCase() === k) || null; }
-  function byPhone(phone) { return users.find((u) => u.phone === phone) || null; }
+  function digitsPhone(value) {
+    let d = toEnDigits(value || "").replace(/\D/g, "");
+    if (d.startsWith("0098")) d = d.slice(4);
+    else if (d.startsWith("98") && d.length > 10) d = d.slice(2);
+    return d.replace(/^0+/, "");
+  }
+  function byPhone(phone) {
+    const n = digitsPhone(phone);
+    if (!n) return null;
+    return users.find((u) => digitsPhone(u.phone) === n) || null;
+  }
   function toast(text) { const el = $("toast"); el.textContent = text; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2600); }
   function saveSession() { try { session ? sessionStorage.setItem(SESSION, JSON.stringify(session)) : sessionStorage.removeItem(SESSION); } catch (e) {} }
   function tourKey() { return "roham_tour_" + ((session && session.email) || "guest"); }
@@ -1203,7 +1245,7 @@ input:focus,textarea:focus{border-color:#5B91A3;box-shadow:0 0 0 3px #5B91A355}
       if (!user || !user.passwordHash || !same(await sha256Hex(pass), user.passwordHash)) {
         err.textContent = "اطلاعات ورود نادرست است."; return;
       }
-      session = { id: user.id, role: "user", name: user.name, email: user.email, phone: user.phone, plan: user.plan, avatar: user.avatar || "mint" };
+      session = { id: user.id, role: "user", name: user.name, email: user.email || "", phone: user.phone || "", plan: user.plan || "رایگان", billing: user.billing || "", ownedCourses: user.ownedCourses || [], activated: user.activated !== false, pending: user.pending || null, avatar: user.avatar || "mint" };
       if (pendingPlan) { user.plan = pendingPlan; persist(); session.plan = pendingPlan; pendingPlan = ""; }
       saveSession(); enterApp(true); toast("خوش آمدی، " + session.name);
     } finally { busy = false; $("signin-form").querySelector("button.mint").disabled = false; }
@@ -1757,7 +1799,14 @@ input:focus,textarea:focus{border-color:#5B91A3;box-shadow:0 0 0 3px #5B91A355}
   function run(act, node) {
     if (act === "go-landing") { showScreen("landing"); window.scrollTo({ top: 0, behavior: "smooth" }); }
     else if (act === "to-top") window.scrollTo({ top: 0, behavior: "smooth" });
-    else if (act === "show-signin") { showScreen("signin"); setChannel(channel); }
+    else if (act === "show-signin") {
+      if ($("phone-check")) $("phone-check").hidden = true;
+      if ($("signup-form")) $("signup-form").hidden = false;
+      showScreen("signin");
+      setChannel(channel || "phone");
+      const focus = (channel === "email" ? $("login-email") : $("login-national"));
+      if (focus) focus.focus();
+    }
     else if (act === "show-signup") { showScreen("signup"); setSignupMode(signupMode); }
     else if (act === "su-email") setSignupMode("email");
     else if (act === "su-phone") setSignupMode("phone");
