@@ -1,6 +1,8 @@
 # رهام AI
 
-Static Persian site for GitHub Pages. Styles, script, and Vazirmatn live in `index.html`. The landing hero (`#hero-visual`) is a canvas AI orb; sign-in and sign-up use the same glowing mark, with no video. Vazirmatn is the free stand-in for Dana / IRANYekan (SIL Open Font License, `Vazirmatn-OFL.txt`).
+Static Persian site for GitHub Pages. Styles, script, and Vazirmatn live in `index.html`. The landing hero is a product mockup of the assistant (chat, image, code), not a video. Course lessons play the short clips in `assets/lesson-*.mp4`. Vazirmatn is the free stand-in for Dana / IRANYekan (SIL Open Font License, `Vazirmatn-OFL.txt`).
+
+Courses are freemium in this browser: free lessons play for a guest, some lessons unlock after sign-up, and the rest unlock on the پریمیوم or حرفه‌ای plan. Progress is stored in `localStorage` under `roham_lesson_progress`.
 
 Sections change with the URL hash (`#home`, `#chat`, `#image`, `#code`, `#assistant`, `#blogs`, `#plans`, `#admin`). That does not reload the page, so the aura and dot-field background keep running.
 
