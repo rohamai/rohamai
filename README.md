@@ -1,8 +1,8 @@
 # رهام AI
 
-Static Persian site for GitHub Pages. Styles, script, and Vazirmatn live in `index.html`. The landing hero is a product mockup of the assistant (chat, image, code), not a video. Course lessons play the short clips in `assets/lesson-*.mp4`. Vazirmatn is the free stand-in for Dana / IRANYekan (SIL Open Font License, `Vazirmatn-OFL.txt`).
+Static Persian site for GitHub Pages. Styles, script, and Vazirmatn live in `index.html`. The landing is a sales page for an educational AI course aimed at ages 15 to 20. Dark theme uses navy `#131B2B`, `#2F4A63`, `#5B91A3`, and mint text `#CFEAE0`. Light theme uses `#D9F9DF`, `#AEE2FD`, `#B5BAFF`, and `#9FA1FF`, with navy ink for text. The choice is stored in this browser. Lesson clips are `assets/lesson-*.mp4`. Vazirmatn is the free stand-in for Dana / IRANYekan (SIL Open Font License, `Vazirmatn-OFL.txt`).
 
-Courses are freemium in this browser: free lessons play for a guest, some lessons unlock after sign-up, and the rest unlock on the پریمیوم or حرفه‌ای plan. Progress is stored in `localStorage` under `roham_lesson_progress`.
+The free plan plays the first lesson of each course and caps the assistant at 10 chats and 2 images per month. «یک دوره» is 249,000 toman for lifetime access to that course. «دانش‌آموزی» is 199,000 toman per month or 1,290,000 per year, with all courses and a higher cap (100 chats and 40 images). There is no payment gateway. A plan request shows card-to-card instructions without a published card number, then an activation code. Phone signup shows a demo code on the page and does not send an SMS. Accounts stay in this browser until a server exists. Legal pages are labeled drafts.
 
 Sections change with the URL hash (`#home`, `#chat`, `#image`, `#code`, `#assistant`, `#blogs`, `#plans`, `#admin`). That does not reload the page, so the aura and dot-field background keep running.
 
@@ -26,7 +26,7 @@ After merge to `main`, GitHub Pages serves https://rohamai.github.io/rohamai/.
 - The password is not in this repository.
 - Login hashes the typed password with SHA-256 and compares it to `ed24f6c500a46f303d6579ae9dc2cbefab911657bc320d7c4c83384cff76ae1a`. An admin can override that hash in `localStorage` under `roham_admin_hash`.
 
-The dashboard lists name, email, phone, plan, and signup date, with search, a total count, delete, and logout.
+The dashboard lists name, email, phone, plan, and signup date, with search, a total count, activation, an activation code, delete, and logout.
 
 ## Accounts
 
