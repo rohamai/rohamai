@@ -44,16 +44,19 @@ h1,h2,h3,p{margin-top:0}a{color:inherit;text-decoration:none}
 .btn.mint:hover{background:#0E2E9E}
 .btn.ghost{background:#FFFFFF;border:1px solid var(--line);color:#111318}
 .btn.full{width:100%}
-.hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:48px;align-items:center;padding:56px 0 88px}
+.hero{min-height:calc(100svh - 68px);display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:48px;align-items:center;padding:24px 0 40px}
 .hero h1{margin:0 0 14px;max-width:12em;font-size:clamp(2rem,1rem + 2.4vw,3.25rem);font-weight:700;line-height:1.35;text-wrap:balance}
 .lede{margin:0 0 24px;max-width:34em}
 .hero .kicker{margin-top:14px}
-.stage{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 18px 40px rgba(17,19,24,.06);animation:settle .22s var(--ease) both}
-.stage video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111318;border-radius:12px}
-.stage-chat{padding:4px 8px 6px}
-.stage-chat p{margin:0;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.65}
-.stage-chat p:first-child{border-top:0}
-.stage-chat .reply{animation:settle .2s .18s var(--ease) both}
+.stage{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:20px 20px 6px;box-shadow:0 18px 40px rgba(17,19,24,.06);animation:settle .22s var(--ease) both}
+.player-top{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:#3D4454}
+.stage h2{margin:16px 0 2px;font-size:1.35rem;font-weight:700}
+.stage .quiet{margin:0;color:#3D4454;font-size:14px}
+.playbar{height:4px;margin:16px 0 4px;border-radius:99px;background:rgba(17,19,24,.08);overflow:hidden}
+.playbar i{display:block;height:100%;width:0;background:#1239C7;border-radius:99px;animation:load 1s var(--ease) .12s forwards}
+@keyframes load{to{width:38%}}
+.stage-chat p{margin:0;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.65}
+.stage-chat .reply{animation:settle .22s .2s var(--ease) both}
 @keyframes settle{from{transform:translateY(8px)}to{transform:none}}
 .section{padding:84px 0}
 .section h2{margin:0 0 22px;font-size:1.7rem;font-weight:700;line-height:1.35}
@@ -174,7 +177,8 @@ body.dark .sky,body.dark .shell{background:#0C0E14}
 body.dark .topbar{background:rgba(12,14,20,.92)}
 body.dark .side,body.dark .stage,body.dark .price.pick,body.dark .btn.ghost,body.dark .switch button,body.dark input,body.dark textarea,body.dark .country-btn,body.dark .country-panel,body.dark .terms,body.dark .msg,body.dark .shot,body.dark .chips button,body.dark .tour-card,body.dark .count{background:#171A22;color:#F2F4F8}
 body.dark .bar nav a,body.dark .textlink,body.dark .menu,body.dark .side button.navitem,body.dark .tools button,body.dark .syllabus button,body.dark .card,body.dark .theme-toggle button{color:#F2F4F8}
-body.dark .kicker,body.dark .muted,body.dark .rows p,body.dark .rows span,body.dark .steps p,body.dark .price p,body.dark .price .sum small,body.dark .faq p,body.dark .hello>p,body.dark .tools span,body.dark .app-top h1,body.dark .rules li,body.dark .meta span,body.dark .theme-toggle button{color:#B4B9C6}
+body.dark .kicker,body.dark .muted,body.dark .rows p,body.dark .rows span,body.dark .steps p,body.dark .price p,body.dark .price .sum small,body.dark .faq p,body.dark .hello>p,body.dark .tools span,body.dark .app-top h1,body.dark .rules li,body.dark .meta span,body.dark .theme-toggle button,body.dark .player-top,body.dark .stage .quiet{color:#B4B9C6}
+body.dark .playbar{background:rgba(242,244,248,.16)}
 body.dark .rules li.ok,body.dark .theme-toggle button.mint{color:#F2F4F8}
 body.dark .side button.navitem.active,body.dark .side button.navitem.on{background:#0C0E14;color:#F2F4F8;box-shadow:inset -3px 0 0 #1239C7}
 body.dark .btn.mint,body.dark .switch button.mint{background:#1239C7;color:#FFFFFF}
@@ -194,7 +198,7 @@ body.dark ::selection{background:#243056;color:#F2F4F8}
   .bar nav{display:none;width:100%;flex-direction:column;padding:4px 0 10px}
   .bar nav.open{display:flex}
   .hero,.steps,.prices,.foot-grid,.shell{grid-template-columns:1fr}
-  .hero{gap:24px;padding:32px 0 56px}
+  .hero{min-height:0;gap:24px;padding:32px 0 56px}
   .section{padding:64px 0}
   .side{position:fixed;z-index:60;inset-block:0;inset-inline-start:0;width:min(84vw,280px);height:100vh;transform:translateX(110%);transition:transform .2s var(--ease)}
   .side.open{transform:none}
@@ -205,7 +209,7 @@ body.dark ::selection{background:#243056;color:#F2F4F8}
   .composer .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
-  .stage,.stage-chat .reply,.msg,.panel.on,.btn,.toast,.side{animation:none!important;transition:none!important}
+  .stage,.stage-chat .reply,.playbar i,.msg,.panel.on,.btn,.toast,.side{animation:none!important;transition:none!important}
 }
 
 </style>
@@ -243,7 +247,10 @@ body.dark ::selection{background:#243056;color:#F2F4F8}
       <p class="kicker">برای ۱۵ تا ۲۰ ساله‌ها در ایران</p>
     </div>
     <aside class="stage" aria-label="درس اول">
-      <video id="hero-film" src="assets/lesson-chat.mp4" muted playsinline preload="metadata" controls></video>
+      <div class="player-top"><span>درس ۰۱ · گفتگوی فارسی</span><span>۰:۰۸</span></div>
+      <h2>اولین گفتگو</h2>
+      <p class="quiet">رایگان · آمادهٔ پخش</p>
+      <div class="playbar" aria-hidden="true"><i></i></div>
       <div class="stage-chat">
         <p>یک معرفی کوتاه برای این دوره بنویس.</p>
         <p class="reply"><b>رهام.</b> از یک جملهٔ فارسی شروع کن. من جواب را همین‌جا می‌سازم.</p>
@@ -1622,11 +1629,6 @@ body.dark ::selection{background:#243056;color:#F2F4F8}
   const payForm = $("pay-code-form");
   if (payForm) payForm.addEventListener("submit", (e) => { e.preventDefault(); redeemCode($("act-code").value); });
   setSignupMode("email");
-  const heroFilm = $("hero-film");
-  if (heroFilm && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const startFilm = heroFilm.play();
-    if (startFilm && startFilm.catch) startFilm.catch(function () {});
-  }
   renderBlogs(); renderScenes(); renderFaq(); setChannel("phone"); fillCountries("country-list", "country-search", 1);
   loadPrefs();
   loadUsers().then(() => {
