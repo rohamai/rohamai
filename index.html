@@ -2,335 +2,339 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>رهام AI</title>
-
-<style>
-@font-face{font-family:Vazir;src:url("Vazirmatn-variable.woff2")}
-*{box-sizing:border-box;font-family:Vazir,Arial}
-:root{--bg:#080b18;--card:#121a32dd;--text:#f4f7ff;--muted:#aab5cc}
-body{margin:0;color:var(--text);background:radial-gradient(circle at 10% 10%,#2563eb55,transparent 35%),radial-gradient(circle at 90% 85%,#8b5cf655,transparent 35%),var(--bg);min-height:100vh}
-body.light{--bg:#edf4ff;--card:#ffffffcc;--text:#172554;--muted:#52617c}
-button,input{font:inherit}button{cursor:pointer}
-.app{display:flex;min-height:100vh}
-aside{width:260px;height:100vh;position:sticky;top:0;padding:24px;background:#080d20dd;border-left:1px solid #ffffff22;backdrop-filter:blur(25px);z-index:100}
-.logo{text-align:center;font-size:26px;font-weight:bold;margin:10px 0 35px}.logo b{color:#8b5cf6}
-nav button{display:block;width:100%;padding:14px;margin:7px 0;border:0;border-radius:14px;text-align:right;background:transparent;color:var(--muted)}
-nav button:hover,nav button.active{background:linear-gradient(135deg,#2563eb,#8b5cf6);color:white}
-main{width:100%;max-width:1450px;margin:auto;padding:25px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-header h1{font-size:24px}.actions{display:flex;gap:10px;align-items:center}
-.panel{background:var(--card);border:1px solid #ffffff25;border-radius:25px;box-shadow:0 20px 60px #0005;backdrop-filter:blur(25px)}
-.btn,.badge{padding:12px 18px;border-radius:13px;border:0}
-.btn{background:linear-gradient(135deg,#2563eb,#8b5cf6);color:white;font-weight:bold}
-.badge{border:1px solid #ffffff28;color:var(--text)}
-.hero{display:grid;grid-template-columns:1.5fr .5fr;gap:20px}
-.hero-main{padding:40px;min-height:360px}.hero h2{font-size:clamp(2.5rem,6vw,5rem);line-height:1.35}
-.gradient{color:#a78bfa}.muted{color:var(--muted);line-height:2}
-.profile{text-align:center;padding:35px}.avatar{width:105px;height:105px;margin:auto;border-radius:30px;display:grid;place-items:center;font-size:45px;font-weight:bold;background:linear-gradient(135deg,#06b6d4,#8b5cf6)}
-.grid,.blogs,.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
-.card{padding:22px}.card p,.blog p{color:var(--muted);line-height:2}
-section{display:none}section.active{display:block}
-.title{display:flex;justify-content:space-between;align-items:center;margin:30px 0 15px}
-.blog{overflow:hidden}.blog img{width:100%;height:160px;object-fit:cover}.blog div{padding:20px}
-.chat{height:500px;display:flex;flex-direction:column}.log{flex:1;overflow:auto;padding:20px}
-.msg{max-width:80%;padding:13px 17px;margin:10px 0;border-radius:17px;line-height:2}.bot{background:#172d59}.user{background:#55318c;margin-right:auto}
-form{display:flex;gap:10px;padding:15px;border-top:1px solid #ffffff22}
-input{width:100%;padding:13px;border-radius:12px;border:1px solid #64748b;background:#02061788;color:white;outline:none}
-body.light input{background:white;color:#172554}
-.price-card{padding:25px;text-align:center}
-.price-card.featured{border:2px solid #8b5cf6;transform:translateY(-8px);box-shadow:0 0 35px #8b5cf655}
-.price{color:#a78bfa;font-size:30px;font-weight:bold;margin:18px 0}
-.features{padding:0;list-style:none;color:var(--muted);line-height:2.2;text-align:right}
-.feature-chart{padding:25px;margin-top:25px}
-.bar{margin:18px 0}.bar-title{display:flex;justify-content:space-between;color:var(--muted)}
-.bar-line{height:12px;margin-top:7px;border-radius:20px;background:#ffffff18;overflow:hidden}
-.bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#2563eb,#8b5cf6)}
-.modal{position:fixed;inset:0;display:none;place-items:center;background:#000b;padding:20px;z-index:200}.modal.show{display:grid}
-.modal-box{width:min(450px,100%);padding:28px}.modal-box input{margin:7px 0 13px}.close{float:left;background:transparent;border:0;color:var(--text);font-size:25px}
-.mobile{display:none}.user{padding:15px;margin:8px 0;background:#0003;border-radius:13px}
-@media(max-width:900px){
- aside{position:fixed;top:0;right:-280px;width:260px;height:100vh;transition:right .3s ease}
- aside.open{right:0!important}
- .mobile{display:block;z-index:101}
- .hero{grid-template-columns:1fr}
- .blogs,.grid,.price-grid{grid-template-columns:1fr 1fr}
- main{padding:18px}
-}
-@media(max-width:600px){
- .blogs,.grid,.price-grid{grid-template-columns:1fr}
- .hero-main{padding:25px}
- .hero h2{font-size:2.6rem}
- .price-card.featured{transform:none}
-}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="رهام AI — پلتفرم هوش مصنوعی نسل جدید برای گفت‌وگو، ساخت تصویر و برنامه‌نویسی.">
+<meta name="theme-color" content="#090814">
+<title>رهام AI — داشبورد هوشمند</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140e28'/%3E%3Cpath d='M32 12l4.2 14.2L50 30.4l-13.8 4.2L32 49l-4.2-14.4L14 30.4l13.8-4.2z' fill='%23c4b5fd'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<script>
+try {
+  if (localStorage.getItem("roham_theme") === "light") {
+    document.documentElement.classList.add("light");
+  }
+} catch (e) {}
+</script>
 </head>
-
 <body>
-<div class="app">
+<a class="skip" href="#content">رفتن به محتوا</a>
 
-<aside id="side">
-<div class="logo">رهام <b>AI</b></div>
-<nav>
-<button class="active" onclick="page('home',this)">⌂ داشبورد</button>
-<button onclick="page('ai',this)">✦ دستیار هوش مصنوعی</button>
-<button onclick="page('blogs',this)">▣ وبلاگ‌ها</button>
-<button onclick="page('plans',this)">◇ دوره‌ها و قیمت‌ها</button>
-<button onclick="page('admin',this)">◈ پنل مدیریت</button>
-<button onclick="theme()">◐ تغییر تم</button>
-<button id="logout" style="display:none" onclick="logout()">⎋ خروج</button>
-</nav>
-</aside>
+<div class="cosmos" aria-hidden="true">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="orb orb-c"></div>
+  <div class="mesh"></div>
+  <div class="veil"></div>
+</div>
 
-<main>
-<header>
-<div class="actions">
-<button type="button" class="btn mobile" onclick="menu()">☰</button>
-<h1 id="title">داشبورد هوشمند</h1>
-</div>
-<div class="actions">
-<span class="badge" id="status">مهمان</span>
-<button class="btn" onclick="openLogin()">ورود</button>
-</div>
+<div class="site">
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="#home">
+      <span class="mark" aria-hidden="true">ر</span>
+      <span>رهام <b>AI</b></span>
+    </a>
+    <nav id="nav" aria-label="اصلی">
+      <a href="#home" data-nav="home">داشبورد</a>
+      <a href="#ai" data-nav="ai">دستیار هوش مصنوعی</a>
+      <a href="#blogs" data-nav="blogs">وبلاگ‌ها</a>
+      <a href="#plans" data-nav="plans">دوره‌ها و قیمت‌ها</a>
+      <a href="#admin" data-nav="admin">پنل مدیریت</a>
+      <button type="button" id="theme">تغییر تم</button>
+    </nav>
+    <div class="tools">
+      <span class="badge" id="status">مهمان</span>
+      <button type="button" class="btn" id="open-login">ورود</button>
+      <button type="button" class="btn ghost" id="logout" hidden>خروج</button>
+      <button type="button" class="nav-toggle" id="menu" aria-expanded="false" aria-controls="nav" aria-label="منو">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
 </header>
 
-<section id="home" class="active">
-<div class="hero">
-<div class="panel hero-main">
-<p class="muted">پلتفرم هوش مصنوعی نسل جدید</p>
-<h2>ایده‌هایت را با <span class="gradient">رهام</span> اجرا کن</h2>
-<p class="muted">گفت‌وگو، تولید محتوا، ساخت تصویر و برنامه‌نویسی در یک محیط حرفه‌ای و شیشه‌ای.</p>
-<button class="btn" onclick="page('ai')">شروع کار</button>
-</div>
-<div class="panel profile">
-<div class="avatar">ر</div>
-<h2>رهام</h2>
-<p class="muted">سازنده پلتفرم هوش مصنوعی</p>
-<h3>۱۵ سال</h3>
-<p class="muted">دسترسی شبانه‌روزی</p>
-</div>
-</div>
+<main class="wrap" id="content">
+<noscript><p class="panel noscript">برای جابه‌جایی بین بخش‌ها، ورود و پنل مدیریت، جاوااسکریپت لازم است. پس‌زمینه و متن خانه بدون آن هم دیده می‌شوند.</p></noscript>
 
-<div class="grid">
-<div class="panel card"><h3>گفت‌وگوی هوشمند</h3><p>پاسخ‌گویی و تولید محتوای فارسی.</p></div>
-<div class="panel card"><h3>ساخت تصویر</h3><p>تبدیل ایده‌های متنی به تصویر.</p></div>
-<div class="panel card"><h3>کمک برنامه‌نویسی</h3><p>توضیح کد و رفع خطا.</p></div>
-</div>
+<section id="view-home" class="view is-active" data-page="home">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>پلتفرم هوش مصنوعی نسل جدید</p>
+      <h1>ایده‌هایت را با <span class="gradient">رهام</span> اجرا کن</h1>
+      <p class="lede">گفت‌وگو، تولید محتوا، ساخت تصویر و برنامه‌نویسی در یک محیط حرفه‌ای و شیشه‌ای.</p>
+      <div class="cta-row">
+        <a class="btn" href="#ai">شروع کار</a>
+        <a class="btn ghost" href="#plans">دوره‌ها و قیمت‌ها</a>
+      </div>
+      <dl class="stats">
+        <div>
+          <dt>سن سازنده</dt>
+          <dd>۱۵ سال</dd>
+        </div>
+        <div>
+          <dt>دسترسی شبانه‌روزی</dt>
+          <dd>۲۴/۷</dd>
+        </div>
+      </dl>
+    </div>
+    <aside class="panel profile">
+      <div class="avatar-wrap">
+        <div class="ring" aria-hidden="true"></div>
+        <div class="avatar" aria-hidden="true">ر</div>
+      </div>
+      <h2>رهام</h2>
+      <p class="muted">سازنده پلتفرم هوش مصنوعی</p>
+      <ul class="identity">
+        <li><span>سن</span><strong>۱۵ سال</strong></li>
+        <li><span>دسترسی</span><strong>شبانه‌روزی</strong></li>
+      </ul>
+      <a class="btn full" href="#ai">گفتگو با دستیار</a>
+    </aside>
+  </div>
+
+  <div class="section-head">
+    <h2>امکانات</h2>
+    <p class="muted">سه کاری که رهام همین حالا انجام می‌دهد.</p>
+  </div>
+  <div class="grid">
+    <article class="panel card">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 16.5A4.5 4.5 0 0 1 7.2 8 6 6 0 0 1 18.7 9.2 3.8 3.8 0 0 1 18 16.5H6z"/><path d="M8 19h8"/></svg>
+      </div>
+      <h3>گفت‌وگوی هوشمند</h3>
+      <p>پاسخ‌گویی و تولید محتوای فارسی.</p>
+    </article>
+    <article class="panel card">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.3"/><path d="m8 16 2.4-2.6 1.8 1.6L16 11l3 3.2"/></svg>
+      </div>
+      <h3>ساخت تصویر</h3>
+      <p>تبدیل ایده‌های متنی به تصویر.</p>
+    </article>
+    <article class="panel card">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/></svg>
+      </div>
+      <h3>کمک برنامه‌نویسی</h3>
+      <p>توضیح کد و رفع خطا.</p>
+    </article>
+  </div>
+
+  <div class="panel cta-band">
+    <div>
+      <h2>یک‌جا برای ایده، تصویر و کد</h2>
+      <p class="muted">از دستیار شروع کن، یا اول آموزش‌ها و پلن‌ها را ببین.</p>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="#ai">شروع کار</a>
+      <a class="btn ghost" href="#blogs">وبلاگ و آموزش</a>
+    </div>
+  </div>
 </section>
 
-<section id="ai">
-<div class="title"><h2>دستیار هوش مصنوعی</h2><button class="btn" onclick="clearChat()">پاک‌سازی</button></div>
-<div class="panel chat">
-<div id="log" class="log"><div class="msg bot">سلام! من دستیار رهام هستم. چطور کمکتان کنم؟</div></div>
-<form onsubmit="event.preventDefault();send()">
-<input id="message" placeholder="درخواست خود را بنویسید...">
-<button class="btn">ارسال</button>
-</form>
-</div>
+<section id="view-ai" class="view" data-page="ai" hidden>
+  <div class="page-head row">
+    <div>
+      <p class="eyebrow">گفتگو</p>
+      <h1>دستیار هوش مصنوعی</h1>
+      <p class="lede">سلام بگو، درباره کد بپرس، یا توصیف یک تصویر را بنویس.</p>
+    </div>
+    <button type="button" class="btn ghost" id="clear-chat">پاک‌سازی</button>
+  </div>
+  <div class="chips" aria-label="پیشنهادها">
+    <button type="button" data-chip="سلام">سلام</button>
+    <button type="button" data-chip="یک کد HTML بنویس">کمک کدنویسی</button>
+    <button type="button" data-chip="وبلاگ را کجا ببینم؟">وبلاگ</button>
+    <button type="button" data-chip="یک تصویر از شهر آینده بساز">ساخت تصویر</button>
+  </div>
+  <div class="panel chat">
+    <div id="log" class="log">
+      <div class="msg bot">سلام! من دستیار رهام هستم. چطور کمکتان کنم؟</div>
+    </div>
+    <form id="chat-form" class="composer" action="#ai" onsubmit="return false">
+      <label class="sr-only" for="message">درخواست</label>
+      <input id="message" placeholder="درخواست خود را بنویسید...">
+      <button class="btn" type="submit">ارسال</button>
+    </form>
+  </div>
 </section>
 
-<section id="blogs">
-<div class="title"><h2>وبلاگ و آموزش</h2></div>
-<div class="blogs">
-<article class="panel blog"><img src="https://image.pollinations.ai/prompt/blue%20violet%20AI?width=800&height=500&nologo=true"><div><h3>مدل‌های زبانی بزرگ</h3><p>مدل‌های زبانی برای خلاصه‌سازی، ترجمه، تحلیل و تولید محتوا استفاده می‌شوند.</p></div></article>
-<article class="panel blog"><img src="https://image.pollinations.ai/prompt/AI%20image?width=800&height=500&nologo=true"><div><h3>ساخت تصویر با هوش مصنوعی</h3><p>با تعیین سوژه، نور و سبک می‌توانید تصاویر دقیق و خلاقانه تولید کنید.</p></div></article>
-<article class="panel blog"><img src="https://image.pollinations.ai/prompt/cybersecurity?width=800&height=500&nologo=true"><div><h3>امنیت وب</h3><p>HTTPS، اعتبارسنجی ورودی و کنترل دسترسی برای امنیت سایت ضروری هستند.</p></div></article>
-<article class="panel blog"><img src="https://image.pollinations.ai/prompt/AI%20coding?width=800&height=500&nologo=true"><div><h3>برنامه‌نویسی با AI</h3><p>دستیار هوشمند در توضیح کد، رفع خطا و ساخت نمونه اولیه کمک می‌کند.</p></div></article>
-<article class="panel blog"><img src="https://image.pollinations.ai/prompt/AI%20education?width=800&height=500&nologo=true"><div><h3>یادگیری با هوش مصنوعی</h3><p>برای برنامه‌ریزی مطالعه و توضیح مفاهیم سخت از هوش مصنوعی استفاده کنید.</p></div></article>
-<article class="panel blog"><img src="https://image.pollinations.ai/prompt/futuristic%20AI?width=800&height=500&nologo=true"><div><h3>آینده دستیارها</h3><p>دستیارهای آینده متن، تصویر و برنامه‌ریزی روزانه را ترکیب می‌کنند.</p></div></article>
-</div>
+<section id="view-blogs" class="view" data-page="blogs" hidden>
+  <div class="page-head">
+    <p class="eyebrow">یادداشت‌ها</p>
+    <h1>وبلاگ و آموزش</h1>
+    <p class="lede">شش یادداشت کوتاه درباره مدل‌های زبانی، تصویر، امنیت، کدنویسی و یادگیری.</p>
+  </div>
+  <div class="blogs">
+    <article class="panel blog">
+      <img src="https://image.pollinations.ai/prompt/blue%20violet%20AI?width=800&height=500&nologo=true" alt="" width="800" height="500" loading="lazy">
+      <div><h3>مدل‌های زبانی بزرگ</h3><p>مدل‌های زبانی برای خلاصه‌سازی، ترجمه، تحلیل و تولید محتوا استفاده می‌شوند.</p></div>
+    </article>
+    <article class="panel blog">
+      <img src="https://image.pollinations.ai/prompt/AI%20image?width=800&height=500&nologo=true" alt="" width="800" height="500" loading="lazy">
+      <div><h3>ساخت تصویر با هوش مصنوعی</h3><p>با تعیین سوژه، نور و سبک می‌توانید تصاویر دقیق و خلاقانه تولید کنید.</p></div>
+    </article>
+    <article class="panel blog">
+      <img src="https://image.pollinations.ai/prompt/cybersecurity?width=800&height=500&nologo=true" alt="" width="800" height="500" loading="lazy">
+      <div><h3>امنیت وب</h3><p>HTTPS، اعتبارسنجی ورودی و کنترل دسترسی برای امنیت سایت ضروری هستند.</p></div>
+    </article>
+    <article class="panel blog">
+      <img src="https://image.pollinations.ai/prompt/AI%20coding?width=800&height=500&nologo=true" alt="" width="800" height="500" loading="lazy">
+      <div><h3>برنامه‌نویسی با AI</h3><p>دستیار هوشمند در توضیح کد، رفع خطا و ساخت نمونه اولیه کمک می‌کند.</p></div>
+    </article>
+    <article class="panel blog">
+      <img src="https://image.pollinations.ai/prompt/AI%20education?width=800&height=500&nologo=true" alt="" width="800" height="500" loading="lazy">
+      <div><h3>یادگیری با هوش مصنوعی</h3><p>برای برنامه‌ریزی مطالعه و توضیح مفاهیم سخت از هوش مصنوعی استفاده کنید.</p></div>
+    </article>
+    <article class="panel blog">
+      <img src="https://image.pollinations.ai/prompt/futuristic%20AI?width=800&height=500&nologo=true" alt="" width="800" height="500" loading="lazy">
+      <div><h3>آینده دستیارها</h3><p>دستیارهای آینده متن، تصویر و برنامه‌ریزی روزانه را ترکیب می‌کنند.</p></div>
+    </article>
+  </div>
 </section>
 
-<section id="plans">
-<div class="title"><h2>دوره‌ها و قیمت‌ها</h2><span class="badge">پلن‌های ویژه</span></div>
+<section id="view-plans" class="view" data-page="plans" hidden>
+  <div class="page-head">
+    <p class="eyebrow">پلن‌های ویژه</p>
+    <h1>دوره‌ها و قیمت‌ها</h1>
+    <p class="lede">رایگان شروع کن. پریمیوم و حرفه‌ای برای تصویر، دوره‌ها و پشتیبانی هستند.</p>
+  </div>
+  <div class="price-grid">
+    <article class="panel price-card">
+      <h2>رایگان</h2>
+      <div class="price">۰ تومان</div>
+      <ul class="features">
+        <li>✓ گفت‌وگوی پایه</li>
+        <li>✓ دسترسی به وبلاگ‌ها</li>
+        <li>✓ آموزش‌های رایگان</li>
+        <li class="no">✕ امکانات حرفه‌ای</li>
+      </ul>
+      <button type="button" class="btn ghost" disabled>پلن فعلی</button>
+    </article>
+    <article class="panel price-card featured">
+      <div class="ribbon">پیشنهاد رهام</div>
+      <h2>پریمیوم</h2>
+      <div class="price">۲۹۹,۰۰۰ تومان</div>
+      <ul class="features">
+        <li>✓ گفت‌وگوی پیشرفته</li>
+        <li>✓ تولید تصویر</li>
+        <li>✓ دسترسی به دوره‌ها</li>
+        <li>✓ پشتیبانی ویژه</li>
+      </ul>
+      <button type="button" class="btn" data-buy>ارتقا</button>
+    </article>
+    <article class="panel price-card">
+      <h2>حرفه‌ای</h2>
+      <div class="price">۶۹۹,۰۰۰ تومان</div>
+      <ul class="features">
+        <li>✓ دسترسی نامحدود</li>
+        <li>✓ تولید تصویر حرفه‌ای</li>
+        <li>✓ همه دوره‌ها</li>
+        <li>✓ پشتیبانی اختصاصی</li>
+      </ul>
+      <button type="button" class="btn" data-buy>خرید پلن</button>
+    </article>
+  </div>
 
-<div class="price-grid">
-<div class="panel price-card">
-<h2>رایگان</h2>
-<div class="price">۰ تومان</div>
-<ul class="features">
-<li>✓ گفت‌وگوی پایه</li>
-<li>✓ دسترسی به وبلاگ‌ها</li>
-<li>✓ آموزش‌های رایگان</li>
-<li>✕ امکانات حرفه‌ای</li>
-</ul>
-<button class="btn">پلن فعلی</button>
-</div>
-
-<div class="panel price-card featured">
-<h2>پریمیوم</h2>
-<div class="price">۲۹۹,۰۰۰ تومان</div>
-<ul class="features">
-<li>✓ گفت‌وگوی پیشرفته</li>
-<li>✓ تولید تصویر</li>
-<li>✓ دسترسی به دوره‌ها</li>
-<li>✓ پشتیبانی ویژه</li>
-</ul>
-<button class="btn" onclick="buy()">ارتقا</button>
-</div>
-
-<div class="panel price-card">
-<h2>حرفه‌ای</h2>
-<div class="price">۶۹۹,۰۰۰ تومان</div>
-<ul class="features">
-<li>✓ دسترسی نامحدود</li>
-<li>✓ تولید تصویر حرفه‌ای</li>
-<li>✓ همه دوره‌ها</li>
-<li>✓ پشتیبانی اختصاصی</li>
-</ul>
-<button class="btn" onclick="buy()">خرید پلن</button>
-</div>
-</div>
-
-<div class="panel feature-chart">
-<h2>نمودار امکانات سایت</h2>
-
-<div class="bar">
-<div class="bar-title"><span>گفت‌وگوی هوشمند</span><b>۹۵٪</b></div>
-<div class="bar-line"><div class="bar-fill" style="width:95%"></div></div>
-</div>
-
-<div class="bar">
-<div class="bar-title"><span>تولید تصویر</span><b>۸۵٪</b></div>
-<div class="bar-line"><div class="bar-fill" style="width:85%"></div></div>
-</div>
-
-<div class="bar">
-<div class="bar-title"><span>دوره‌های آموزشی</span><b>۷۵٪</b></div>
-<div class="bar-line"><div class="bar-fill" style="width:75%"></div></div>
-</div>
-
-<div class="bar">
-<div class="bar-title"><span>پشتیبانی</span><b>۹۰٪</b></div>
-<div class="bar-line"><div class="bar-fill" style="width:90%"></div></div>
-</div>
-</div>
+  <div class="panel feature-chart">
+    <h2>نمودار امکانات سایت</h2>
+    <div class="bar">
+      <div class="bar-title"><span>گفت‌وگوی هوشمند</span><b>۹۵٪</b></div>
+      <div class="bar-line" role="img" aria-label="گفت‌وگوی هوشمند، ۹۵ درصد"><div class="bar-fill" style="width:95%"></div></div>
+    </div>
+    <div class="bar">
+      <div class="bar-title"><span>تولید تصویر</span><b>۸۵٪</b></div>
+      <div class="bar-line" role="img" aria-label="تولید تصویر، ۸۵ درصد"><div class="bar-fill" style="width:85%"></div></div>
+    </div>
+    <div class="bar">
+      <div class="bar-title"><span>دوره‌های آموزشی</span><b>۷۵٪</b></div>
+      <div class="bar-line" role="img" aria-label="دوره‌های آموزشی، ۷۵ درصد"><div class="bar-fill" style="width:75%"></div></div>
+    </div>
+    <div class="bar">
+      <div class="bar-title"><span>پشتیبانی</span><b>۹۰٪</b></div>
+      <div class="bar-line" role="img" aria-label="پشتیبانی، ۹۰ درصد"><div class="bar-fill" style="width:90%"></div></div>
+    </div>
+  </div>
 </section>
 
-<section id="admin">
-<div class="panel card">
-<h2>پنل مدیریت</h2>
-<p id="account">فقط مدیر می‌تواند کاربران را ببیند.</p>
-<div id="users"></div>
-</div>
+<section id="view-admin" class="view" data-page="admin" hidden>
+  <div class="page-head">
+    <p class="eyebrow">حساب مدیر</p>
+    <h1>پنل مدیریت</h1>
+    <p class="lede" id="account">فقط مدیر می‌تواند کاربران را ببیند.</p>
+  </div>
+  <div id="admin-locked" class="panel locked">
+    <div class="lock-mark" aria-hidden="true">◈</div>
+    <h2>فقط مدیر می‌تواند کاربران را ببیند.</h2>
+    <p class="muted">با ورود مدیر از همان پنجره ورود، این داشبورد همین‌جا باز می‌شود و صفحه از نو بارگذاری نمی‌شود.</p>
+    <button type="button" class="btn" id="admin-login">ورود</button>
+  </div>
+  <div id="admin-app" hidden>
+    <div class="admin-bar">
+      <label class="search">
+        <span class="sr-only" for="user-search">جستجوی کاربران</span>
+        <input id="user-search" type="search" placeholder="جستجو در نام، ایمیل، شماره یا اشتراک" autocomplete="off">
+      </label>
+      <div class="count" id="user-count" aria-live="polite">۰ کاربر</div>
+      <button type="button" class="btn ghost" id="admin-logout">خروج</button>
+    </div>
+    <p class="muted note">این فهرست فقط کاربرانی را نشان می‌دهد که در همین مرورگر ثبت‌نام کرده‌اند، تا وقتی بک‌اند اضافه شود.</p>
+    <p id="admin-error" class="form-error" aria-live="polite"></p>
+    <div id="users" class="people"></div>
+  </div>
 </section>
 </main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="#home"><span class="mark" aria-hidden="true">ر</span><span>رهام <b>AI</b></span></a>
+      <p class="muted">پلتفرم هوش مصنوعی نسل جدید. گفت‌وگو، تولید محتوا، ساخت تصویر و برنامه‌نویسی.</p>
+    </div>
+    <nav aria-label="پاورقی">
+      <a href="#home">داشبورد</a>
+      <a href="#ai">دستیار هوش مصنوعی</a>
+      <a href="#blogs">وبلاگ‌ها</a>
+      <a href="#plans">دوره‌ها و قیمت‌ها</a>
+      <a href="#admin">پنل مدیریت</a>
+    </nav>
+    <div>
+      <h2>نسخه نمایشی</h2>
+      <p class="muted">پرداخت واقعی فعال نیست. حساب‌ها فقط در همین مرورگر می‌مانند تا یک بک‌اند جای لایه داده را بگیرد.</p>
+    </div>
+  </div>
+  <div class="wrap"><p class="copy">رهام AI — ساخته‌شده برای گیت‌هاب پیجز</p></div>
+</footer>
 </div>
 
-<div id="modal" class="modal">
-<div class="panel modal-box">
-<button class="close" onclick="closeLogin()">×</button>
-<h2>ورود به رهام AI</h2>
-<input id="name" placeholder="نام و نام خانوادگی">
-<input id="email" type="email" placeholder="ایمیل">
-<input id="password" type="password" placeholder="رمز عبور">
-<input id="phone" type="tel" placeholder="شماره موبایل">
-<button class="btn" style="width:100%" onclick="login()">ورود / ثبت‌نام</button>
-<p id="error"></p>
-</div>
+<div id="modal" class="modal" hidden>
+  <div class="panel modal-box" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="modal-head">
+      <h2 id="login-title">ورود به رهام AI</h2>
+      <button type="button" class="icon-btn" id="close-login" aria-label="بستن">×</button>
+    </div>
+    <p class="hint">اگر حساب ندارید، با همین فرم ساخته می‌شود. برای حساب تازه‌، نام و شماره هم لازم است.</p>
+    <form id="login-form" action="#home" onsubmit="return false">
+      <label class="field"><span>نام و نام خانوادگی</span><input id="name" name="name" autocomplete="name" placeholder="نام و نام خانوادگی"></label>
+      <label class="field"><span>ایمیل</span><input id="email" name="email" type="email" autocomplete="username" inputmode="email" placeholder="you@example.com" spellcheck="false"></label>
+      <label class="field"><span>رمز عبور</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="رمز عبور"></label>
+      <label class="field"><span>شماره موبایل</span><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="۰۹۱۲۰۰۰۰۰۰۰"></label>
+      <button class="btn full" id="login-submit" type="submit">ورود / ثبت‌نام</button>
+      <p id="error" class="form-error" aria-live="polite"></p>
+    </form>
+  </div>
 </div>
 
 <script>
-let current=null;
-let users=JSON.parse(localStorage.getItem("roham_users")||"[]");
-
-function menu(){document.getElementById("side").classList.toggle("open")}
-function theme(){document.body.classList.toggle("light")}
-function openLogin(){document.getElementById("modal").classList.add("show")}
-function closeLogin(){document.getElementById("modal").classList.remove("show")}
-
-function page(id,button){
-document.querySelectorAll("section").forEach(x=>x.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
-if(button)button.classList.add("active");
-document.getElementById("title").textContent={
-home:"داشبورد هوشمند",ai:"دستیار هوش مصنوعی",
-blogs:"وبلاگ‌ها",plans:"دوره‌ها و قیمت‌ها",admin:"پنل مدیریت"
-}[id];
-document.getElementById("side").classList.remove("open");
-if(id==="admin")showUsers();
-}
-
-function login(){
-const name=document.getElementById("name").value.trim();
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-const phone=document.getElementById("phone").value.trim();
-
-if(!name||!email||!password||!phone){
-document.getElementById("error").textContent="همه فیلدها را کامل کنید.";
-return;
-}
-
-if(email==="roham@rohamai.ir"&&password==="roham123"){
-current={name:"رهام",email,phone,role:"admin",plan:"نامحدود"};
-}else{
-current={name,email,phone,role:"user",plan:"رایگان"};
-users.push(current);
-localStorage.setItem("roham_users",JSON.stringify(users));
-}
-
-document.getElementById("status").textContent=current.name;
-document.getElementById("logout").style.display="block";
-document.getElementById("account").textContent=current.name+" | "+current.email;
-closeLogin();
-}
-
-function logout(){
-current=null;
-document.getElementById("status").textContent="مهمان";
-document.getElementById("logout").style.display="none";
-}
-
-function showUsers(){
-const box=document.getElementById("users");
-if(!current||current.role!=="admin"){
-box.innerHTML="فقط مدیر می‌تواند کاربران را ببیند.";
-return;
-}
-box.innerHTML=users.map(x=>`
-<div class="user">
-<b>${x.name}</b><br>
-ایمیل: ${x.email}<br>
-شماره: ${x.phone}<br>
-اشتراک: ${x.plan}
-</div>`).join("");
-}
-
-function clearChat(){
-document.getElementById("log").innerHTML='<div class="msg bot">گفت‌وگو پاک شد.</div>';
-}
-
-function send(){
-const input=document.getElementById("message");
-const text=input.value.trim();
-const log=document.getElementById("log");
-if(!text)return;
-
-log.innerHTML+=`<div class="msg user">${text}</div>`;
-let answer="درخواست شما دریافت شد. پاسخ آماده می‌شود.";
-
-if(text.includes("سلام"))answer="سلام! من دستیار رهام هستم.";
-else if(text.includes("کد"))answer="می‌توانم در HTML، CSS و JavaScript کمکتان کنم.";
-else if(text.includes("وبلاگ"))answer="در بخش وبلاگ مطالب آموزشی کامل قرار دارد.";
-else if(/عکس|تصویر|بساز|بکش/.test(text)){
-const url="https://image.pollinations.ai/prompt/"+encodeURIComponent(text)+"?width=768&height=512&nologo=true";
-answer=`تصویر آماده شد:<br><img src="${url}" style="max-width:100%;border-radius:15px">`;
-}
-
-setTimeout(()=>{
-log.innerHTML+=`<div class="msg bot">${answer}</div>`;
-log.scrollTop=log.scrollHeight;
-},500);
-
-input.value="";
-}
-
-function buy(){
-if(!current)openLogin();
-else alert("درگاه پرداخت در نسخه نمایشی است.");
-}
+(function () {
+  var id = (location.hash || "#home").slice(1);
+  var known = { home: 1, ai: 1, blogs: 1, plans: 1, admin: 1 };
+  if (!known[id]) id = "home";
+  document.querySelectorAll(".view").forEach(function (section) {
+    section.hidden = section.getAttribute("data-page") !== id;
+  });
+})();
 </script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
