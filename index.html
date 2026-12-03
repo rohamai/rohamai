@@ -164,8 +164,32 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
 .app-top h1{font-size:1.35rem;margin:0;flex:1}
 .panel.on{animation:rise .42s var(--ease)}
 .hello{padding:26px}
-.mini{display:grid;gap:12px}
-.mini button{text-align:start;padding:18px;border:0;background:transparent;color:inherit;border-radius:var(--card)}
+.ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font-weight:800;color:#04241c;flex:none;background:linear-gradient(145deg,#3ddec0,#0b6e62)}
+.ava img{width:100%;height:100%;object-fit:cover}
+.ava.lg{width:84px;height:84px;font-size:2rem}
+.who{display:inline-flex;align-items:center;gap:8px}
+.home-stage>*{animation:rise .55s var(--ease) both}
+.home-stage>*:nth-child(2){animation-delay:.07s}
+.home-stage>*:nth-child(3){animation-delay:.14s}
+.home-stage>*:nth-child(4){animation-delay:.21s}
+.home-hero{display:flex;gap:18px;align-items:center;padding:28px;overflow:hidden;position:relative}
+.home-hero:after{content:"";position:absolute;width:240px;height:240px;inset-inline-end:-40px;bottom:-80px;background:radial-gradient(circle,rgba(61,222,192,.45),transparent 70%);animation:drift 9s ease-in-out infinite alternate;pointer-events:none}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;perspective:900px}
+.tilt{text-align:start;padding:18px;border:0;background:transparent;color:inherit;border-radius:var(--card);width:100%;transition:transform .22s var(--ease)}
+.tilt:hover{transform:translateY(-8px) rotateX(7deg) rotateY(-8deg)}
+.widgets{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;margin-top:14px}
+.stat b{display:block;font-size:1.7rem;color:var(--accent);line-height:1.2}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{width:42px;height:42px;border-radius:50%;border:2px solid transparent;padding:0}
+.presets button.on{border-color:var(--text)}
+.strip{display:flex;gap:10px;overflow:auto;padding-bottom:4px}
+.strip button{min-width:200px;text-align:start}
+body.still .aura,body.still .hero-slot,body.still .track,body.still .home-hero:after{animation:none!important}
+body.light{--bg:#e7f2f0;--text:#102028;--secondary:#3c5964;--muted:#6a8088;--line:#10202814;--line-strong:#1020282a;color-scheme:light}
+body.light .sky{background:radial-gradient(58% 62% at 18% 38%,rgba(61,222,192,.28),transparent 72%),radial-gradient(48% 46% at 86% 8%,rgba(155,140,255,.22),transparent 74%),#e7f2f0}
+body.light .land-header,body.light .side{background:#f4fbfae6}
+body.light .card{background:linear-gradient(180deg,#ffffffee,#f3faf8f5)}
+body.light input,body.light textarea{background:#fff;color:#102028}
 .log{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow:auto;padding:8px 0}
 .msg{max-width:min(84%,520px);padding:12px 14px;border-radius:16px;line-height:1.8}
 .msg.bot{background:#9b8cff22;border:1px solid #9b8cff44}
@@ -412,7 +436,7 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
 
 <div id="app" class="screen shell" hidden>
   <aside class="side" id="side">
-    <a class="brand" href="#app" data-act="open-panel" data-panel="home"><span class="mark">ر</span><span>رهام <b>AI</b><small>برنامه</small></span></a>
+    <a class="brand" href="#app" data-act="open-panel" data-panel="home"><span class="ava" id="side-avatar"></span><span>رهام <b>AI</b><small>برنامه</small></span></a>
     <nav aria-label="برنامه">
       <button type="button" class="navitem active" data-act="open-panel" data-panel="home" data-tour="home">⌂ خانه</button>
       <button type="button" class="navitem" data-act="open-panel" data-panel="chat" data-tour="chat">✦ گفتگو</button>
@@ -431,14 +455,51 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
       <button type="button" class="menu icon-btn" data-act="toggle-side" aria-label="منوی برنامه">☰</button>
       <h1 id="app-title">خانه</h1>
       <button type="button" class="btn mint" id="admin-entry" data-act="open-panel" data-panel="admin" data-tour="admin" hidden>مدیریت</button>
-      <span id="who" class="muted"></span>
+      <span class="who"><span class="ava" id="head-avatar"></span><span id="who" class="muted"></span></span>
     </header>
     <section class="panel on" data-panel="home">
-      <div class="card hello"><p class="kicker" id="greet-kicker">سلام</p><h2 id="greet">به رهام خوش آمدی</h2><p class="muted">از نوار کناری یک ایستگاه را باز کن، یا یکی از کارت‌ها را بزن.</p></div>
-      <div class="grid-3 mini" style="margin-top:14px">
-        <button type="button" class="card" data-act="open-panel" data-panel="chat"><h3>گفتگو</h3><p class="muted">سؤال فارسی بپرس.</p></button>
-        <button type="button" class="card" data-act="open-panel" data-panel="image"><h3>تصویر</h3><p class="muted">یک توصیف بنویس.</p></button>
-        <button type="button" class="card" data-act="open-panel" data-panel="code"><h3>کد</h3><p class="muted">خطا را این‌جا بیاور.</p></button>
+      <div class="home-stage" id="home-stage">
+        <div class="card home-hero">
+          <span class="ava lg" id="home-avatar"></span>
+          <div>
+            <p class="kicker" id="greet-kicker">سلام</p>
+            <h2 id="greet">به رهام خوش آمدی</h2>
+            <p class="muted" id="greet-sub">از کارت‌ها شروع کن، یا یکی از پیشنهادها را بزن.</p>
+          </div>
+        </div>
+        <div class="quick">
+          <button type="button" class="card tilt" data-act="open-panel" data-panel="chat"><h3>گفتگو</h3><p class="muted">سؤال فارسی بپرس.</p></button>
+          <button type="button" class="card tilt" data-act="open-panel" data-panel="image"><h3>تصویر</h3><p class="muted">یک توصیف بنویس.</p></button>
+          <button type="button" class="card tilt" data-act="open-panel" data-panel="code"><h3>کد</h3><p class="muted">خطا را این‌جا بیاور.</p></button>
+        </div>
+        <div class="widgets">
+          <div class="card pad">
+            <h3>آمار استفاده</h3>
+            <div class="grid-3" style="margin-top:10px">
+              <div class="stat"><b id="stat-chats">۰</b><span class="muted">گفتگو</span></div>
+              <div class="stat"><b id="stat-images">۰</b><span class="muted">تصویر</span></div>
+              <div class="stat"><b id="stat-codes">۰</b><span class="muted">کد</span></div>
+            </div>
+            <p class="muted" id="stat-plan" style="margin-top:10px"></p>
+          </div>
+          <div class="card pad">
+            <h3>گفتگوهای اخیر</h3>
+            <div id="recent-list" class="stack" style="margin-top:8px"></div>
+          </div>
+        </div>
+        <div class="card pad">
+          <h3>پیشنهاد رهام</h3>
+          <div class="chips" style="margin-top:8px">
+            <button type="button" data-act="suggest" data-text="سلام">سلام</button>
+            <button type="button" data-act="suggest" data-text="یک ایده برای پست بده">ایدهٔ پست</button>
+            <button type="button" data-act="suggest" data-text="یک تصویر از شهر آینده بساز">شهر آینده</button>
+            <button type="button" data-act="suggest" data-text="خطای JavaScript را چطور پیدا کنم؟">رفع خطا</button>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 8px">از وبلاگ</h3>
+          <div class="strip" id="home-blogs"></div>
+        </div>
       </div>
     </section>
     <section class="panel" data-panel="chat" hidden>
@@ -470,17 +531,46 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
     <section class="panel" data-panel="profile" hidden>
       <form id="profile-form" class="card pad stack" action="#profile" onsubmit="return false">
         <h2>پروفایل</h2>
+        <div class="row-between">
+          <span class="ava lg" id="profile-avatar"></span>
+          <div class="stack" style="flex:1">
+            <span class="muted">چهره</span>
+            <div class="presets" id="presets">
+              <button type="button" data-act="pick-avatar" data-preset="mint" style="background:linear-gradient(145deg,#3ddec0,#0b6e62)" aria-label="فیروزه‌ای"></button>
+              <button type="button" data-act="pick-avatar" data-preset="iris" style="background:linear-gradient(145deg,#9b8cff,#3d2a8a)" aria-label="بنفش"></button>
+              <button type="button" data-act="pick-avatar" data-preset="sun" style="background:linear-gradient(145deg,#ffe08a,#e07a3d)" aria-label="طلایی"></button>
+              <button type="button" data-act="pick-avatar" data-preset="rose" style="background:linear-gradient(145deg,#ff8fab,#7a2048)" aria-label="گل‌بهی"></button>
+            </div>
+            <label class="btn ghost">بارگذاری تصویر<input id="avatar-file" type="file" accept="image/*" hidden></label>
+          </div>
+        </div>
         <p class="muted" id="profile-meta"></p>
-        <label class="field"><span>نام نمایشی</span><input id="profile-name"></label>
-        <button class="btn mint" type="submit">ذخیرهٔ نام</button>
+        <label class="field"><span>نام نمایشی</span><input id="profile-name" autocomplete="name"></label>
+        <label class="field"><span>ایمیل</span><input id="profile-email" class="ltr" type="email" autocomplete="email"></label>
+        <label class="field"><span>شماره</span><input id="profile-phone" class="ltr" type="tel" autocomplete="tel"></label>
+        <button class="btn mint" type="submit">ذخیرهٔ پروفایل</button>
+        <p id="profile-error" class="err"></p>
+      </form>
+      <form id="pass-form" class="card pad stack" style="margin-top:12px" action="#profile" onsubmit="return false">
+        <h3>تغییر رمز</h3>
+        <label class="field"><span>رمز فعلی</span><input id="pass-old" type="password" autocomplete="current-password"></label>
+        <label class="field"><span>رمز تازه</span><input id="pass-new" type="password" autocomplete="new-password"></label>
+        <label class="field"><span>تکرار رمز تازه</span><input id="pass-new2" type="password" autocomplete="new-password"></label>
+        <button class="btn mint" type="submit">ذخیرهٔ رمز</button>
+        <p id="pass-error" class="err"></p>
       </form>
     </section>
     <section class="panel" data-panel="settings" hidden>
       <div class="card pad stack">
         <h2>تنظیمات</h2>
-        <label class="check"><input id="set-calm" type="checkbox"> درخشش پس‌زمینه آرام‌تر شود</label>
-        <label class="check"><input id="set-tips" type="checkbox"> نکته‌ها را نشان بده</label>
+        <div class="row-between"><span>پوسته</span><span><button type="button" class="btn ghost" data-act="theme" data-theme="dark">تیره</button> <button type="button" class="btn ghost" data-act="theme" data-theme="light">روشن</button></span></div>
+        <label class="check"><input id="set-motion" type="checkbox" checked> حرکت پس‌زمینه</label>
+        <div class="row-between"><span>زبان</span><span><button type="button" class="btn ghost" data-act="lang" data-lang="fa">فارسی</button> <button type="button" class="btn ghost" data-act="lang" data-lang="en">English</button></span></div>
+        <label class="check"><input id="set-notify" type="checkbox" checked> اعلان پس از گفتگو و تصویر</label>
+        <label class="check"><input id="set-tips" type="checkbox" checked> نکته‌ها را نشان بده</label>
         <button type="button" class="btn ghost" data-act="replay-tour">دیدن دوبارهٔ راهنما</button>
+        <button type="button" class="btn ghost" data-act="logout">خروج</button>
+        <button type="button" class="btn ghost" id="delete-account" data-act="delete-account">حذف حساب</button>
         <p class="muted">سن سازنده ۱۵ سال است. دسترسی شبانه‌روزی یعنی ۲۴/۷، نه سن او.</p>
       </div>
     </section>
@@ -535,6 +625,10 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
   const $ = (id) => document.getElementById(id);
   const fa = new Intl.NumberFormat("fa-IR");
   let users = [], session = null, dial = "+98", dial2 = "+98", channel = "phone", busy = false, chatToken = 0, pendingPlan = "", tourIndex = 0, activePanel = "home";
+  let prefs = { theme: "dark", motion: true, lang: "fa", notify: true, tips: true };
+  let usage = { chats: 0, images: 0, codes: 0 };
+  let recent = [];
+  const PRESETS = { mint: "linear-gradient(145deg,#3ddec0,#0b6e62)", iris: "linear-gradient(145deg,#9b8cff,#3d2a8a)", sun: "linear-gradient(145deg,#ffe08a,#e07a3d)", rose: "linear-gradient(145deg,#ff8fab,#7a2048)" };
 
   function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
   function sha256Pure(bytes) {
@@ -589,7 +683,7 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
       if (email.toLowerCase() === ADMIN_EMAIL) continue;
       let passwordHash = typeof item.passwordHash === "string" ? item.passwordHash : "";
       if (typeof item.password === "string" && item.password) passwordHash = await sha256Hex(item.password);
-      next.push({ id: String(item.id || uid()), name: String(item.name || "بدون نام"), email, phone: String(item.phone || ""), plan: String(item.plan || "رایگان"), createdAt: String(item.createdAt || ""), passwordHash });
+      next.push({ id: String(item.id || uid()), name: String(item.name || "بدون نام"), email, phone: String(item.phone || ""), plan: String(item.plan || "رایگان"), createdAt: String(item.createdAt || ""), passwordHash, avatar: typeof item.avatar === "string" && item.avatar ? item.avatar : "mint" });
     }
     users = next; persist();
   }
@@ -605,10 +699,78 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
     const code = which === 2 ? dial2 : dial;
     return national ? code + national : "";
   }
+  function loadPrefs() {
+    try { Object.assign(prefs, JSON.parse(localStorage.getItem("roham_prefs") || "{}")); } catch (e) {}
+    try { Object.assign(usage, JSON.parse(localStorage.getItem("roham_usage") || "{}")); } catch (e) {}
+    try { recent = JSON.parse(localStorage.getItem("roham_recent") || "[]"); } catch (e) { recent = []; }
+    applyPrefs();
+  }
+  function savePrefs() { try { localStorage.setItem("roham_prefs", JSON.stringify(prefs)); } catch (e) {} applyPrefs(); }
+  function applyPrefs() {
+    document.body.classList.toggle("light", prefs.theme === "light");
+    document.body.classList.toggle("still", prefs.motion === false);
+    document.documentElement.lang = prefs.lang === "en" ? "en" : "fa";
+    document.documentElement.dir = prefs.lang === "en" ? "ltr" : "rtl";
+    if ($("set-motion")) $("set-motion").checked = prefs.motion !== false;
+    if ($("set-notify")) $("set-notify").checked = prefs.notify !== false;
+    if ($("set-tips")) $("set-tips").checked = prefs.tips !== false;
+  }
+  function paintAvatar(el) {
+    if (!el) return;
+    const value = (session && session.avatar) || "mint";
+    el.replaceChildren();
+    el.style.background = "";
+    if (String(value).indexOf("data:") === 0) {
+      const img = document.createElement("img");
+      img.src = value; img.alt = "";
+      el.append(img);
+    } else {
+      el.style.background = PRESETS[value] || PRESETS.mint;
+      el.textContent = ((session && session.name) || "ر").trim().slice(0, 1);
+    }
+  }
   function paintWho() {
     $("who").textContent = session ? session.name : "";
     $("admin-entry").hidden = !(session && session.role === "admin");
-    $("greet").textContent = session ? session.name + "، از کجا شروع می‌کنی؟" : "به رهام خوش آمدی";
+    const name = session ? session.name : "";
+    $("greet").textContent = name ? (name + "، از کجا شروع می‌کنی؟") : "به رهام خوش آمدی";
+    $("greet-sub").textContent = session && session.role === "guest" ? "ورود مهمان. برای ماندن در فهرست مدیر، ثبت‌نام کن." : "کارت‌ها، آمار و پیشنهادها همین‌جا هستند.";
+    ["side-avatar", "head-avatar", "home-avatar", "profile-avatar"].forEach((id) => paintAvatar($(id)));
+    paintHome();
+  }
+  function paintHome() {
+    if ($("stat-chats")) $("stat-chats").textContent = fa.format(usage.chats || 0);
+    if ($("stat-images")) $("stat-images").textContent = fa.format(usage.images || 0);
+    if ($("stat-codes")) $("stat-codes").textContent = fa.format(usage.codes || 0);
+    if ($("stat-plan")) $("stat-plan").textContent = session ? ("پلن " + (session.plan || "رایگان")) : "";
+    const box = $("recent-list");
+    if (box) {
+      box.replaceChildren();
+      if (!recent.length) { const p = document.createElement("p"); p.className = "muted"; p.textContent = "هنوز گفتگویی نیست."; box.append(p); }
+      recent.slice(0, 4).forEach((item) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "btn ghost"; b.dataset.act = "suggest"; b.dataset.text = item.text; b.textContent = item.text;
+        box.append(b);
+      });
+    }
+    const strip = $("home-blogs");
+    if (strip && !strip.childElementCount) {
+      BLOGS.slice(0, 3).forEach((item, i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "card pad"; b.dataset.act = "open-blog"; b.dataset.i = String(i);
+        const h = document.createElement("h3"); h.textContent = item[0];
+        b.append(h); strip.append(b);
+      });
+    }
+    const stage = $("home-stage");
+    if (stage) { stage.classList.remove("home-stage"); void stage.offsetWidth; stage.classList.add("home-stage"); }
+  }
+  function remember(kind, text) {
+    usage[kind] = (usage[kind] || 0) + 1;
+    if (text) recent.unshift({ text: text, at: Date.now(), kind: kind });
+    recent = recent.slice(0, 6);
+    try { localStorage.setItem("roham_usage", JSON.stringify(usage)); localStorage.setItem("roham_recent", JSON.stringify(recent)); } catch (e) {}
+    paintHome();
   }
   function showScreen(name) {
     $("landing").hidden = name !== "landing";
@@ -628,7 +790,8 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
     activePanel = name;
     $("side").classList.remove("open");
     if (name === "admin") renderAdmin();
-    if (name === "profile") paintProfile();
+    if (name === "profile" || name === "settings") paintProfile();
+    if (name === "home") paintHome();
   }
   function enterApp(startTour) {
     showScreen("app");
@@ -637,7 +800,7 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
     if (startTour && !tourSeen()) beginTour();
   }
   function guest() {
-    session = { role: "guest", name: "مهمان", email: "", phone: "", plan: "رایگان" };
+    session = { role: "guest", name: "مهمان", email: "", phone: "", plan: "رایگان", avatar: "mint" };
     saveSession(); enterApp(true); toast("به عنوان مهمان وارد شدی.");
   }
   async function submitLogin() {
@@ -650,8 +813,14 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
     busy = true; $("signin-form").querySelector("button.mint").disabled = true;
     try {
       if (channel === "email" && email.toLowerCase() === ADMIN_EMAIL) {
-        if (!same(await sha256Hex(pass), ADMIN_HASH)) { err.textContent = "ایمیل یا رمز عبور نادرست است."; return; }
-        session = { role: "admin", name: "مدیر رهام", email: ADMIN_EMAIL, phone: "", plan: "نامحدود" };
+        const expected = (function () { try { return localStorage.getItem("roham_admin_hash") || ADMIN_HASH; } catch (e) { return ADMIN_HASH; } })();
+        if (!same(await sha256Hex(pass), expected)) { err.textContent = "ایمیل یا رمز عبور نادرست است."; return; }
+        let adminName = "مدیر رهام", adminAvatar = "iris", adminPhone = "";
+        try {
+          const saved = JSON.parse(localStorage.getItem("roham_admin_profile") || "null");
+          if (saved) { adminName = saved.name || adminName; adminAvatar = saved.avatar || adminAvatar; adminPhone = saved.phone || ""; }
+        } catch (e) {}
+        session = { role: "admin", name: adminName, email: ADMIN_EMAIL, phone: adminPhone, plan: "نامحدود", avatar: adminAvatar };
         saveSession(); enterApp(true); toast("داشبورد مدیریت از بالای صفحه در دسترس است."); return;
       }
       const user = channel === "email" ? byEmail(email) : byPhone(phone);
@@ -660,7 +829,7 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
       if (!user || !user.passwordHash || !same(await sha256Hex(pass), user.passwordHash)) {
         err.textContent = "اطلاعات ورود نادرست است."; return;
       }
-      session = { role: "user", name: user.name, email: user.email, phone: user.phone, plan: user.plan };
+      session = { id: user.id, role: "user", name: user.name, email: user.email, phone: user.phone, plan: user.plan, avatar: user.avatar || "mint" };
       if (pendingPlan) { user.plan = pendingPlan; persist(); session.plan = pendingPlan; pendingPlan = ""; }
       saveSession(); enterApp(true); toast("خوش آمدی، " + session.name);
     } finally { busy = false; $("signin-form").querySelector("button.mint").disabled = false; }
@@ -690,11 +859,11 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
     if (pass !== pass2) { err.textContent = "تکرار رمز یکسان نیست."; return; }
     if (!$("su-terms").checked) { err.textContent = "اول قوانین را بپذیر."; return; }
     if (byEmail(email) || byPhone(phone)) { err.textContent = "این ایمیل یا شماره قبلاً ثبت شده است."; return; }
-    const user = { id: uid(), name, email, phone, plan: pendingPlan || "رایگان", createdAt: new Date().toISOString(), passwordHash: await sha256Hex(pass) };
+    const user = { id: uid(), name, email, phone, plan: pendingPlan || "رایگان", createdAt: new Date().toISOString(), passwordHash: await sha256Hex(pass), avatar: "mint" };
     users.push(user);
     if (!persist()) { users.pop(); err.textContent = "ذخیره در این مرورگر ممکن نشد."; return; }
     pendingPlan = "";
-    session = { role: "user", name, email, phone, plan: user.plan };
+    session = { id: user.id, role: "user", name, email, phone, plan: user.plan, avatar: "mint" };
     saveSession(); enterApp(true); toast("حساب ساخته شد.");
   }
   function setChannel(next) {
@@ -731,14 +900,14 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
   }
   function sendChat(preset) {
     const text = (preset || $("message").value).trim(); if (!text) return;
-    $("message").value = ""; addMsg(text, "user"); const token = chatToken; const ans = reply(text);
-    setTimeout(() => { if (token === chatToken) addMsg(ans[0], "bot", ans[1] || ""); }, 350);
+    $("message").value = ""; addMsg(text, "user"); remember("chats", text); const token = chatToken; const ans = reply(text);
+    setTimeout(() => { if (token === chatToken) { addMsg(ans[0], "bot", ans[1] || ""); if (prefs.notify !== false) toast("پاسخ گفتگو آماده شد."); } }, 350);
   }
   function codeAnswer(text) {
     let a = "می‌توانم در HTML، CSS و JavaScript کمکتان کنم.";
     if (text.includes("خطا")) a = "خطا را از کنسول بخوان، شمارهٔ خط را پیدا کن و همان بخش را جدا امتحان کن.";
     else if (/HTML|ساختار/.test(text)) a = "ساختار ساده: header برای نوار، main برای محتوا و footer برای پیوندها.";
-    $("code-answer").textContent = a;
+    $("code-answer").textContent = a; remember("codes", text);
   }
   function makeImage(text) {
     const shot = $("image-shot"); shot.replaceChildren();
@@ -747,7 +916,7 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
     img.alt = "تصویر ساخته‌شده";
     img.src = "https://image.pollinations.ai/prompt/" + encodeURIComponent(text.trim()) + "?width=768&height=512&nologo=true";
     img.onerror = () => toast("تصویر ساخته نشد.");
-    shot.append(img); toast("تصویر در حال ساخته‌شدن است.");
+    shot.append(img); remember("images", text.trim()); if (prefs.notify !== false) toast("تصویر در حال ساخته‌شدن است.");
   }
   function renderBlogs() {
     const box = $("blog-list"); box.replaceChildren();
@@ -800,10 +969,81 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
       bar.append(details, del); card.append(bar, more); box.append(card);
     });
   }
+  function currentUser() {
+    if (!session || session.role !== "user") return null;
+    return users.find((u) => u.id === session.id) || byEmail(session.email);
+  }
   function paintProfile() {
     if (!session) return;
     $("profile-name").value = session.name || "";
-    $("profile-meta").textContent = session.role === "guest" ? "ورود مهمان · این نام در فهرست کاربران نیست." : (session.email + " · " + (session.phone || "بدون شماره") + " · پلن " + session.plan);
+    $("profile-email").value = session.email || "";
+    $("profile-phone").value = session.phone || "";
+    paintAvatar($("profile-avatar"));
+    document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.preset === session.avatar));
+    $("profile-meta").textContent = session.role === "guest" ? "ورود مهمان. با ذخیرهٔ ایمیل و رمز، در فهرست مدیر هم دیده می‌شوی." : ("پلن " + (session.plan || "رایگان"));
+  }
+  async function saveProfile() {
+    const err = $("profile-error"); err.textContent = "";
+    const name = $("profile-name").value.trim();
+    const email = $("profile-email").value.trim();
+    const phone = $("profile-phone").value.trim();
+    if (!name) { err.textContent = "نام را بنویس."; return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "ایمیل معتبر نیست."; return; }
+    if (email.toLowerCase() === ADMIN_EMAIL && session.role !== "admin") { err.textContent = "این ایمیل برای مدیر رزرو شده است."; return; }
+    if (session.role === "admin") {
+      session.name = name; session.phone = phone; saveSession();
+      try { localStorage.setItem("roham_admin_profile", JSON.stringify({ name, phone, avatar: session.avatar || "iris" })); } catch (e) {}
+      paintWho(); toast("پروفایل مدیر ذخیره شد."); return;
+    }
+    if (session.role === "guest") {
+      session.name = name; session.email = email; session.phone = phone; saveSession(); paintWho();
+      toast("برای مهمان ذخیره شد. با تغییر رمز، حساب دائمی ساخته می‌شود."); return;
+    }
+    const user = currentUser();
+    if (!user) { err.textContent = "حساب پیدا نشد."; return; }
+    if (email && users.some((u) => u.id !== user.id && u.email.toLowerCase() === email.toLowerCase())) { err.textContent = "این ایمیل مال حساب دیگری است."; return; }
+    if (phone && users.some((u) => u.id !== user.id && u.phone === phone)) { err.textContent = "این شماره مال حساب دیگری است."; return; }
+    user.name = name; user.email = email; user.phone = phone; user.avatar = session.avatar || user.avatar || "mint";
+    if (!persist()) { err.textContent = "ذخیره ممکن نشد."; return; }
+    session.name = name; session.email = email; session.phone = phone; saveSession(); paintWho();
+    if (activePanel === "admin") renderAdmin();
+    toast("پروفایل ذخیره شد.");
+  }
+  async function changePassword() {
+    const err = $("pass-error"); err.textContent = "";
+    const oldPass = $("pass-old").value;
+    const next = $("pass-new").value;
+    const next2 = $("pass-new2").value;
+    if (next.length < 8 || next !== next2) { err.textContent = "رمز تازه حداقل ۸ نویسه و با تکرار یکی باشد."; return; }
+    if (session.role === "guest") {
+      if (!session.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(session.email)) { err.textContent = "اول در پروفایل یک ایمیل معتبر ذخیره کن."; return; }
+      const user = { id: uid(), name: session.name || "مهمان", email: session.email, phone: session.phone || "", plan: "رایگان", createdAt: new Date().toISOString(), passwordHash: await sha256Hex(next), avatar: session.avatar || "mint" };
+      users.push(user);
+      if (!persist()) { users.pop(); err.textContent = "ذخیره ممکن نشد."; return; }
+      session = { id: user.id, role: "user", name: user.name, email: user.email, phone: user.phone, plan: user.plan, avatar: user.avatar };
+      saveSession(); paintWho(); toast("حساب ساخته شد و رمز ذخیره شد."); return;
+    }
+    if (session.role === "admin") {
+      const expected = localStorage.getItem("roham_admin_hash") || ADMIN_HASH;
+      if (!same(await sha256Hex(oldPass), expected)) { err.textContent = "رمز فعلی نادرست است."; return; }
+      localStorage.setItem("roham_admin_hash", await sha256Hex(next));
+      $("pass-old").value = $("pass-new").value = $("pass-new2").value = "";
+      toast("رمز مدیر ذخیره شد."); return;
+    }
+    const user = currentUser();
+    if (!user || !same(await sha256Hex(oldPass), user.passwordHash)) { err.textContent = "رمز فعلی نادرست است."; return; }
+    user.passwordHash = await sha256Hex(next);
+    if (!persist()) { err.textContent = "ذخیره ممکن نشد."; return; }
+    $("pass-old").value = $("pass-new").value = $("pass-new2").value = "";
+    toast("رمز تازه ذخیره شد.");
+  }
+  function setAvatar(value) {
+    if (!session) return;
+    session.avatar = value;
+    if (session.role === "user") { const user = currentUser(); if (user) { user.avatar = value; persist(); } }
+    if (session.role === "admin") { try { const prev = JSON.parse(localStorage.getItem("roham_admin_profile") || "{}"); prev.avatar = value; prev.name = session.name; localStorage.setItem("roham_admin_profile", JSON.stringify(prev)); } catch (e) {} }
+    saveSession(); paintWho();
+    document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("on", b.dataset.preset === session.avatar));
   }
   function pickPlan(plan) {
     if (!session) { pendingPlan = plan; showScreen("signup"); toast("برای ذخیرهٔ پلن " + plan + " ثبت‌نام کن، یا مهمان وارد شو."); return; }
@@ -868,8 +1108,8 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
       if (!v.muted) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
     }
     else if (act === "toggle-glow" || act === "toggle-calm") {
-      document.body.classList.toggle("calm");
-      if ($("set-calm")) $("set-calm").checked = document.body.classList.contains("calm");
+      prefs.motion = prefs.motion === false;
+      savePrefs();
     }
     else if (act === "toggle-land-nav") $("land-nav").classList.toggle("open");
     else if (act === "toggle-side") $("side").classList.toggle("open");
@@ -884,7 +1124,17 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
     else if (act === "hide-terms") $("terms-box").hidden = true;
     else if (act === "open-panel") { if ($("app").hidden) { guest(); } openPanel(node.dataset.panel); }
     else if (act === "enter-panel") { if (!session) guest(); else if ($("app").hidden) enterApp(false); openPanel(node.dataset.panel); }
-    else if (act === "logout") { session = null; saveSession(); showScreen("landing"); toast("خارج شدی."); }
+    else if (act === "logout") { session = null; saveSession(); showScreen("landing"); toast(prefs.lang === "en" ? "Signed out." : "خارج شدی."); }
+    else if (act === "suggest") { openPanel("chat"); sendChat(node.dataset.text || ""); }
+    else if (act === "open-blog") { openPanel("blog"); const item = BLOGS[Number(node.dataset.i)]; if (!item) return; $("reader-title").textContent = item[0]; $("reader-body").textContent = item[1]; $("reader").hidden = false; }
+    else if (act === "pick-avatar") setAvatar(node.dataset.preset || "mint");
+    else if (act === "theme") { prefs.theme = node.dataset.theme === "light" ? "light" : "dark"; savePrefs(); toast(prefs.theme === "light" ? "پوستهٔ روشن" : "پوستهٔ تیره"); }
+    else if (act === "lang") { prefs.lang = node.dataset.lang === "en" ? "en" : "fa"; savePrefs(); toast(prefs.lang === "en" ? "English" : "فارسی"); }
+    else if (act === "delete-account") {
+      if (node.dataset.armed !== "1") { node.dataset.armed = "1"; node.textContent = "حتماً حذف شود؟"; return; }
+      if (session && session.role === "user") users = users.filter((u) => u.id !== session.id);
+      persist(); session = null; saveSession(); showScreen("landing"); toast("حساب حذف شد.");
+    }
     else if (act === "chip") sendChat(node.dataset.text);
     else if (act === "clear-chat") { chatToken++; $("log").replaceChildren(); addMsg("گفت‌وگو پاک شد.", "bot"); }
     else if (act === "sample-image") { $("image-prompt").value = node.dataset.text; makeImage(node.dataset.text); }
@@ -924,24 +1174,40 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
   $("chat-form").addEventListener("submit", (e) => { e.preventDefault(); sendChat(); });
   $("image-form").addEventListener("submit", (e) => { e.preventDefault(); makeImage($("image-prompt").value); });
   $("code-form").addEventListener("submit", (e) => { e.preventDefault(); codeAnswer($("code-prompt").value.trim()); });
-  $("profile-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = $("profile-name").value.trim();
-    if (!name) { toast("نام را بنویس."); return; }
-    if (session.role === "user") { const u = byEmail(session.email); if (u) { u.name = name; persist(); } }
-    session.name = name; saveSession(); paintWho(); toast("نام ذخیره شد.");
+  $("profile-form").addEventListener("submit", (e) => { e.preventDefault(); saveProfile(); });
+  $("pass-form").addEventListener("submit", (e) => { e.preventDefault(); changePassword(); });
+  $("avatar-file").addEventListener("change", () => {
+    const file = $("avatar-file").files && $("avatar-file").files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const size = 160; canvas.width = canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        const scale = Math.max(size / img.width, size / img.height);
+        const w = img.width * scale, h = img.height * scale;
+        ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+        setAvatar(canvas.toDataURL("image/jpeg", 0.82));
+        toast("چهره ذخیره شد.");
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
   });
   $("su-pass").addEventListener("input", paintRules);
   $("su-phone").addEventListener("input", paintRules);
   $("country-search").addEventListener("input", () => fillCountries("country-list", "country-search", 1));
   $("country-search-2").addEventListener("input", () => fillCountries("country-list-2", "country-search-2", 2));
   $("user-search").addEventListener("input", renderAdmin);
-  $("set-calm").addEventListener("change", () => document.body.classList.toggle("calm", $("set-calm").checked));
-  $("set-tips").addEventListener("change", () => { try { localStorage.setItem("roham_tips", $("set-tips").checked ? "1" : "0"); } catch (e) {} toast($("set-tips").checked ? "نکته‌ها روشن شد." : "نکته‌ها خاموش شد."); });
+  $("set-motion").addEventListener("change", () => { prefs.motion = $("set-motion").checked; savePrefs(); toast(prefs.motion ? "حرکت پس‌زمینه روشن شد." : "حرکت پس‌زمینه خاموش شد."); });
+  $("set-notify").addEventListener("change", () => { prefs.notify = $("set-notify").checked; savePrefs(); toast(prefs.notify ? "اعلان روشن شد." : "اعلان خاموش شد."); });
+  $("set-tips").addEventListener("change", () => { prefs.tips = $("set-tips").checked; savePrefs(); toast(prefs.tips ? "نکته‌ها روشن شد." : "نکته‌ها خاموش شد."); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeCountries(); $("land-nav").classList.remove("open"); } });
   window.addEventListener("resize", () => { if (!$("tour").hidden) placeTour(); });
   window.addEventListener("scroll", () => {
-    if ($("landing").hidden) return;
+    if ($("landing").hidden || prefs.motion === false) return;
     const y = window.scrollY || 0;
     $("hero-slot").style.transform = "translate3d(0," + (y * 0.12) + "px,0)";
   }, { passive: true });
@@ -970,6 +1236,7 @@ input:focus,textarea:focus{border-color:#3ddec08c;box-shadow:0 0 0 3px #3ddec01f
   }
   document.querySelectorAll("#hero-visual, .auth-mascot").forEach(attachMascot);
   renderBlogs(); renderScenes(); renderFaq(); setChannel("phone"); fillCountries("country-list", "country-search", 1);
+  loadPrefs();
   loadUsers().then(() => {
     try {
       const raw = JSON.parse(sessionStorage.getItem(SESSION) || "null");
