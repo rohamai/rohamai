@@ -669,6 +669,13 @@ input:focus,textarea:focus{border-color:#f4bd0d8c;box-shadow:0 0 0 3px #f4bd0d1f
     $("logout").hidden = !session;
     if (current() === "admin") renderAdmin();
   }
+  function writeHash(id, replace) {
+    const next = "#" + id;
+    try {
+      if (location.hash === next) return;
+      history[replace ? "replaceState" : "pushState"]({ page: id }, "", next);
+    } catch (e) { /* preview hosts that lock history still switch sections */ }
+  }
   function current() {
     const id = (location.hash || "#home").slice(1);
     return PAGES.includes(id) ? id : "home";
@@ -695,7 +702,7 @@ input:focus,textarea:focus{border-color:#f4bd0d8c;box-shadow:0 0 0 3px #f4bd0d1f
     active = id;
     closeMenu();
     if (id === "admin") renderAdmin();
-    if (!fromHistory && (location.hash || "#home") !== "#" + id) history.pushState({ page: id }, "", "#" + id);
+    if (!fromHistory) writeHash(id, false);
     window.scrollTo(0, 0);
     if (changed) {
       const heading = document.querySelector('[data-page="' + id + '"] h1');
@@ -1090,8 +1097,8 @@ input:focus,textarea:focus{border-color:#f4bd0d8c;box-shadow:0 0 0 3px #f4bd0d1f
       }
     } catch (e) { session = null; }
     paintSession();
-    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    if (!location.hash) history.replaceState({ page: "home" }, "", "#home");
+    try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+    if (!location.hash) writeHash("home", true);
     show(current(), true);
   });
 })();
