@@ -1,6 +1,6 @@
 # رهام AI
 
-Static Persian site for GitHub Pages: `index.html` plus `assets/roham-mascot-loop.mp4`. Styles, script, and Vazirmatn live in `index.html`. The landing hero (`#hero-visual`) and the sign-in mark play that looping mascot. If a preview host cannot load the relative video, the page falls back to a jsDelivr, githack, or GitHub raw URL for this branch. Vazirmatn is the free stand-in for Dana / IRANYekan (SIL Open Font License, `Vazirmatn-OFL.txt`).
+Static Persian site for GitHub Pages. Styles, script, and Vazirmatn live in `index.html`. The landing hero (`#hero-visual`) is a canvas AI orb; sign-in and sign-up use the same glowing mark, with no video. Vazirmatn is the free stand-in for Dana / IRANYekan (SIL Open Font License, `Vazirmatn-OFL.txt`).
 
 Sections change with the URL hash (`#home`, `#chat`, `#image`, `#code`, `#assistant`, `#blogs`, `#plans`, `#admin`). That does not reload the page, so the aura and dot-field background keep running.
 
@@ -20,9 +20,9 @@ After merge to `main`, GitHub Pages serves https://rohamai.github.io/rohamai/.
 
 ## Admin
 
-- Email: `admin@rohamai.ir`
+- Email: `hannelmafakheri@gmail.com` (compared without regard to case)
 - The password is not in this repository.
-- Login hashes the typed password with SHA-256 and compares it to `7d270829027c27ebd3e6ae1e81e8ffc37d13fd5ac31466612522159db01cda51`.
+- Login hashes the typed password with SHA-256 and compares it to `ed24f6c500a46f303d6579ae9dc2cbefab911657bc320d7c4c83384cff76ae1a`. An admin can override that hash in `localStorage` under `roham_admin_hash`.
 
 The dashboard lists name, email, phone, plan, and signup date, with search, a total count, delete, and logout.
 
