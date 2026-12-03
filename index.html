@@ -503,37 +503,55 @@ input:focus,textarea:focus{border-color:#5B91A3;box-shadow:0 0 0 3px #5B91A355}
 .ava{background:#5B91A3;color:#131B2B}
 .product-side span.on,.num,.scene span{background:#131B2B;color:#CFEAE0;border-color:#5B91A3}
 .card:before{display:none}
-.sky{background:radial-gradient(42% 34% at 8% 0%, rgba(91,145,163,.42), transparent 70%), radial-gradient(36% 30% at 100% 8%, rgba(47,74,99,.9), transparent 68%), #131B2B}
-body.light .sky{background:radial-gradient(40% 32% at 0% 0%, rgba(159,161,255,.55), transparent 68%), radial-gradient(34% 28% at 100% 12%, rgba(174,226,253,.95), transparent 70%), #D9F9DF}
-.card,.mock,.auth-card,.land-header,.side,.tabbar,.toast,.country-panel,.product,.gen,.snippet,.shot,.terms{
-  background:rgba(47,74,99,.5);
-  backdrop-filter:blur(18px) saturate(1.2);
-  -webkit-backdrop-filter:blur(18px) saturate(1.2);
-  border:1px solid rgba(207,234,224,.3);
-  box-shadow:inset 0 1px 0 rgba(207,234,224,.32), 0 20px 44px -28px rgba(19,27,43,.9);
+:root{--ease:cubic-bezier(0.22,1,0.36,1)}
+body,body:not(.light){
+  font-size:17px;line-height:1.75;font-weight:400;
+  -webkit-font-smoothing:antialiased;
 }
-body,body:not(.light){font-size:15px;line-height:1.7;font-weight:400}
-.hero h1{font-size:clamp(26px,5.2vw,36px);line-height:1.45;font-weight:700}
-h2.display,.legal h1,.app-top h1,.auth-card h1,.closing h2{font-size:clamp(20px,2.4vw,26px);line-height:1.45;font-weight:700}
-.pain h3,.benefit h3,.step h3,.mock-title,h3{font-size:16px;line-height:1.5;font-weight:600}
-.lede,p,.features,.faq p,.faq summary,.field span,.land-nav a,.btn,.navitem,button{font-size:15px;line-height:1.7;font-weight:400}
-.kicker,.tag,.price small,.mock-list em,.rules li{font-size:13px;line-height:1.55;font-weight:600}
-.price{font-size:26px;font-weight:700;line-height:1.3}
-.btn,.btn.pill,.btn.mint,.btn.ghost,.btn.full{min-height:44px;font-size:15px;font-weight:600}
+.sky{background:radial-gradient(70% 28% at 50% 0%, rgba(91,145,163,.12), transparent 70%), #131B2B}
+body.light .sky{background:radial-gradient(70% 28% at 50% 0%, rgba(159,161,255,.18), transparent 70%), #D9F9DF}
+.land-header{height:64px;background:color-mix(in srgb,#131B2B 86%, transparent);border-bottom:1px solid #2F4A63;backdrop-filter:none}
+.mark{width:36px;height:36px;border-radius:10px}
+.hero{align-items:center;gap:32px}
+.hero h1{font-size:clamp(2.75rem,1.5rem + 5.6vw,6rem);line-height:1.15;font-weight:800;letter-spacing:0;text-wrap:balance;color:#CFEAE0}
+h2.display{font-size:clamp(1.625rem,1.2rem + 1.6vw,2.5rem);line-height:1.3;font-weight:700;color:#CFEAE0}
+.legal h1,.app-top h1,.auth-card h1{font-size:clamp(1.5rem,1.2rem + 1vw,2rem);line-height:1.35;font-weight:700;color:#CFEAE0}
+h3,.pain h3,.benefit h3,.step h3,.mock-title{font-size:1.375rem;line-height:1.4;font-weight:700;color:#CFEAE0}
+.lede{font-size:clamp(1.125rem,1rem + 0.6vw,1.5rem);line-height:1.75;font-weight:400;max-width:38rem;color:#CFEAE0}
+p,.features,.faq p,.faq summary,.field span,.land-nav a,.navitem,button{font-size:17px;line-height:1.75;font-weight:400}
+.kicker,.tag,.price small,.rules li,.mock-list em{font-size:14px;line-height:1.5;font-weight:600;color:#CFEAE0}
+.price{font-size:2rem;font-weight:800;line-height:1.2;color:#CFEAE0}
+.btn,.btn.pill,.btn.mint,.btn.ghost,.btn.full{min-height:52px;padding:0 18px;border-radius:8px;font-size:17px;font-weight:700;transition:transform .18s var(--ease),background .18s var(--ease)}
+.btn:active{transform:scale(.99)}
+.btn.mint{background:#5B91A3;color:#131B2B;text-shadow:none}
+.btn.ghost{background:transparent;color:#CFEAE0;border:1px solid #5B91A3;text-shadow:none}
+.card,.mock,.auth-card,.side,.tabbar,.toast,.country-panel,.product,.gen,.snippet,.shot,.terms{
+  background:#2F4A63;color:#CFEAE0;
+  border:1px solid rgba(91,145,163,.55);
+  border-radius:12px;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:inset 0 1px 0 rgba(91,145,163,.45);
+}
+.land-header{box-shadow:none}
+.mock{border-radius:18px}
 #auth{position:relative;z-index:3}
-.auth-card{width:min(440px,100%)}
-body.light .card,body.light .mock,body.light .auth-card,body.light .land-header,body.light .side,body.light .tabbar,body.light .toast,body.light .product,body.light .gen,body.light .snippet,body.light .shot,body.light .terms,body.light .country-panel,body.light .mock-stage,body.light .chips button,body.light .msg.bot,body.light .msg.user,body.light .bubble.user,body.light .bubble.bot{
-  background:rgba(174,226,253,.52);
-  border-color:rgba(19,27,43,.14);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 16px 36px -26px rgba(47,74,99,.35);
-  color:#131B2B;
+.screen{animation:rise .22s var(--ease)}
+body.light .sky{background:radial-gradient(70% 24% at 50% 0%, rgba(159,161,255,.16), transparent 72%), #D9F9DF}
+body.light .land-header,body.light .side,body.light .tabbar{background:#D9F9DF;color:#131B2B;border-color:#9FA1FF}
+body.light .card,body.light .mock,body.light .auth-card,body.light .product,body.light .gen,body.light .snippet,body.light .shot,body.light .terms,body.light .toast,body.light .country-panel,body.light .mock-stage,body.light .chips button,body.light .msg.bot,body.light .msg.user,body.light .bubble.user,body.light .bubble.bot{
+  background:#AEE2FD;color:#131B2B;border-color:#9FA1FF;
+  box-shadow:inset 0 1px 0 rgba(159,161,255,.45);
+  backdrop-filter:none;
 }
-body.light,body.light h1,body.light h2,body.light h3,body.light p,body.light li,body.light label,body.light .lede,body.light .hero h1,body.light h2.display,body.light .price,body.light .auth-card h1,body.light .closing h2{color:#131B2B}
-body.light .kicker,body.light .muted,body.light .land-nav a{color:#2F4A63}
+body.light,body.light h1,body.light h2,body.light h3,body.light p,body.light .lede,body.light .hero h1,body.light h2.display,body.light .price,body.light .kicker,body.light .auth-card h1,body.light .closing h2{color:#131B2B}
+body.light .muted,body.light .land-nav a,body.light .solve{color:#2F4A63}
+body.light .btn.mint{background:#9FA1FF;color:#131B2B}
+body.light .btn.ghost{background:transparent;color:#131B2B;border-color:#9FA1FF}
+body.light .closing{background:#9FA1FF;color:#131B2B}
+body.light .closing h2{color:#131B2B;background:transparent}
+body.light .closing .btn.mint{background:#D9F9DF;color:#131B2B}
 @media(max-width:980px){
-  .hero h1{font-size:28px}
-  h2.display,.app-top h1,.auth-card h1{font-size:22px}
-  .land-nav a{font-size:16px}
+  h2.display,.app-top h1,.auth-card h1{font-size:1.625rem}
 }
 
 </style>
