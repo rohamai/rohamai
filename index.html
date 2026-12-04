@@ -410,6 +410,32 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
 .compare .no{color:var(--muted);display:inline-grid;place-items:center}
 .compare svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .compare .cell-note{display:block;font-size:.82rem;font-weight:700;color:var(--secondary)}
+.land-band{padding:8px 0 12px}
+.land-band + .land-band,.land-band + .section,.section + .land-band{border-top:1px solid var(--line)}
+.land-band .section{padding:36px 0}
+.land-band .section:first-child{padding-top:48px}
+.land-band .path{gap:16px;margin-top:18px}
+.snake-row{margin-bottom:clamp(56px,8vh,88px)}
+.home-rest{display:grid;gap:14px}
+.offer-box{display:grid;gap:12px}
+.offer-row{display:grid;gap:10px}
+.offer-prices{display:grid;gap:8px}
+.offer-prices p{display:flex;flex-direction:column;gap:4px;align-items:flex-start;margin:0;padding:12px 14px;border-radius:var(--r-md);background:var(--soft);min-width:0}
+.offer-prices p span:first-child{color:var(--secondary);font-size:.85rem;font-weight:700}
+#course-board{display:grid;gap:14px}
+@media(max-width:760px){
+  .land-band .section{padding:24px 0}
+  .land-band .section:first-child{padding-top:32px}
+  .offer-row .btn{width:100%;min-height:52px}
+}
+@media(min-width:761px){
+  .offer-row{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+  .offer-row .btn{min-width:148px}
+}
+@media(min-width:901px){
+  .offer-prices{grid-template-columns:repeat(3,1fr)}
+  #course-board{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+}
 .week-photo{width:min(100%,720px);margin:8px auto 22px}
 .side-who{width:100%;justify-content:flex-start;padding:6px 8px}
 @media(prefers-reduced-motion:reduce){
@@ -461,6 +487,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     </div>
   </div>
 
+  <div class="land-band">
   <section class="section" id="features"><div class="wrap reveal">
     <p class="kicker">دوره‌ها</p>
     <h2 class="display">سه دوره، یک مسیر</h2>
@@ -503,7 +530,9 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       <article><i>۳</i><div><h3>بعد پلن را انتخاب کن</h3><p class="muted">اگر یک مسیر را ادامه می‌دهی، همان دوره را بگیر. اگر هر سه را می‌خواهی، پلن دانش‌آموزی است.</p></div></article>
     </div>
   </div></section>
+  </div>
 
+  <div class="land-band">
   <section class="section" id="after"><div class="wrap reveal">
     <p class="kicker">پس از درس</p>
     <h2 class="display">با چه چیزی بیرون می‌آیی</h2>
@@ -524,6 +553,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       <button type="button" class="card station" data-scroll="notes"><div><h3>یادداشت‌های دوره</h3><p class="muted">شش متن آموزشی، وصل به همان سه دوره.</p></div><span class="ico" data-ico="file"></span></button>
     </div>
   </div></section>
+  </div>
 
   <section class="section" id="pricing"><div class="wrap reveal">
     <p class="kicker">قیمت</p>
@@ -593,16 +623,9 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
         </table>
       </div>
     </div>
-    <form id="offer-form-land" class="card pad stack offer-box" action="#pricing" novalidate onsubmit="return false">
-      <h3>کد تخفیف</h3>
-      <p class="muted">اگر مدیر به تو کد داده، همین‌جا بنویس. کد ساختگی قبول نمی‌شود.</p>
-      <label class="field"><span>کد</span><input id="offer-code-land" dir="ltr" autocomplete="off" placeholder="RH…"></label>
-      <button class="btn mint" type="submit">اعمال کد</button>
-      <p id="offer-error-land" class="err" role="alert"></p>
-      <p id="offer-status-land" class="muted"></p>
-    </form>
   </div></section>
 
+  <div class="land-band">
   <section class="section" id="faq"><div class="wrap reveal">
     <p class="kicker">پرسش‌ها</p>
     <h2 class="display">قبل از شروع</h2>
@@ -615,6 +638,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     <article id="land-reader" class="card pad" hidden><img id="land-reader-photo" class="card-photo" alt="" hidden><h2 id="land-reader-title"></h2><p id="land-reader-body" class="muted"></p><button type="button" class="btn ghost" data-act="close-land-reader">بستن</button></article>
     <div id="land-blogs" class="grid-3"></div>
   </div></section>
+  </div>
   <section class="section"><div class="wrap reveal">
     <div class="card closing">
       <h2>هوش مصنوعی را از درس اول تا ساختن با دستیار، همین‌جا یاد بگیر.</h2>
@@ -752,15 +776,17 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
           <button type="button" class="btn mint" data-act="open-panel" data-panel="quiz">شروع آزمون</button>
         </article>
       </div>
+      <div class="home-rest">
       <div class="card hello" id="home-hello"><p class="kicker" id="greet-kicker">سلام</p><h2 id="greet">به رهام خوش آمدی</h2><p class="muted" id="dash-plan">پلن رایگان</p><p class="muted" id="dash-quota"></p><p id="dash-next">قدم بعد: درس اول گفت‌وگو.</p></div>
       <div class="card pad" id="home-empty"><p class="kicker">شروع</p><h3>هنوز درسی باز نشده</h3><p class="muted">درس اول هر سه دوره رایگان است. از گفت‌وگوی فارسی شروع کن، بعد همان را در گفتگو تمرین کن.</p><button type="button" class="btn mint" data-act="watch-first">درس اول را رایگان ببین</button></div>
       <button type="button" class="card pad continue" id="continue-card" data-act="continue-lesson" hidden><p class="kicker">ادامه</p><h3>ادامهٔ درس قبلی</h3><p class="muted" id="continue-title"></p></button>
-      <div id="dash-progress" class="stack" style="margin-top:14px"></div>
-      <div class="grid-3 mini" style="margin-top:14px">
+      <div id="dash-progress" class="stack"></div>
+      <div class="grid-3 mini">
         <button type="button" class="card" data-act="open-panel" data-panel="courses"><span class="tile"><span class="ico" data-ico="book"></span></span><h3>دوره‌ها</h3><p class="muted">درس اول هر دوره باز است.</p></button>
         <button type="button" class="card" data-act="open-panel" data-panel="chat"><span class="tile"><span class="ico" data-ico="chat"></span></span><h3>گفتگو</h3><p class="muted">سؤال فارسی بپرس.</p></button>
         <button type="button" class="card" data-act="open-panel" data-panel="image"><span class="tile"><span class="ico" data-ico="image"></span></span><h3>تصویر</h3><p class="muted">یک توصیف بنویس.</p></button>
         <button type="button" class="card" data-act="open-panel" data-panel="code"><span class="tile"><span class="ico" data-ico="code"></span></span><h3>کد</h3><p class="muted">خطا را این‌جا بیاور.</p></button>
+      </div>
       </div>
     </section>
     <section class="panel" data-panel="chat" hidden>
@@ -792,20 +818,26 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       </form>
     </section>
     <section class="panel" data-panel="courses" hidden>
-      <form id="offer-form-app" class="card pad stack offer-box" action="#courses" novalidate onsubmit="return false">
-        <h3>کد تخفیف</h3>
-        <p class="muted">کد مدیر را بنویس. تخفیف کامل همان‌جا پلن دانش‌آموزی می‌شود. تخفیف جزئی قیمت را کم می‌کند و پرداخت همچنان کارت‌به‌کارت است.</p>
-        <label class="field"><span>کد</span><input id="offer-code-app" dir="ltr" autocomplete="off" placeholder="RH…"></label>
-        <button class="btn mint" type="submit">اعمال کد</button>
+      <div id="course-home" class="stack">
+      <div id="course-board"></div>
+      <form id="offer-form-app" class="card pad offer-box" action="#courses" novalidate onsubmit="return false">
+        <div>
+          <h3>کد تخفیف</h3>
+          <p class="muted">کد مدیر را بنویس. تخفیف کامل همان‌جا پلن دانش‌آموزی می‌شود. تخفیف جزئی قیمت را کم می‌کند و پرداخت همچنان کارت‌به‌کارت است.</p>
+        </div>
+        <div class="offer-row">
+          <label class="field"><span>کد</span><input id="offer-code-app" dir="ltr" autocomplete="off" placeholder="RH…"></label>
+          <button class="btn mint" type="submit">اعمال کد</button>
+        </div>
         <p id="offer-error-app" class="err" role="alert"></p>
         <p id="offer-status-app" class="muted"></p>
-        <div id="offer-prices-app" class="stack">
-          <p>یک دوره: <span class="price-now" data-base="249000">۲۴۹٬۰۰۰ تومان</span></p>
-          <p>دانش‌آموزی: <span class="price-now" data-base="199000" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span></p>
-          <p>دانش‌آموزی سالانه: <span class="price-now" data-base="1290000" data-suffix=" در سال">۱٬۲۹۰٬۰۰۰ تومان در سال</span></p>
+        <div id="offer-prices-app" class="offer-prices">
+          <p><span>یک دوره</span><span class="price-now" data-base="249000">۲۴۹٬۰۰۰ تومان</span></p>
+          <p><span>دانش‌آموزی، ماه</span><span class="price-now" data-base="199000" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span></p>
+          <p><span>دانش‌آموزی، سال</span><span class="price-now" data-base="1290000" data-suffix=" در سال">۱٬۲۹۰٬۰۰۰ تومان در سال</span></p>
         </div>
       </form>
-      <div id="course-board" class="stack"></div>
+      </div>
       <div id="course-detail" hidden>
         <button type="button" class="btn ghost" data-act="courses-back">همهٔ دوره‌ها</button>
         <h2 id="course-title"></h2>
@@ -948,8 +980,12 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
 <div id="toast" class="toast" role="status"></div>
 <script>
 (function () {
-  const VERSION = "2.0.0";
+  const VERSION = "2.1.0";
   const CHANGELOG = [
+    { version: "2.1.0", notes: [
+      "کد تخفیف از صفحهٔ معرفی و خانه برداشته شد و فقط در دوره‌ها ماند.",
+      "بخش‌های معرفی کنار هم جمع شدند تا صفحه پراکنده نباشد."
+    ] },
     { version: "2.0.0", notes: [
       "مدیر می‌تواند کد تخفیف بسازد. کد ۱۰۰٪ پلن دانش‌آموزی می‌شود و کد جزئی فقط قیمت را کم می‌کند.",
       "خروج از حساب، مهمان و کاربر را به صفحهٔ معرفی برمی‌گرداند."
@@ -1133,7 +1169,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       if (el.classList.contains("price-now")) el.textContent = (el.dataset.lead || "") + num + " تومان" + (el.dataset.suffix || "");
       else el.textContent = num;
     });
-    ["offer-status-land", "offer-status-app"].forEach((id) => {
+    ["offer-status-app"].forEach((id) => {
       const el = $(id); if (!el) return;
       if (!session || session.role === "guest") { el.textContent = ""; return; }
       if (session.plan === "دانش‌آموزی" && session.offer && Number(session.offer.percent) === 100) el.textContent = "این حساب با کد کامل روی پلن دانش‌آموزی است.";
@@ -2187,6 +2223,8 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   }
   function renderCourseBoard() {
     const board = $("course-board"); const detail = $("course-detail");
+    const home = $("course-home");
+    if (home) home.hidden = false;
     board.hidden = false; detail.hidden = true;
     const video = $("lesson-video"); if (video) { video.pause(); video.hidden = true; }
     board.replaceChildren();
@@ -2209,7 +2247,9 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     const course = findCourse(id); if (!course) return;
     if ($("app").hidden) { if (!session) { session = { role: "guest", name: guestName(), email: "", phone: "", plan: "رایگان" }; saveSession(); } showScreen("app"); paintWho(); }
     openPanel("courses");
-    $("course-board").hidden = true; $("course-detail").hidden = false;
+    const home = $("course-home");
+    if (home) home.hidden = true;
+    $("course-detail").hidden = false;
     $("course-title").textContent = course.title;
     $("course-blurb").textContent = course.blurb;
     const list = $("syllabus"); list.replaceChildren();
@@ -2788,8 +2828,6 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       session.avatar = photo; saveSession(); paintWho(); paintProfile(); toast("عکس ذخیره شد.");
     }).catch(() => toast("این عکس باز نشد."));
   });
-  const offerLand = $("offer-form-land");
-  if (offerLand) offerLand.addEventListener("submit", (e) => { e.preventDefault(); applyOffer($("offer-code-land").value, "offer-error-land"); });
   const offerApp = $("offer-form-app");
   if (offerApp) offerApp.addEventListener("submit", (e) => { e.preventDefault(); applyOffer($("offer-code-app").value, "offer-error-app"); });
   const payForm = $("pay-code-form");
