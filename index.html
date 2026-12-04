@@ -380,6 +380,18 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
 .avatar-pick{position:relative;width:72px;height:72px;flex:none;cursor:pointer}
 .avatar-pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .card-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-md);display:block;background:var(--soft);margin:0 0 12px}
+.compare{margin-top:36px}
+.compare-head{margin:0 0 8px;font-size:1.35rem}
+.compare-scroll{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card)}
+.compare table{width:100%;border-collapse:collapse;min-width:680px}
+.compare th,.compare td{padding:16px 12px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+.compare tr:last-child td,.compare tr:last-child th{border-bottom:0}
+.compare th:first-child,.compare td:first-child{text-align:start;position:sticky;inset-inline-start:0;background:var(--card);min-width:11rem;z-index:1}
+.compare thead th{background:var(--soft)}
+.compare .yes{color:var(--accent);display:inline-grid;place-items:center;gap:4px;justify-items:center;font-weight:800}
+.compare .no{color:var(--muted);display:inline-grid;place-items:center}
+.compare svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.compare .cell-note{display:block;font-size:.82rem;font-weight:700;color:var(--secondary)}
 .week-photo{width:min(100%,720px);margin:8px auto 22px}
 .side-who{width:100%;justify-content:flex-start;padding:6px 8px}
 @media(prefers-reduced-motion:reduce){
@@ -501,7 +513,67 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     <div class="grid-3">
       <article class="card pad"><h3>رایگان</h3><div class="price">۰ تومان</div><ul class="features"><li>درس اول هر دوره</li><li>۱۰ گفتگو و ۲ تصویر در ماه</li><li>بدون محدودیت زمانی</li></ul><button class="btn ghost full" type="button" data-act="watch-first">درس اول را رایگان ببین</button></article>
       <article class="card pad"><h3>یک دوره</h3><div class="price">۲۴۹٬۰۰۰ تومان</div><ul class="features"><li>دسترسی دائمی به همان یک دوره</li><li>درس‌های بعدی همان دوره</li><li>فعال‌سازی با کد، بعد از کارت‌به‌کارت</li></ul><button class="btn ghost full" type="button" data-act="request-plan" data-plan="یک دوره" data-course="chat" data-billing="lifetime">دورهٔ گفتگو</button><button class="btn ghost full" type="button" data-act="request-plan" data-plan="یک دوره" data-course="image" data-billing="lifetime">دورهٔ تصویر</button><button class="btn ghost full" type="button" data-act="request-plan" data-plan="یک دوره" data-course="code" data-billing="lifetime">دورهٔ کد</button></article>
-      <article class="card pad"><h3>دانش‌آموزی</h3><div class="price">۱۹۹٬۰۰۰ تومان در ماه</div><ul class="features"><li>یا ۱٬۲۹۰٬۰۰۰ تومان در سال</li><li>هر سه دوره</li><li>فعال‌سازی با کد، بعد از کارت‌به‌کارت</li></ul><button class="btn mint full" type="button" data-act="request-plan" data-plan="دانش‌آموزی" data-billing="month">درخواست ماهانه</button><button class="btn ghost full" type="button" data-act="request-plan" data-plan="دانش‌آموزی" data-billing="year">درخواست سالانه</button></article>
+      <article class="card pad"><h3>دانش‌آموزی</h3><div class="price">۱۹۹٬۰۰۰ تومان در ماه</div><ul class="features"><li>یا ۱٬۲۹۰٬۰۰۰ تومان در سال</li><li>هر سه دوره</li><li>فعال‌سازی با کد، بعد از کارت‌به‌کارت</li></ul><button class="btn mint full" type="button" data-act="request-plan" data-plan="دانش‌آموزی" data-billing="month">درخواست ماهانه</button>      <button class="btn ghost full" type="button" data-act="request-plan" data-plan="دانش‌آموزی" data-billing="year">درخواست سالانه</button></article>
+    </div>
+    <div class="compare" id="plan-chart">
+      <h3 class="compare-head">نمودار تفاوت پلن‌ها</h3>
+      <p class="muted">علامت ضربدر یعنی آن مورد در پلن نیست. عددها همان سقف واقعی محصول است.</p>
+      <div class="compare-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">مورد</th>
+              <th scope="col">رایگان</th>
+              <th scope="col">یک دوره</th>
+              <th scope="col">دانش‌آموزی</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">درس اول هر سه دوره</th>
+              <td><span class="yes" aria-label="دارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+              <td><span class="yes" aria-label="دارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+              <td><span class="yes" aria-label="دارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+            </tr>
+            <tr>
+              <th scope="row">درس‌های بعدی</th>
+              <td><span class="no" aria-label="ندارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></td>
+              <td><span class="yes" aria-label="دارد، همان یک دوره"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="cell-note">همان یک دوره</span></span></td>
+              <td><span class="yes" aria-label="دارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="cell-note">هر سه دوره</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row">هر سه دوره با هم</th>
+              <td><span class="no" aria-label="ندارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></td>
+              <td><span class="no" aria-label="ندارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></td>
+              <td><span class="yes" aria-label="دارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+            </tr>
+            <tr>
+              <th scope="row">گفتگو در هر ماه</th>
+              <td><span class="yes">۱۰<span class="cell-note">در ماه</span></span></td>
+              <td><span class="yes">۱۰<span class="cell-note">در ماه</span></span></td>
+              <td><span class="yes" aria-label="بدون سقف جدا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="cell-note">بدون سقف جدا</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row">ساخت تصویر در هر ماه</th>
+              <td><span class="yes">۲<span class="cell-note">در ماه</span></span></td>
+              <td><span class="yes">۲<span class="cell-note">در ماه</span></span></td>
+              <td><span class="yes" aria-label="بدون سقف جدا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="cell-note">بدون سقف جدا</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row">مدت دسترسی</th>
+              <td><span class="yes">بدون محدودیت</span></td>
+              <td><span class="yes">دائمی</span></td>
+              <td><span class="yes">ماه یا سال</span></td>
+            </tr>
+            <tr>
+              <th scope="row">قیمت</th>
+              <td><span class="yes">۰</span></td>
+              <td><span class="yes">۲۴۹٬۰۰۰<span class="cell-note">یک بار</span></span></td>
+              <td><span class="yes">۱۹۹٬۰۰۰<span class="cell-note">یا ۱٬۲۹۰٬۰۰۰ در سال</span></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div></section>
 
@@ -780,8 +852,11 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
 <div id="toast" class="toast" role="status"></div>
 <script>
 (function () {
-  const VERSION = "1.7.0";
+  const VERSION = "1.8.0";
   const CHANGELOG = [
+    { version: "1.8.0", notes: [
+      "زیر قیمت‌ها یک نمودار تفاوت سه پلن واقعی اضافه شد."
+    ] },
     { version: "1.7.0", notes: [
       "عکس‌های تکراری از کارت‌ها برداشته شد. سه عکس در یادداشت‌های دوره ماند.",
       "بعد از ورود، راهنما خانه، پوستهٔ روشن و تیره، و بخش‌های اصلی را نشان می‌دهد.",
