@@ -51,9 +51,13 @@ body.calm .aura{opacity:.35}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 .screen{position:relative;z-index:1}
 .wrap{width:min(1180px, calc(100% - clamp(20px,5vw,48px) * 2));margin-inline:auto}
-.land-header{position:sticky;top:0;z-index:40;height:64px;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .22s var(--ease)}
-.land-header.hide{transform:translateY(-110%)}
-.land-inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.land-header{position:sticky;top:0;z-index:40;height:72px;border-bottom:1px solid var(--line);background:var(--bg)}
+.land-inner{height:72px;display:flex;align-items:center;gap:12px}
+.header-spacer{flex:1}
+.header-menu{width:44px;height:44px;flex:none;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--text);display:grid;place-items:center}
+.header-menu:hover{border-color:var(--line-strong)}
+.cta-long{display:none}
+.header-cta{flex:none;min-height:44px;padding:0 16px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
 .brand small{display:none}
 .mark{width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800;font-size:.95rem}
@@ -244,12 +248,16 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .admin-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .admin-tools input{flex:1 1 220px}
 .count{min-height:48px;display:inline-flex;align-items:center;padding:0 12px;border-radius:var(--r-sm);border:1px solid var(--line-strong);font-weight:800}
-.tour{position:fixed;inset:0;z-index:80}
+.tour{position:fixed;inset:0;z-index:96}
 .tour[hidden]{display:none!important;pointer-events:none!important}
 .tour-shade{position:absolute;inset:0}
-.tour-hole{position:fixed;border-radius:var(--r-md);box-shadow:0 0 0 9999px var(--veil);pointer-events:none;transition:top .35s var(--ease),left .35s var(--ease),width .35s var(--ease),height .35s var(--ease)}
+.tour-hole{position:fixed;border-radius:var(--r-lg);box-shadow:0 0 0 9999px var(--veil),0 0 0 2px var(--accent);pointer-events:none;transition:top .55s var(--ease),left .55s var(--ease),width .55s var(--ease),height .55s var(--ease)}
 .tour-shade{z-index:1}
-.tour-card{position:fixed;width:min(340px,calc(100% - 24px));padding:16px;z-index:5;animation:pop .35s var(--ease)}
+.tour-card{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(440px,calc(100% - 28px));padding:16px 16px 14px;z-index:5}
+.tour-card.step-in{animation:tour-rise .48s var(--ease)}
+.tour-bar{height:3px;border-radius:var(--r-pill);background:var(--line);overflow:hidden;margin-bottom:12px}
+.tour-bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .5s var(--ease)}
+@keyframes tour-rise{from{opacity:0;transform:translateX(-50%) translateY(16px)}to{opacity:1;transform:translateX(-50%)}}
 .toast{position:fixed;z-index:90;left:50%;bottom:16px;transform:translateX(-50%) translateY(10px);opacity:0;pointer-events:none;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px;transition:.2s}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .foot-note{text-align:center;margin-top:8px}
@@ -262,10 +270,11 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .menu{display:none}
 .tabbar{display:none}
 @media(max-width:760px){
-  .land-header{height:64px}
-  .land-inner{height:64px;flex-wrap:nowrap;gap:8px;padding:0}
-  .land-nav,.header-cta,.header-login,.theme-icon,.brand small{display:none}
-  .land-header .menu{display:grid}
+  .land-header,.land-inner{height:68px}
+  .land-inner{flex-wrap:nowrap;gap:8px;padding:0}
+  .land-nav,.header-login,.theme-icon,.brand small,.cta-long{display:none}
+  .cta-short{display:inline}
+  .header-cta{min-height:42px;padding:0 14px}
   .brand,.actions .btn.mint,.theme-toggle{white-space:nowrap;flex:none}
   .actions{margin-inline-start:auto;gap:8px}
   .actions .btn.mint{min-height:44px;padding:0 14px}
@@ -328,15 +337,17 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .menu{display:none}
 .icon-btn.ring{border:1px solid var(--line-strong)}
 @media(max-width:900px){
-  .land-nav,.header-cta,.header-login,.theme-icon{display:none}
-  .land-header,.land-inner{height:64px}
+  .land-nav,.header-login,.theme-icon{display:none}
   .land-inner{flex-wrap:nowrap}
-  .land-header .menu{display:grid}
   .hero{text-align:center}
   .lede{margin-inline:auto}
 }
 @media(min-width:901px){
+  .cta-short{display:none}
+  .cta-long{display:inline}
   .hero{grid-template-columns:1.05fr .95fr;padding-top:28px}
+  body.in-app .side{display:flex !important;position:sticky;top:0;height:100vh;transform:none !important;visibility:visible !important}
+  body.in-app .app-top .menu{display:none !important}
   .grid-3{grid-template-columns:repeat(3,1fr)}
   .grid-4{grid-template-columns:repeat(4,1fr)}
   .steps{grid-template-columns:repeat(3,1fr)}
@@ -384,19 +395,9 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
 <header class="land-header">
   <div class="wrap land-inner">
     <a class="brand" href="#top" data-act="go-landing"><span class="mark">ر</span><span>رهام</span></a>
-    <div class="actions">
-      <nav id="land-nav" class="land-nav" aria-label="معرفی">
-        <a href="#features" data-scroll="features">دوره‌ها</a>
-        <a href="#steps" data-scroll="steps">۳ قدم</a>
-        <a href="#pricing" data-scroll="pricing">قیمت‌ها</a>
-        <a href="#faq" data-scroll="faq">پرسش‌ها</a>
-        <a href="#notes" data-scroll="notes">وبلاگ</a>
-      </nav>
-      <button type="button" class="icon-btn theme-icon" data-act="theme-flip" aria-label="پوسته"><span class="ico" data-ico="sun" data-theme-ico="1"></span></button>
-      <button type="button" class="btn ghost header-login" data-act="show-signin">ورود</button>
-      <button type="button" class="btn mint header-cta" data-act="watch-first">درس اول</button>
-      <button type="button" class="menu icon-btn" data-act="toggle-land-nav" aria-label="منو"><span class="ico" data-ico="menu"></span></button>
-    </div>
+    <button type="button" class="btn mint header-cta" data-act="watch-first"><span class="cta-short">درس اول</span><span class="cta-long">درس اول را رایگان ببین</span></button>
+    <div class="header-spacer"></div>
+    <button type="button" class="header-menu" data-act="toggle-land-nav" aria-label="منو"><span class="ico" data-ico="menu"></span></button>
   </div>
 </header>
 <div id="land-scrim" class="land-scrim" hidden data-act="close-sheet"></div>
@@ -434,9 +435,9 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     <p class="kicker">دوره‌ها</p>
     <h2 class="display">سه دوره، یک مسیر</h2>
     <div class="grid-3">
-      <article class="card pad"><img class="card-photo" src="assets/note-prompt.jpg" alt="دفتر باز و لپ‌تاپ روی میز سرمه‌ای"><span class="tile"><span class="ico" data-ico="chat"></span></span><h3>گفت‌وگوی فارسی با هوش مصنوعی</h3><p class="muted">پرومپت خوب، پرسش دقیق، خلاصه و بازنویسی، استفادهٔ درست، و محدودیت‌های مدل.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="chat">درس‌ها</button></article>
-      <article class="card pad"><img class="card-photo" src="assets/note-image.jpg" alt="سوژه، چراغ و یک نمونهٔ سبک روی میز"><span class="tile"><span class="ico" data-ico="image"></span></span><h3>ساخت تصویر</h3><p class="muted">توصیف سوژه، سبک و نور، اصلاح تصویر، و استفاده در یک پروژه.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="image">درس‌ها</button></article>
-      <article class="card pad"><img class="card-photo" src="assets/note-page.jpg" alt="لپ‌تاپ با یک صفحهٔ ساده"><span class="tile"><span class="ico" data-ico="code"></span></span><h3>کدنویسی با دستیار</h3><p class="muted">توضیح کد به فارسی، رفع خطا، ساختن یک صفحهٔ کوچک، و بررسی خروجی دستیار.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="code">درس‌ها</button></article>
+      <article class="card pad"><span class="tile"><span class="ico" data-ico="chat"></span></span><h3>گفت‌وگوی فارسی با هوش مصنوعی</h3><p class="muted">پرومپت خوب، پرسش دقیق، خلاصه و بازنویسی، استفادهٔ درست، و محدودیت‌های مدل.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="chat">درس‌ها</button></article>
+      <article class="card pad"><span class="tile"><span class="ico" data-ico="image"></span></span><h3>ساخت تصویر</h3><p class="muted">توصیف سوژه، سبک و نور، اصلاح تصویر، و استفاده در یک پروژه.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="image">درس‌ها</button></article>
+      <article class="card pad"><span class="tile"><span class="ico" data-ico="code"></span></span><h3>کدنویسی با دستیار</h3><p class="muted">توضیح کد به فارسی، رفع خطا، ساختن یک صفحهٔ کوچک، و بررسی خروجی دستیار.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="code">درس‌ها</button></article>
     </div>
   </div></section>
 
@@ -466,7 +467,6 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   <section class="section" id="start"><div class="wrap reveal">
     <p class="kicker">از کجا شروع کنم</p>
     <h2 class="display">هفتهٔ اول</h2>
-    <img class="card-photo week-photo" src="assets/note-practice.jpg" alt="چند کارت تمرین و یک مداد روی میز">
     <div class="path">
       <article><i>۱</i><div><h3>درس اول را ببین</h3><p class="muted">از گفت‌وگوی فارسی شروع کن. متن درس و نمونهٔ ویدیو باز است، حتی اگر هنوز حساب نساختی.</p></div></article>
       <article><i>۲</i><div><h3>با دستیار تمرین کن</h3><p class="muted">همان مهارت را در گفتگو یا تصویر امتحان کن. پلن رایگان در هر ماه ۱۰ گفتگو و ۲ تصویر دارد.</p></div></article>
@@ -478,9 +478,9 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     <p class="kicker">پس از درس</p>
     <h2 class="display">با چه چیزی بیرون می‌آیی</h2>
     <div class="grid-3">
-      <article class="card pad"><img class="card-photo" src="assets/note-question.jpg" alt="کتاب باز با یک نشان"><h3>یک درخواست قابل استفاده</h3><p class="muted">می‌توانی موضوع، مخاطب و معیار را در یک درخواست فارسی بنویسی، به‌جای یک جملهٔ کلی.</p></article>
-      <article class="card pad"><img class="card-photo" src="assets/note-image.jpg" alt="سوژه و نور روی میز"><h3>یک تصویر قابل اصلاح</h3><p class="muted">سوژه، نور و سبک را جدا می‌نویسی و می‌دانی کدام را باید عوض کنی.</p></article>
-      <article class="card pad"><img class="card-photo" src="assets/note-check.jpg" alt="بررسی یک صفحه روی لپ‌تاپ"><h3>یک صفحه که خودت باز کردی</h3><p class="muted">کد را به فارسی می‌فهمی، خطا را جدا می‌فرستی، و خروجی را قبل از تحویل اجرا می‌کنی.</p></article>
+      <article class="card pad"><h3>یک درخواست قابل استفاده</h3><p class="muted">می‌توانی موضوع، مخاطب و معیار را در یک درخواست فارسی بنویسی، به‌جای یک جملهٔ کلی.</p></article>
+      <article class="card pad"><h3>یک تصویر قابل اصلاح</h3><p class="muted">سوژه، نور و سبک را جدا می‌نویسی و می‌دانی کدام را باید عوض کنی.</p></article>
+      <article class="card pad"><h3>یک صفحه که خودت باز کردی</h3><p class="muted">کد را به فارسی می‌فهمی، خطا را جدا می‌فرستی، و خروجی را قبل از تحویل اجرا می‌کنی.</p></article>
     </div>
   </div></section>
 
@@ -598,11 +598,12 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     <a class="brand" href="#app" data-act="open-panel" data-panel="home"><span class="mark">ر</span><span>رهام <b>AI</b><small>برنامه</small></span></a>
     <nav aria-label="برنامه">
       <button type="button" class="navitem active" data-act="open-panel" data-panel="home" data-tour="home"><span class="ico" data-ico="home"></span>خانه</button>
-      <button type="button" class="navitem" data-act="open-panel" data-panel="courses" data-tour="courses"><span class="ico" data-ico="book"></span>دوره‌ها</button>
       <button type="button" class="navitem" data-act="open-panel" data-panel="chat" data-tour="chat"><span class="ico" data-ico="chat"></span>گفتگو</button>
+      <button type="button" class="navitem" data-act="open-panel" data-panel="courses" data-tour="courses"><span class="ico" data-ico="book"></span>دوره‌ها</button>
+      <button type="button" class="navitem" data-act="open-panel" data-panel="profile" data-tour="profile"><span class="ico" data-ico="user"></span>پروفایل</button>
+      <button type="button" class="navitem" id="side-admin" data-act="open-panel" data-panel="admin" hidden><span class="ico" data-ico="users"></span>مدیریت</button>
       <button type="button" class="navitem" data-act="open-panel" data-panel="image" data-tour="image"><span class="ico" data-ico="image"></span>ساخت تصویر</button>
       <button type="button" class="navitem" data-act="open-panel" data-panel="code" data-tour="code"><span class="ico" data-ico="code"></span>کدنویسی</button>
-      <button type="button" class="navitem" data-act="open-panel" data-panel="profile" data-tour="profile"><span class="ico" data-ico="user"></span>پروفایل</button>
       <button type="button" class="navitem" data-act="open-panel" data-panel="settings" data-tour="settings"><span class="ico" data-ico="settings"></span>تنظیمات</button>
     </nav>
     <div class="spacer"></div>
@@ -614,11 +615,13 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     <header class="app-top">
       <button type="button" class="menu icon-btn" data-act="toggle-side" aria-label="منوی برنامه"><span class="ico" data-ico="menu"></span></button>
       <h1 id="app-title">خانه</h1>
+      <button type="button" class="icon-btn app-theme" data-act="theme-flip" aria-label="پوسته"><span class="ico" data-ico="sun" data-theme-ico="1"></span></button>
       <button type="button" class="btn mint" id="admin-entry" data-act="open-panel" data-panel="admin" data-tour="admin" hidden>مدیریت</button>
       <button type="button" class="who" id="who-btn" data-act="open-panel" data-panel="profile" hidden><span class="ava" id="who-ava">ر</span><span id="who"></span></button>
     </header>
     <section class="panel on" data-panel="home">
-      <div class="card hello"><p class="kicker" id="greet-kicker">سلام</p><h2 id="greet">به رهام خوش آمدی</h2><p class="muted" id="dash-plan">پلن رایگان</p><p class="muted" id="dash-quota"></p></div>
+      <div class="card hello" id="home-hello"><p class="kicker" id="greet-kicker">سلام</p><h2 id="greet">به رهام خوش آمدی</h2><p class="muted" id="dash-plan">پلن رایگان</p><p class="muted" id="dash-quota"></p><p id="dash-next">قدم بعد: درس اول گفت‌وگو.</p></div>
+      <div class="card pad" id="home-empty"><p class="kicker">شروع</p><h3>هنوز درسی باز نشده</h3><p class="muted">درس اول هر سه دوره رایگان است. از گفت‌وگوی فارسی شروع کن، بعد همان را در گفتگو تمرین کن.</p><button type="button" class="btn mint" data-act="watch-first">درس اول را رایگان ببین</button></div>
       <button type="button" class="card pad continue" id="continue-card" data-act="continue-lesson" hidden><p class="kicker">ادامه</p><h3>ادامهٔ درس قبلی</h3><p class="muted" id="continue-title"></p></button>
       <div id="dash-progress" class="stack" style="margin-top:14px"></div>
       <div class="grid-3 mini" style="margin-top:14px">
@@ -662,7 +665,6 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
         <button type="button" class="btn ghost" data-act="courses-back">همهٔ دوره‌ها</button>
         <h2 id="course-title"></h2>
         <p class="muted" id="course-blurb"></p>
-        <img id="course-photo" class="card-photo" alt="" hidden>
         <video id="lesson-video" controls playsinline preload="metadata" hidden></video>
         <p class="muted" id="lesson-sample" hidden>نمونهٔ تصویری. این فایل برای همهٔ درس‌ها یکی است، تا ویدیوی جدا آماده شود.</p>
         <div id="lesson-lock" class="card pad" hidden></div>
@@ -724,6 +726,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
         </form>
         <div class="card phone-more">
           <div class="row-between" style="padding:12px 10px"><span>پوسته</span><span class="theme-toggle" role="group" aria-label="پوسته"><button type="button" data-act="theme" data-theme="light">روشن</button><button type="button" data-act="theme" data-theme="dark">تیره</button></span></div>
+          <button type="button" class="sheet-row" data-act="replay-tour"><span class="ico" data-ico="route"></span><span>دیدن دوبارهٔ راهنما</span></button>
           <button type="button" class="sheet-row" data-act="open-panel" data-panel="settings"><span class="ico" data-ico="settings"></span><span>تنظیمات</span></button>
           <button type="button" class="sheet-row" data-act="open-panel" data-panel="pay"><span class="ico" data-ico="card"></span><span>پرداخت و کد</span></button>
           <button type="button" class="sheet-row" id="profile-admin" data-act="open-panel" data-panel="admin" hidden><span class="ico" data-ico="users"></span><span>مدیریت یادگیری</span></button>
@@ -745,6 +748,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       <p class="kicker">مدیریت</p>
       <h2>پیشرفت یادگیرنده‌ها</h2>
       <p class="muted">فقط حساب‌هایی که در همین مرورگر ثبت‌نام کرده‌اند. برای هر کدام: چند درس تمام شده، چه دیده شده، اگر درسی نیمه‌کاره مانده، و کار این هفته.</p>
+      <p id="admin-sum" class="muted"></p>
       <div class="admin-tools">
         <input id="user-search" type="search" placeholder="جستجو در نام، ایمیل یا شماره">
         <div class="count" id="user-count">۰ کاربر</div>
@@ -766,6 +770,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   <div class="tour-shade"></div>
   <div class="tour-hole" id="tour-hole"></div>
   <div class="tour-card card" id="tour-card" role="dialog" aria-modal="true">
+    <div class="tour-bar" aria-hidden="true"><span id="tour-bar"></span></div>
     <p class="kicker" id="tour-progress">راهنما</p>
     <h3 id="tour-title"></h3>
     <p class="muted" id="tour-text"></p>
@@ -775,8 +780,15 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
 <div id="toast" class="toast" role="status"></div>
 <script>
 (function () {
-  const VERSION = "1.6.0";
+  const VERSION = "1.7.0";
   const CHANGELOG = [
+    { version: "1.7.0", notes: [
+      "عکس‌های تکراری از کارت‌ها برداشته شد. سه عکس در یادداشت‌های دوره ماند.",
+      "بعد از ورود، راهنما خانه، پوستهٔ روشن و تیره، و بخش‌های اصلی را نشان می‌دهد.",
+      "خانه و دوره‌ها وضعیت شروع‌نشده و پیشرفت را روشن‌تر نشان می‌دهند.",
+      "نوار بالا در گوشی و لپ‌تاپ یک شکل است: نشان، درس اول، و منو.",
+      "بعد از ورود در لپ‌تاپ، بخش‌ها کنار صفحه باز می‌مانند."
+    ] },
     { version: "1.6.0", notes: [
       "ورود با ایمیل مدیر مستقیم وارد پنل مدیریت می‌شود.",
       "یادداشت‌ها و بخش‌های متنی صفحه عکس گرفتند.",
@@ -814,7 +826,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     ["یک صفحهٔ کوچک را با دستیار بساز","صفحهٔ کوچک یعنی یک عنوان، یک پاراگراف، و یک دکمه. بیشتر از این برای تمرین اول لازم نیست.\n\nاز دستیار بخواه همان سه بخش را با HTML ساده بنویسد و هر بخش را در یک جمله توضیح دهد. بعد خودت فایل را باز کن. اگر دکمه کار نکرد، متن خطا را برگردان، نه اینکه بگویی «درستش کن».\n\nوقتی صفحه باز شد، یک چیز را عوض کن: متن دکمه یا رنگ پس‌زمینه. این تغییر کوچک نشان می‌دهد کد را فهمیده‌ای.\n\nدرس «ساختن یک صفحهٔ کوچک» در دورهٔ کدنویسی همین مسیر را قدم‌به‌قدم می‌گوید."]
   ];
   const PHOTOS = ["assets/note-prompt.jpg","assets/note-question.jpg","assets/note-image.jpg","assets/note-check.jpg","assets/note-practice.jpg","assets/note-page.jpg"];
-  const COURSE_PHOTO = { chat: "assets/note-prompt.jpg", image: "assets/note-image.jpg", code: "assets/note-page.jpg" };
+  const PHOTO_CARDS = { 0: true, 2: true, 5: true };
   const FAQ = [
     ["درس اول واقعاً رایگان است؟","بله. درس اول هر سه دوره باز است، حتی برای مهمان. بقیهٔ درس‌ها با خرید همان دوره یا پلن دانش‌آموزی باز می‌شود."],
     ["سقف پلن رایگان چیست؟","بدون محدودیت زمانی. در هر ماه ۱۰ گفتگو و ۲ تصویر، به‌علاوهٔ درس اول هر دوره."],
@@ -959,7 +971,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   }
   function toast(text) { const el = $("toast"); el.textContent = text; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2600); }
   function saveSession() { try { session ? sessionStorage.setItem(SESSION, JSON.stringify(session)) : sessionStorage.removeItem(SESSION); } catch (e) {} }
-  function tourKey() { return "roham_tour_" + ((session && session.email) || "guest"); }
+  function tourKey() { return "roham_tour_v2_" + ((session && (session.id || session.email)) || "guest"); }
   function tourSeen() { try { return localStorage.getItem(tourKey()) === "1"; } catch (e) { return false; } }
   function markTour() { try { localStorage.setItem(tourKey(), "1"); } catch (e) {} }
   function phoneFrom(inputId, which) {
@@ -1038,6 +1050,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     const btn = $("who-btn"); if (btn) btn.hidden = !session;
     const isAdmin = !!(session && session.role === "admin");
     $("admin-entry").hidden = !isAdmin;
+    const sideAdmin = $("side-admin"); if (sideAdmin) sideAdmin.hidden = !isAdmin;
     const profileAdmin = $("profile-admin"); if (profileAdmin) profileAdmin.hidden = !isAdmin;
     $("greet").textContent = session ? session.name + "، از کجا شروع می‌کنی؟" : "به رهام خوش آمدی";
     paintDash();
@@ -1059,7 +1072,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     $("app-title").textContent = TITLES[name];
     activePanel = name;
     $("side").classList.remove("open");
-    if (name === "admin") { endTour(); renderAdmin(); }
+    if (name === "admin") renderAdmin();
     if (name === "profile") paintProfile();
     if (name === "courses") renderCourseBoard();
     if (name === "pay") paintPay();
@@ -1073,9 +1086,10 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     closeOverlays();
     showScreen("app");
     const admin = !!(session && session.role === "admin");
-    openPanel(admin ? "admin" : "home");
+    const showTour = !!(startTour && !tourSeen());
+    openPanel(showTour ? "home" : (admin ? "admin" : "home"));
     paintWho();
-    try { if (!admin && startTour && !tourSeen()) beginTour(); } catch (e) { hideTour(); }
+    try { if (showTour) beginTour(); } catch (e) { hideTour(); }
   }
   function guestName() {
     try { return localStorage.getItem("roham_guest_name") || "مهمان"; } catch (e) { return "مهمان"; }
@@ -1134,7 +1148,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
           if (!same(hash, ADMIN_HASH) && !same(hashRaw, ADMIN_HASH)) { if (err) err.textContent = "رمز عبور نادرست است."; return; }
           const saved = readAdminProfile();
           session = { role: "admin", name: saved.name || "مدیر رهام", email: ADMIN_EMAIL, phone: saved.phone || "", plan: "نامحدود", avatar: safeAvatar(saved.avatar) };
-          saveSession(); enterApp(false); toast("وارد شدی."); return;
+          saveSession(); enterApp(true); toast("وارد شدی."); return;
         }
         const user = byEmail(id.email);
         if (!user) { if (err) err.textContent = "این ایمیل ثبت نشده است."; return; }
@@ -1357,11 +1371,14 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       box.replaceChildren();
       BLOGS.forEach((item, i) => {
         const art = document.createElement("article"); art.className = "card pad";
-        const img = document.createElement("img"); img.className = "card-photo"; img.src = PHOTOS[i] || ""; img.alt = item[0];
         const h = document.createElement("h3"); h.textContent = item[0];
         const p = document.createElement("p"); p.className = "muted"; p.textContent = String(item[1]).split("\n\n")[0];
         const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.dataset.act = "read"; b.dataset.i = String(i); b.dataset.where = id === "land-blogs" ? "land" : "app"; b.textContent = "مطالعه";
-        art.append(img, h, p, b); box.append(art);
+        if (PHOTO_CARDS[i]) {
+          const img = document.createElement("img"); img.className = "card-photo"; img.src = PHOTOS[i] || ""; img.alt = item[0];
+          art.append(img);
+        }
+        art.append(h, p, b); box.append(art);
       });
     });
   }
@@ -1391,6 +1408,17 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     const all = users.slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
     const shown = all.filter((u) => (u.name + u.email + u.phone + u.plan).toLowerCase().includes(q));
     $("user-count").textContent = !all.length ? "۰ کاربر" : (q ? fa.format(shown.length) + " از " + fa.format(all.length) : fa.format(all.length) + " کاربر");
+    const sum = $("admin-sum");
+    if (sum) {
+      const halfN = all.filter((u) => {
+        const prog = readProgFor(u.id);
+        return Object.keys(prog.watches).some((id) => {
+          const max = Number(prog.watches[id] && prog.watches[id].max) || 0;
+          return prog.done.indexOf(id) < 0 && max >= 0.15 && max < 0.9;
+        });
+      }).length;
+      sum.textContent = !all.length ? "" : (fa.format(all.length) + " حساب واقعی در همین مرورگر" + (halfN ? " · " + fa.format(halfN) + " نفر درس نیمه‌کاره دارند" : " · درس نیمه‌کاره‌ای برای پیگیری نیست"));
+    }
     box.replaceChildren();
     if (!shown.length) { const p = document.createElement("p"); p.className = "muted"; p.textContent = all.length ? "کسی پیدا نشد." : "هنوز کاربری در این مرورگر ثبت‌نام نکرده است."; box.append(p); return; }
     const week = weekStartMs();
@@ -1591,9 +1619,17 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     const prog = readProg();
     const found = prog.last ? findLesson(prog.last) : null;
     const card = $("continue-card");
+    const empty = $("home-empty");
     if (card) {
       card.hidden = !found;
       if (found) $("continue-title").textContent = found.course.title + " — " + found.lesson.title;
+    }
+    if (empty) empty.hidden = !!found;
+    const next = $("dash-next");
+    if (next) {
+      if (!found) next.textContent = "قدم بعد: درس اول گفت‌وگو.";
+      else if (prog.done.indexOf(found.lesson.id) < 0) next.textContent = "قدم بعد: ادامهٔ «" + found.lesson.title + "».";
+      else next.textContent = "قدم بعد: درس بعدی، یا تمرین همان مهارت در گفتگو.";
     }
     const box = $("dash-progress");
     if (!box) return;
@@ -1602,11 +1638,14 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     COURSES.forEach((course) => {
       const art = document.createElement("article"); art.className = "card pad prog";
       const title = document.createElement("h3"); title.textContent = course.title;
-      const meta = document.createElement("p"); meta.className = "muted";
       const done = course.lessons.filter((lesson) => prog.done.indexOf(lesson.id) >= 0).length;
       const started = prog.opened.indexOf(course.id) >= 0;
-      meta.textContent = (courseOpen(course) ? "دوره باز است" : "فقط درس اول باز است") + (started ? " · شروع شده" : "") + " · " + fa.format(done) + " درس تمام‌شده";
-      art.append(title, meta); box.append(art);
+      const meta = document.createElement("p"); meta.className = "muted";
+      meta.textContent = (courseOpen(course) ? "دوره باز است" : "فقط درس اول باز است") + (started ? " · شروع شده" : " · هنوز شروع نشده") + " · " + fa.format(done) + " از " + fa.format(course.lessons.length);
+      const meter = document.createElement("div"); meter.className = "meter";
+      const fill = document.createElement("span"); fill.style.width = Math.round(done / course.lessons.length * 100) + "%";
+      meter.append(fill);
+      art.append(title, meta, meter); box.append(art);
     });
   }
   function findCourse(id) { return COURSES.find((c) => c.id === id) || null; }
@@ -1629,13 +1668,18 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     board.hidden = false; detail.hidden = true;
     const video = $("lesson-video"); if (video) { video.pause(); video.hidden = true; }
     board.replaceChildren();
+    const prog = readProg();
     COURSES.forEach((course) => {
       const art = document.createElement("article"); art.className = "card pad";
-      const img = document.createElement("img"); img.className = "card-photo"; img.src = COURSE_PHOTO[course.id] || ""; img.alt = course.title;
       const h = document.createElement("h3"); h.textContent = course.title;
       const p = document.createElement("p"); p.className = "muted"; p.textContent = course.blurb;
+      const done = course.lessons.filter((lesson) => prog.done.indexOf(lesson.id) >= 0).length;
+      const meta = document.createElement("p"); meta.textContent = fa.format(done) + " از " + fa.format(course.lessons.length) + " درس تمام‌شده";
+      const meter = document.createElement("div"); meter.className = "meter";
+      const fill = document.createElement("span"); fill.style.width = Math.round(done / course.lessons.length * 100) + "%";
+      meter.append(fill);
       const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.dataset.act = "open-course"; b.dataset.course = course.id; b.textContent = "درس‌ها";
-      art.append(img, h, p, b); board.append(art);
+      art.append(h, p, meta, meter, b); board.append(art);
     });
   }
   let currentLessonId = "";
@@ -1646,8 +1690,6 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     $("course-board").hidden = true; $("course-detail").hidden = false;
     $("course-title").textContent = course.title;
     $("course-blurb").textContent = course.blurb;
-    const photo = $("course-photo");
-    if (photo) { photo.src = COURSE_PHOTO[course.id] || ""; photo.alt = course.title; photo.hidden = !photo.src; }
     const list = $("syllabus"); list.replaceChildren();
     course.lessons.forEach((lesson) => {
       const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.dataset.act = "open-lesson"; b.dataset.lesson = lesson.id;
@@ -1755,51 +1797,75 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     user.plan = plan; persist(); session.plan = plan; saveSession(); toast("پلن " + plan + " ثبت شد. پرداخت نمایشی است.");
   }
   function tourSteps() {
-    const phone = window.innerWidth <= 760;
-    const steps = phone ? [
-      [".tabbar [data-panel='home']", "خانه", "پلن، ماندهٔ این ماه، و ادامهٔ درس اینجاست."],
-      [".tabbar [data-panel='chat']", "گفتگو", "سؤال فارسی را این‌جا بپرس."],
-      [".tabbar [data-panel='courses']", "دوره‌ها", "درس اول هر دوره باز است."],
-      [".tabbar [data-panel='profile']", "پروفایل", "نام، شماره، و پوسته اینجاست."]
-    ] : [
-      ["[data-tour='home']", "خانه", "پلن، ماندهٔ این ماه، و ادامهٔ درس اینجاست."],
-      ["[data-tour='chat']", "گفتگو", "سؤال فارسی را این‌جا بپرس."],
-      ["[data-tour='image']", "ساخت تصویر", "یک توصیف بنویس تا تصویر ساخته شود."],
-      ["[data-tour='code']", "کدنویسی", "خطا یا یک تکه کد را بیاور."],
-      ["[data-tour='profile']", "پروفایل", "نام، شماره، و پوسته را از اینجا عوض کن."],
-      ["[data-tour='settings']", "تنظیمات", "درخشش پس‌زمینه و راهنما اینجاست."]
+    const guest = !session || session.role === "guest";
+    const steps = [
+      { panel: "home", target: ".panel[data-panel='home']", title: "خانه", text: "این خانهٔ توست: پلن، ماندهٔ این ماه، قدم بعد، و پیشرفت هر سه دوره. اگر درسی را باز کرده باشی، ادامهٔ همان اینجاست." },
+      { panel: "home", target: ".panel[data-panel='home']", title: "پوستهٔ روشن", text: "پوسته از همین‌جا عوض می‌شود. صفحه روشن شد تا متن و کارت‌ها را در روز ببینی.", theme: "light" },
+      { panel: "home", target: ".panel[data-panel='home']", title: "پوستهٔ تیره", text: "و دوباره تیره. انتخاب تو در همین مرورگر می‌ماند و با هر ورود برمی‌گردد.", theme: "dark" }
     ];
-    if (session && session.role === "admin") steps.push(["#admin-entry", "مدیریت", "فهرست کاربران، جستجو و حذف اینجاست."]);
+    if (!guest) steps.push({ panel: "chat", target: ".panel[data-panel='chat']", title: "گفتگو", text: "سؤال را فارسی و مشخص بنویس. پیشنهادهای بالای صفحه همان مهارت درس را تمرین می‌کنند." });
+    steps.push({ panel: "courses", target: ".panel[data-panel='courses']", title: "دوره‌ها", text: "سه دوره اینجاست. درس اول هر کدام رایگان است و روی هر کارت می‌بینی چند درس را تمام کرده‌ای." });
+    if (!guest) steps.push({ panel: "profile", target: ".panel[data-panel='profile']", title: "حساب", text: "عکس، نام و شماره را این‌جا عوض می‌کنی. پوسته و راهنما هم همین صفحه است." });
+    if (session && session.role === "admin") steps.push({ panel: "admin", target: ".panel[data-panel='admin']", title: "مدیریت", text: "این فهرست فقط حساب‌های واقعی همین مرورگر است: درس تمام‌شده، تماشای نیمه‌کاره، و کار این هفته." });
     return steps;
   }
+  function applyThemeTo(next, origin) {
+    const apply = () => { prefs.theme = next; savePrefs(); };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce && document.startViewTransition) {
+      const node = origin || document.querySelector(".app-theme") || document.body;
+      const r = node.getBoundingClientRect();
+      document.documentElement.style.setProperty("--tx", (r.left + r.width / 2) + "px");
+      document.documentElement.style.setProperty("--ty", (r.top + r.height / 2) + "px");
+      const transition = document.startViewTransition(apply);
+      return transition.finished.catch(() => {});
+    }
+    apply();
+    return Promise.resolve();
+  }
   function beginTour() {
-    tourIndex = 0; $("tour").hidden = false; placeTour();
+    tourIndex = 0;
+    const toast = $("toast");
+    if (toast) toast.classList.remove("show");
+    $("tour").hidden = false;
+    placeTour();
   }
   function placeTour() {
     const steps = tourSteps();
     const step = steps[tourIndex];
     if (!step) { endTour(); return; }
-    const el = document.querySelector(step[0]);
+    if (step.panel && step.panel !== "admin") openPanel(step.panel);
+    if (step.panel === "admin" && session && session.role === "admin") openPanel("admin");
+    const draw = () => layoutTour(step, steps.length);
+    if (step.theme && document.documentElement.dataset.theme !== step.theme) {
+      applyThemeTo(step.theme, document.querySelector(".app-theme")).then(() => requestAnimationFrame(draw));
+    } else requestAnimationFrame(draw);
+  }
+  function layoutTour(step, total) {
+    const el = document.querySelector(step.target);
     const hole = $("tour-hole"), card = $("tour-card");
-    if (!el) { tourIndex++; placeTour(); return; }
+    if (!el || !hole || !card) { tourIndex++; if (tourIndex > total) { endTour(); return; } placeTour(); return; }
     const r = el.getBoundingClientRect();
     if (r.width < 2 || r.height < 2) { tourIndex++; placeTour(); return; }
-    hole.style.top = (r.top - 6) + "px"; hole.style.left = (r.left - 6) + "px";
-    hole.style.width = (r.width + 12) + "px"; hole.style.height = (r.height + 12) + "px";
-    const gutter = window.innerWidth <= 760 ? 20 : 12;
-    const maxW = Math.min(340, window.innerWidth - gutter * 2);
-    card.style.width = maxW + "px";
-    card.style.maxWidth = maxW + "px";
-    let top = r.bottom + 12;
-    let left = window.innerWidth <= 760
-      ? Math.round((window.innerWidth - maxW) / 2)
-      : Math.min(Math.max(gutter, r.left), window.innerWidth - maxW - gutter);
-    if (top > window.innerHeight - 200) top = Math.max(16, r.top - 200);
-    card.style.top = top + "px"; card.style.left = left + "px"; card.style.right = "auto";
-    $("tour-title").textContent = step[1];
-    $("tour-text").textContent = step[2];
-    $("tour-progress").textContent = fa.format(tourIndex + 1) + " از " + fa.format(steps.length);
-    $("tour").querySelector("[data-act='tour-next']").textContent = tourIndex === steps.length - 1 ? "شروع کنیم" : "بعدی";
+    $("tour-title").textContent = step.title;
+    $("tour-text").textContent = step.text;
+    $("tour-progress").textContent = fa.format(tourIndex + 1) + " از " + fa.format(total);
+    const tab = document.querySelector(".tabbar");
+    const tabH = tab && getComputedStyle(tab).display !== "none" ? tab.getBoundingClientRect().height : 0;
+    card.style.bottom = (tabH + 12) + "px";
+    const cardTop = card.getBoundingClientRect().top;
+    const top = Math.max(8, r.top);
+    const height = Math.max(160, Math.min(r.height, cardTop - top - 18));
+    hole.style.top = top + "px";
+    hole.style.left = Math.max(8, r.left) + "px";
+    hole.style.width = Math.min(r.width, window.innerWidth - 16) + "px";
+    hole.style.height = height + "px";
+    card.classList.remove("step-in");
+    void card.offsetWidth;
+    card.classList.add("step-in");
+    const bar = $("tour-bar");
+    if (bar) bar.style.width = Math.round(((tourIndex + 1) / total) * 100) + "%";
+    $("tour").querySelector("[data-act='tour-next']").textContent = tourIndex === total - 1 ? "تمام" : "بعدی";
   }
   function endTour() { $("tour").hidden = true; $("side").classList.remove("open"); markTour(); }
   function scrollToSection(id) {
@@ -1870,7 +1936,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       $("land-sheet").hidden = !open; $("land-scrim").hidden = !open;
       document.querySelector(".land-header").classList.remove("hide");
     }
-    else if (act === "toggle-side") $("side").classList.toggle("open");
+    else if (act === "toggle-side") { if (window.innerWidth < 901) $("side").classList.toggle("open"); }
     else if (act === "toggle-country") { const p = $("country-panel"); if (!p) return; p.hidden = !p.hidden; if (!p.hidden) fillCountries("country-list", "country-search", 1); }
     else if (act === "toggle-country2") { const p = $("country-panel-2"); p.hidden = !p.hidden; if (!p.hidden) fillCountries("country-list-2", "country-search-2", 2); }
     else if (act === "pick1") { dial = node.dataset.dial; $("country-label").textContent = node.dataset.flag + " " + dial; closeCountries(); }
@@ -1940,7 +2006,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     const countryPanel2 = $("country-panel-2");
     if (countryPanel2 && !event.target.closest("#country2")) countryPanel2.hidden = true;
     const scroll = event.target.closest("[data-scroll]");
-    if (scroll) { event.preventDefault(); $("land-nav").classList.remove("open"); $("land-sheet").hidden = true; $("land-scrim").hidden = true; scrollToSection(scroll.getAttribute("data-scroll")); return; }
+    if (scroll) { event.preventDefault(); const nav = $("land-nav"); if (nav) nav.classList.remove("open"); $("land-sheet").hidden = true; $("land-scrim").hidden = true; scrollToSection(scroll.getAttribute("data-scroll")); return; }
     const act = event.target.closest("[data-act]");
     if (act) {
       if (act.getAttribute("data-act") !== "do-login") event.preventDefault();
@@ -2001,7 +2067,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   $("user-search").addEventListener("input", renderAdmin);
   $("set-calm").addEventListener("change", () => document.body.classList.toggle("calm", $("set-calm").checked));
   $("set-tips").addEventListener("change", () => { try { localStorage.setItem("roham_tips", $("set-tips").checked ? "1" : "0"); } catch (e) {} toast($("set-tips").checked ? "نکته‌ها روشن شد." : "نکته‌ها خاموش شد."); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeCountries(); $("land-nav").classList.remove("open"); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeCountries(); const nav = $("land-nav"); if (nav) nav.classList.remove("open"); } });
   document.addEventListener("focusin", (e) => {
     const el = e.target;
     if (!el || window.innerWidth > 980) return;
@@ -2046,9 +2112,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     const sheetOpen = $("land-sheet") && !$("land-sheet").hidden;
     if (header && !$("landing").hidden) {
       const focused = header.contains(document.activeElement);
-      if (sheetOpen || focused || y < 32) header.classList.remove("hide");
-      else if (y > lastY + 14) header.classList.add("hide");
-      else if (y < lastY - 6) header.classList.remove("hide");
+      header.classList.remove("hide");
     }
     lastY = y;
     scrubSnake();
