@@ -21,7 +21,7 @@
   --bg:#161310;--text:#F3EDE4;--secondary:#B5A99C;--muted:#B5A99C;
   --accent:#E08A4F;--accent-2:#C56E32;--ink:#161310;--iris:#8C3E22;--soft:#3A2418;--card:#211C18;--player:#161310;
   --line:#3A322B;--line-strong:#4A4036;--danger:#E7B1A8;--veil:rgba(22,19,16,.72);
-  --header:76px;--side:284px;--radius:14px;--card:26px;
+  --header:76px;--side:284px;--radius:14px;--radius-card:26px;
   --ease:cubic-bezier(.22,.68,.28,1);--font:Vazirmatn,Tahoma,sans-serif;
 }
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -97,7 +97,7 @@ body.calm .aura{opacity:.35}
 .kicker{color:var(--accent);font-weight:700;margin-bottom:8px}
 h2.display{font-size:clamp(1.8rem,4vw,3rem);line-height:1.35;margin:0 0 12px}
 .grid-4,.grid-3,.grid-2{display:grid;gap:14px}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--card);box-shadow:none}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:none}
 .card:before{content:none;position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:none;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude}
@@ -151,7 +151,11 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .row-between{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .linkish{background:none;border:0;color:var(--accent);font-weight:700;padding:0;text-decoration:underline;text-underline-offset:3px}
 .err{min-height:1.2em;color:var(--danger);margin:0}
-.check{display:flex;gap:8px;align-items:flex-start;color:var(--secondary);font-size:.92rem}
+.check{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center;color:var(--text);font-size:1rem;line-height:1.55;min-height:48px}
+.check input{appearance:none;-webkit-appearance:none;width:22px;height:22px;min-width:22px;min-height:22px;max-width:22px;margin:0;padding:0;justify-self:center;border:2px solid var(--text);border-radius:6px;background:var(--bg);display:grid;place-items:center}
+.check input:checked{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.2 8.2 6.3 11.4 12.8 4.6' fill='none' stroke='%23161310' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/14px no-repeat}
+html[data-theme="light"] .check input:checked{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.2 8.2 6.3 11.4 12.8 4.6' fill='none' stroke='%23FFFBF5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+.check span{min-width:0}
 .terms{padding:14px;border-radius:14px;background:var(--soft);color:var(--secondary)}
 .shell{min-height:100vh;display:grid;grid-template-columns:var(--side) minmax(0,1fr)}
 .side{position:sticky;top:0;height:100vh;padding:22px 16px 16px;display:flex;flex-direction:column;gap:16px;border-inline-end:1px solid var(--line);background:var(--bg)}
@@ -166,7 +170,7 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .panel.on{animation:rise .42s var(--ease)}
 .hello{padding:26px}
 .mini{display:grid;gap:12px}
-.mini button{text-align:start;padding:18px;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:var(--card);cursor:pointer}
+.mini button{text-align:start;padding:18px;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:var(--radius-card);cursor:pointer}
 .mini button:hover{border-color:var(--accent)}
 .continue{display:block;text-align:start;width:100%;margin-top:14px;cursor:pointer}
 .continue:hover{border-color:var(--accent)}
@@ -239,7 +243,8 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
   .shell{display:block}
   .side{display:none}
   .app-top .menu{display:none}
-  .app-main{display:flex;flex-direction:column;min-height:calc(100dvh - 64px);padding:8px 16px calc(88px + env(safe-area-inset-bottom))}
+  .app-main{display:flex;flex-direction:column;min-height:calc(100dvh - 64px);padding:8px 16px calc(136px + env(safe-area-inset-bottom))}
+  .panel[data-panel="home"] .mini{margin-bottom:8px}
   body.in-app .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:70;bottom:0;inset-inline:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
   .tabbar button{min-height:56px;border:0;background:transparent;color:var(--secondary);font-size:15px;font-weight:700;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
   .tabbar button.active{color:var(--ink);background:var(--accent)}
@@ -257,6 +262,15 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
   .grid-2{grid-template-columns:1.1fr .9fr}
   .stations{grid-template-columns:1fr 1fr}
   .blogs{grid-template-columns:1fr 1fr}
+}
+@media(min-width:761px) and (max-width:980px){
+  .land-header{height:auto}
+  .land-inner{height:auto;min-height:64px;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 0 8px}
+  .land-nav{flex:1 0 100%;order:3;gap:8px 18px;flex-wrap:wrap;justify-content:flex-start}
+  .land-nav a{white-space:nowrap}
+  .land-nav a.on:after{bottom:-8px}
+  .actions{margin-inline-start:auto}
+  .brand small{display:none}
 }
 @media(min-width:981px){
   .hero{grid-template-columns:1.05fr .95fr;padding-top:28px}
@@ -613,8 +627,8 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(28,25,22,.1
       <div class="card pad stack">
         <h2>تنظیمات</h2>
         <div class="row-between"><span>پوسته</span><span class="theme-toggle" role="group" aria-label="پوسته"><button type="button" data-act="theme" data-theme="light">روشن</button><button type="button" data-act="theme" data-theme="dark">تیره</button></span></div>
-        <label class="check"><input id="set-calm" type="checkbox"> درخشش پس‌زمینه آرام‌تر شود</label>
-        <label class="check"><input id="set-tips" type="checkbox"> نکته‌ها را نشان بده</label>
+        <label class="check"><input id="set-calm" type="checkbox"><span>درخشش پس‌زمینه آرام‌تر شود</span></label>
+        <label class="check"><input id="set-tips" type="checkbox"><span>نکته‌ها را نشان بده</span></label>
         <button type="button" class="btn ghost" data-act="replay-tour">دیدن دوبارهٔ راهنما</button>
         <p class="muted">انتخاب پوسته در همین مرورگر می‌ماند.</p>
       </div>
@@ -1294,10 +1308,16 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(28,25,22,.1
     if (r.width < 2 || r.height < 2) { tourIndex++; placeTour(); return; }
     hole.style.top = (r.top - 6) + "px"; hole.style.left = (r.left - 6) + "px";
     hole.style.width = (r.width + 12) + "px"; hole.style.height = (r.height + 12) + "px";
-    let top = r.bottom + 12, left = Math.min(r.left, window.innerWidth - 360);
-    if (top > window.innerHeight - 180) top = Math.max(12, r.top - 180);
-    if (left < 8) left = 8;
-    card.style.top = top + "px"; card.style.left = left + "px";
+    const gutter = window.innerWidth <= 760 ? 20 : 12;
+    const maxW = Math.min(340, window.innerWidth - gutter * 2);
+    card.style.width = maxW + "px";
+    card.style.maxWidth = maxW + "px";
+    let top = r.bottom + 12;
+    let left = window.innerWidth <= 760
+      ? Math.round((window.innerWidth - maxW) / 2)
+      : Math.min(Math.max(gutter, r.left), window.innerWidth - maxW - gutter);
+    if (top > window.innerHeight - 200) top = Math.max(16, r.top - 200);
+    card.style.top = top + "px"; card.style.left = left + "px"; card.style.right = "auto";
     $("tour-title").textContent = step[1];
     $("tour-text").textContent = step[2];
     $("tour-progress").textContent = fa.format(tourIndex + 1) + " از " + fa.format(steps.length);
@@ -1314,7 +1334,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(28,25,22,.1
     else if (act === "to-top") window.scrollTo({ top: 0, behavior: "smooth" });
     else if (act === "show-signin") { showScreen("signin"); setChannel(channel); }
     else if (act === "show-signup") showScreen("signup");
-    else if (act === "theme") { prefs.theme = node.dataset.theme === "light" ? "light" : "dark"; savePrefs(); toast(prefs.theme === "light" ? "پوستهٔ روشن" : "پوستهٔ تیره"); }
+    else if (act === "theme") { prefs.theme = node.dataset.theme === "light" ? "light" : "dark"; savePrefs(); }
     else if (act === "watch-first") {
       if (!session) { session = { role: "guest", name: guestName(), email: "", phone: "", plan: "رایگان", ownedCourses: [] }; saveSession(); showScreen("app"); paintWho(); }
       else if ($("app").hidden) enterApp(false);
