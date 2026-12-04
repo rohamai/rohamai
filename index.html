@@ -184,6 +184,8 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .row-between{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .linkish{background:none;border:0;color:var(--accent);font-weight:700;padding:0;text-decoration:underline;text-underline-offset:3px}
 .err{min-height:1.4em;color:var(--danger);margin:0;font-weight:700}
+#offer-made,#offer-list p{overflow-wrap:anywhere}
+.offer-box input{direction:ltr;text-align:start}
 .check{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center;color:var(--text);font-size:1rem;line-height:1.55;min-height:48px}
 .check input{appearance:none;-webkit-appearance:none;width:22px;height:22px;min-width:22px;min-height:22px;max-width:22px;margin:0;padding:0;justify-self:center;border:2px solid var(--text);border-radius:var(--r-sm);background:var(--bg);display:grid;place-items:center}
 .check input:checked{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.2 8.2 6.3 11.4 12.8 4.6' fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/14px no-repeat}
@@ -528,8 +530,8 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     <h2 class="display">همان سه انتخاب</h2>
     <div class="grid-3">
       <article class="card pad"><h3>رایگان</h3><div class="price">۰ تومان</div><ul class="features"><li>درس اول هر دوره</li><li>۱۰ گفتگو و ۲ تصویر در ماه</li><li>بدون محدودیت زمانی</li></ul><button class="btn ghost full" type="button" data-act="watch-first">درس اول را رایگان ببین</button></article>
-      <article class="card pad"><h3>یک دوره</h3><div class="price">۲۴۹٬۰۰۰ تومان</div><ul class="features"><li>دسترسی دائمی به همان یک دوره</li><li>درس‌های بعدی همان دوره</li><li>فعال‌سازی با کد، بعد از کارت‌به‌کارت</li></ul><button class="btn ghost full" type="button" data-act="request-plan" data-plan="یک دوره" data-course="chat" data-billing="lifetime">دورهٔ گفتگو</button><button class="btn ghost full" type="button" data-act="request-plan" data-plan="یک دوره" data-course="image" data-billing="lifetime">دورهٔ تصویر</button><button class="btn ghost full" type="button" data-act="request-plan" data-plan="یک دوره" data-course="code" data-billing="lifetime">دورهٔ کد</button></article>
-      <article class="card pad"><h3>دانش‌آموزی</h3><div class="price">۱۹۹٬۰۰۰ تومان در ماه</div><ul class="features"><li>یا ۱٬۲۹۰٬۰۰۰ تومان در سال</li><li>هر سه دوره</li><li>فعال‌سازی با کد، بعد از کارت‌به‌کارت</li></ul><button class="btn mint full" type="button" data-act="request-plan" data-plan="دانش‌آموزی" data-billing="month">درخواست ماهانه</button>      <button class="btn ghost full" type="button" data-act="request-plan" data-plan="دانش‌آموزی" data-billing="year">درخواست سالانه</button></article>
+      <article class="card pad"><h3>یک دوره</h3><div class="price"><span class="price-now" data-base="249000" data-suffix="">۲۴۹٬۰۰۰ تومان</span></div><ul class="features"><li>دسترسی دائمی به همان یک دوره</li><li>درس‌های بعدی همان دوره</li><li>فعال‌سازی با کد، بعد از کارت‌به‌کارت</li></ul><button class="btn ghost full" type="button" data-act="request-plan" data-plan="یک دوره" data-course="chat" data-billing="lifetime">دورهٔ گفتگو</button><button class="btn ghost full" type="button" data-act="request-plan" data-plan="یک دوره" data-course="image" data-billing="lifetime">دورهٔ تصویر</button><button class="btn ghost full" type="button" data-act="request-plan" data-plan="یک دوره" data-course="code" data-billing="lifetime">دورهٔ کد</button></article>
+      <article class="card pad"><h3>دانش‌آموزی</h3><div class="price"><span class="price-now" data-base="199000" data-lead="" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span><span class="price-now" data-base="1290000" data-lead="یا " data-suffix=" در سال">یا ۱٬۲۹۰٬۰۰۰ تومان در سال</span></div><ul class="features"><li>یا ۱٬۲۹۰٬۰۰۰ تومان در سال</li><li>هر سه دوره</li><li>فعال‌سازی با کد، بعد از کارت‌به‌کارت</li></ul><button class="btn mint full" type="button" data-act="request-plan" data-plan="دانش‌آموزی" data-billing="month">درخواست ماهانه</button>      <button class="btn ghost full" type="button" data-act="request-plan" data-plan="دانش‌آموزی" data-billing="year">درخواست سالانه</button></article>
     </div>
     <div class="compare" id="plan-chart">
       <h3 class="compare-head">نمودار تفاوت پلن‌ها</h3>
@@ -584,13 +586,21 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
             <tr>
               <th scope="row">قیمت</th>
               <td><span class="yes">۰</span></td>
-              <td><span class="yes">۲۴۹٬۰۰۰<span class="cell-note">یک بار</span></span></td>
-              <td><span class="yes">۱۹۹٬۰۰۰<span class="cell-note">یا ۱٬۲۹۰٬۰۰۰ در سال</span></span></td>
+              <td><span class="yes"><span data-base="249000">۲۴۹٬۰۰۰</span><span class="cell-note">یک بار</span></span></td>
+              <td><span class="yes"><span data-base="199000">۱۹۹٬۰۰۰</span><span class="cell-note">یا <span data-base="1290000">۱٬۲۹۰٬۰۰۰</span> در سال</span></span></td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
+    <form id="offer-form-land" class="card pad stack offer-box" action="#pricing" novalidate onsubmit="return false">
+      <h3>کد تخفیف</h3>
+      <p class="muted">اگر مدیر به تو کد داده، همین‌جا بنویس. کد ساختگی قبول نمی‌شود.</p>
+      <label class="field"><span>کد</span><input id="offer-code-land" dir="ltr" autocomplete="off" placeholder="RH…"></label>
+      <button class="btn mint" type="submit">اعمال کد</button>
+      <p id="offer-error-land" class="err" role="alert"></p>
+      <p id="offer-status-land" class="muted"></p>
+    </form>
   </div></section>
 
   <section class="section" id="faq"><div class="wrap reveal">
@@ -698,7 +708,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     <div class="spacer"></div>
     <button type="button" class="who side-who" data-act="open-panel" data-panel="profile"><span class="ava" id="side-ava">ر</span><span id="side-name">پروفایل</span></button>
     <button type="button" class="btn ghost full" data-act="go-landing">صفحهٔ معرفی</button>
-    <button type="button" class="btn ghost full" data-act="logout">خروج</button>
+    <button type="button" class="btn ghost full" data-act="logout">خروج از حساب</button>
   </aside>
   <div class="app-main">
     <header class="app-top">
@@ -782,6 +792,19 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       </form>
     </section>
     <section class="panel" data-panel="courses" hidden>
+      <form id="offer-form-app" class="card pad stack offer-box" action="#courses" novalidate onsubmit="return false">
+        <h3>کد تخفیف</h3>
+        <p class="muted">کد مدیر را بنویس. تخفیف کامل همان‌جا پلن دانش‌آموزی می‌شود. تخفیف جزئی قیمت را کم می‌کند و پرداخت همچنان کارت‌به‌کارت است.</p>
+        <label class="field"><span>کد</span><input id="offer-code-app" dir="ltr" autocomplete="off" placeholder="RH…"></label>
+        <button class="btn mint" type="submit">اعمال کد</button>
+        <p id="offer-error-app" class="err" role="alert"></p>
+        <p id="offer-status-app" class="muted"></p>
+        <div id="offer-prices-app" class="stack">
+          <p>یک دوره: <span class="price-now" data-base="249000">۲۴۹٬۰۰۰ تومان</span></p>
+          <p>دانش‌آموزی: <span class="price-now" data-base="199000" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span></p>
+          <p>دانش‌آموزی سالانه: <span class="price-now" data-base="1290000" data-suffix=" در سال">۱٬۲۹۰٬۰۰۰ تومان در سال</span></p>
+        </div>
+      </form>
       <div id="course-board" class="stack"></div>
       <div id="course-detail" hidden>
         <button type="button" class="btn ghost" data-act="courses-back">همهٔ دوره‌ها</button>
@@ -860,7 +883,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
           <button type="button" class="sheet-row" data-act="open-panel" data-panel="settings"><span class="ico" data-ico="settings"></span><span>تنظیمات</span></button>
           <button type="button" class="sheet-row" data-act="open-panel" data-panel="pay"><span class="ico" data-ico="card"></span><span>پرداخت و کد</span></button>
           <button type="button" class="sheet-row" id="profile-admin" data-act="open-panel" data-panel="admin" hidden><span class="ico" data-ico="users"></span><span>مدیریت یادگیری</span></button>
-          <button type="button" class="sheet-row" data-act="logout"><span class="ico" data-ico="logout"></span><span>خروج</span></button>
+          <button type="button" class="sheet-row" data-act="logout"><span class="ico" data-ico="logout"></span><span>خروج از حساب</span></button>
         </div>
       </div>
     </section>
@@ -875,6 +898,21 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       </div>
     </section>
     <section class="panel" data-panel="admin" hidden>
+      <div class="card pad stack" id="offer-factory">
+        <h3>کد تخفیف</h3>
+        <p class="muted">فقط این حساب کد می‌سازد. کد روی مرورگر دیگر هم تا تاریخ انقضا کار می‌کند. خاموش کردن، و «یک بار استفاده شد»، فقط همین مرورگر را فوری می‌بندد. دستگاه دیگر تا انقضا هنوز آن را می‌پذیرد، چون سرور جدا نداریم.</p>
+        <label class="field"><span>درصد تخفیف</span><input id="offer-percent" class="ltr" type="number" min="1" max="100" value="20"></label>
+        <div class="kind-row">
+          <button type="button" class="btn ghost" data-act="offer-preset" data-percent="10">۱۰٪</button>
+          <button type="button" class="btn ghost" data-act="offer-preset" data-percent="20">۲۰٪</button>
+          <button type="button" class="btn ghost" data-act="offer-preset" data-percent="100">۱۰۰٪</button>
+        </div>
+        <label class="field"><span>اعتبار به روز</span><input id="offer-days" class="ltr" type="number" min="1" max="365" value="30"></label>
+        <button type="button" class="btn mint" data-act="offer-create">ساخت کد</button>
+        <p id="offer-made" class="muted"></p>
+        <div id="offer-list" class="stack"></div>
+      </div>
+      <button type="button" class="btn ghost" data-act="logout">خروج از حساب</button>
       <p class="kicker">مدیریت</p>
       <h2>پیشرفت یادگیرنده‌ها</h2>
       <p class="muted">فقط حساب‌هایی که در همین مرورگر ثبت‌نام کرده‌اند. برای هر کدام: چند درس تمام شده، چه دیده شده، اگر درسی نیمه‌کاره مانده، و کار این هفته.</p>
@@ -910,8 +948,12 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
 <div id="toast" class="toast" role="status"></div>
 <script>
 (function () {
-  const VERSION = "1.9.0";
+  const VERSION = "2.0.0";
   const CHANGELOG = [
+    { version: "2.0.0", notes: [
+      "مدیر می‌تواند کد تخفیف بسازد. کد ۱۰۰٪ پلن دانش‌آموزی می‌شود و کد جزئی فقط قیمت را کم می‌کند.",
+      "خروج از حساب، مهمان و کاربر را به صفحهٔ معرفی برمی‌گرداند."
+    ] },
     { version: "1.9.0", notes: [
       "خانه یک چالش یک‌دقیقه‌ای دارد؛ نتیجه را می‌توان برای دوست فرستاد تا همان چالش را شروع کند.",
       "آزمون سواد هوش مصنوعی سطح را از نمرهٔ خودت می‌سازد و در خانه و پروفایل می‌ماند."
@@ -1030,6 +1072,126 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     const bytes = new TextEncoder().encode(String(value));
     return sha256Pure(bytes);
   }
+  const OFFER_MARK = "roham-offer-v1-7c4e9a2b";
+  function offerMac(payload) {
+    return sha256Pure(new TextEncoder().encode(OFFER_MARK + ":" + payload)).slice(0, 10).toUpperCase();
+  }
+  function cleanOffer(value) {
+    if (!value || typeof value !== "object") return null;
+    const percent = Number(value.percent);
+    const nonce = String(value.nonce || "");
+    if (!(percent >= 1 && percent <= 100) || !/^[A-Z2-9]{8}$/.test(nonce)) return null;
+    return { percent: percent, nonce: nonce };
+  }
+  function readOfferBook() {
+    try { const v = JSON.parse(localStorage.getItem("roham_offers") || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function writeOfferBook(list) { try { localStorage.setItem("roham_offers", JSON.stringify(list)); } catch (e) {} }
+  function readNonceList(key) {
+    try { const v = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(v) ? v.map(String) : []; } catch (e) { return []; }
+  }
+  function rememberNonce(key, nonce) {
+    const list = readNonceList(key);
+    if (list.indexOf(nonce) < 0) list.push(nonce);
+    try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+  }
+  function makeOfferCode(percent, days) {
+    const exp = Math.floor(Date.now() / 86400000) + days;
+    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const rnd = crypto.getRandomValues(new Uint8Array(8));
+    let nonce = "";
+    for (let i = 0; i < 8; i++) nonce += alphabet[rnd[i] % alphabet.length];
+    const payload = percent + "." + exp + "." + nonce;
+    return { code: "RH" + percent + "-" + nonce + "-" + exp + "-" + offerMac(payload), percent: percent, exp: exp, nonce: nonce, active: true, createdAt: new Date().toISOString() };
+  }
+  function parseOfferCode(raw) {
+    const s = String(raw || "").toUpperCase().replace(/[\s\-]+/g, "-").replace(/^-|-$/g, "");
+    const m = s.match(/^RH(\d{1,3})-([A-Z2-9]{8})-(\d+)-([A-F0-9]{10})$/);
+    if (!m) return { error: "این کد پیدا نشد." };
+    const percent = Number(m[1]);
+    const nonce = m[2];
+    const exp = Number(m[3]);
+    if (!(percent >= 1 && percent <= 100)) return { error: "این کد پیدا نشد." };
+    if (offerMac(percent + "." + exp + "." + nonce) !== m[4]) return { error: "این کد پیدا نشد." };
+    if (exp < Math.floor(Date.now() / 86400000)) return { error: "مهلت این کد تمام شده." };
+    if (readNonceList("roham_revoked_offers").indexOf(nonce) >= 0) return { error: "این کد در این مرورگر خاموش شده." };
+    if (readNonceList("roham_used_offers").indexOf(nonce) >= 0) return { error: "این کد در این مرورگر قبلاً استفاده شده." };
+    return { percent: percent, nonce: nonce, exp: exp };
+  }
+  function offerPercent() {
+    const offer = session && cleanOffer(session.offer);
+    if (!offer || offer.percent >= 100) return 0;
+    if (!session || session.role === "guest" || session.role === "admin") return 0;
+    return offer.percent;
+  }
+  function paintPrices() {
+    const pct = offerPercent();
+    document.querySelectorAll("[data-base]").forEach((el) => {
+      const base = Number(el.dataset.base);
+      const next = pct ? Math.round(base * (100 - pct) / 100) : base;
+      const num = fa.format(next);
+      if (el.classList.contains("price-now")) el.textContent = (el.dataset.lead || "") + num + " تومان" + (el.dataset.suffix || "");
+      else el.textContent = num;
+    });
+    ["offer-status-land", "offer-status-app"].forEach((id) => {
+      const el = $(id); if (!el) return;
+      if (!session || session.role === "guest") { el.textContent = ""; return; }
+      if (session.plan === "دانش‌آموزی" && session.offer && Number(session.offer.percent) === 100) el.textContent = "این حساب با کد کامل روی پلن دانش‌آموزی است.";
+      else if (pct) el.textContent = "تخفیف " + fa.format(pct) + "٪ روی قیمت‌ها نشسته. مانده را هنوز با کارت‌به‌کارت و کد فعال‌سازی می‌پردازی.";
+      else el.textContent = "";
+    });
+    const priceBox = $("offer-prices-app");
+    if (priceBox) priceBox.hidden = !!(session && session.offer && Number(session.offer.percent) === 100);
+  }
+  function applyOffer(raw, errorId) {
+    const err = $(errorId);
+    if (err) err.textContent = "";
+    if (!session || session.role === "guest") { if (err) err.textContent = "اول وارد حسابت شو."; toast("اول وارد شو."); return; }
+    if (session.role === "admin") { if (err) err.textContent = "این حساب خودش به درس‌ها دسترسی دارد."; return; }
+    const parsed = parseOfferCode(raw);
+    if (parsed.error) { if (err) err.textContent = parsed.error; return; }
+    const user = currentUser();
+    if (!user) { if (err) err.textContent = "حساب پیدا نشد."; return; }
+    const offer = { percent: parsed.percent, nonce: parsed.nonce };
+    rememberNonce("roham_used_offers", parsed.nonce);
+    if (parsed.percent === 100) {
+      user.plan = "دانش‌آموزی";
+      user.billing = "discount";
+      user.ownedCourses = COURSES.map((c) => c.id);
+      user.pending = null;
+      user.offer = offer;
+      if (!persist()) { if (err) err.textContent = "ذخیره نشد."; return; }
+      session.plan = user.plan; session.billing = user.billing; session.ownedCourses = user.ownedCourses; session.pending = null; session.offer = offer;
+      saveSession(); paintWho(); paintPrices(); toast("کد کامل پذیرفته شد. پلن دانش‌آموزی فعال است.");
+      if (!$("app").hidden) openPanel("courses");
+      return;
+    }
+    user.offer = offer;
+    if (!persist()) { if (err) err.textContent = "ذخیره نشد."; return; }
+    session.offer = offer;
+    saveSession(); paintPrices(); toast("تخفیف " + fa.format(parsed.percent) + "٪ ثبت شد.");
+  }
+  function paintOfferList() {
+    const box = $("offer-list"); if (!box) return;
+    box.replaceChildren();
+    const list = readOfferBook();
+    if (!list.length) { const p = document.createElement("p"); p.className = "muted"; p.textContent = "هنوز کدی نساخته‌ای."; box.append(p); return; }
+    list.slice().reverse().forEach((item) => {
+      const row = document.createElement("div"); row.className = "card pad";
+      const p = document.createElement("p");
+      const code = document.createElement("bdi");
+      code.dir = "ltr";
+      code.textContent = item.code;
+      p.append(code, " · " + fa.format(item.percent) + "٪" + (item.active ? "" : " · خاموش در این مرورگر"));
+      row.append(p);
+      if (item.active) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "btn ghost"; b.dataset.act = "offer-off"; b.dataset.nonce = item.nonce; b.textContent = "خاموش کردن";
+        row.append(b);
+      }
+      box.append(row);
+    });
+  }
   function same(a, b) {
     const x = String(a), y = String(b); let d = x.length === y.length ? 0 : 1;
     for (let i = 0; i < Math.max(x.length, y.length); i++) d |= (x.charCodeAt(i) || 0) ^ (y.charCodeAt(i) || 0);
@@ -1064,7 +1226,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       if (email.toLowerCase() === ADMIN_EMAIL) continue;
       let passwordHash = typeof item.passwordHash === "string" ? item.passwordHash : "";
       if (typeof item.password === "string" && item.password) passwordHash = await sha256Hex(item.password);
-      next.push({ id: String(item.id || uid()), name: String(item.name || "بدون نام"), email, phone: canonPhone(item.phone || ""), plan: String(item.plan || "رایگان"), billing: String(item.billing || ""), ownedCourses: Array.isArray(item.ownedCourses) ? item.ownedCourses.map(String) : [], pending: item.pending && typeof item.pending === "object" ? item.pending : null, createdAt: String(item.createdAt || ""), passwordHash, avatar: safeAvatar(item.avatar) });
+      next.push({ id: String(item.id || uid()), name: String(item.name || "بدون نام"), email, phone: canonPhone(item.phone || ""), plan: String(item.plan || "رایگان"), billing: String(item.billing || ""), ownedCourses: Array.isArray(item.ownedCourses) ? item.ownedCourses.map(String) : [], pending: item.pending && typeof item.pending === "object" ? item.pending : null, createdAt: String(item.createdAt || ""), passwordHash, avatar: safeAvatar(item.avatar), offer: cleanOffer(item.offer) });
     }
     let latest = [];
     try { latest = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { latest = []; }
@@ -1078,7 +1240,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
         if (!id && email && next.some((u) => u.email.toLowerCase() === email.toLowerCase())) return;
         const phone = canonPhone(item.phone || "");
         if (!id && phone && next.some((u) => phoneKey(u.phone) === phoneKey(phone))) return;
-        next.push({ id: id || uid(), name: String(item.name || "بدون نام"), email, phone, plan: String(item.plan || "رایگان"), billing: String(item.billing || ""), ownedCourses: Array.isArray(item.ownedCourses) ? item.ownedCourses.map(String) : [], pending: item.pending && typeof item.pending === "object" ? item.pending : null, createdAt: String(item.createdAt || ""), passwordHash: typeof item.passwordHash === "string" ? item.passwordHash : "", avatar: safeAvatar(item.avatar) });
+        next.push({ id: id || uid(), name: String(item.name || "بدون نام"), email, phone, plan: String(item.plan || "رایگان"), billing: String(item.billing || ""), ownedCourses: Array.isArray(item.ownedCourses) ? item.ownedCourses.map(String) : [], pending: item.pending && typeof item.pending === "object" ? item.pending : null, createdAt: String(item.createdAt || ""), passwordHash: typeof item.passwordHash === "string" ? item.passwordHash : "", avatar: safeAvatar(item.avatar), offer: cleanOffer(item.offer) });
       });
     }
     users = next; persist();
@@ -1191,6 +1353,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     const profileAdmin = $("profile-admin"); if (profileAdmin) profileAdmin.hidden = !isAdmin;
     $("greet").textContent = session ? session.name + "، از کجا شروع می‌کنی؟" : "به رهام خوش آمدی";
     paintDash();
+    paintPrices();
   }
   function showScreen(name) {
     $("landing").hidden = name !== "landing";
@@ -1209,7 +1372,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     $("app-title").textContent = TITLES[name];
     activePanel = name;
     $("side").classList.remove("open");
-    if (name === "admin") renderAdmin();
+    if (name === "admin") { renderAdmin(); paintOfferList(); }
     if (name === "profile") paintProfile();
     if (name === "quiz") renderQuiz(false);
     if (name === "courses") renderCourseBoard();
@@ -1366,7 +1529,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     });
   }
   function enterUser(user) {
-    session = { id: user.id, role: "user", name: user.name, email: user.email, phone: user.phone, plan: user.plan || "رایگان", billing: user.billing || "", ownedCourses: user.ownedCourses || [], pending: user.pending || null, avatar: safeAvatar(user.avatar) };
+    session = { id: user.id, role: "user", name: user.name, email: user.email, phone: user.phone, plan: user.plan || "رایگان", billing: user.billing || "", ownedCourses: user.ownedCourses || [], pending: user.pending || null, avatar: safeAvatar(user.avatar), offer: cleanOffer(user.offer) };
     if (pendingPlan) {
       user.pending = { plan: pendingPlan, courseId: pendingCourse || "", billing: pendingBilling || "", at: new Date().toISOString() };
       persist();
@@ -2111,7 +2274,10 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     if (!pending) { box.textContent = "درخواستی ثبت نشده."; return; }
     const course = findCourse(pending.courseId);
     const when = pending.billing === "year" ? "سالانه" : (pending.billing === "month" ? "ماهانه" : "دائمی");
-    box.textContent = "درخواست: " + pending.plan + (course ? " · " + course.title : "") + " · " + when + ". هنوز فعال نشده.";
+    const base = pending.billing === "year" ? 1290000 : (pending.billing === "month" ? 199000 : 249000);
+    const pct = offerPercent();
+    const due = pct ? Math.round(base * (100 - pct) / 100) : base;
+    box.textContent = "درخواست: " + pending.plan + (course ? " · " + course.title : "") + " · " + when + " · مبلغ " + fa.format(due) + " تومان. هنوز با کارت‌به‌کارت و کد فعال‌سازی تمام نشده.";
   }
   function requestPlan(plan, courseId, billing) {
     const spec = { plan: plan, courseId: courseId || "", billing: billing || "", at: new Date().toISOString() };
@@ -2356,7 +2522,46 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     else if (act === "hide-terms") $("terms-box").hidden = true;
     else if (act === "open-panel") { if ($("app").hidden) { guest(); } openPanel(node.dataset.panel); }
     else if (act === "enter-panel") { if (!session) guest(); else if ($("app").hidden) enterApp(false); openPanel(node.dataset.panel); }
-    else if (act === "logout") { hideTour(); session = null; saveSession(); showScreen("landing"); toast("خارج شدی."); }
+    else if (act === "logout") {
+      hideTour();
+      session = null;
+      saveSession();
+      showScreen("landing");
+      paintPrices();
+      window.scrollTo(0, 0);
+      toast("از حساب خارج شدی.");
+    }
+    else if (act === "offer-preset") { const input = $("offer-percent"); if (input) input.value = node.dataset.percent || "20"; }
+    else if (act === "offer-create") {
+      if (!(session && session.role === "admin")) { toast("این بخش فقط برای مدیر است."); return; }
+      const percent = Math.round(Number($("offer-percent") && $("offer-percent").value));
+      const days = Math.round(Number($("offer-days") && $("offer-days").value));
+      if (!(percent >= 1 && percent <= 100)) { toast("درصد بین ۱ و ۱۰۰ باشد."); return; }
+      if (!(days >= 1 && days <= 365)) { toast("اعتبار بین ۱ و ۳۶۵ روز باشد."); return; }
+      const made = makeOfferCode(percent, days);
+      const book = readOfferBook();
+      book.push(made);
+      writeOfferBook(book);
+      const out = $("offer-made");
+      if (out) {
+        out.replaceChildren();
+        const code = document.createElement("bdi");
+        code.dir = "ltr";
+        code.textContent = made.code;
+        out.append("کد تازه: ", code);
+      }
+      paintOfferList();
+      toast("کد ساخته شد.");
+    }
+    else if (act === "offer-off") {
+      if (!(session && session.role === "admin")) return;
+      const nonce = node.dataset.nonce || "";
+      const book = readOfferBook().map((item) => item.nonce === nonce ? Object.assign({}, item, { active: false }) : item);
+      writeOfferBook(book);
+      rememberNonce("roham_revoked_offers", nonce);
+      paintOfferList();
+      toast("کد در این مرورگر خاموش شد.");
+    }
     else if (act === "chip") sendChat(node.dataset.text);
     else if (act === "clear-chat") { chatToken++; $("log").replaceChildren(); addMsg("گفت‌وگو پاک شد.", "bot"); }
     else if (act === "sample-image") { $("image-prompt").value = node.dataset.text; makeImage(node.dataset.text); }
@@ -2583,6 +2788,10 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       session.avatar = photo; saveSession(); paintWho(); paintProfile(); toast("عکس ذخیره شد.");
     }).catch(() => toast("این عکس باز نشد."));
   });
+  const offerLand = $("offer-form-land");
+  if (offerLand) offerLand.addEventListener("submit", (e) => { e.preventDefault(); applyOffer($("offer-code-land").value, "offer-error-land"); });
+  const offerApp = $("offer-form-app");
+  if (offerApp) offerApp.addEventListener("submit", (e) => { e.preventDefault(); applyOffer($("offer-code-app").value, "offer-error-app"); });
   const payForm = $("pay-code-form");
   if (payForm) payForm.addEventListener("submit", (e) => { e.preventDefault(); redeemCode($("act-code").value); });
   loadPrefs();
