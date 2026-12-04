@@ -356,6 +356,7 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
   .profile-layout{grid-template-columns:minmax(0,1.45fr) minmax(240px,.7fr);max-width:960px}
   #guest-prompt{grid-column:1 / -1;max-width:640px}
   .grid-3.mini{grid-template-columns:1fr 1fr}
+  .home-hooks{grid-template-columns:1.35fr .85fr;align-items:start}
 }
 html[data-theme="light"]{
   --bg:#FBFBFD;--text:#1D1D1F;--secondary:#6E6E73;--muted:#6E6E73;
@@ -380,6 +381,21 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
 .avatar-pick{position:relative;width:72px;height:72px;flex:none;cursor:pointer}
 .avatar-pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .card-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-md);display:block;background:var(--soft);margin:0 0 12px}
+.home-hooks{display:grid;gap:14px;margin-bottom:16px}
+.challenge,.quiz-card{display:grid;gap:12px}
+.challenge h2,.quiz-card h2{margin:0;font-size:1.45rem}
+.kind-row,.idea-actions{display:flex;flex-wrap:wrap;gap:8px}
+.kind-row button,.idea-actions .btn{min-height:44px}
+.kind-row button.on{background:var(--accent);color:#fff;border-color:transparent}
+.clock{font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent)}
+.share-card{display:grid;gap:10px;padding:18px;border-radius:var(--r-lg);background:var(--bg);border:1px solid var(--line)}
+.share-card img,.share-card pre{width:100%;border-radius:var(--r-md);margin:0}
+.share-card pre{padding:12px;overflow:auto;background:var(--card);border:1px solid var(--line);text-align:left;direction:ltr}
+.quiz-choices{display:grid;gap:8px}
+.quiz-choices button{text-align:start;min-height:48px}
+.quiz-choices button.good{border-color:var(--ok);color:var(--ok)}
+.quiz-choices button.bad{border-color:var(--danger);color:var(--danger)}
+.level-pill{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:var(--r-pill);background:var(--soft);color:var(--accent);font-weight:800}
 .compare{margin-top:36px}
 .compare-head{margin:0 0 8px;font-size:1.35rem}
 .compare-scroll{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card)}
@@ -673,6 +689,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       <button type="button" class="navitem" data-act="open-panel" data-panel="chat" data-tour="chat"><span class="ico" data-ico="chat"></span>گفتگو</button>
       <button type="button" class="navitem" data-act="open-panel" data-panel="courses" data-tour="courses"><span class="ico" data-ico="book"></span>دوره‌ها</button>
       <button type="button" class="navitem" data-act="open-panel" data-panel="profile" data-tour="profile"><span class="ico" data-ico="user"></span>پروفایل</button>
+      <button type="button" class="navitem" data-act="open-panel" data-panel="quiz"><span class="ico" data-ico="help"></span>آزمون</button>
       <button type="button" class="navitem" id="side-admin" data-act="open-panel" data-panel="admin" hidden><span class="ico" data-ico="users"></span>مدیریت</button>
       <button type="button" class="navitem" data-act="open-panel" data-panel="image" data-tour="image"><span class="ico" data-ico="image"></span>ساخت تصویر</button>
       <button type="button" class="navitem" data-act="open-panel" data-panel="code" data-tour="code"><span class="ico" data-ico="code"></span>کدنویسی</button>
@@ -692,6 +709,39 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       <button type="button" class="who" id="who-btn" data-act="open-panel" data-panel="profile" hidden><span class="ava" id="who-ava">ر</span><span id="who"></span></button>
     </header>
     <section class="panel on" data-panel="home">
+      <div class="home-hooks">
+        <article class="card pad challenge" id="challenge">
+          <p class="kicker">چالش یک‌دقیقه‌ای</p>
+          <h2>همین حالا یک چیز واقعی بساز</h2>
+          <p class="muted">پوستر، یک تکه کد، یا یک توضیح کوتاه. بعد کارت نتیجه را برای دوستت بفرست تا همان چالش را شروع کند.</p>
+          <div class="kind-row" id="challenge-kinds">
+            <button type="button" class="btn ghost on" data-act="challenge-kind" data-kind="explain">توضیح</button>
+            <button type="button" class="btn ghost" data-act="challenge-kind" data-kind="poster">پوستر</button>
+            <button type="button" class="btn ghost" data-act="challenge-kind" data-kind="code">کد</button>
+          </div>
+          <label class="field"><span>چه بسازم؟</span><textarea id="challenge-brief" placeholder="مثلاً پوستر یک پروژهٔ کلاسی، یا توضیح یک جمله دربارهٔ پرومپت"></textarea></label>
+          <div class="row-between">
+            <span class="clock" id="challenge-clock">۱:۰۰</span>
+            <button type="button" class="btn mint" id="challenge-start" data-act="challenge-start">شروع</button>
+          </div>
+          <p id="challenge-limit" class="err"></p>
+          <div class="share-card" id="share-card" hidden>
+            <p class="kicker">ساختهٔ رهام</p>
+            <h3 id="share-title"></h3>
+            <div id="share-body"></div>
+            <p class="muted" id="share-note"></p>
+            <button type="button" class="btn ghost" data-act="copy-challenge">فرستادن برای دوست</button>
+            <button type="button" class="btn ghost" id="challenge-more" data-act="challenge-more">ادامه با دستیار</button>
+          </div>
+        </article>
+        <article class="card pad quiz-card">
+          <p class="kicker">آزمون</p>
+          <h2>سواد هوش مصنوعی</h2>
+          <p class="muted">سؤال‌های درست دربارهٔ مدل، تاریخ، و کار با کد. سطح از نمرهٔ خودت می‌آید.</p>
+          <p id="home-level" class="level-pill">هنوز آزمونی ندادی</p>
+          <button type="button" class="btn mint" data-act="open-panel" data-panel="quiz">شروع آزمون</button>
+        </article>
+      </div>
       <div class="card hello" id="home-hello"><p class="kicker" id="greet-kicker">سلام</p><h2 id="greet">به رهام خوش آمدی</h2><p class="muted" id="dash-plan">پلن رایگان</p><p class="muted" id="dash-quota"></p><p id="dash-next">قدم بعد: درس اول گفت‌وگو.</p></div>
       <div class="card pad" id="home-empty"><p class="kicker">شروع</p><h3>هنوز درسی باز نشده</h3><p class="muted">درس اول هر سه دوره رایگان است. از گفت‌وگوی فارسی شروع کن، بعد همان را در گفتگو تمرین کن.</p><button type="button" class="btn mint" data-act="watch-first">درس اول را رایگان ببین</button></div>
       <button type="button" class="card pad continue" id="continue-card" data-act="continue-lesson" hidden><p class="kicker">ادامه</p><h3>ادامهٔ درس قبلی</h3><p class="muted" id="continue-title"></p></button>
@@ -764,6 +814,13 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       <article id="reader" class="card pad" hidden><img id="reader-photo" class="card-photo" alt="" hidden><h2 id="reader-title"></h2><p id="reader-body" class="muted"></p><button type="button" class="btn ghost" data-act="close-reader">بستن</button></article>
       <div id="blog-list" class="blogs"></div>
     </section>
+    <section class="panel" data-panel="quiz" hidden>
+      <div class="card pad stack" id="quiz-box">
+        <p class="kicker">آزمون</p>
+        <h2>سواد هوش مصنوعی</h2>
+        <div id="quiz-stage"></div>
+      </div>
+    </section>
     <section class="panel" data-panel="profile" hidden>
       <div class="profile-layout">
         <div class="card pad profile-card" id="guest-prompt" hidden>
@@ -787,6 +844,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
               <p class="kicker account-kicker">حساب تو</p>
               <h2 id="profile-heading">نام</h2>
               <p class="muted" id="profile-meta"></p>
+              <p id="profile-level" class="level-pill">هنوز آزمونی ندادی</p>
               <p class="muted">برای عوض کردن عکس، روی تصویر بزن.</p>
             </div>
           </div>
@@ -852,8 +910,12 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
 <div id="toast" class="toast" role="status"></div>
 <script>
 (function () {
-  const VERSION = "1.8.0";
+  const VERSION = "1.9.0";
   const CHANGELOG = [
+    { version: "1.9.0", notes: [
+      "خانه یک چالش یک‌دقیقه‌ای دارد؛ نتیجه را می‌توان برای دوست فرستاد تا همان چالش را شروع کند.",
+      "آزمون سواد هوش مصنوعی سطح را از نمرهٔ خودت می‌سازد و در خانه و پروفایل می‌ماند."
+    ] },
     { version: "1.8.0", notes: [
       "زیر قیمت‌ها یک نمودار تفاوت سه پلن واقعی اضافه شد."
     ] },
@@ -931,7 +993,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       { id:"code-4", title:"بررسی خروجی دستیار", free:false, about:"کدِ روان هنوز ممکن است غلط باشد. اجرا، مقایسه با خواسته، و یک تغییر کوچک سه آزمون ساده‌اند.\n\nاگر خروجی را در تمرین می‌گذاری، بنویس کدام بخش را خودت بررسی کردی." }
     ]}
   ];
-  const TITLES = {home:"خانه",courses:"دوره‌ها",chat:"گفتگو",image:"ساخت تصویر",code:"کدنویسی",blog:"وبلاگ",profile:"پروفایل",settings:"تنظیمات",admin:"مدیریت",pay:"پرداخت"};
+  const TITLES = {home:"خانه",courses:"دوره‌ها",chat:"گفتگو",image:"ساخت تصویر",code:"کدنویسی",blog:"وبلاگ",profile:"پروفایل",settings:"تنظیمات",admin:"مدیریت",pay:"پرداخت",quiz:"آزمون"};
   const $ = (id) => document.getElementById(id);
   const fa = new Intl.NumberFormat("fa-IR");
   let users = [], session = null, dial = "+98", dial2 = "+98", channel = "phone", signupMode = "email", busy = false, chatToken = 0, pendingPlan = "", pendingCourse = "", pendingBilling = "", tourIndex = 0, activePanel = "home";
@@ -1149,6 +1211,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     $("side").classList.remove("open");
     if (name === "admin") renderAdmin();
     if (name === "profile") paintProfile();
+    if (name === "quiz") renderQuiz(false);
     if (name === "courses") renderCourseBoard();
     if (name === "pay") paintPay();
   }
@@ -1572,6 +1635,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     emailInput.readOnly = session.role === "admin";
     $("profile-phone").value = session.phone || "";
     $("profile-meta").textContent = "پلن " + (session.plan || "رایگان");
+    paintLevel();
     const heading = $("profile-heading"); if (heading) heading.textContent = session.name || "حساب تو";
     $("profile-error").textContent = "";
   }
@@ -1612,9 +1676,11 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
         done: Array.isArray(v && v.done) ? v.done.map(String) : [],
         opened: Array.isArray(v && v.opened) ? v.opened.map(String) : [],
         watches: (v && v.watches && typeof v.watches === "object") ? v.watches : {},
-        activity: Array.isArray(v && v.activity) ? v.activity : []
+        activity: Array.isArray(v && v.activity) ? v.activity : [],
+        challenge: (v && v.challenge && typeof v.challenge === "object") ? v.challenge : null,
+        quiz: (v && v.quiz && typeof v.quiz === "object") ? v.quiz : null
       };
-    } catch (e) { return { last: "", done: [], opened: [], watches: {}, activity: [] }; }
+    } catch (e) { return { last: "", done: [], opened: [], watches: {}, activity: [], challenge: null, quiz: null }; }
   }
   function writeProg(p) { try { localStorage.setItem(progKey(), JSON.stringify(p)); } catch (e) {} }
   function noteActivity(kind, label) {
@@ -1677,6 +1743,222 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     writeProg(p);
     paintDash();
   }
+  const QUIZ = [
+    { q: "چت‌جی‌پی‌تی را کدام سازمان ساخته است؟", choices: ["OpenAI در آمریکا", "گوگل", "متا", "یک آزمایشگاه در ایران"], a: 0, why: "چت‌جی‌پی‌تی را OpenAI ساخته است. دفتر این سازمان در سان‌فرانسیسکو، در آمریکاست." },
+    { q: "چت‌جی‌پی‌تی اولین بار کی برای عموم منتشر شد؟", choices: ["۳۰ نوامبر ۲۰۲۲", "سال ۲۰۱۵", "سال ۲۰۱۰", "سال ۱۹۹۷"], a: 0, why: "OpenAI در ۳۰ نوامبر ۲۰۲۲ چت‌جی‌پی‌تی را به‌عنوان پیش‌نمایش پژوهشی منتشر کرد." },
+    { q: "اصطلاح هوش مصنوعی در کدام برنامهٔ پژوهشی مطرح شد؟", choices: ["کارگاه تابستان ۱۹۵۶ در دارتموث", "انتشار چت‌جی‌پی‌تی", "مسابقهٔ دیپ‌بلو", "اختراع ترانزیستور"], a: 0, why: "جان مک‌کارتی و همکارانش این اصطلاح را برای کارگاه تابستان ۱۹۵۶ در کالج دارتموث به کار بردند." },
+    { q: "مقالهٔ آلن تورینگ با نام Computing Machinery and Intelligence چه سالی چاپ شد؟", choices: ["۱۹۵۰", "۲۰۲۲", "۱۹۹۷", "۲۰۱۶"], a: 0, why: "این مقاله سال ۱۹۵۰ در نشریهٔ Mind چاپ شد و بازی تقلید را پیشنهاد کرد." },
+    { q: "AlphaGo در مارس ۲۰۱۶ در سئول چه کسی را در بازی گو شکست داد؟", choices: ["لی سدول", "گری کاسپاروف", "یک مدل زبانی", "سازندهٔ HTML"], a: 0, why: "AlphaGo ساختهٔ DeepMind بود و در مارس ۲۰۱۶ لی سدول را ۴ بر ۱ برد." },
+    { q: "معماری Transformer در مقالهٔ Attention Is All You Need چه سالی معرفی شد؟", choices: ["۲۰۱۷", "۱۹۵۰", "۲۰۲۲", "۱۹۹۷"], a: 0, why: "این مقاله سال ۲۰۱۷ منتشر شد و معماری را فقط بر پایهٔ توجه، بدون حلقهٔ بازگشتی، پیشنهاد کرد." },
+    { q: "یک مدل زبانی بزرگ معمولاً چه کار می‌کند؟", choices: ["متن محتمل بعدی را حدس می‌زند و ممکن است مطمئن و غلط باشد", "هر عدد را مثل ماشین‌حساب دقیق حساب می‌کند", "همیشه از اینترنت زنده نقل می‌کند", "با دوربین عکس می‌گیرد"], a: 0, why: "مدل، ادامهٔ محتمل متن را می‌سازد. روان بودن جواب دلیل درست بودن آن نیست." },
+    { q: "در یک صفحهٔ وب، HTML و JavaScript هر کدام چه کار می‌کنند؟", choices: ["HTML ساختار را می‌نویسد و JavaScript رفتار را", "هر دو فقط نور تصویر را عوض می‌کنند", "HTML یک مدل زبانی است", "JavaScript فقط تاریخ را ذخیره می‌کند"], a: 0, why: "HTML ساختار صفحه است و JavaScript می‌تواند دکمه و رفتار را در مرورگر اجرا کند." },
+    { q: "HTML چیست؟", choices: ["زبان نشانه‌گذاری برای ساختار صفحه", "سیستم‌عامل", "نام مدل OpenAI", "پایگاه داده"], a: 0, why: "HTML ساختار را مشخص می‌کند. محاسبه و رفتار صفحه کار JavaScript است." },
+    { q: "کدام توصیف برای ساختن تصویر قابل استفاده‌تر است؟", choices: ["سوژه، نور، و یک سبک مشخص", "فقط کلمهٔ شهر", "یک عدد تصادفی", "نام یک کشور بدون سوژه"], a: 0, why: "سوژه، نور و سبک سه بخشی‌اند که تصویر را قابل اصلاح می‌کنند." },
+    { q: "اگر جواب دستیار روان باشد، کار درست چیست؟", choices: ["خودت اجرا کن یا با منبع مقایسه کن", "چون روان است حتماً درست است", "پاک کن و دیگر بررسی نکن", "فقط تعداد واژه‌ها را بشمار"], a: 0, why: "متن روان هنوز ممکن است غلط باشد. اجرا و مقایسه با منبع کار توست." },
+    { q: "DeepMind، سازندهٔ AlphaGo، به کدام مجموعه وابسته است؟", choices: ["گوگل", "OpenAI", "اپل", "کارگاه دارتموث"], a: 0, why: "AlphaGo را DeepMind ساخت که بخشی از گوگل است، نه OpenAI." }
+  ];
+  function levelFrom(score, total) {
+    const ratio = total ? score / total : 0;
+    if (ratio >= 0.86) return { id: 4, name: "پیشرفته" };
+    if (ratio >= 0.66) return { id: 3, name: "ماهر" };
+    if (ratio >= 0.41) return { id: 2, name: "آشنا" };
+    return { id: 1, name: "مبتدی" };
+  }
+  function levelLabel(quiz) {
+    if (!quiz || !quiz.level) return "هنوز آزمونی ندادی";
+    return "سطح " + quiz.level + " · " + fa.format(quiz.score || 0) + " از " + fa.format(quiz.total || 0);
+  }
+  function paintLevel() {
+    const quiz = (!session || session.role === "guest") ? null : readProg().quiz;
+    const text = levelLabel(quiz);
+    const home = $("home-level"); if (home) home.textContent = text;
+    const profile = $("profile-level"); if (profile) profile.textContent = text;
+  }
+  function quotaOpen(kind) {
+    if (session && (session.role === "admin" || session.plan === "دانش‌آموزی")) return true;
+    const cap = kind === "images" ? 2 : 10;
+    return (usageState().row[kind] || 0) < cap;
+  }
+  function upgradeCopy(kind) {
+    if (kind === "images") return "سقف تصویر این ماه پر شده: ۲ تصویر. در پلن رایگان و یک دوره همین سقف است. پلن دانش‌آموزی سقف جدا ندارد.";
+    return "سقف گفتگوی این ماه پر شده: ۱۰ گفتگو. در پلن رایگان و یک دوره همین سقف است. پلن دانش‌آموزی سقف جدا ندارد.";
+  }
+  let challengeKind = "explain";
+  let challengeLeft = 60;
+  let challengeTimer = null;
+  function paintClock() {
+    const el = $("challenge-clock");
+    if (!el) return;
+    const m = Math.floor(challengeLeft / 60);
+    const s = challengeLeft % 60;
+    el.textContent = fa.format(m) + ":" + (s < 10 ? "۰" : "") + fa.format(s);
+  }
+  function challengeLink(kind) {
+    const url = new URL(location.href);
+    url.hash = "challenge=" + kind;
+    return url.toString();
+  }
+  function saveChallenge(result) {
+    const p = readProg();
+    p.challenge = result;
+    p.activity = p.activity || [];
+    p.activity.push({ t: result.at, kind: "challenge", label: "چالش یک‌دقیقه‌ای · " + (result.kind === "poster" ? "پوستر" : result.kind === "code" ? "کد" : "توضیح") });
+    if (p.activity.length > 40) p.activity = p.activity.slice(-40);
+    writeProg(p);
+  }
+  function paintChallenge(result) {
+    const card = $("share-card");
+    if (!card) return;
+    if (!result) { card.hidden = true; return; }
+    card.hidden = false;
+    $("share-title").textContent = result.title || "";
+    const body = $("share-body");
+    body.replaceChildren();
+    if (result.kind === "poster" && result.image) {
+      const img = document.createElement("img");
+      img.src = result.image; img.alt = result.title || "پوستر";
+      body.append(img);
+    } else if (result.kind === "code") {
+      const pre = document.createElement("pre");
+      pre.textContent = result.text || "";
+      body.append(pre);
+    } else {
+      const p = document.createElement("p");
+      p.textContent = result.text || "";
+      body.append(p);
+    }
+    const note = $("share-note");
+    if (note) note.textContent = (!session || session.role === "guest") ? "برای ماندن این نتیجه روی حسابت، وارد شو. پیوند، همان چالش را برای دوست باز می‌کند." : "این نتیجه در حساب تو در همین مرورگر ذخیره شد. پیوند، همان چالش را برای دوست باز می‌کند.";
+    const more = $("challenge-more");
+    if (more) more.hidden = !session || session.role === "guest";
+  }
+  function rememberChallenge() {
+    const saved = readProg().challenge;
+    paintChallenge(saved);
+    if (saved && saved.brief && $("challenge-brief") && !$("challenge-brief").value) $("challenge-brief").value = saved.brief;
+  }
+  function finishChallenge() {
+    if (challengeTimer) { clearInterval(challengeTimer); challengeTimer = null; }
+    const btn = $("challenge-start");
+    if (btn) { btn.textContent = "شروع"; btn.dataset.act = "challenge-start"; }
+    const brief = ($("challenge-brief") && $("challenge-brief").value || "").trim();
+    const limit = $("challenge-limit");
+    if (limit) limit.textContent = "";
+    if (brief.length < 3) {
+      if (limit) limit.textContent = "قبل از تمام شدن زمان، بنویس چه می‌سازی.";
+      return;
+    }
+    const kind = challengeKind;
+    const at = new Date().toISOString();
+    let result = { kind: kind, brief: brief.slice(0, 280), title: "", text: "", image: "", at: at };
+    if (kind === "poster") {
+      if (!quotaOpen("images")) {
+        if (limit) limit.textContent = upgradeCopy("images");
+        return;
+      }
+      if (!takeQuota("images")) return;
+      result.title = "پوستر: " + brief.slice(0, 48);
+      result.image = "https://image.pollinations.ai/prompt/" + encodeURIComponent(brief) + "?width=768&height=512&nologo=true";
+      result.text = brief;
+    } else if (kind === "code") {
+      const safe = brief.replace(/[<>]/g, "");
+      result.title = "یک صفحهٔ کوچک";
+      result.text = "<h1>" + safe + "</h1>\n<p>یک پاراگراف دربارهٔ همین موضوع.</p>\n<button>شروع</button>";
+    } else {
+      result.title = "توضیح کوتاه";
+      result.text = "«" + brief.slice(0, 120) + "» را در سه بخش بگو: چیست، یک مثال، و یک اشتباه رایج. اگر عدد یا تاریخ آوردی، جدا بررسی کن.";
+    }
+    if (session && session.role !== "guest") saveChallenge(result);
+    else {
+      const p = readProg();
+      p.challenge = result;
+      writeProg(p);
+    }
+    paintChallenge(result);
+    challengeLeft = 60;
+    paintClock();
+  }
+  function startChallenge() {
+    if (challengeTimer) return;
+    challengeLeft = 60;
+    paintClock();
+    const limit = $("challenge-limit");
+    if (limit) limit.textContent = "";
+    challengeTimer = setInterval(() => {
+      challengeLeft = Math.max(0, challengeLeft - 1);
+      paintClock();
+      if (challengeLeft === 0) finishChallenge();
+    }, 1000);
+    const btn = $("challenge-start");
+    if (btn) btn.textContent = "تمام شد";
+    if (btn) btn.dataset.act = "challenge-finish";
+  }
+  let quizIndex = 0;
+  let quizScore = 0;
+  let quizPicked = false;
+  function quizSet() {
+    return (!session || session.role === "guest") ? QUIZ.slice(0, 3) : QUIZ;
+  }
+  function renderQuiz(active) {
+    const stage = $("quiz-stage");
+    if (!stage) return;
+    if (!active) { quizIndex = 0; quizScore = 0; quizPicked = false; }
+    const set = quizSet();
+    stage.replaceChildren();
+    if (!active) {
+      const saved = (session && session.role !== "guest") ? readProg().quiz : null;
+      const p = document.createElement("p");
+      p.textContent = (!session || session.role === "guest")
+        ? "مهمان سه سؤال را امتحان می‌کند. ذخیرهٔ سطح با حساب است. آزمون کامل " + fa.format(QUIZ.length) + " سؤال دارد."
+        : (saved ? levelLabel(saved) + ". می‌توانی دوباره آزمون بدهی." : "آزمون کامل " + fa.format(QUIZ.length) + " سؤال است. سطح از همین نمره ساخته می‌شود.");
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn mint"; b.dataset.act = "quiz-begin"; b.textContent = "شروع";
+      stage.append(p, b);
+      return;
+    }
+    if (quizIndex >= set.length) {
+      const level = levelFrom(quizScore, set.length);
+      const h = document.createElement("h3");
+      h.textContent = fa.format(quizScore) + " از " + fa.format(set.length);
+      const p = document.createElement("p");
+      if (!session || session.role === "guest") {
+        p.textContent = "این مزهٔ آزمون بود. برای سطح و آزمون " + fa.format(QUIZ.length) + " سؤالی، حساب بساز.";
+      } else {
+        p.textContent = "سطح تو: " + level.name + ".";
+        const prog = readProg();
+        prog.quiz = { level: level.name, levelId: level.id, score: quizScore, total: set.length, at: new Date().toISOString() };
+        prog.activity = prog.activity || [];
+        prog.activity.push({ t: prog.quiz.at, kind: "quiz", label: "آزمون · سطح " + level.name });
+        if (prog.activity.length > 40) prog.activity = prog.activity.slice(-40);
+        writeProg(prog);
+        paintLevel();
+      }
+      stage.append(h, p);
+      if (!session || session.role === "guest") {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "btn mint"; b.dataset.act = "show-signup"; b.textContent = "ساخت حساب و ذخیرهٔ سطح";
+        stage.append(b);
+      }
+      return;
+    }
+    const item = set[quizIndex];
+    const h = document.createElement("h3");
+    h.textContent = "سؤال " + fa.format(quizIndex + 1) + " از " + fa.format(set.length);
+    const q = document.createElement("p");
+    q.textContent = item.q;
+    const box = document.createElement("div");
+    box.className = "quiz-choices";
+    item.choices.forEach((choice, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn ghost"; b.dataset.act = "quiz-pick"; b.dataset.i = String(i); b.textContent = choice;
+      box.append(b);
+    });
+    const why = document.createElement("p");
+    why.className = "muted"; why.id = "quiz-why";
+    const next = document.createElement("button");
+    next.type = "button"; next.className = "btn mint"; next.dataset.act = "quiz-next"; next.hidden = true; next.id = "quiz-next"; next.textContent = quizIndex === set.length - 1 ? "دیدن نتیجه" : "بعدی";
+    stage.append(h, q, box, why, next);
+  }
   function paintDash() {
     const planEl = $("dash-plan");
     const quotaEl = $("dash-quota");
@@ -1706,6 +1988,8 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       else if (prog.done.indexOf(found.lesson.id) < 0) next.textContent = "قدم بعد: ادامهٔ «" + found.lesson.title + "».";
       else next.textContent = "قدم بعد: درس بعدی، یا تمرین همان مهارت در گفتگو.";
     }
+    paintLevel();
+    if (!challengeTimer) rememberChallenge();
     const box = $("dash-progress");
     if (!box) return;
     box.replaceChildren();
@@ -1874,7 +2158,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   function tourSteps() {
     const guest = !session || session.role === "guest";
     const steps = [
-      { panel: "home", target: ".panel[data-panel='home']", title: "خانه", text: "این خانهٔ توست: پلن، ماندهٔ این ماه، قدم بعد، و پیشرفت هر سه دوره. اگر درسی را باز کرده باشی، ادامهٔ همان اینجاست." },
+      { panel: "home", target: ".panel[data-panel='home']", title: "خانه", text: "این خانهٔ توست: چالش یک‌دقیقه‌ای، آزمون، پلن، و پیشرفت هر سه دوره. اگر درسی را باز کرده باشی، ادامهٔ همان اینجاست." },
       { panel: "home", target: ".panel[data-panel='home']", title: "پوستهٔ روشن", text: "پوسته از همین‌جا عوض می‌شود. صفحه روشن شد تا متن و کارت‌ها را در روز ببینی.", theme: "light" },
       { panel: "home", target: ".panel[data-panel='home']", title: "پوستهٔ تیره", text: "و دوباره تیره. انتخاب تو در همین مرورگر می‌ماند و با هر ورود برمی‌گردد.", theme: "dark" }
     ];
@@ -1966,6 +2250,51 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       } else apply();
     }
     else if (act === "do-login") submitLogin();
+    else if (act === "challenge-kind") {
+      challengeKind = node.dataset.kind || "explain";
+      document.querySelectorAll("#challenge-kinds button").forEach((b) => b.classList.toggle("on", b === node));
+    }
+    else if (act === "challenge-start") startChallenge();
+    else if (act === "challenge-finish") finishChallenge();
+    else if (act === "copy-challenge") {
+      const link = challengeLink(challengeKind);
+      const done = () => toast("پیوند چالش کپی شد.");
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done).catch(done);
+      else done();
+    }
+    else if (act === "challenge-more") {
+      const result = readProg().challenge;
+      if (!result) return;
+      if (result.kind === "poster") {
+        if (!quotaOpen("images")) { $("challenge-limit").textContent = upgradeCopy("images"); return; }
+        openPanel("image");
+        $("image-prompt").value = result.brief || "";
+        makeImage(result.brief || "");
+      } else {
+        if (!quotaOpen("chats")) { $("challenge-limit").textContent = upgradeCopy("chats"); return; }
+        openPanel("chat");
+        sendChat("این نتیجهٔ چالش را یک قدم جلو ببر: " + (result.title || "") + ". خواسته: " + (result.brief || ""));
+      }
+    }
+    else if (act === "quiz-begin") renderQuiz(true);
+    else if (act === "quiz-pick") {
+      if (quizPicked) return;
+      quizPicked = true;
+      const set = quizSet();
+      const item = set[quizIndex];
+      const picked = Number(node.dataset.i);
+      if (picked === item.a) quizScore++;
+      document.querySelectorAll("#quiz-stage .quiz-choices button").forEach((b) => {
+        const i = Number(b.dataset.i);
+        if (i === item.a) b.classList.add("good");
+        else if (i === picked) b.classList.add("bad");
+      });
+      const why = $("quiz-why");
+      if (why) why.textContent = (picked === item.a ? "درست. " : "نادرست. ") + item.why;
+      const next = $("quiz-next");
+      if (next) next.hidden = false;
+    }
+    else if (act === "quiz-next") { quizPicked = false; quizIndex++; renderQuiz(true); }
     else if (act === "practice-lesson") openPractice();
     else if (act === "practice-go") { openPanel("chat"); sendChat(node.dataset.text); }
     else if (act === "open-changelog") openChangelog(false);
@@ -2269,6 +2598,19 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     if (session) enterApp(false);
     else showScreen("landing");
     checkVersion();
+    const shared = (location.hash || "").match(/challenge=(poster|code|explain)/);
+    if (shared) {
+      if (!session) {
+        session = { role: "guest", name: guestName(), email: "", phone: "", plan: "رایگان" };
+        saveSession();
+        enterApp(false);
+      } else if ($("app").hidden) enterApp(false);
+      openPanel("home");
+      const kindBtn = document.querySelector("#challenge-kinds [data-kind='" + shared[1] + "']");
+      if (kindBtn) kindBtn.click();
+      const box = $("challenge");
+      if (box) box.scrollIntoView({ block: "center" });
+    }
   });
 })();
 </script>
