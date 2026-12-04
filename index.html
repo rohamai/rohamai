@@ -984,7 +984,8 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   const CHANGELOG = [
     { version: "2.1.0", notes: [
       "کد تخفیف از صفحهٔ معرفی و خانه برداشته شد و فقط در دوره‌ها ماند.",
-      "بخش‌های معرفی کنار هم جمع شدند تا صفحه پراکنده نباشد."
+      "بخش‌های معرفی کنار هم جمع شدند تا صفحه پراکنده نباشد.",
+      "راهنمای بعد از ورود دیگر پوستهٔ روشن و تیره را عوض نمی‌کند."
     ] },
     { version: "2.0.0", notes: [
       "مدیر می‌تواند کد تخفیف بسازد. کد ۱۰۰٪ پلن دانش‌آموزی می‌شود و کد جزئی فقط قیمت را کم می‌کند.",
@@ -2364,29 +2365,13 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   function tourSteps() {
     const guest = !session || session.role === "guest";
     const steps = [
-      { panel: "home", target: ".panel[data-panel='home']", title: "خانه", text: "این خانهٔ توست: چالش یک‌دقیقه‌ای، آزمون، پلن، و پیشرفت هر سه دوره. اگر درسی را باز کرده باشی، ادامهٔ همان اینجاست." },
-      { panel: "home", target: ".panel[data-panel='home']", title: "پوستهٔ روشن", text: "پوسته از همین‌جا عوض می‌شود. صفحه روشن شد تا متن و کارت‌ها را در روز ببینی.", theme: "light" },
-      { panel: "home", target: ".panel[data-panel='home']", title: "پوستهٔ تیره", text: "و دوباره تیره. انتخاب تو در همین مرورگر می‌ماند و با هر ورود برمی‌گردد.", theme: "dark" }
+      { panel: "home", target: ".panel[data-panel='home']", title: "خانه", text: "این خانهٔ توست: چالش یک‌دقیقه‌ای، آزمون، پلن، و پیشرفت هر سه دوره. اگر درسی را باز کرده باشی، ادامهٔ همان اینجاست." }
     ];
     if (!guest) steps.push({ panel: "chat", target: ".panel[data-panel='chat']", title: "گفتگو", text: "سؤال را فارسی و مشخص بنویس. پیشنهادهای بالای صفحه همان مهارت درس را تمرین می‌کنند." });
     steps.push({ panel: "courses", target: ".panel[data-panel='courses']", title: "دوره‌ها", text: "سه دوره اینجاست. درس اول هر کدام رایگان است و روی هر کارت می‌بینی چند درس را تمام کرده‌ای." });
     if (!guest) steps.push({ panel: "profile", target: ".panel[data-panel='profile']", title: "حساب", text: "عکس، نام و شماره را این‌جا عوض می‌کنی. پوسته و راهنما هم همین صفحه است." });
     if (session && session.role === "admin") steps.push({ panel: "admin", target: ".panel[data-panel='admin']", title: "مدیریت", text: "این فهرست فقط حساب‌های واقعی همین مرورگر است: درس تمام‌شده، تماشای نیمه‌کاره، و کار این هفته." });
     return steps;
-  }
-  function applyThemeTo(next, origin) {
-    const apply = () => { prefs.theme = next; savePrefs(); };
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduce && document.startViewTransition) {
-      const node = origin || document.querySelector(".app-theme") || document.body;
-      const r = node.getBoundingClientRect();
-      document.documentElement.style.setProperty("--tx", (r.left + r.width / 2) + "px");
-      document.documentElement.style.setProperty("--ty", (r.top + r.height / 2) + "px");
-      const transition = document.startViewTransition(apply);
-      return transition.finished.catch(() => {});
-    }
-    apply();
-    return Promise.resolve();
   }
   function beginTour() {
     tourIndex = 0;
@@ -2401,10 +2386,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     if (!step) { endTour(); return; }
     if (step.panel && step.panel !== "admin") openPanel(step.panel);
     if (step.panel === "admin" && session && session.role === "admin") openPanel("admin");
-    const draw = () => layoutTour(step, steps.length);
-    if (step.theme && document.documentElement.dataset.theme !== step.theme) {
-      applyThemeTo(step.theme, document.querySelector(".app-theme")).then(() => requestAnimationFrame(draw));
-    } else requestAnimationFrame(draw);
+    requestAnimationFrame(() => layoutTour(step, steps.length));
   }
   function layoutTour(step, total) {
     const el = document.querySelector(step.target);
