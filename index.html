@@ -155,7 +155,8 @@ h2.display{font-size:clamp(1.8rem,4vw,3rem);line-height:1.35;margin:0 0 12px}
 .foot-grid{display:grid;gap:18px}
 .foot a,.foot button.link{color:var(--secondary);background:none;border:0;padding:0;text-align:start}
 .foot a:hover,.foot button.link:hover{color:var(--accent)}
-.auth{min-height:100vh;display:grid;place-items:center;padding:32px 16px}
+.auth{min-height:100vh;display:grid;place-items:center;padding:32px 16px;position:relative;z-index:120}
+button,.btn{touch-action:manipulation}
 .auth-card{width:min(460px,100%);padding:30px 26px 24px;animation:pop .45s var(--ease)}
 .auth-card h1{text-align:center;font-size:1.7rem;margin:8px 0 18px}
 .stack{display:grid;gap:12px}
@@ -263,7 +264,7 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 @media(max-width:760px){
   .land-header{height:64px}
   .land-inner{height:64px;flex-wrap:nowrap;gap:8px;padding:0}
-  .land-nav,.header-cta,.theme-icon,.brand small{display:none}
+  .land-nav,.header-cta,.header-login,.theme-icon,.brand small{display:none}
   .land-header .menu{display:grid}
   .brand,.actions .btn.mint,.theme-toggle{white-space:nowrap;flex:none}
   .actions{margin-inline-start:auto;gap:8px}
@@ -327,7 +328,7 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .menu{display:none}
 .icon-btn.ring{border:1px solid var(--line-strong)}
 @media(max-width:900px){
-  .land-nav,.header-cta,.theme-icon{display:none}
+  .land-nav,.header-cta,.header-login,.theme-icon{display:none}
   .land-header,.land-inner{height:64px}
   .land-inner{flex-wrap:nowrap}
   .land-header .menu{display:grid}
@@ -362,8 +363,13 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
 @keyframes theme-reveal{from{clip-path:circle(0 at var(--tx,50%) var(--ty,50%))}to{clip-path:circle(150vmax at var(--tx,50%) var(--ty,50%))}}
 .who{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:0;background:transparent;color:inherit;font-weight:700;padding:0 4px;border-radius:var(--r-pill)}
 .who:hover{background:var(--soft)}
-.ava{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--ink);font-weight:800;flex:none}
-.ava.lg{width:64px;height:64px;font-size:1.5rem}
+.ava{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--ink);font-weight:800;flex:none;overflow:hidden}
+.ava.lg{width:72px;height:72px;font-size:1.5rem}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-pick{position:relative;width:72px;height:72px;flex:none;cursor:pointer}
+.avatar-pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.card-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-md);display:block;background:var(--soft);margin:0 0 12px}
+.week-photo{width:min(100%,720px);margin:8px auto 22px}
 .side-who{width:100%;justify-content:flex-start;padding:6px 8px}
 @media(prefers-reduced-motion:reduce){
   .aura,.hero-slot,.track,.reveal,.panel.on,.auth-card{animation:none!important;transition:none!important}
@@ -387,6 +393,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
         <a href="#notes" data-scroll="notes">وبلاگ</a>
       </nav>
       <button type="button" class="icon-btn theme-icon" data-act="theme-flip" aria-label="پوسته"><span class="ico" data-ico="sun" data-theme-ico="1"></span></button>
+      <button type="button" class="btn ghost header-login" data-act="show-signin">ورود</button>
       <button type="button" class="btn mint header-cta" data-act="watch-first">درس اول</button>
       <button type="button" class="menu icon-btn" data-act="toggle-land-nav" aria-label="منو"><span class="ico" data-ico="menu"></span></button>
     </div>
@@ -427,9 +434,9 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     <p class="kicker">دوره‌ها</p>
     <h2 class="display">سه دوره، یک مسیر</h2>
     <div class="grid-3">
-      <article class="card pad"><span class="tile"><span class="ico" data-ico="chat"></span></span><h3>گفت‌وگوی فارسی با هوش مصنوعی</h3><p class="muted">پرومپت خوب، پرسش دقیق، خلاصه و بازنویسی، استفادهٔ درست، و محدودیت‌های مدل.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="chat">درس‌ها</button></article>
-      <article class="card pad"><span class="tile"><span class="ico" data-ico="image"></span></span><h3>ساخت تصویر</h3><p class="muted">توصیف سوژه، سبک و نور، اصلاح تصویر، و استفاده در یک پروژه.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="image">درس‌ها</button></article>
-      <article class="card pad"><span class="tile"><span class="ico" data-ico="code"></span></span><h3>کدنویسی با دستیار</h3><p class="muted">توضیح کد به فارسی، رفع خطا، ساختن یک صفحهٔ کوچک، و بررسی خروجی دستیار.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="code">درس‌ها</button></article>
+      <article class="card pad"><img class="card-photo" src="assets/note-prompt.jpg" alt="دفتر باز و لپ‌تاپ روی میز سرمه‌ای"><span class="tile"><span class="ico" data-ico="chat"></span></span><h3>گفت‌وگوی فارسی با هوش مصنوعی</h3><p class="muted">پرومپت خوب، پرسش دقیق، خلاصه و بازنویسی، استفادهٔ درست، و محدودیت‌های مدل.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="chat">درس‌ها</button></article>
+      <article class="card pad"><img class="card-photo" src="assets/note-image.jpg" alt="سوژه، چراغ و یک نمونهٔ سبک روی میز"><span class="tile"><span class="ico" data-ico="image"></span></span><h3>ساخت تصویر</h3><p class="muted">توصیف سوژه، سبک و نور، اصلاح تصویر، و استفاده در یک پروژه.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="image">درس‌ها</button></article>
+      <article class="card pad"><img class="card-photo" src="assets/note-page.jpg" alt="لپ‌تاپ با یک صفحهٔ ساده"><span class="tile"><span class="ico" data-ico="code"></span></span><h3>کدنویسی با دستیار</h3><p class="muted">توضیح کد به فارسی، رفع خطا، ساختن یک صفحهٔ کوچک، و بررسی خروجی دستیار.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="code">درس‌ها</button></article>
     </div>
   </div></section>
 
@@ -459,6 +466,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   <section class="section" id="start"><div class="wrap reveal">
     <p class="kicker">از کجا شروع کنم</p>
     <h2 class="display">هفتهٔ اول</h2>
+    <img class="card-photo week-photo" src="assets/note-practice.jpg" alt="چند کارت تمرین و یک مداد روی میز">
     <div class="path">
       <article><i>۱</i><div><h3>درس اول را ببین</h3><p class="muted">از گفت‌وگوی فارسی شروع کن. متن درس و نمونهٔ ویدیو باز است، حتی اگر هنوز حساب نساختی.</p></div></article>
       <article><i>۲</i><div><h3>با دستیار تمرین کن</h3><p class="muted">همان مهارت را در گفتگو یا تصویر امتحان کن. پلن رایگان در هر ماه ۱۰ گفتگو و ۲ تصویر دارد.</p></div></article>
@@ -470,9 +478,9 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     <p class="kicker">پس از درس</p>
     <h2 class="display">با چه چیزی بیرون می‌آیی</h2>
     <div class="grid-3">
-      <article class="card pad"><h3>یک درخواست قابل استفاده</h3><p class="muted">می‌توانی موضوع، مخاطب و معیار را در یک درخواست فارسی بنویسی، به‌جای یک جملهٔ کلی.</p></article>
-      <article class="card pad"><h3>یک تصویر قابل اصلاح</h3><p class="muted">سوژه، نور و سبک را جدا می‌نویسی و می‌دانی کدام را باید عوض کنی.</p></article>
-      <article class="card pad"><h3>یک صفحه که خودت باز کردی</h3><p class="muted">کد را به فارسی می‌فهمی، خطا را جدا می‌فرستی، و خروجی را قبل از تحویل اجرا می‌کنی.</p></article>
+      <article class="card pad"><img class="card-photo" src="assets/note-question.jpg" alt="کتاب باز با یک نشان"><h3>یک درخواست قابل استفاده</h3><p class="muted">می‌توانی موضوع، مخاطب و معیار را در یک درخواست فارسی بنویسی، به‌جای یک جملهٔ کلی.</p></article>
+      <article class="card pad"><img class="card-photo" src="assets/note-image.jpg" alt="سوژه و نور روی میز"><h3>یک تصویر قابل اصلاح</h3><p class="muted">سوژه، نور و سبک را جدا می‌نویسی و می‌دانی کدام را باید عوض کنی.</p></article>
+      <article class="card pad"><img class="card-photo" src="assets/note-check.jpg" alt="بررسی یک صفحه روی لپ‌تاپ"><h3>یک صفحه که خودت باز کردی</h3><p class="muted">کد را به فارسی می‌فهمی، خطا را جدا می‌فرستی، و خروجی را قبل از تحویل اجرا می‌کنی.</p></article>
     </div>
   </div></section>
 
@@ -506,7 +514,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     <p class="kicker">وبلاگ</p>
     <h2 class="display">یادداشت‌های دوره</h2>
     <p class="muted">شش یادداشت آموزشی، همان سه دوره. پایین همین صفحه می‌خوانی‌شان.</p>
-    <article id="land-reader" class="card pad" hidden><h2 id="land-reader-title"></h2><p id="land-reader-body" class="muted"></p><button type="button" class="btn ghost" data-act="close-land-reader">بستن</button></article>
+    <article id="land-reader" class="card pad" hidden><img id="land-reader-photo" class="card-photo" alt="" hidden><h2 id="land-reader-title"></h2><p id="land-reader-body" class="muted"></p><button type="button" class="btn ghost" data-act="close-land-reader">بستن</button></article>
     <div id="land-blogs" class="grid-3"></div>
   </div></section>
   <section class="section"><div class="wrap reveal">
@@ -541,7 +549,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       <label class="field"><span>ایمیل یا شماره</span><input id="login-id" class="ltr" type="text" inputmode="text" autocomplete="username" placeholder="you@example.com یا 0912..."></label>
       <p class="muted">۰۹۱۲، ۹۱۲ و +۹۸ یکی‌اند.</p>
       <label class="field"><span>رمز عبور</span><span class="pass"><input id="login-pass" type="password" autocomplete="current-password" placeholder="رمز عبور"><button type="button" class="eye" data-act="toggle-pass" data-target="login-pass" aria-label="نمایش رمز"><span class="ico" data-ico="eye"></span></button></span></label>
-      <button class="btn mint full pill" type="button" id="login-submit" data-act="do-login">ورود</button>
+      <button class="btn mint full pill" type="submit" id="login-submit" data-act="do-login">ورود</button>
       <p id="login-error" class="err" role="alert"></p>
       <button class="btn ghost full" type="button" data-act="guest">ورود مهمان</button>
       <p class="row-between"><button type="button" class="linkish" data-act="show-signup">هنوز حساب نداری؟ ثبت‌نام کن</button></p>
@@ -654,6 +662,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
         <button type="button" class="btn ghost" data-act="courses-back">همهٔ دوره‌ها</button>
         <h2 id="course-title"></h2>
         <p class="muted" id="course-blurb"></p>
+        <img id="course-photo" class="card-photo" alt="" hidden>
         <video id="lesson-video" controls playsinline preload="metadata" hidden></video>
         <p class="muted" id="lesson-sample" hidden>نمونهٔ تصویری. این فایل برای همهٔ درس‌ها یکی است، تا ویدیوی جدا آماده شود.</p>
         <div id="lesson-lock" class="card pad" hidden></div>
@@ -678,7 +687,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       </div>
     </section>
     <section class="panel" data-panel="blog" hidden>
-      <article id="reader" class="card pad" hidden><h2 id="reader-title"></h2><p id="reader-body" class="muted"></p><button type="button" class="btn ghost" data-act="close-reader">بستن</button></article>
+      <article id="reader" class="card pad" hidden><img id="reader-photo" class="card-photo" alt="" hidden><h2 id="reader-title"></h2><p id="reader-body" class="muted"></p><button type="button" class="btn ghost" data-act="close-reader">بستن</button></article>
       <div id="blog-list" class="blogs"></div>
     </section>
     <section class="panel" data-panel="profile" hidden>
@@ -696,11 +705,15 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
         </div>
         <form id="profile-form" class="card pad profile-card" novalidate onsubmit="return false">
           <div class="profile-id">
-            <span class="ava lg" id="profile-ava">ر</span>
+            <label class="avatar-pick">
+              <span class="ava lg" id="profile-ava">ر</span>
+              <input id="profile-file" type="file" accept="image/*" aria-label="انتخاب عکس">
+            </label>
             <div>
               <p class="kicker account-kicker">حساب تو</p>
               <h2 id="profile-heading">نام</h2>
               <p class="muted" id="profile-meta"></p>
+              <p class="muted">برای عوض کردن عکس، روی تصویر بزن.</p>
             </div>
           </div>
           <label class="field"><span>نام نمایشی</span><input id="profile-name" autocomplete="name"></label>
@@ -762,8 +775,14 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
 <div id="toast" class="toast" role="status"></div>
 <script>
 (function () {
-  const VERSION = "1.5.0";
+  const VERSION = "1.6.0";
   const CHANGELOG = [
+    { version: "1.6.0", notes: [
+      "ورود با ایمیل مدیر مستقیم وارد پنل مدیریت می‌شود.",
+      "یادداشت‌ها و بخش‌های متنی صفحه عکس گرفتند.",
+      "مدیر همان حساب‌های واقعی این مرورگر را بعد از بارگذاری دوباره می‌بیند.",
+      "در حساب می‌شود یک عکس انتخاب کرد."
+    ] },
     { version: "1.5.0", notes: [
       "ورود با ایمیل یا شماره در یک فیلد انجام می‌شود و دیگر به اعتبارسنجی مرورگر گیر نمی‌کند.",
       "شماره با ۰۹۱۲، ۹۱۲ یا +۹۸ یکی حساب می‌شود.",
@@ -794,6 +813,8 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     ["سقف رایگان برای تمرین است","پلن رایگان سقف زمانی ندارد. سقف استفاده دارد: ده گفتگو و دو تصویر در هر ماه، به‌علاوهٔ درس اول هر دوره.\n\nاین سقف برای تمرین یک مهارت است، نه برای تولید انبوه. اگر به درس‌های بعدی یک دوره نیاز داری، همان دوره را جدا می‌گیری. اگر هر سه دوره را می‌خواهی، پلن دانش‌آموزی است.\n\nپرداخت با کارت‌به‌کارت است. شماره کارت رسمی در سایت نوشته نشده. بعد از واریز، کد فعال‌سازی را در همان درخواست وارد می‌کنی.\n\nقبل از خرید، درس اول را ببین تا بدانی لحن دوره به کارت می‌آید یا نه."],
     ["یک صفحهٔ کوچک را با دستیار بساز","صفحهٔ کوچک یعنی یک عنوان، یک پاراگراف، و یک دکمه. بیشتر از این برای تمرین اول لازم نیست.\n\nاز دستیار بخواه همان سه بخش را با HTML ساده بنویسد و هر بخش را در یک جمله توضیح دهد. بعد خودت فایل را باز کن. اگر دکمه کار نکرد، متن خطا را برگردان، نه اینکه بگویی «درستش کن».\n\nوقتی صفحه باز شد، یک چیز را عوض کن: متن دکمه یا رنگ پس‌زمینه. این تغییر کوچک نشان می‌دهد کد را فهمیده‌ای.\n\nدرس «ساختن یک صفحهٔ کوچک» در دورهٔ کدنویسی همین مسیر را قدم‌به‌قدم می‌گوید."]
   ];
+  const PHOTOS = ["assets/note-prompt.jpg","assets/note-question.jpg","assets/note-image.jpg","assets/note-check.jpg","assets/note-practice.jpg","assets/note-page.jpg"];
+  const COURSE_PHOTO = { chat: "assets/note-prompt.jpg", image: "assets/note-image.jpg", code: "assets/note-page.jpg" };
   const FAQ = [
     ["درس اول واقعاً رایگان است؟","بله. درس اول هر سه دوره باز است، حتی برای مهمان. بقیهٔ درس‌ها با خرید همان دوره یا پلن دانش‌آموزی باز می‌شود."],
     ["سقف پلن رایگان چیست؟","بدون محدودیت زمانی. در هر ماه ۱۰ گفتگو و ۲ تصویر، به‌علاوهٔ درس اول هر دوره."],
@@ -867,6 +888,17 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   }
   function uid() { return (crypto.randomUUID && crypto.randomUUID()) || ("id-" + Date.now()); }
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(users)); return true; } catch (e) { return false; } }
+  function safeAvatar(value) {
+    const s = typeof value === "string" ? value : "";
+    if (s.indexOf("data:image/") !== 0 || s.length > 180000) return "";
+    return s;
+  }
+  function readAdminProfile() {
+    try { const v = JSON.parse(localStorage.getItem("roham_admin_profile") || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; }
+  }
+  function writeAdminProfile(p) {
+    try { localStorage.setItem("roham_admin_profile", JSON.stringify({ name: p.name || "", phone: p.phone || "", avatar: safeAvatar(p.avatar) })); } catch (e) {}
+  }
   let usersReady = Promise.resolve();
   async function loadUsers() {
     const job = loadUsersNow();
@@ -883,7 +915,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       if (email.toLowerCase() === ADMIN_EMAIL) continue;
       let passwordHash = typeof item.passwordHash === "string" ? item.passwordHash : "";
       if (typeof item.password === "string" && item.password) passwordHash = await sha256Hex(item.password);
-      next.push({ id: String(item.id || uid()), name: String(item.name || "بدون نام"), email, phone: canonPhone(item.phone || ""), plan: String(item.plan || "رایگان"), billing: String(item.billing || ""), ownedCourses: Array.isArray(item.ownedCourses) ? item.ownedCourses.map(String) : [], pending: item.pending && typeof item.pending === "object" ? item.pending : null, createdAt: String(item.createdAt || ""), passwordHash });
+      next.push({ id: String(item.id || uid()), name: String(item.name || "بدون نام"), email, phone: canonPhone(item.phone || ""), plan: String(item.plan || "رایگان"), billing: String(item.billing || ""), ownedCourses: Array.isArray(item.ownedCourses) ? item.ownedCourses.map(String) : [], pending: item.pending && typeof item.pending === "object" ? item.pending : null, createdAt: String(item.createdAt || ""), passwordHash, avatar: safeAvatar(item.avatar) });
     }
     let latest = [];
     try { latest = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { latest = []; }
@@ -897,7 +929,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
         if (!id && email && next.some((u) => u.email.toLowerCase() === email.toLowerCase())) return;
         const phone = canonPhone(item.phone || "");
         if (!id && phone && next.some((u) => phoneKey(u.phone) === phoneKey(phone))) return;
-        next.push({ id: id || uid(), name: String(item.name || "بدون نام"), email, phone, plan: String(item.plan || "رایگان"), billing: String(item.billing || ""), ownedCourses: Array.isArray(item.ownedCourses) ? item.ownedCourses.map(String) : [], pending: item.pending && typeof item.pending === "object" ? item.pending : null, createdAt: String(item.createdAt || ""), passwordHash: typeof item.passwordHash === "string" ? item.passwordHash : "" });
+        next.push({ id: id || uid(), name: String(item.name || "بدون نام"), email, phone, plan: String(item.plan || "رایگان"), billing: String(item.billing || ""), ownedCourses: Array.isArray(item.ownedCourses) ? item.ownedCourses.map(String) : [], pending: item.pending && typeof item.pending === "object" ? item.pending : null, createdAt: String(item.createdAt || ""), passwordHash: typeof item.passwordHash === "string" ? item.passwordHash : "", avatar: safeAvatar(item.avatar) });
       });
     }
     users = next; persist();
@@ -987,11 +1019,22 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     });
   }
   function initials(name) { return ((name || "ر").trim().slice(0, 1)) || "ر"; }
+  function paintAvatar(el, name, src) {
+    if (!el) return;
+    el.replaceChildren();
+    const photo = safeAvatar(src);
+    if (photo) {
+      const img = document.createElement("img");
+      img.src = photo; img.alt = "";
+      el.append(img);
+    } else el.textContent = initials(name);
+  }
   function paintWho() {
     const name = session ? session.name : "";
+    const photo = session ? session.avatar : "";
     $("who").textContent = name;
     const side = $("side-name"); if (side) side.textContent = name || "پروفایل";
-    ["who-ava", "side-ava"].forEach((id) => { const el = $(id); if (el) el.textContent = initials(name); });
+    ["who-ava", "side-ava"].forEach((id) => paintAvatar($(id), name, photo));
     const btn = $("who-btn"); if (btn) btn.hidden = !session;
     const isAdmin = !!(session && session.role === "admin");
     $("admin-entry").hidden = !isAdmin;
@@ -1029,9 +1072,10 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   function enterApp(startTour) {
     closeOverlays();
     showScreen("app");
-    openPanel("home");
+    const admin = !!(session && session.role === "admin");
+    openPanel(admin ? "admin" : "home");
     paintWho();
-    try { if (startTour && !tourSeen()) beginTour(); } catch (e) { hideTour(); }
+    try { if (!admin && startTour && !tourSeen()) beginTour(); } catch (e) { hideTour(); }
   }
   function guestName() {
     try { return localStorage.getItem("roham_guest_name") || "مهمان"; } catch (e) { return "مهمان"; }
@@ -1053,20 +1097,31 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     if (passRaw !== pass && same(await sha256Hex(passRaw), user.passwordHash)) return true;
     return false;
   }
+  async function ensureUsers() {
+    let settled = false;
+    const ready = usersReady.then(() => { settled = true; }).catch(() => { settled = true; });
+    await Promise.race([ready, new Promise((resolve) => setTimeout(resolve, 400))]);
+    if (!settled) { try { await loadUsersNow(); } catch (e) {} }
+  }
   let loginTask = null;
   function submitLogin() {
     if (loginTask) return loginTask;
-    loginTask = runLogin().finally(() => { loginTask = null; });
+    const snap = {
+      id: ($("login-id") && $("login-id").value) || "",
+      pass: ($("login-pass") && $("login-pass").value) || ""
+    };
+    loginTask = runLogin(snap).finally(() => { loginTask = null; });
     return loginTask;
   }
-  async function runLogin() {
+  async function runLogin(snap) {
     const err = $("login-error");
     const btn = $("login-submit");
-    if (btn) btn.disabled = true;
+    const label = btn ? btn.textContent : "";
+    if (btn) btn.setAttribute("aria-busy", "true");
     try {
-      await usersReady;
-      const id = classifyId(($("login-id") && $("login-id").value) || "");
-      const passRaw = ($("login-pass") && $("login-pass").value) || "";
+      await ensureUsers();
+      const id = classifyId((snap && snap.id) || "");
+      const passRaw = (snap && snap.pass) || "";
       const pass = passRaw.trim();
       if (err) err.textContent = "";
       if (!id.kind) { if (err) err.textContent = "ایمیل یا شماره را وارد کنید."; return; }
@@ -1077,8 +1132,9 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
           const hash = await sha256Hex(pass);
           const hashRaw = pass === passRaw ? hash : await sha256Hex(passRaw);
           if (!same(hash, ADMIN_HASH) && !same(hashRaw, ADMIN_HASH)) { if (err) err.textContent = "رمز عبور نادرست است."; return; }
-          session = { role: "admin", name: "مدیر رهام", email: ADMIN_EMAIL, phone: "", plan: "نامحدود" };
-          saveSession(); enterApp(true); toast("وارد شدی."); return;
+          const saved = readAdminProfile();
+          session = { role: "admin", name: saved.name || "مدیر رهام", email: ADMIN_EMAIL, phone: saved.phone || "", plan: "نامحدود", avatar: safeAvatar(saved.avatar) };
+          saveSession(); enterApp(false); toast("وارد شدی."); return;
         }
         const user = byEmail(id.email);
         if (!user) { if (err) err.textContent = "این ایمیل ثبت نشده است."; return; }
@@ -1094,7 +1150,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     } catch (e) {
       if (err) err.textContent = "ورود انجام نشد. یک بار دیگر تلاش کن.";
     } finally {
-      if (btn) btn.disabled = false;
+      if (btn) { btn.removeAttribute("aria-busy"); if (label) btn.textContent = label; }
     }
   }
   function faVersion(v) {
@@ -1158,7 +1214,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     });
   }
   function enterUser(user) {
-    session = { id: user.id, role: "user", name: user.name, email: user.email, phone: user.phone, plan: user.plan || "رایگان", billing: user.billing || "", ownedCourses: user.ownedCourses || [], pending: user.pending || null };
+    session = { id: user.id, role: "user", name: user.name, email: user.email, phone: user.phone, plan: user.plan || "رایگان", billing: user.billing || "", ownedCourses: user.ownedCourses || [], pending: user.pending || null, avatar: safeAvatar(user.avatar) };
     if (pendingPlan) {
       user.pending = { plan: pendingPlan, courseId: pendingCourse || "", billing: pendingBilling || "", at: new Date().toISOString() };
       persist();
@@ -1207,17 +1263,23 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     const pass = ($("su-pass").value || "").trim();
     const pass2 = ($("su-pass2").value || "").trim();
     const err = $("signup-error"); err.textContent = "";
+    if (email.toLowerCase() === ADMIN_EMAIL) {
+      if ($("login-id")) $("login-id").value = email;
+      if ($("login-pass")) $("login-pass").value = ($("su-pass").value || "");
+      showScreen("signin");
+      submitLogin();
+      return;
+    }
     const rules = paintRules();
     if (!name) { err.textContent = "نام را بنویس."; return; }
     if (signupMode === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "ایمیل معتبر نیست."; return; }
     if (signupMode === "phone" && !phone) { err.textContent = "شماره را وارد کن."; return; }
-    if (email.toLowerCase() === ADMIN_EMAIL) { err.textContent = "این ایمیل برای مدیر رزرو شده است."; return; }
     if (!rules.len || !rules.letter || !rules.digit || !rules.phone) { err.textContent = "رمز هنوز شرط‌ها را رد نکرده است."; return; }
     if (pass !== pass2) { err.textContent = "تکرار رمز یکسان نیست."; return; }
     if (!$("su-terms").checked) { err.textContent = "اول قوانین را بپذیر."; return; }
     if (email && byEmail(email)) { err.textContent = "این ایمیل قبلاً ثبت شده است."; return; }
     if (phone && byPhone(phone)) { err.textContent = "این شماره قبلاً ثبت شده است."; return; }
-    const user = { id: uid(), name, email, phone, plan: "رایگان", billing: "", ownedCourses: [], pending: pendingPlan ? { plan: pendingPlan, courseId: pendingCourse || "", billing: pendingBilling || "", at: new Date().toISOString() } : null, createdAt: new Date().toISOString(), passwordHash: await sha256Hex(pass) };
+    const user = { id: uid(), name, email, phone, plan: "رایگان", billing: "", ownedCourses: [], pending: pendingPlan ? { plan: pendingPlan, courseId: pendingCourse || "", billing: pendingBilling || "", at: new Date().toISOString() } : null, createdAt: new Date().toISOString(), passwordHash: await sha256Hex(pass), avatar: "" };
     users.push(user);
     if (!persist()) { users.pop(); err.textContent = "ذخیره در این مرورگر ممکن نشد."; return; }
     pendingPlan = ""; pendingCourse = ""; pendingBilling = "";
@@ -1295,10 +1357,11 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       box.replaceChildren();
       BLOGS.forEach((item, i) => {
         const art = document.createElement("article"); art.className = "card pad";
+        const img = document.createElement("img"); img.className = "card-photo"; img.src = PHOTOS[i] || ""; img.alt = item[0];
         const h = document.createElement("h3"); h.textContent = item[0];
         const p = document.createElement("p"); p.className = "muted"; p.textContent = String(item[1]).split("\n\n")[0];
         const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.dataset.act = "read"; b.dataset.i = String(i); b.dataset.where = id === "land-blogs" ? "land" : "app"; b.textContent = "مطالعه";
-        art.append(h, p, b); box.append(art);
+        art.append(img, h, p, b); box.append(art);
       });
     });
   }
@@ -1334,7 +1397,11 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     shown.forEach((u) => {
       const prog = readProgFor(u.id);
       const card = document.createElement("article"); card.className = "card pad learner";
-      const h = document.createElement("h3"); h.textContent = u.name || "بدون نام"; card.append(h);
+      const head = document.createElement("div"); head.className = "profile-id";
+      const av = document.createElement("span"); av.className = "ava";
+      paintAvatar(av, u.name, u.avatar);
+      const h = document.createElement("h3"); h.textContent = u.name || "بدون نام";
+      head.append(av, h); card.append(head);
       const who = document.createElement("p"); who.className = "muted"; who.textContent = (u.email || "بدون ایمیل") + " · " + (u.phone || "بدون شماره") + " · پلن " + (u.plan || "رایگان"); card.append(who);
       COURSES.forEach((course) => {
         const doneN = course.lessons.filter((l) => prog.done.indexOf(l.id) >= 0).length;
@@ -1394,7 +1461,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     if (form) form.hidden = guest;
     const letter = initials(session.name);
     const guestAva = $("guest-ava"); if (guestAva) guestAva.textContent = letter;
-    const profileAva = $("profile-ava"); if (profileAva) profileAva.textContent = letter;
+    paintAvatar($("profile-ava"), session.name, session.avatar);
     if (guest) return;
     $("profile-name").value = session.name || "";
     const emailInput = $("profile-email");
@@ -1564,10 +1631,11 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     board.replaceChildren();
     COURSES.forEach((course) => {
       const art = document.createElement("article"); art.className = "card pad";
+      const img = document.createElement("img"); img.className = "card-photo"; img.src = COURSE_PHOTO[course.id] || ""; img.alt = course.title;
       const h = document.createElement("h3"); h.textContent = course.title;
       const p = document.createElement("p"); p.className = "muted"; p.textContent = course.blurb;
       const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.dataset.act = "open-course"; b.dataset.course = course.id; b.textContent = "درس‌ها";
-      art.append(h, p, b); board.append(art);
+      art.append(img, h, p, b); board.append(art);
     });
   }
   let currentLessonId = "";
@@ -1578,6 +1646,8 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     $("course-board").hidden = true; $("course-detail").hidden = false;
     $("course-title").textContent = course.title;
     $("course-blurb").textContent = course.blurb;
+    const photo = $("course-photo");
+    if (photo) { photo.src = COURSE_PHOTO[course.id] || ""; photo.alt = course.title; photo.hidden = !photo.src; }
     const list = $("syllabus"); list.replaceChildren();
     course.lessons.forEach((lesson) => {
       const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.dataset.act = "open-lesson"; b.dataset.lesson = lesson.id;
@@ -1824,13 +1894,18 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     else if (act === "scene") { if (!session) guest(); openPanel("chat"); sendChat(node.dataset.text); }
     else if (act === "read") {
       const item = BLOGS[Number(node.dataset.i)];
+      const photo = PHOTOS[Number(node.dataset.i)] || "";
       if (node.dataset.where === "land") {
+        const shot = $("land-reader-photo");
+        if (shot) { shot.src = photo; shot.alt = item[0]; shot.hidden = !photo; }
         $("land-reader-title").textContent = item[0];
         $("land-reader-body").textContent = item[1];
         $("land-reader-body").style.whiteSpace = "pre-wrap";
         $("land-reader").hidden = false;
         $("land-reader").scrollIntoView({ block: "nearest" });
       } else {
+        const shot = $("reader-photo");
+        if (shot) { shot.src = photo; shot.alt = item[0]; shot.hidden = !photo; }
         $("reader-title").textContent = item[0];
         $("reader-body").textContent = item[1];
         $("reader").hidden = false;
@@ -1872,6 +1947,12 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       run(act.getAttribute("data-act"), act);
     }
   });
+  document.addEventListener("click", (event) => {
+    const btn = event.target.closest("#login-submit");
+    if (!btn) return;
+    event.preventDefault();
+    submitLogin();
+  }, true);
   const signinForm = $("signin-form");
   if (signinForm) signinForm.addEventListener("submit", (e) => { e.preventDefault(); submitLogin(); });
   ["login-id", "login-pass"].forEach((id) => {
@@ -1894,7 +1975,9 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     if (!name) { err.textContent = "نام را بنویس."; toast("نام ذخیره نشد."); return; }
     if (session.role === "admin") {
       if (email.toLowerCase() !== ADMIN_EMAIL) { err.textContent = "ایمیل این حساب ثابت است."; toast("ایمیل ذخیره نشد."); return; }
-      session.name = name; session.phone = phone; saveSession(); paintWho(); paintProfile(); toast("پروفایل ذخیره شد."); return;
+      session.name = name; session.phone = phone; saveSession();
+      writeAdminProfile({ name: name, phone: phone, avatar: session.avatar || "" });
+      paintWho(); paintProfile(); toast("پروفایل ذخیره شد."); return;
     }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "ایمیل معتبر نیست."; toast("ایمیل ذخیره نشد."); return; }
     if (email.toLowerCase() === ADMIN_EMAIL) { err.textContent = "این ایمیل قابل استفاده نیست."; toast("ایمیل ذخیره نشد."); return; }
@@ -1906,7 +1989,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     if (phone && users.some((u) => u.id !== me.id && u.phone === phone)) { err.textContent = "این شماره برای حساب دیگری است."; toast("شماره تکراری است."); return; }
     me.name = name; me.email = email; me.phone = phone;
     if (!persist()) { err.textContent = "ذخیره در این مرورگر ممکن نشد."; toast("ذخیره نشد."); return; }
-    session.name = name; session.email = email; session.phone = phone;
+    session.name = name; session.email = email; session.phone = phone; session.avatar = safeAvatar(me.avatar);
     saveSession(); paintWho(); paintProfile(); toast("پروفایل ذخیره شد.");
   });
   $("su-pass").addEventListener("input", paintRules);
@@ -1992,6 +2075,46 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   try { renderBlogs(); renderFaq(); setSignupMode("email"); fillCountries("country-list-2", "country-search-2", 2); }
   catch (e) { try { renderBlogs(); } catch (err) {} }
   setTimeout(() => document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in")), 1200);
+  function shrinkImage(file) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const size = 160;
+        const canvas = document.createElement("canvas");
+        canvas.width = size; canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        const scale = Math.max(size / img.width, size / img.height);
+        const w = img.width * scale, h = img.height * scale;
+        ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+        URL.revokeObjectURL(url);
+        resolve(canvas.toDataURL("image/jpeg", 0.72));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("image")); };
+      img.src = url;
+    });
+  }
+  const photoFile = $("profile-file");
+  if (photoFile) photoFile.addEventListener("change", () => {
+    const file = photoFile.files && photoFile.files[0];
+    photoFile.value = "";
+    if (!file || !session || session.role === "guest") return;
+    shrinkImage(file).then((url) => {
+      const photo = safeAvatar(url);
+      if (!photo) { toast("این عکس ذخیره نشد."); return; }
+      if (session.role === "admin") {
+        session.avatar = photo;
+        writeAdminProfile({ name: session.name, phone: session.phone || "", avatar: photo });
+        saveSession(); paintWho(); paintProfile(); toast("عکس ذخیره شد.");
+        return;
+      }
+      const me = currentUser();
+      if (!me) { toast("حساب پیدا نشد."); return; }
+      me.avatar = photo;
+      if (!persist()) { me.avatar = ""; toast("عکس ذخیره نشد."); return; }
+      session.avatar = photo; saveSession(); paintWho(); paintProfile(); toast("عکس ذخیره شد.");
+    }).catch(() => toast("این عکس باز نشد."));
+  });
   const payForm = $("pay-code-form");
   if (payForm) payForm.addEventListener("submit", (e) => { e.preventDefault(); redeemCode($("act-code").value); });
   loadPrefs();
