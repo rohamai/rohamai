@@ -1,6 +1,6 @@
 # رهام AI
 
-Static Persian site for GitHub Pages: `index.html` plus `assets/roham-mascot-loop.mp4`. Styles, script, and Vazirmatn live in `index.html`. The landing hero (`#hero-visual`) and the sign-in mark play that looping mascot. If a preview host cannot load the relative video, the page falls back to a jsDelivr, githack, or GitHub raw URL for this branch. Vazirmatn is the free stand-in for Dana / IRANYekan (SIL Open Font License, `Vazirmatn-OFL.txt`).
+Static Persian site for GitHub Pages: `index.html`, `assets/demo.mp4` (shared lesson sample), and `assets/product-tour.mp4` (landing walkthrough). Styles, script, and Vazirmatn live in `index.html`. The landing hero plays that product tour. Sign-in uses a still of the same page. Vazirmatn is the free stand-in for Dana / IRANYekan (SIL Open Font License, `Vazirmatn-OFL.txt`).
 
 Sections change with the URL hash (`#home`, `#chat`, `#image`, `#code`, `#assistant`, `#blogs`, `#plans`, `#admin`). That does not reload the page, so the aura and dot-field background keep running.
 
