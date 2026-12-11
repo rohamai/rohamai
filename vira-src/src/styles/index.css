@@ -1,0 +1,8 @@
+@import "@fontsource/vazirmatn/400.css";
+@import "@fontsource/vazirmatn/500.css";
+@import "@fontsource/vazirmatn/700.css";
+@import "@fontsource/vazirmatn/800.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./landing.css";
+@import "./app.css";
