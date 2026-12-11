@@ -1,0 +1,192 @@
+import { generateCaptions, generateDm, generateStory, scorePractice, DRILLS, SAMPLE_PRODUCT, SAMPLE_SHOP } from '../lib/engine.js';
+import { parseMoney } from '../lib/format.js';
+import { createLead } from '../app/actions.js';
+import { key, toggleTheme } from '../app/state.js';
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const SUN = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+function paintThemeButtons() {
+  const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+  const label = dark ? 'حالت روشن' : 'حالت تیره';
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+    button.title = label;
+    button.setAttribute('aria-label', label);
+    button.innerHTML = dark ? SUN : MOON;
+  });
+}
+
+export function enhanceLanding() {
+  paintThemeButtons();
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      toggleTheme();
+      paintThemeButtons();
+    });
+  });
+  const drawer = document.querySelector('#nav-drawer');
+  document.querySelector('#nav-open')?.addEventListener('click', () => {
+    drawer.hidden = false;
+  });
+  document.querySelector('#nav-close')?.addEventListener('click', () => { drawer.hidden = true; });
+
+  const name = document.querySelector('#live-name');
+  const price = document.querySelector('#live-price');
+  const benefit = document.querySelector('#live-benefit');
+  const tone = document.querySelector('#live-tone');
+  const caption = document.querySelector('#live-caption');
+  const paint = () => {
+    if (!caption) return;
+    const made = generateCaptions({
+      name: name.value.trim() || SAMPLE_PRODUCT.name,
+      price: parseMoney(price.value) || SAMPLE_PRODUCT.price,
+      benefits: [benefit.value.trim() || SAMPLE_PRODUCT.benefits[0]],
+      tone: tone.value,
+      goal: 'فروش',
+      type: 'پست',
+    }, { ...SAMPLE_SHOP, tone: tone.value });
+    caption.textContent = made.variants[0].caption;
+  };
+  document.querySelector('#live-form')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    paint();
+  });
+  [name, price, benefit, tone].forEach((node) => node?.addEventListener('change', paint));
+  paint();
+
+  document.querySelectorAll('[data-demo]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const id = button.dataset.demo;
+      document.querySelectorAll('[data-demo]').forEach((item) => item.setAttribute('aria-pressed', item === button ? 'true' : 'false'));
+      document.querySelectorAll('[data-demo-panel]').forEach((panel) => { panel.hidden = panel.dataset.demoPanel !== id; });
+      if (id === 'dm' && !button.dataset.ready) {
+        const dm = generateDm({ text: 'قیمت چنده؟' }, SAMPLE_SHOP, [SAMPLE_PRODUCT]);
+        const node = document.querySelector('#demo-dm');
+        if (node) node.textContent = `${dm.variants[0].text}\nمنبع: ${dm.source}`;
+        button.dataset.ready = '1';
+      }
+      if (id === 'story' && !button.dataset.ready) {
+        const story = generateStory(SAMPLE_PRODUCT, SAMPLE_SHOP);
+        const node = document.querySelector('#demo-story');
+        if (node) node.textContent = story.frames.map((frame) => `${frame.n}. ${frame.role}: ${frame.onScreen}`).join('\n');
+        button.dataset.ready = '1';
+      }
+    });
+  });
+
+  const drill = DRILLS[0];
+  document.querySelector('#practice-go')?.addEventListener('click', () => {
+    const answer = document.querySelector('#practice-answer').value;
+    const scored = scorePractice(drill, answer);
+    const out = document.querySelector('#practice-out');
+    out.replaceChildren();
+    const score = document.createElement('p');
+    score.textContent = `امتیاز ${scored.score} از ۱۰۰`;
+    out.append(score);
+    for (const line of scored.feedback) {
+      const p = document.createElement('p');
+      p.textContent = line;
+      out.append(p);
+    }
+  });
+
+  const prices = document.querySelectorAll('[data-month]');
+  document.querySelectorAll('[data-period]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const period = button.dataset.period;
+      document.querySelectorAll('[data-period]').forEach((item) => item.setAttribute('aria-pressed', item === button ? 'true' : 'false'));
+      prices.forEach((node) => {
+        const value = period === 'year' ? node.dataset.year : node.dataset.month;
+        if (!reduced) roll(node, value);
+        else node.textContent = value;
+      });
+      document.querySelectorAll('[data-period-label]').forEach((node) => {
+        node.textContent = period === 'year' ? 'در سال' : 'در ماه';
+      });
+    });
+  });
+
+  document.querySelectorAll('.acc-btn').forEach((button) => {
+    button.addEventListener('click', () => {
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      const open = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', open ? 'false' : 'true');
+      panel.classList.toggle('open', !open);
+    });
+  });
+
+  document.querySelector('#lead-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const input = document.querySelector('#lead-value');
+    const note = document.querySelector('#lead-note');
+    note.textContent = '';
+    try {
+      const row = await createLead(input.value, 'landing');
+      sessionStorage.setItem(key('prefill'), row.kind === 'phone' ? row.value : row.value);
+      note.textContent = 'ثبت شد. می‌توانی با همین نشانی حساب بسازی.';
+      const link = document.createElement('a');
+      link.href = '#/ثبت‌نام';
+      link.textContent = 'ساخت حساب با همین';
+      note.append(' ');
+      note.append(link);
+      input.value = '';
+    } catch (error) {
+      note.textContent = error.message;
+    }
+  });
+
+  const syncVideo = () => {
+    const videoEl = document.querySelector('#demo-video');
+    if (!videoEl) return;
+    const bronze = document.documentElement.getAttribute('data-palette') === 'bronze';
+    const poster = bronze ? './media/poster-bronze.jpg' : './media/poster.jpg';
+    const mp4 = bronze ? './media/demo-bronze.mp4' : './media/demo.mp4';
+    const webm = bronze ? './media/demo-bronze.webm' : './media/demo.webm';
+    if (videoEl.dataset.file === mp4) return;
+    videoEl.dataset.file = mp4;
+    videoEl.poster = poster;
+    videoEl.querySelectorAll('source').forEach((source, index) => {
+      source.src = index === 0 ? webm : mp4;
+    });
+    videoEl.load();
+  };
+  syncVideo();
+  window.addEventListener('hashchange', syncVideo);
+  const video = document.querySelector('#demo-video');
+  if (video) {
+    const frame = video.closest('.video-frame');
+    if (!reduced) {
+      const io = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        }
+      }, { threshold: 0.4 });
+      io.observe(video);
+      frame?.classList.add('drift');
+    }
+  }
+
+  if (!reduced) {
+    const stage = document.querySelector('.stage');
+    if (stage) stage.classList.add('play');
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('rise', 'in');
+        io.unobserve(entry.target);
+      }
+    }, { threshold: 0.2 });
+    document.querySelectorAll('[data-rise]').forEach((node, index) => {
+      node.style.setProperty('--d', `${index * 80}ms`);
+      io.observe(node);
+    });
+  }
+}
+
+function roll(node, next) {
+  node.textContent = next;
+}
+

@@ -1,0 +1,71 @@
+/* ویرا — Material Design 2 dark, electric purple. */
+:root{
+  color-scheme: dark;
+  --c-bg:#100E16;
+  --c-surface:#1C1730;
+  --c-surface-2:#241C38;
+  --c-top:#161222;
+  --c-border:rgba(209,196,233,.12);
+  --c-ink:#FFFFFF;
+  --c-ink-2:#C9C2D6;
+  --c-muted:#9A92A8;
+  --c-border-strong:rgba(209,196,233,.22);
+  --c-accent:#7C4DFF;
+  --c-accent-2:#B388FF;
+  --c-accent-hover:#651FFF;
+  --c-on-accent:#FFFFFF;
+  --c-accent-text:#D1C4E9;
+  --c-accent-soft:#2E2350;
+  --c-lavender:#D1C4E9;
+  --c-lavender-2:#EDE7F6;
+  --c-side:#161222;
+  --c-topbar:#161222;
+  --c-card:#221A36;
+  --c-badge:#322654;
+  --c-badge-ink:#E1D5F5;
+  --c-line:rgba(209,196,233,.14);
+  --c-elev:0 10px 28px rgba(8,4,18,.45), 0 0 0 1px rgba(179,136,255,.08);
+  --c-ok:#7DD3A8;
+  --c-err:#CF6679;
+  --c-warn:#E8C27A;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-expo:cubic-bezier(.22,1,.36,1);
+  --ease-in-out:cubic-bezier(.4,0,.2,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+  --ease-exit:cubic-bezier(.4,0,1,1);
+  --t-press:150ms; --t-hover:180ms; --t-ui:280ms; --t-reveal:320ms; --t-open:240ms;
+  --stagger-line:0ms; --stagger-item:0ms;
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:128px;
+  --r-1:12px; --r-2:16px; --r-pill:999px;
+  --font:"Vazirmatn",Tahoma,sans-serif;
+  --side:260px;
+}
+html[data-theme="light"]{
+  color-scheme: light;
+  --c-bg:#F4F0FA;
+  --c-surface:#FFFFFF;
+  --c-surface-2:#F7F3FC;
+  --c-top:#FFFFFF;
+  --c-side:#FFFFFF;
+  --c-topbar:#FFFBFF;
+  --c-card:#FFFFFF;
+  --c-border:rgba(98,0,238,.12);
+  --c-border-strong:rgba(98,0,238,.20);
+  --c-line:rgba(98,0,238,.12);
+  --c-ink:#1A1428;
+  --c-ink-2:#53486A;
+  --c-muted:#6E6580;
+  --c-accent:#6200EE;
+  --c-accent-2:#7C4DFF;
+  --c-accent-hover:#7C4DFF;
+  --c-accent-text:#6200EE;
+  --c-accent-soft:#EDE7F6;
+  --c-lavender:#D1C4E9;
+  --c-lavender-2:#EDE7F6;
+  --c-badge:#EDE7F6;
+  --c-badge-ink:#6200EE;
+  --c-elev:0 10px 28px rgba(98,0,238,.10), 0 1px 3px rgba(26,20,40,.06);
+  --c-ok:#1B7F4E;
+  --c-err:#B00020;
+}
+@media (prefers-reduced-motion:reduce){:root{--t-hover:1ms;--t-ui:1ms}}
