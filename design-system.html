@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دیزاین‌سیستم رهام</title>
+<link rel="stylesheet" href="design.css">
+<style>
+@font-face{font-family:Vazirmatn;src:url("Vazirmatn-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+/* Roham design system — Graphite & Coral
+   Tokens live here. Pages use these custom properties; do not hard-code a second palette. */
+
+:root{
+  color-scheme:dark;
+
+  /* color roles — night */
+  --bg:#14171C;
+  --bg-raised:#1B1F26;
+  --card:#22262E;
+  --soft:#2C323C;
+  --text:#F6F3EE;
+  --secondary:#C4BEB4;
+  --muted:#9A948A;
+  --accent:#FF5A36;
+  --accent-2:#E14322;
+  --ink:#1A0E0A;
+  --iris:#FF5A36;
+  --line:#3A404A;
+  --line-strong:#515866;
+  --danger:#FF6B6B;
+  --ok:#8FCBAA;
+  --warn:#E6C07B;
+  --player:#0E1014;
+  --veil:rgba(12,14,18,.74);
+  --glow:transparent;
+  --card-glow:transparent;
+  --focus:color-mix(in srgb,var(--accent) 55%,transparent);
+
+  /* type scale */
+  --text-xs:.75rem;
+  --text-sm:.875rem;
+  --text-md:1.0625rem;
+  --text-lg:1.25rem;
+  --text-xl:1.5rem;
+  --text-2xl:2rem;
+  --text-3xl:2.6rem;
+  --text-4xl:3.35rem;
+  --leading-tight:1.35;
+  --leading-body:1.7;
+  --font:Vazirmatn,Tahoma,sans-serif;
+
+  /* spacing */
+  --sp-1:4px;
+  --sp-2:8px;
+  --sp-3:12px;
+  --sp-4:16px;
+  --sp-5:24px;
+  --sp-6:32px;
+  --sp-7:48px;
+  --sp-8:64px;
+  --sp-9:96px;
+
+  /* radius — pills only for chips and avatars */
+  --r-xs:4px;
+  --r-sm:8px;
+  --r-md:12px;
+  --r-lg:16px;
+  --r-xl:20px;
+  --r-pill:999px;
+  --r-mark:8px;
+  --r-price:16px;
+  --radius:12px;
+
+  /* elevation */
+  --shadow-0:none;
+  --shadow-1:0 1px 0 color-mix(in srgb,var(--text) 6%,transparent);
+  --shadow-2:0 10px 28px rgba(8,10,14,.28);
+  --shadow-3:0 28px 64px rgba(8,10,14,.42);
+
+  /* motion */
+  --dur-fast:120ms;
+  --dur-base:200ms;
+  --dur-slow:420ms;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.22,1,.36,1);
+
+  /* layout */
+  --header:64px;
+  --side:268px;
+
+  /* breakpoints (documented; used in queries below)
+     phone  <=760px
+     tablet 761–900px
+     laptop >=901px
+     wide   >=1100px */
+}
+
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#E6E5E1;
+  --bg-raised:#F3F2EE;
+  --card:#FBFBFA;
+  --soft:#E3E1DC;
+  --text:#1C1916;
+  --secondary:#5C574F;
+  --muted:#6F6A62;
+  --accent:#E23B1F;
+  --accent-2:#C42E16;
+  --ink:#FFF8F5;
+  --iris:#E23B1F;
+  --line:#D4D0C8;
+  --line-strong:#B7B2A8;
+  --danger:#C42323;
+  --ok:#1F7A4D;
+  --warn:#8A5A00;
+  --player:#1C1916;
+  --veil:rgba(28,25,22,.46);
+  --glow:transparent;
+  --card-glow:transparent;
+  --focus:color-mix(in srgb,var(--accent) 45%,transparent);
+  --shadow-1:0 1px 0 rgba(28,25,22,.04);
+  --shadow-2:0 12px 32px rgba(28,25,22,.08);
+  --shadow-3:0 28px 64px rgba(28,25,22,.14);
+}
+
+/* surfaces */
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:var(--text-md);
+  line-height:var(--leading-body);
+}
+.sky{background:var(--bg)}
+.aura,.dots{display:none}
+.screen{background:transparent}
+
+/* type */
+h1,h2,.display{letter-spacing:-.03em;line-height:var(--leading-tight);font-weight:800}
+h2.display{font-size:clamp(var(--text-2xl),4vw,var(--text-3xl))}
+.hero h1{font-size:clamp(var(--text-3xl),4.4vw,var(--text-4xl));font-weight:800}
+.hero h1::before{
+  content:"";
+  display:block;
+  width:48px;
+  height:4px;
+  margin-bottom:var(--sp-4);
+  background:var(--accent);
+  border-radius:var(--r-xs);
+}
+@media(max-width:900px){
+  .hero h1::before{margin-inline:auto}
+}
+.kicker{
+  color:var(--accent);
+  font-size:var(--text-sm);
+  font-weight:700;
+  letter-spacing:.01em;
+  margin-bottom:var(--sp-2);
+}
+.lede,.muted{color:var(--secondary)}
+.price{color:var(--text);font-size:var(--text-2xl);letter-spacing:-.03em}
+
+/* buttons */
+.btn{
+  min-height:48px;
+  padding:0 var(--sp-4);
+  border-radius:var(--r-md);
+  border:1px solid transparent;
+  font-weight:700;
+  box-shadow:var(--shadow-0);
+  transition:background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease);
+}
+.btn:hover{transform:none}
+.btn.mint{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.btn.mint:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn.ghost{background:var(--card);color:var(--text);border-color:var(--line-strong)}
+.btn.ghost:hover{background:var(--soft);border-color:var(--text)}
+.btn.pill{border-radius:var(--r-md);min-height:52px}
+.header-cta{border-radius:var(--r-md)}
+.quiet{border-radius:var(--r-sm)}
+
+/* inputs */
+input,textarea,.country-btn{
+  border-radius:var(--r-sm);
+  border:1px solid var(--line-strong);
+  background:var(--bg-raised);
+  min-height:48px;
+  transition:border-color var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease);
+}
+input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus)}
+.field span{font-size:var(--text-sm);font-weight:700;color:var(--secondary)}
+
+/* cards */
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-1);
+}
+.card:before{content:none}
+.card:hover{transform:none;border-color:var(--line-strong)}
+.pad{padding:var(--sp-5)}
+.tile{
+  width:40px;height:40px;
+  border-radius:var(--r-sm);
+  background:color-mix(in srgb,var(--accent) 14%,var(--card));
+  color:var(--accent);
+}
+.mark{
+  width:36px;height:36px;
+  border-radius:var(--r-sm);
+  background:var(--accent);
+  color:var(--ink);
+}
+
+/* header */
+.land-header{
+  height:var(--header);
+  background:color-mix(in srgb,var(--bg-raised) 92%,transparent);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:none;
+}
+.land-inner{height:var(--header)}
+.header-menu{
+  width:44px;height:44px;
+  border-radius:var(--r-sm);
+  border:1px solid var(--line);
+  background:var(--card);
+}
+.icon-btn{border-radius:var(--r-sm)}
+.land-sheet,.ver-sheet{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-3);
+}
+.land-scrim{background:var(--veil)}
+
+/* sidebar and tabs */
+.side{
+  background:var(--bg-raised);
+  border-inline-end:1px solid var(--line);
+  padding:var(--sp-5) var(--sp-3);
+}
+.side button.navitem{border-radius:var(--r-sm);color:var(--secondary)}
+.side button.navitem.active{
+  background:var(--soft);
+  color:var(--text);
+  border-inline-start:3px solid var(--accent);
+}
+@media(max-width:760px){
+  body.in-app .tabbar{
+    background:var(--bg-raised);
+    border-top:1px solid var(--line);
+  }
+  body.in-app .tabbar button{border-radius:var(--r-sm);color:var(--muted);background:transparent}
+  body.in-app .tabbar button.active{
+    color:var(--accent);
+    background:transparent;
+    box-shadow:inset 0 2px 0 var(--accent);
+  }
+}
+
+/* chips */
+.chips button,.kind-row button,.level-pill,.theme-toggle{
+  border-radius:var(--r-pill);
+}
+.chips button{background:var(--soft);border-color:transparent}
+.kind-row button.on,.theme-toggle button.on{background:var(--accent);color:var(--ink)}
+.level-pill{background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent)}
+
+/* pricing and comparison */
+#pricing .card{border-radius:var(--r-price);box-shadow:var(--shadow-2)}
+#pricing .card:nth-child(3){border-color:var(--accent)}
+.compare-scroll{
+  border-radius:var(--r-lg);
+  border:1px solid var(--line);
+  background:var(--card);
+  box-shadow:var(--shadow-1);
+}
+.compare thead th{background:var(--soft);font-size:var(--text-sm)}
+.compare .yes{color:var(--ok)}
+.compare .no{color:var(--muted)}
+.offer-prices p{background:var(--soft);border-radius:var(--r-sm)}
+
+/* dialogs, toasts, empty */
+.toast{
+  background:var(--text);
+  color:var(--bg);
+  border:0;
+  border-radius:var(--r-sm);
+  box-shadow:var(--shadow-3);
+  font-weight:700;
+}
+.ver-sheet{box-shadow:var(--shadow-3)}
+#home-empty,.shot{
+  border:1px dashed var(--line-strong);
+  border-radius:var(--r-lg);
+  background:var(--bg-raised);
+}
+.auth-card{box-shadow:var(--shadow-3);border-radius:var(--r-xl)}
+.tour-card{box-shadow:var(--shadow-3)}
+
+/* motion */
+.panel.on{animation:rise var(--dur-slow) var(--ease-out)}
+.reveal{transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out)}
+@media(prefers-reduced-motion:reduce){
+  .panel.on,.reveal,.btn{animation:none!important;transition:none!important}
+}
+
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font)}
+.ds{width:min(1080px,calc(100% - 32px));margin:0 auto;padding:32px 0 80px;display:grid;gap:28px}
+.ds header{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.ds h1{margin:0 0 8px;font-size:var(--text-3xl)}
+.ds h2{margin:0 0 12px;font-size:var(--text-xl)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.swatch{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--card)}
+.swatch i{display:block;height:64px}
+.swatch span,.type-row .note,.spaces .note{display:block;padding:8px 10px;font-size:var(--text-xs);color:var(--secondary);direction:ltr;unicode-bidi:isolate;text-align:left}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.scale{display:grid;gap:8px}
+.type-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
+.spaces{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.spaces b{display:block;background:var(--accent);border-radius:var(--r-xs)}
+.radii{display:flex;flex-wrap:wrap;gap:12px}
+.radii i{width:72px;height:72px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:end;padding:6px;font-size:var(--text-xs);font-style:normal}
+.elev{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.fake-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg-raised);border:1px solid var(--line);border-radius:var(--r-md)}
+.fake-side{display:grid;gap:4px;max-width:240px;padding:12px;background:var(--bg-raised);border:1px solid var(--line);border-radius:var(--r-md)}
+.fake-tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg-raised);border:1px solid var(--line);border-radius:var(--r-md)}
+.fake-tabs button{min-height:56px}
+.note{color:var(--secondary);font-size:var(--text-sm)}
+</style>
+</head>
+<body>
+<main class="ds">
+  <header>
+    <div>
+      <p class="kicker">رهام</p>
+      <h1>دیزاین‌سیستم</h1>
+      <p class="note">گرافیت و مرجان. این صفحه در منوی سایت نیست.</p>
+    </div>
+    <div class="row">
+      <button type="button" class="btn ghost" id="to-dark">تیره</button>
+      <button type="button" class="btn mint" id="to-light">روشن</button>
+    </div>
+  </header>
+
+  <section class="card pad">
+    <h2>رنگ</h2>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <section class="card pad">
+    <h2>نوشته</h2>
+    <div class="scale" id="type"></div>
+  </section>
+
+  <section class="card pad">
+    <h2>فاصله</h2>
+    <div class="spaces" id="spaces"></div>
+  </section>
+
+  <section class="card pad">
+    <h2>گوشه</h2>
+    <div class="radii" id="radii"></div>
+  </section>
+
+  <section class="card pad">
+    <h2>سایه</h2>
+    <div class="elev">
+      <article class="card pad" style="box-shadow:var(--shadow-1)"><h3>سطح ۱</h3><p class="muted">کارت معمولی</p></article>
+      <article class="card pad" style="box-shadow:var(--shadow-2)"><h3>سطح ۲</h3><p class="muted">کارت قیمت</p></article>
+      <article class="card pad" style="box-shadow:var(--shadow-3)"><h3>سطح ۳</h3><p class="muted">پنجره و پیام</p></article>
+    </div>
+  </section>
+
+  <section class="card pad">
+    <h2>دکمه</h2>
+    <div class="row">
+      <button type="button" class="btn mint">درس اول را رایگان ببین</button>
+      <button type="button" class="btn ghost">ورود</button>
+      <button type="button" class="btn ghost" disabled>غیرفعال</button>
+    </div>
+  </section>
+
+  <section class="card pad">
+    <h2>ورودی</h2>
+    <label class="field"><span>ایمیل یا شماره</span><input placeholder="you@example.com"></label>
+  </section>
+
+  <section class="card pad">
+    <h2>تراشه</h2>
+    <div class="chips row">
+      <button type="button">توضیح ساده</button>
+      <button type="button">سؤال تمرینی</button>
+    </div>
+    <p class="level-pill">ماهر</p>
+  </section>
+
+  <section>
+    <h2>کارت قیمت</h2>
+    <div class="grid-3" style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <article class="card pad"><h3>رایگان</h3><div class="price">۰ تومان</div><button class="btn ghost full" type="button">درس اول را رایگان ببین</button></article>
+      <article class="card pad"><h3>یک دوره</h3><div class="price">۲۴۹٬۰۰۰ تومان</div><button class="btn ghost full" type="button">دورهٔ گفتگو</button></article>
+      <article class="card pad"><h3>دانش‌آموزی</h3><div class="price">۱۹۹٬۰۰۰ تومان</div><button class="btn mint full" type="button">درخواست ماهانه</button></article>
+    </div>
+  </section>
+
+  <section class="compare">
+    <h2 class="compare-head">جدول مقایسه</h2>
+    <div class="compare-scroll">
+      <table>
+        <thead><tr><th>مورد</th><th>رایگان</th><th>یک دوره</th><th>دانش‌آموزی</th></tr></thead>
+        <tbody>
+          <tr><th>درس اول</th><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+          <tr><th>هر سه دوره</th><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td><span class="yes">✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card pad">
+    <h2>نوار، ستون، زبانه</h2>
+    <div class="fake-bar"><span class="mark">ر</span><strong>رهام</strong><span style="flex:1"></span><button type="button" class="btn mint header-cta">درس اول</button></div>
+    <div class="fake-side" style="margin-top:12px">
+      <button type="button" class="navitem active" style="display:flex;min-height:48px;border:0;background:var(--soft);color:var(--text);border-inline-start:3px solid var(--accent);border-radius:var(--r-sm)">خانه</button>
+      <button type="button" class="navitem" style="display:flex;min-height:48px;border:0;background:transparent;color:var(--secondary);border-radius:var(--r-sm)">گفتگو</button>
+    </div>
+    <div class="fake-tabs" style="margin-top:12px">
+      <button type="button" style="border:0;background:transparent;color:var(--accent);box-shadow:inset 0 2px 0 var(--accent)">خانه</button>
+      <button type="button" style="border:0;background:transparent;color:var(--muted)">گفتگو</button>
+      <button type="button" style="border:0;background:transparent;color:var(--muted)">دوره‌ها</button>
+      <button type="button" style="border:0;background:transparent;color:var(--muted)">پروفایل</button>
+    </div>
+  </section>
+
+  <section class="card pad" id="sheet-sample">
+    <h2>برگه</h2>
+    <p class="muted">پنجرهٔ تغییرات و منوی صفحه از همین کارت و سایهٔ سطح ۳ ساخته می‌شوند.</p>
+    <button type="button" class="btn ghost" id="open-sheet">نمونهٔ برگه</button>
+  </section>
+
+  <section>
+    <h2>حالت خالی</h2>
+    <div id="home-empty" class="card pad">
+      <p class="kicker">شروع</p>
+      <h3>هنوز درسی باز نشده</h3>
+      <p class="muted">درس اول هر سه دوره رایگان است.</p>
+    </div>
+  </section>
+
+  <p class="toast show" id="demo-toast" style="position:static;transform:none;opacity:1;pointer-events:auto;display:inline-block">پیام کوتاه</p>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  var names = ["bg","bg-raised","card","soft","text","secondary","muted","accent","accent-2","ink","line","danger","ok","warn"];
+  var box = document.getElementById("swatches");
+  names.forEach(function (name) {
+    var el = document.createElement("div");
+    el.className = "swatch";
+    var chip = document.createElement("i");
+    chip.style.background = "var(--" + name + ")";
+    var label = document.createElement("span");
+    label.textContent = "--" + name;
+    el.append(chip, label);
+    box.append(el);
+  });
+  var type = document.getElementById("type");
+  ["xs","sm","md","lg","xl","2xl","3xl"].forEach(function (step) {
+    var row = document.createElement("div");
+    row.className = "type-row";
+    var sample = document.createElement("strong");
+    sample.textContent = "رهام";
+    sample.style.fontSize = "var(--text-" + step + ")";
+    var name = document.createElement("span");
+    name.className = "note";
+    name.textContent = "--text-" + step;
+    row.append(sample, name);
+    type.append(row);
+  });
+  var spaces = document.getElementById("spaces");
+  ["1","2","3","4","5","6","7","8"].forEach(function (step) {
+    var item = document.createElement("div");
+    var bar = document.createElement("b");
+    bar.style.width = "var(--sp-" + step + ")";
+    bar.style.height = "var(--sp-" + step + ")";
+    var name = document.createElement("span");
+    name.className = "note";
+    name.textContent = "--sp-" + step;
+    item.append(bar, name);
+    spaces.append(item);
+  });
+  var radii = document.getElementById("radii");
+  ["xs","sm","md","lg","xl"].forEach(function (step) {
+    var el = document.createElement("i");
+    el.style.borderRadius = "var(--r-" + step + ")";
+    el.textContent = step;
+    radii.append(el);
+  });
+  document.getElementById("to-dark").onclick = function () { root.dataset.theme = "dark"; };
+  document.getElementById("to-light").onclick = function () { root.dataset.theme = "light"; };
+  if (matchMedia("(prefers-color-scheme: light)").matches) root.dataset.theme = "light";
+  else root.dataset.theme = "dark";
+})();
+</script>
+</body>
+</html>
