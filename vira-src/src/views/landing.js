@@ -70,14 +70,13 @@ export function enhanceLanding() {
   const fallback = document.querySelector('#hero-fallback');
   const mute = document.querySelector('#hero-mute');
   if (video && fallback) {
-    video.hidden = true;
-    const showFallback = () => { fallback.hidden = false; video.hidden = true; if (mute) mute.hidden = true; };
-    const showVideo = () => { fallback.hidden = true; video.hidden = false; if (mute) mute.hidden = false; };
-    video.autoplay = true;
-    video.dataset.src = './vira-hero-intro.mp4';
+    const showFallback = () => { fallback.hidden = false; if (mute) mute.hidden = true; };
+    const showVideo = () => { fallback.hidden = true; if (mute) mute.hidden = false; };
     video.addEventListener('loadeddata', showVideo);
+    video.addEventListener('playing', showVideo);
     video.addEventListener('error', showFallback);
-    showFallback();
+    if (video.readyState >= 2) showVideo();
+    video.play().catch(() => {});
   }
   mute?.addEventListener('click', () => {
     if (!video) return;

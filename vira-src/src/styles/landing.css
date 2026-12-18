@@ -189,7 +189,7 @@ html:not(.js) [data-rise] { opacity: 1; transform: none; }
   box-shadow: 0 24px 48px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
 }
 .hero-video video, .hero-fallback { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hero-fallback { display: grid; place-items: center; text-align: center; padding: 24px; }
+.hero-fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; background: #0F172A; }
 .hero-fallback[hidden] { display: none; }
 .mute-btn {
   position: absolute;
