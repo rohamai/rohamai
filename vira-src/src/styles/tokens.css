@@ -31,7 +31,7 @@
   --r-1:var(--r-md);
   --r-2:var(--r-lg);
   --ease:cubic-bezier(.22,1,.36,1);
-  --font:Vazirmatn,Tahoma,sans-serif;
+  --font:"Estedad Variable",Estedad,Vazirmatn,Tahoma,sans-serif;
   --c-bg:var(--bg);
   --c-surface:var(--card);
   --c-surface-2:var(--soft);

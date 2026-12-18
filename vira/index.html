@@ -30,10 +30,11 @@
     } catch (e) {}
     document.documentElement.classList.add('js');
   </script>
-  <script type="module" crossorigin src="./assets/index-Baf8Dlna.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CaaEolKY.css">
+  <script type="module" crossorigin src="./assets/index-BsyRF4vV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CpLhBBTd.css">
 </head>
 <body>
+  <div class="sky" id="sky" aria-hidden="true"><div class="aura"></div><div class="dots"></div></div>
   <a class="skip" href="#content">رفتن به محتوا</a>
   <div id="site">
     <header class="land-header">
@@ -87,7 +88,7 @@
             </article>
           </div>
         </div>
-        <div class="feature-row wrap">
+        <div class="feature-row wrap" data-rise>
           <article><h3>داشبورد پیج</h3><p>درآمد، فروش، بازدید و نسبت فالوور.</p></article>
           <article><h3>استودیو محتوا</h3><p>کاور، سناریو، کپشن، قلاب و زیرنویس.</p></article>
           <article><h3>تحلیل</h3><p>سایت، پیج و رقبا، با چک‌لیست.</p></article>
@@ -116,13 +117,17 @@
         </div>
       </section>
 
-      <section class="section band-surface" id="how">
-        <div class="wrap split-landing">
-          <div class="steps">
-            <h2>سه قدم</h2>
-            <div data-rise><h3>پیج را وصل کن</h3><p>آیدی، حوزه و تعداد فالوور. فروش و بازدید روزانه را خودت ثبت می‌کنی.</p></div>
-            <div data-rise><h3>محتوا را بساز</h3><p>کاور، سناریوی ریلز، سه کپشن، قلاب و فایل زیرنویس.</p></div>
-            <div data-rise><h3>تحلیل و قیمت</h3><p>سایت، رقبا و سه سطح قیمت در حافظه می‌مانند.</p></div>
+      <section class="section" id="how">
+        <div class="wrap">
+          <h2 data-rise>سه قدم</h2>
+          <div class="snake" id="snake">
+            <svg class="snake-svg" id="snake-svg" aria-hidden="true">
+              <path class="track" fill="none" stroke-width="3" stroke-linecap="round" pathLength="100"></path>
+              <path class="glow" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 112" pathLength="100"></path>
+            </svg>
+            <div class="snake-row to-right"><span class="snake-num">۱</span><p><strong>پیج را وصل کن</strong> آیدی، حوزه و تعداد فالوور. فروش و بازدید روزانه را خودت ثبت می‌کنی.</p></div>
+            <div class="snake-row to-left"><span class="snake-num">۲</span><p><strong>محتوا را بساز</strong> کاور، سناریوی ریلز، سه کپشن، قلاب و فایل زیرنویس.</p></div>
+            <div class="snake-row to-right"><span class="snake-num">۳</span><p><strong>تحلیل و قیمت</strong> سایت، رقبا و سه سطح قیمت در حافظه می‌مانند.</p></div>
           </div>
           <article class="ui-fragment" data-rise>
             <p class="sample-tag">نمونه</p>
@@ -134,7 +139,7 @@
       </section>
 
       <section class="section" id="demo">
-        <div class="wrap">
+        <div class="wrap" data-rise>
           <h2>خروجی را همین‌جا ببین</h2>
           <div class="row" role="tablist">
             <button class="btn" type="button" data-demo="caption" aria-pressed="true">کپشن</button>
@@ -172,7 +177,7 @@
       </section>
 
       <section class="section band-ink" id="pricing">
-        <div class="wrap">
+        <div class="wrap" data-rise>
           <h2>رایگان واقعی، ارزان‌تر از یک ادمین</h2>
           <p>بیشتر پیج‌ها با فروشگاه شروع می‌کنند: ۱۹۹٬۰۰۰ تومان در ماه. ورود از بازهٔ ربات‌های دایرکت پایین‌تر است، چون ویرا پیام را ارسال نمی‌کند.</p>
           <div class="row" role="group" aria-label="دورهٔ پرداخت">
@@ -198,7 +203,7 @@
       </section>
 
       <section class="section" id="faq">
-        <div class="wrap">
+        <div class="wrap" data-rise>
           <h2>سؤال‌های روشن</h2>
           <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q1">آیا ویرا خودش دایرکت را می‌فرستد؟</button></h3><div id="q1" class="acc-panel"><div><p>نه. پیش‌نویس می‌سازد. ارسال با تأیید خودت است و رمز پیج گرفته نمی‌شود.</p></div></div></div>
           <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q2">داده کجا می‌ماند؟</button></h3><div id="q2" class="acc-panel"><div><p>در همین مرورگر، تا وقتی بک‌اند وصل شود. خروجی JSON و حذف حساب در پروفایل است.</p></div></div></div>

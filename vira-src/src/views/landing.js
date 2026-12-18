@@ -186,12 +186,54 @@ export function enhanceLanding() {
         entry.target.classList.add('rise', 'in');
         io.unobserve(entry.target);
       }
-    }, { threshold: 0.2 });
+    }, { threshold: 0.18 });
     document.querySelectorAll('[data-rise]').forEach((node, index) => {
-      node.style.setProperty('--d', `${index * 80}ms`);
+      node.style.setProperty('--d', `${Math.min(index, 8) * 70}ms`);
       io.observe(node);
     });
+  } else {
+    document.querySelectorAll('[data-rise]').forEach((node) => node.classList.add('in'));
   }
+
+  const snake = document.querySelector('#snake');
+  function drawSnake() {
+    if (!snake) return;
+    const svg = snake.querySelector('.snake-svg');
+    const nums = [...snake.querySelectorAll('.snake-num')];
+    const box = snake.getBoundingClientRect();
+    if (!svg || nums.length < 2 || box.width < 8 || box.height < 8) return;
+    svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+    svg.setAttribute('width', String(box.width));
+    svg.setAttribute('height', String(box.height));
+    const pts = nums.map((node) => {
+      const rect = node.getBoundingClientRect();
+      return { x: rect.left + rect.width / 2 - box.left, y: rect.top + rect.height / 2 - box.top };
+    });
+    let d = `M ${pts[0].x} ${pts[0].y}`;
+    for (let i = 1; i < pts.length; i += 1) {
+      const a = pts[i - 1];
+      const b = pts[i];
+      const mid = (a.y + b.y) / 2;
+      d += ` C ${a.x} ${mid}, ${b.x} ${mid}, ${b.x} ${b.y}`;
+    }
+    svg.querySelectorAll('path').forEach((path) => path.setAttribute('d', d));
+    scrubSnake();
+  }
+  function scrubSnake() {
+    if (!snake) return;
+    const glow = snake.querySelector('.glow');
+    const nums = [...snake.querySelectorAll('.snake-num')];
+    const rect = snake.getBoundingClientRect();
+    if (rect.height < 8) return;
+    const head = Math.max(0, Math.min(1, (window.innerHeight * 0.6 - rect.top) / rect.height)) * 100;
+    if (glow) glow.style.strokeDashoffset = String(12 - head);
+    nums.forEach((node, index) => node.classList.toggle('on', head >= index * 100 / (nums.length - 1)));
+  }
+  window.addEventListener('scroll', scrubSnake, { passive: true });
+  window.addEventListener('resize', drawSnake);
+  if (document.fonts?.ready) document.fonts.ready.then(drawSnake);
+  else drawSnake();
+  requestAnimationFrame(drawSnake);
 }
 
 function roll(node, next) {

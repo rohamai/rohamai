@@ -1,4 +1,4 @@
-.land-header { position: sticky; top: 0; z-index: 8; background: var(--c-bg); border-bottom: 1px solid var(--c-border); }
+.land-header { position: sticky; top: 0; z-index: 8; background: color-mix(in srgb, var(--c-bg) 72%, transparent); border-bottom: 1px solid var(--c-line); backdrop-filter: saturate(150%) blur(18px); }
 .land-inner { min-height: 72px; height: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-block: 8px; }
 .header-spacer { flex: 1; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
@@ -15,7 +15,13 @@
 .lede { color: var(--c-ink-2); font-size: 1.08rem; max-width: 38rem; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0 8px; }
 .feature-row { margin-top: 36px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.feature-row article { background: var(--c-card); border: 1px solid var(--c-line); border-radius: var(--r-lg); padding: 16px 18px; box-shadow: var(--c-elev); position: relative; }
+.feature-row article, .ui-fragment, .ig, .dm-card, .post, .frame-card, .hero-mock {
+  background: color-mix(in srgb, var(--c-card) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c-accent) 32%, var(--c-line));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-accent) 14%, transparent), 0 0 32px color-mix(in srgb, var(--c-accent) 12%, transparent), var(--c-elev);
+  backdrop-filter: blur(16px);
+}
+.feature-row article { border-radius: var(--r-lg); padding: 16px 18px; position: relative; }
 .feature-row h3 { margin-bottom: 6px; font-size: 1.05rem; }
 .feature-row p { margin: 0; color: var(--c-muted); }
 @media (max-width: 800px) { .feature-row { grid-template-columns: 1fr 1fr; } }
@@ -32,8 +38,6 @@
 .band-accent .input { background: var(--c-bg); color: var(--c-ink); }
 .hero-stage { display: grid; gap: 12px; }
 .ig, .dm-card, .ui-fragment, .frame-card, .post {
-  background: var(--c-card);
-  border: 1px solid var(--c-line);
   border-radius: var(--r-lg);
   padding: 16px;
   position: relative;
@@ -128,5 +132,35 @@ html[data-palette="bronze"][data-theme="dark"] .footer-mark.mark-bronze { displa
 }
 @media (prefers-reduced-motion: no-preference) {
   .acc-panel { transition: grid-template-rows var(--t-ui) var(--ease-out); }
+}
+[data-rise] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+[data-rise].in { opacity: 1; transform: none; }
+html:not(.js) [data-rise] { opacity: 1; transform: none; }
+.snake { position: relative; width: min(100%, 640px); margin: 28px auto 8px; direction: ltr; }
+.snake-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; max-width: none; }
+.snake-svg .track { stroke: var(--line-strong); }
+.snake-svg .glow { stroke: var(--c-accent); filter: drop-shadow(0 0 6px var(--c-accent)) drop-shadow(0 0 14px var(--c-accent)); }
+.snake-row { position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; min-height: 56px; margin-bottom: clamp(96px, 18vh, 180px); }
+.snake-row:last-child { margin-bottom: 0; }
+.snake-row.to-right { flex-direction: row-reverse; justify-content: flex-start; }
+.snake-row.to-left { flex-direction: row; justify-content: flex-start; }
+.snake-num {
+  width: 56px; height: 56px; border-radius: var(--r-pill); display: grid; place-items: center;
+  font-weight: 800; font-size: 1.375rem; flex: none; background: var(--c-soft); color: var(--c-muted);
+  border: 1px solid var(--c-border-strong); transition: background .22s var(--ease), color .22s var(--ease), box-shadow .22s var(--ease);
+}
+.snake-num.on {
+  background: var(--c-accent); color: #fff; border-color: transparent;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-accent) 35%, transparent), 0 0 24px color-mix(in srgb, var(--c-accent) 50%, transparent);
+}
+.snake-row p { margin: 0; font-weight: 700; color: var(--c-ink); max-width: 22rem; direction: rtl; text-align: start; }
+.snake + .ui-fragment { margin-top: 36px; }
+@media (max-width: 760px) {
+  .snake-row { margin-bottom: clamp(56px, 8vh, 88px); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

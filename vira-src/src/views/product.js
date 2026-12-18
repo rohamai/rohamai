@@ -276,12 +276,12 @@ function coverTool() {
     g.arc(160, 160, 54, 0, Math.PI * 2);
     g.fill();
     g.fillStyle = theme.soft;
-    g.font = '700 42px Vazirmatn, sans-serif';
+    g.font = '700 42px "Estedad Variable", Vazirmatn, sans-serif';
     g.direction = 'rtl';
     g.textAlign = 'right';
     g.fillText(subtitle.value || 'زیرعنوان', canvas.width - 80, canvas.height - 220);
     g.fillStyle = theme.ink;
-    g.font = '800 78px Vazirmatn, sans-serif';
+    g.font = '800 78px "Estedad Variable", Vazirmatn, sans-serif';
     g.fillText(title.value || 'عنوان', canvas.width - 80, canvas.height - 120);
   }
   [title, subtitle, preset, ratio].forEach((node) => node.addEventListener('input', draw));

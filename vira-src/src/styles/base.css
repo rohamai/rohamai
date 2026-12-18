@@ -16,15 +16,40 @@ body {
   font-family: var(--font);
   font-size: var(--body);
   line-height: 1.8;
-  background-color: var(--c-bg);
-  background-image:
-    radial-gradient(48% 38% at 100% -10%, var(--glow), transparent 72%),
-    radial-gradient(36% 30% at 0% 8%, color-mix(in srgb, var(--c-accent) 8%, transparent), transparent 70%);
-  background-attachment: fixed;
+  background: var(--c-bg);
   color: var(--c-ink);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(58% 62% at 18% 38%, var(--glow), transparent 72%),
+    radial-gradient(48% 46% at 86% 8%, color-mix(in srgb, var(--c-accent) 8%, transparent), transparent 74%),
+    var(--c-bg);
+}
+.aura {
+  position: absolute;
+  inset: -22%;
+  background:
+    radial-gradient(36% 36% at 30% 42%, var(--glow), transparent 70%),
+    radial-gradient(32% 32% at 74% 18%, color-mix(in srgb, var(--c-accent) 8%, transparent), transparent 68%);
+  filter: blur(6px);
+}
+.dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--c-ink) 14%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(58% 52% at 50% 40%, #000, transparent 74%);
+  mask-image: radial-gradient(58% 52% at 50% 40%, #000, transparent 74%);
+}
+#site, #app, #gate { position: relative; z-index: 1; }
+#site, .workspace, .auth-screen { background: transparent; }
 .wordmark { margin: 0; font-weight: 800; font-size: 1.6rem; line-height: 1; color: inherit; text-decoration: none; }
 img, svg, canvas, video, pre, table { max-width: 100%; }
 img { display: block; }
@@ -257,9 +282,16 @@ html[data-palette="bronze"] .palette-switch a[data-palette-link="bronze"] { colo
   }
   @keyframes tickDraw { to { stroke-dashoffset: 0; } }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .aura { animation: drift 24s ease-in-out infinite alternate; }
+  .hero-mock { animation: floaty 7s var(--ease) infinite alternate; }
+  @keyframes drift { from { transform: translate3d(-2%, 1%, 0) scale(1); } to { transform: translate3d(3%, -2%, 0) scale(1.08); } }
+  @keyframes floaty { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+}
 @media (prefers-reduced-motion: reduce) {
-  .view-enter, .studio-body, .tabbar, .chart-bar, .chart-line, .donut, .toast, .toast.is-out, .toast-tick path { animation: none; }
+  .view-enter, .studio-body, .tabbar, .chart-bar, .chart-line, .donut, .toast, .toast.is-out, .toast-tick path, .aura, .hero-mock { animation: none; }
   .toast-tick path { stroke-dashoffset: 0; }
+  [data-rise] { opacity: 1; transform: none; transition: none; }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .toasts {
