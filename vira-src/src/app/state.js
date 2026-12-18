@@ -39,7 +39,7 @@ export function applyPalette(name) {
   localStorage.setItem(key('palette'), palette);
   const dark = document.documentElement.getAttribute('data-theme') === 'dark';
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', dark ? '#121212' : '#F7F5FC');
+  if (meta) meta.setAttribute('content', dark ? '#0B1220' : '#FBFBFD');
 }
 
 export function applyTheme(theme) {

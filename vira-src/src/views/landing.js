@@ -143,13 +143,21 @@ export function enhanceLanding() {
     const bronze = document.documentElement.getAttribute('data-palette') === 'bronze';
     const poster = bronze ? './media/poster-bronze.jpg' : './media/poster.jpg';
     const mp4 = bronze ? './media/demo-bronze.mp4' : './media/demo.mp4';
-    const webm = bronze ? './media/demo-bronze.webm' : './media/demo.webm';
+    const webm = bronze ? './media/demo-bronze.webm' : '';
     if (videoEl.dataset.file === mp4) return;
     videoEl.dataset.file = mp4;
     videoEl.poster = poster;
-    videoEl.querySelectorAll('source').forEach((source, index) => {
-      source.src = index === 0 ? webm : mp4;
-    });
+    videoEl.querySelectorAll('source').forEach((source) => source.remove());
+    if (webm) {
+      const source = document.createElement('source');
+      source.src = webm;
+      source.type = 'video/webm';
+      videoEl.append(source);
+    }
+    const source = document.createElement('source');
+    source.src = mp4;
+    source.type = 'video/mp4';
+    videoEl.append(source);
     videoEl.load();
   };
   syncVideo();

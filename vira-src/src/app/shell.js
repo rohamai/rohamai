@@ -58,6 +58,7 @@ export function createShell(root) {
   const sideScroll = el('div', { class: 'side-scroll' }, sideNav, sideBar);
   function paintThumb() {
     const extra = sideNav.scrollHeight - sideNav.clientHeight;
+    sideScroll.classList.toggle('is-overflow', extra > 1);
     if (extra <= 1) {
       sideBar.hidden = true;
       return;

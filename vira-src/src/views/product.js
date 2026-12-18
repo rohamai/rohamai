@@ -62,9 +62,8 @@ function chart(rows) {
     rect.setAttribute('width', barW);
     rect.setAttribute('height', Math.max(h, 2));
     rect.setAttribute('rx', '6');
-    rect.setAttribute('class', 'chart-bar');
+    rect.setAttribute('class', index === rows.length - 1 ? 'chart-bar is-last' : 'chart-bar');
     rect.style.setProperty('--i', String(index));
-    rect.setAttribute('fill', index === rows.length - 1 ? '#B388FF' : '#7C4DFF');
     const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
     title.textContent = `${row.date} · درآمد ${row.revenue} · فروش ${row.sales}`;
     rect.append(title);
@@ -80,8 +79,6 @@ function chart(rows) {
   poly.setAttribute('points', line);
   poly.setAttribute('class', 'chart-line');
   poly.setAttribute('fill', 'none');
-  poly.setAttribute('stroke', '#E1BEE7');
-  poly.setAttribute('stroke-width', '2.5');
   svg.append(poly);
   return svg;
 }
@@ -106,8 +103,11 @@ function donut(follow) {
     return c;
   };
   const circ = 2 * Math.PI * 42;
-  svg.append(ring(`${circ} ${circ}`, '#2A2140', 0));
-  svg.append(ring(`${(follow / 100) * circ} ${circ}`, '#BB86FC', 0));
+  const track = ring(`${circ} ${circ}`, 'currentColor', 0);
+  track.setAttribute('class', 'donut-track');
+  const value = ring(`${(follow / 100) * circ} ${circ}`, 'currentColor', 0);
+  value.setAttribute('class', 'donut-value');
+  svg.append(track, value);
   return svg;
 }
 
@@ -197,7 +197,7 @@ export async function showDash(ctx) {
     el('section', { class: 'panel' },
       el('div', { class: 'range-row' }, el('h2', {}, 'نمودار درآمد روزانه و فروش'), ranges),
       chartHost,
-      el('p', { class: 'hint' }, rows.length ? 'ستون بنفش درآمد است. خط یاسی تعداد فروش.' : 'بعد از ثبت فروش، بازهٔ ۷، ۱۴ و ۳۰ روز اینجا فعال می‌شود.'),
+      el('p', { class: 'hint' }, rows.length ? 'ستون آبی درآمد است. خط روشن تعداد فروش.' : 'بعد از ثبت فروش، بازهٔ ۷، ۱۴ و ۳۰ روز اینجا فعال می‌شود.'),
     ),
     el('section', { class: 'panel split' },
       el('div', {},
