@@ -30,8 +30,8 @@
     } catch (e) {}
     document.documentElement.classList.add('js');
   </script>
-  <script type="module" crossorigin src="./assets/index-Ba8RwoZz.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DwS2o4MR.css">
+  <script type="module" crossorigin src="./assets/index-CAxKzgFt.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-pppRH_ED.css">
 </head>
 <body>
   <div class="sky" id="sky" aria-hidden="true"><div class="aura"></div><div class="dots"></div></div>
@@ -50,18 +50,13 @@
     <main id="content">
       <section class="hero-section">
         <div class="wrap hero-grid">
-          <div>
+          <div class="hero-copy">
             <h1>ادمین هوشمند پیج اینستاگرام شما</h1>
             <p class="lede">از سردرگمی روزمره برای ایده، سناریوی ریلز و تقویم محتوا راحت شوید و مدیریت پیج را منظم و حرفه‌ای پیش ببرید.</p>
-            <form class="lead-card" id="lead" aria-label="دریافت مسیر رایگان">
-              <label for="lead-handle">آیدی پیج اینستاگرام (مثلاً @myshop)</label>
-              <input class="input" id="lead-handle" name="handle" dir="ltr" autocomplete="username" placeholder="@myshop">
-              <label for="lead-contact">شماره موبایل یا ایمیل</label>
-              <input class="input" id="lead-contact" name="contact" dir="ltr" autocomplete="email" placeholder="0912… یا name@email.com">
-              <p id="lead-error" class="err" role="alert"></p>
-              <button class="btn btn-primary" type="submit">دریافت مسیر رایگان پیج</button>
-            </form>
-            <p class="by">ساخته‌شده توسط رهام مفاخری</p>
+            <div class="cta-row hero-ctas">
+              <a class="btn btn-primary hero-cta" href="#lead">شروع رایگان</a>
+              <a class="btn btn-ghost hero-login" data-enter href="#/ورود">ورود به پنل</a>
+            </div>
           </div>
           <div class="hero-video" aria-label="ویدیو معرفی ویرا">
             <video id="hero-intro" src="./vira-hero-intro.mp4" autoplay muted loop playsinline poster="./media/poster.jpg"></video>
@@ -149,11 +144,22 @@
         </div>
       </section>
 
-      <section class="section band-accent" id="close">
+      <section class="section lead-band" id="close">
         <div class="wrap">
           <h2>مسیر پیج را از همین‌جا بردارید</h2>
-          <p>آیدی و یک راه تماس. بعد مستقیم وارد فضای کار می‌شوید.</p>
-          <p><a class="btn btn-primary" href="#lead">دریافت مسیر رایگان پیج</a></p>
+          <p class="lede">آیدی و یک راه تماس. بعد مستقیم وارد فضای کار می‌شوید.</p>
+          <form class="lead-card" id="lead" aria-label="دریافت مسیر رایگان">
+            <div class="lead-fields">
+              <label for="lead-handle">آیدی پیج
+                <input class="input" id="lead-handle" name="handle" dir="ltr" autocomplete="username" placeholder="@myshop">
+              </label>
+              <label for="lead-contact">موبایل یا ایمیل
+                <input class="input" id="lead-contact" name="contact" dir="ltr" autocomplete="email" placeholder="0912… یا name@email.com">
+              </label>
+            </div>
+            <p id="lead-error" class="err" role="alert"></p>
+            <button class="btn btn-primary" type="submit">دریافت مسیر رایگان پیج</button>
+          </form>
         </div>
       </section>
     </main>
