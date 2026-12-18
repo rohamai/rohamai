@@ -1,12 +1,12 @@
 /* ویرا — frosted midnight navy and warm gold. Motion timings stay Vira's. */
 :root{
   color-scheme: dark;
-  --bg:#050C1F;
+  --bg:#080D18;
   --text:#F5F5F7;
-  --secondary:#98A2B3;
+  --secondary:#CBD5E1;
   --muted:#98A2B3;
-  --accent:#FFD028;
-  --accent-2:#FACC15;
+  --accent:#FACC15;
+  --accent-2:#FDE047;
   --ink:#FFFFFF;
   --soft:#101C36;
   --card:#0C1733;
@@ -22,7 +22,7 @@
   --card-glow:color-mix(in srgb, var(--accent) 6%, transparent);
   --focus:color-mix(in srgb, var(--accent) 40%, transparent);
   --header:64px;
-  --side:284px;
+  --side:256px;
   --radius:14px;
   --r-sm:10px;
   --r-md:14px;
@@ -45,7 +45,7 @@
   --c-accent:var(--accent);
   --c-accent-2:var(--accent-2);
   --c-accent-hover:var(--accent-2);
-  --c-on-accent:#050C1F;
+  --c-on-accent:#0B1120;
   --c-accent-text:#FFD028;
   --c-accent-soft:color-mix(in srgb, var(--accent) 18%, var(--soft));
   --c-lavender:var(--c-accent-text);

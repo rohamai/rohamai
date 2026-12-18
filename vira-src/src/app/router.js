@@ -38,7 +38,8 @@ export async function render() {
   const gate = document.querySelector('#gate');
   const anchorEl = !path.startsWith('/app') && path !== '/' ? document.getElementById(path.slice(1)) : null;
   const anchor = anchorEl && site.contains(anchorEl) ? anchorEl : null;
-  if (path === '/' || anchor) {
+  const ctx = { shell, mount, params, path };
+  if (path === '/معرفی' || (anchor && path !== '/')) {
     shell.hide();
     gate.hidden = true;
     site.hidden = false;
@@ -46,7 +47,6 @@ export async function render() {
     if (anchor) anchor.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     return;
   }
-  const ctx = { shell, mount, params, path };
   if (path === '/مهمان') {
     await enterGuest();
     location.hash = '#/app';
@@ -86,11 +86,9 @@ export async function render() {
     h.focus();
     return;
   }
-  if (!state.session) {
-    location.hash = '#/ورود';
-    return;
-  }
+  if (!state.session) await enterGuest();
   await loadShopContext();
+  if (path === '/') return product.showDash(ctx);
   if (path === '/app/onboarding') {
     location.hash = '#/app';
     return;

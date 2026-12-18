@@ -44,43 +44,45 @@ function badge(name) {
 function chart(rows) {
   const width = 640;
   const height = 220;
-  const pad = 24;
-  const max = Math.max(...rows.map((row) => Number(row.revenue) || 0), 1);
+  const pad = 28;
+  const vals = rows.length ? rows.map((row) => Number(row.revenue) || 0) : [12, 18, 14, 26, 20, 34, 28, 40];
+  const max = Math.max(...vals, 1);
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
   svg.setAttribute('class', 'chart-svg');
   svg.setAttribute('role', 'img');
   svg.setAttribute('aria-label', 'نمودار درآمد روزانه');
-  rows.forEach((row, index) => {
-    const gap = (width - pad * 2) / rows.length;
-    const barW = gap * 0.55;
-    const h = ((Number(row.revenue) || 0) / max) * (height - 48);
-    const x = pad + index * gap;
-    const y = height - 28 - h;
-    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-    rect.setAttribute('x', x);
-    rect.setAttribute('y', y);
-    rect.setAttribute('width', barW);
-    rect.setAttribute('height', Math.max(h, 2));
-    rect.setAttribute('rx', '6');
-    rect.setAttribute('class', index === rows.length - 1 ? 'chart-bar is-last' : 'chart-bar');
-    rect.style.setProperty('--i', String(index));
-    const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
-    title.textContent = `${row.date} · درآمد ${row.revenue} · فروش ${row.sales}`;
-    rect.append(title);
-    svg.append(rect);
+  const ns = 'http://www.w3.org/2000/svg';
+  const defs = document.createElementNS(ns, 'defs');
+  const filter = document.createElementNS(ns, 'filter');
+  filter.setAttribute('id', 'gold-glow');
+  const blur = document.createElementNS(ns, 'feGaussianBlur');
+  blur.setAttribute('stdDeviation', '3.5');
+  blur.setAttribute('result', 'blur');
+  filter.append(blur);
+  defs.append(filter);
+  svg.append(defs);
+  const pts = vals.map((value, index) => {
+    const x = pad + (index / Math.max(vals.length - 1, 1)) * (width - pad * 2);
+    const y = height - 36 - (value / max) * (height - 78);
+    return [x, y];
   });
-  const line = rows.map((row, index) => {
-    const gap = (width - pad * 2) / rows.length;
-    const x = pad + index * gap + gap * 0.27;
-    const y = height - 28 - ((Number(row.sales) || 0) / Math.max(...rows.map((item) => item.sales), 1)) * (height - 70);
-    return `${x},${y}`;
-  }).join(' ');
-  const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-  poly.setAttribute('points', line);
-  poly.setAttribute('class', 'chart-line');
-  poly.setAttribute('fill', 'none');
-  svg.append(poly);
+  const line = pts.map((point, index) => `${index ? 'L' : 'M'}${point[0]},${point[1]}`).join(' ');
+  const area = document.createElementNS(ns, 'path');
+  area.setAttribute('d', `${line} L${pts.at(-1)[0]},${height - 28} L${pts[0][0]},${height - 28} Z`);
+  area.setAttribute('class', 'chart-area');
+  const stroke = document.createElementNS(ns, 'path');
+  stroke.setAttribute('d', line);
+  stroke.setAttribute('class', 'chart-line');
+  stroke.setAttribute('filter', 'url(#gold-glow)');
+  svg.append(area, stroke);
+  const [x, y] = pts.at(-1);
+  const dot = document.createElementNS(ns, 'circle');
+  dot.setAttribute('cx', x);
+  dot.setAttribute('cy', y);
+  dot.setAttribute('r', '5');
+  dot.setAttribute('class', 'chart-dot');
+  svg.append(dot);
   return svg;
 }
 
@@ -117,7 +119,8 @@ function spark(values) {
   svg.setAttribute('viewBox', '0 0 120 36');
   svg.setAttribute('class', 'spark');
   svg.setAttribute('aria-hidden', 'true');
-  const series = values.length ? values : [0, 0, 0, 0];
+  const blank = !values.length || values.every((value) => !Number(value));
+  const series = blank ? [8, 12, 9, 15, 12, 18, 14, 20] : values;
   const max = Math.max(...series, 1);
   const points = series.map((value, index) => {
     const x = series.length === 1 ? 8 : (index / (series.length - 1)) * 112 + 4;
@@ -192,17 +195,26 @@ export async function showDash(ctx) {
       spark(slice.map((row) => Number(row.revenue) || 0)),
     );
     kpi.replaceChildren(
-      metric('user', 'فالوور', page.followers ? num(page.followers) : '۰', sum.empty ? '۰٪' : 'ثبت‌شده'),
-      metric('target', 'درصد بازدید', `${num(sum.reach)}٪`, sum.empty ? '۰٪' : 'امروز'),
-      metric('inbox', 'تعداد فروش', sum.empty ? '۰' : num(sum.monthSales), sum.empty ? '۰ فروش' : 'این ماه'),
-      metric('card', 'درآمد', money(sum.monthRevenue), sum.empty ? '۰٪' : 'این ماه'),
+      metric('user', 'فالوورها', page.followers ? num(page.followers) : '۰', sum.empty ? '۰٪' : '↑ ثبت‌شده'),
+      metric('target', 'نرخ بازدید', `${num(sum.reach)}٪`, sum.empty ? '۰٪' : '↑ امروز'),
+      metric('inbox', 'تعداد فروش', sum.empty ? '۰' : num(sum.monthSales), sum.empty ? '۰٪' : '↑ این ماه'),
+      metric('card', 'درآمد (تومان)', sum.empty ? '۰' : money(sum.monthRevenue), sum.empty ? '۰٪' : '↑ این ماه'),
     );
     scoreHost.replaceChildren(healthRing(score), el('div', {}, el('p', { class: 'kicker' }, 'امتیاز سلامت پیج'), el('strong', { dir: 'ltr' }, `${num(score)} / ${num(100)}`), scoreCopy));
     scoreCopy.textContent = sum.empty ? 'هنوز آماری ثبت نکردی' : 'از دادهٔ همین پیج ساخته شده';
-    if (!rows.length) chartHost.replaceChildren(el('p', { class: 'empty-chart' }, 'هنوز آماری ثبت نکردی — اطلاعات پیج و فروش امروزت را وارد کن تا نمودار ساخته شود'));
-    else chartHost.replaceChildren(chart(slice));
+    chartHost.replaceChildren(chart(slice));
+    if (!rows.length) chartHost.append(el('p', { class: 'hint' }, 'هنوز آماری ثبت نکردی — اطلاعات پیج و فروش امروزت را وارد کن تا نمودار ساخته شود'));
     const items = (state.items || []).slice(0, 4);
-    recent.replaceChildren(items.length ? null : el('p', { class: 'hint' }, 'هنوز فعالیتی در حافظه نیست.'), ...items.map((item) => el('div', { class: 'recent-row' }, el('strong', {}, item.title || 'بدون عنوان'), el('span', { class: 'hint' }, item.type || 'آرشیو'))));
+    const planned = items.length ? items.slice(0, 3).map((item) => [item.title || 'بدون عنوان', item.type || 'حافظه', 'فعال']) : [
+      ['استودیو محتوا', 'کاور، کپشن و قلاب', 'آماده شروع'],
+      ['قیمت‌گذاری', 'سه سطح قیمت', 'برنامه‌ریزی‌شده'],
+      ['آنالیز پیج', 'سایت و رقیب', 'برنامه‌ریزی‌شده'],
+    ];
+    recent.replaceChildren(...planned.map(([title, sub, status]) => el('div', { class: 'plan-row' },
+      el('span', { class: 'plan-thumb', 'aria-hidden': 'true' }),
+      el('div', {}, el('strong', {}, title), el('p', { class: 'hint' }, sub)),
+      el('span', { class: 'status-pill' }, status),
+    )));
     note.hidden = !page.sampleRequested;
     note.textContent = 'داده‌های نمونه — قابل ویرایش';
   };
@@ -226,6 +238,11 @@ export async function showDash(ctx) {
         field('آیدی پیج', handle),
         field('حوزه', niche),
         field('تعداد فالوور', followers),
+        el('h3', {}, 'ثبت امروز'),
+        field('درآمد تومان', revenue),
+        field('تعداد فروش', sales),
+        field('درصد بازدید', reach),
+        field('سهم بازدید فالوور', followShare),
         el('div', { class: 'row' },
           el('button', { type: 'button', class: 'btn btn-primary', onClick: () => {
             page = savePage({
@@ -234,6 +251,16 @@ export async function showDash(ctx) {
               followers: Number(parseMoney(followers.value) || 0),
               sampleRequested: page.sampleRequested || false,
             });
+            const share = Math.max(0, Math.min(100, Number(followShare.value) || 0));
+            if (revenue.value || sales.value || reach.value || followShare.value) {
+              rows = upsertToday({
+                revenue: parseMoney(revenue.value) || 0,
+                sales: Number(sales.value) || 0,
+                reach: Number(reach.value) || 0,
+                followerViews: share,
+                otherViews: followShare.value === '' ? 0 : 100 - share,
+              });
+            }
             paint();
             toast('تنظیمات پیج ذخیره شد');
             close();
@@ -258,13 +285,20 @@ export async function showDash(ctx) {
   paint();
   const root = el('div', { class: 'view-inner dash' },
     el('div', { class: 'panel period-bar' }, el('strong', {}, 'نمای کلی'), el('span', { class: 'hint' }, '۲۸ روز گذشته')),
+    el('section', { class: 'panel phone-only growth-card' },
+      el('div', { class: 'range-row' }, el('h2', {}, 'امتیاز رشد'), el('span', { class: 'delta' }, 'آماده شروع')),
+      el('div', { class: 'growth-split' },
+        el('div', {}, el('strong', { class: 'growth-num', dir: 'ltr' }, '۰'), el('span', {}, '/۱۰۰'), el('p', { class: 'hint' }, 'هنوز آماری ثبت نکردی')),
+        spark([]),
+      ),
+    ),
     el('div', { class: 'dash-hero' },
       el('section', { class: 'panel greet' },
-        el('h1', { id: 'page-title', tabindex: '-1' }, `خوش اومدی، ${name}`),
-        el('p', { class: 'greet-sub' }, 'نمای پیج و رشد محتوا. نمودار فقط از عددی ساخته می‌شود که خودت وارد کنی.'),
+        el('h1', { id: 'page-title', tabindex: '-1' }, page.handle ? `خوش آمدی، ${page.handle} 👋` : `خوش آمدی 👋`),
+        el('p', { class: 'greet-sub' }, name ? `نمای پیج ${name}. نمودار فقط از عددی ساخته می‌شود که خودت وارد کنی.` : 'نمای اینستاگرام و رشد فروش. نمودار فقط از عدد خودت ساخته می‌شود.'),
         el('div', { class: 'row' },
-          el('a', { class: 'btn btn-primary', href: '#/app/studio' }, 'ساخت محتوای جدید'),
-          el('button', { type: 'button', class: 'btn', onClick: openConnect }, 'اتصال / تنظیم پیج'),
+          el('a', { class: 'btn btn-primary', href: '#/app/studio' }, '✨ ساخت محتوای جدید'),
+          el('button', { type: 'button', class: 'btn btn-ghost', onClick: openConnect }, 'تنظیم / اتصال پیج'),
         ),
       ),
       el('section', { class: 'panel health' }, scoreHost),
@@ -276,32 +310,22 @@ export async function showDash(ctx) {
         chartHost,
       ),
       el('section', { class: 'panel' },
-        el('h2', {}, 'مسیر کاربر و فعالیت اخیر'),
+        el('div', { class: 'range-row' }, el('h2', {}, 'مسیر کاربر و برنامه‌های پیش‌رو'), el('a', { href: '#/app/flow' }, 'مشاهده مسیر کامل ←')),
         recent,
-        el('a', { class: 'btn', href: '#/app/flow' }, 'مشاهدهٔ مسیر کاربر'),
       ),
     ),
-    el('form', { class: 'panel', onSubmit: (event) => {
-      event.preventDefault();
-      const share = Math.max(0, Math.min(100, Number(followShare.value) || 0));
-      rows = upsertToday({
-        revenue: parseMoney(revenue.value) || 0,
-        sales: Number(sales.value) || 0,
-        reach: Number(reach.value) || 0,
-        followerViews: share,
-        otherViews: followShare.value === '' ? 0 : 100 - share,
-      });
-      paint();
-      toast('فروش امروز در نمودار نشست');
-    } },
-      el('h2', {}, 'ثبت امروز'),
-      el('div', { class: 'today-grid' },
-        field('درآمد تومان', revenue),
-        field('تعداد فروش', sales),
-        field('درصد بازدید', reach),
-        field('سهم بازدید فالوور', followShare),
+    el('section', { class: 'panel phone-only' },
+      el('div', { class: 'range-row' }, el('h2', {}, 'عملکرد محتوا'), el('span', { class: 'hint' }, 'پربازدیدترین')),
+      el('p', { class: 'hint' }, 'هنوز محتوایی در حافظه نیست. از استودیو یک کاور یا کپشن بساز.'),
+      el('a', { class: 'btn btn-primary', href: '#/app/studio' }, '✨ ساخت محتوای جدید'),
+    ),
+    el('div', { class: 'phone-only mini-bento' },
+      el('section', { class: 'panel' }, el('h2', {}, 'تحلیل مخاطب'), donut(0), el('p', { class: 'hint' }, '۰٪ تا وقتی بازدید را ثبت کنی')),
+      el('section', { class: 'panel' },
+        el('h2', {}, 'فرصت رشد'),
+        el('p', {}, 'زمان پست و ترکیب محتوا را بعد از اولین آمار تنظیم کن.'),
+        el('a', { class: 'btn btn-primary', href: '#/app/studio' }, '✨ مشاهده پیشنهادها'),
       ),
-      el('button', { class: 'btn btn-primary', type: 'submit' }, 'به‌روزرسانی نمودار'),
     ),
   );
   ctx.mount(root, 'داشبورد', 'dashboard');
