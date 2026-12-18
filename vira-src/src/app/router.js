@@ -4,6 +4,8 @@ import { boot, enterGuest, loadShopContext } from './actions.js';
 import * as screens from '../views/screens.js';
 import * as product from '../views/product.js';
 import { enhanceLanding } from '../views/landing.js';
+import { showFlow } from '../views/flow.js';
+import { showCatalog, showOwnerAdmin, showPublicCatalog } from '../views/catalog.js';
 
 let shell;
 
@@ -37,15 +39,20 @@ export async function render() {
   const gate = document.querySelector('#gate');
   const anchorEl = !path.startsWith('/app') && path !== '/' ? document.getElementById(path.slice(1)) : null;
   const anchor = anchorEl && site.contains(anchorEl) ? anchorEl : null;
-  if (path === '/' || anchor) {
+  const ctx = { shell, mount, params, path };
+  const signedIn = state.role === 'user' || state.role === 'admin';
+  if (path === '/' && signedIn) {
+    await loadShopContext();
+    return product.showDash(ctx);
+  }
+  if (path === '/' || path === '/لندینگ' || path === '/معرفی' || (anchor && !path.startsWith('/app'))) {
     shell.hide();
     gate.hidden = true;
     site.hidden = false;
-    document.title = 'ویرا — حافظهٔ پیجت، دستیار فروشت';
+    document.title = 'ویرا — ادمین هوشمند پیج اینستاگرام';
     if (anchor) anchor.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     return;
   }
-  const ctx = { shell, mount, params, path };
   if (path === '/مهمان') {
     await enterGuest();
     location.hash = '#/app';
@@ -85,17 +92,26 @@ export async function render() {
     h.focus();
     return;
   }
-  if (!state.session) {
-    location.hash = '#/ورود';
-    return;
+  const catalogKind = path === '/دوره-ها' || path.startsWith('/دوره-ها/') ? 'courses' : (path === '/وبلاگ' || path.startsWith('/وبلاگ/') ? 'blog' : '');
+  if (catalogKind) {
+    const piece = decodeURIComponent(path.split('/')[2] || '');
+    if (state.session) {
+      await loadShopContext();
+      return showCatalog(ctx, catalogKind, piece);
+    }
+    shell.hide();
+    return showPublicCatalog(catalogKind, piece);
   }
+  if (!state.session) await enterGuest();
   await loadShopContext();
+  if (path === '/') return product.showDash(ctx);
   if (path === '/app/onboarding') {
     location.hash = '#/app';
     return;
   }
   if (path === '/app') return product.showDash(ctx);
   if (path === '/app/studio') return product.showStudio(ctx, params);
+  if (path === '/app/flow') return showFlow(ctx);
   if (path === '/app/analyze') return product.showAudit(ctx);
   if (path === '/app/competitors') return product.showRivals(ctx);
   if (path === '/app/pricing') return product.showPrice(ctx);
@@ -105,7 +121,7 @@ export async function render() {
   if (path === '/app/tariff') return product.showTariff(ctx);
   if (path === '/app/faq') return product.showFaq(ctx);
   if (path === '/app/plans') return screens.showPlans(ctx);
-  if (path === '/app/admin') return product.showAdminDesk(ctx);
+  if (path === '/app/admin') return params.get('tab') === 'legacy' ? product.showAdminDesk(ctx) : showOwnerAdmin(ctx);
   return screens.showMissing(ctx);
 }
 

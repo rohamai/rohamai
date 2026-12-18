@@ -4,7 +4,7 @@ import { guestOwner, key, saveSessionToken, sessionToken, state } from './state.
 import { hashPassword, isOwnerEmail, ownerPasswordMatches, randomToken, sha256Hex, timingSafeEqual, verifyPassword } from '../lib/crypto.js';
 import { classifyLead, dayKey, deviceLabel, monthKey, normalizeLogin, passwordIssue } from '../lib/format.js';
 import { nextLock } from '../lib/auth-lock.js';
-import { effectivePlan, memoryUsage, periodEnd, resolveLimits } from '../lib/plans.js';
+import { PLANS, effectivePlan, memoryUsage, periodEnd, resolveLimits } from '../lib/plans.js';
 import { evaluateDiscount, randomActivationCode, randomDiscountCode } from '../lib/discount.js';
 import { TERMS_VERSION } from '../lib/constants.js';
 import { DRILLS, scorePractice } from '../lib/engine.js';
@@ -133,6 +133,7 @@ function writeLocalUser(user) {
     passHash: user.passHash || null,
     role: user.role || 'user',
     plan: user.plan || 'free',
+    planUntil: user.planUntil || null,
     createdAt: user.createdAt || Date.now(),
   });
   localStorage.setItem('sellar_users', JSON.stringify(list));
@@ -579,6 +580,8 @@ export async function activateFree(planId, period, code) {
   state.user.plan = planId;
   state.user.planUntil = periodEnd(period);
   await repo.put('users', state.user);
+  writeLocalUser(state.user);
+  localStorage.setItem(key(`plan_${state.user.id}`), JSON.stringify({ plan: planId, planUntil: state.user.planUntil, at: Date.now() }));
   await consumeDiscount(quote, planId, period, 'activated');
   await loadShopContext();
   return { quote, activated: true };
@@ -614,6 +617,18 @@ export async function startPayment({ planId, period, code, ref, last4 }) {
     status: 'pending',
   });
   return { payment, quote, card };
+}
+
+export async function activatePlan(planId, period = 'month') {
+  if (!state.user) throw new AppError('اول حساب بساز.');
+  if (!PLANS[planId] || planId === 'free') throw new AppError('این پلن از اینجا فعال نمی‌شود.');
+  state.user.plan = planId;
+  state.user.planUntil = periodEnd(period);
+  await repo.put('users', state.user);
+  writeLocalUser(state.user);
+  localStorage.setItem(key(`plan_${state.user.id}`), JSON.stringify({ plan: planId, planUntil: state.user.planUntil, at: Date.now() }));
+  await loadShopContext();
+  return state.user;
 }
 
 export async function activateWithCode(plain) {

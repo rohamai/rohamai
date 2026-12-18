@@ -2,6 +2,7 @@ import { el } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { flushToasts, mountToasts, toast } from '../ui/toast.js';
 import { state, toggleTheme } from './state.js';
+import { effectivePlan, resolveLimits } from '../lib/plans.js';
 import { loadProfile } from '../lib/profileStore.js';
 import { loadPage } from '../lib/metrics.js';
 import { logout, selectShop, addShop } from './actions.js';
@@ -9,30 +10,27 @@ import { includesFa } from '../lib/search.js';
 import { num } from '../ui/widgets.js';
 
 const NAV = [
-  { group: 'پیج', items: [
+  { group: '', items: [
     { id: 'dashboard', href: '#/app', label: 'داشبورد', icon: 'dashboard' },
     { id: 'studio', href: '#/app/studio', label: 'استودیو محتوا', icon: 'pen' },
-  ]},
-  { group: 'تحلیل', items: [
-    { id: 'audit', href: '#/app/analyze', label: 'تحلیل سایت و پیج', icon: 'search' },
-    { id: 'rivals', href: '#/app/competitors', label: 'تحلیل رقبا', icon: 'target' },
+    { id: 'flow', href: '#/app/flow', label: 'مسیر کاربر', icon: 'flow' },
+    { id: 'audit', href: '#/app/analyze', label: 'آنالیز و رقیب', icon: 'search' },
     { id: 'price', href: '#/app/pricing', label: 'قیمت‌گذاری', icon: 'card' },
-  ]},
-  { group: 'حساب', items: [
-    { id: 'memory', href: '#/app/memory', label: 'حافظه و آرشیو', icon: 'archive' },
+    { id: 'memory', href: '#/app/memory', label: 'آرشیو و حافظه', icon: 'archive' },
+    { id: 'blog', href: '#/وبلاگ', label: 'وبلاگ‌ها', icon: 'pen' },
+    { id: 'courses', href: '#/دوره-ها', label: 'دوره‌ها', icon: 'story' },
     { id: 'support', href: '#/app/support', label: 'پشتیبانی', icon: 'chat' },
-    { id: 'profile', href: '#/app/profile', label: 'پنل کاربری', icon: 'user' },
-    { id: 'plans', href: '#/app/tariff', label: 'تعرفه', icon: 'card' },
-    { id: 'faq', href: '#/app/faq', label: 'سؤالات', icon: 'chat' },
+    { id: 'profile', href: '#/app/profile', label: 'تنظیمات و پروفایل', icon: 'user' },
     { id: 'admin', href: '#/app/admin', label: 'پنل مدیریت', icon: 'shield', admin: true },
   ]},
 ];
 
 const TABS = [
-  { id: 'dashboard', href: '#/app', label: 'داشبورد', icon: 'dashboard' },
-  { id: 'studio', href: '#/app/studio', label: 'استودیو', icon: 'pen' },
-  { id: 'audit', href: '#/app/analyze', label: 'تحلیل', icon: 'search' },
+  { id: 'dashboard', href: '#/app', label: 'خانه', icon: 'dashboard' },
+  { id: 'flow', href: '#/app/flow', label: 'مسیر و آمار', icon: 'chart' },
+  { id: 'studio', href: '#/app/studio', label: 'ساخت', icon: 'plus', plus: true },
   { id: 'support', href: '#/app/support', label: 'پشتیبانی', icon: 'chat' },
+  { id: 'plans', href: '#/app/tariff', label: 'اشتراک', icon: 'card' },
 ];
 
 let primaryFn = null;
@@ -58,6 +56,7 @@ export function createShell(root) {
   const sideScroll = el('div', { class: 'side-scroll' }, sideNav, sideBar);
   function paintThumb() {
     const extra = sideNav.scrollHeight - sideNav.clientHeight;
+    sideScroll.classList.toggle('is-overflow', extra > 1);
     if (extra <= 1) {
       sideBar.hidden = true;
       return;
@@ -79,7 +78,7 @@ export function createShell(root) {
     for (const group of NAV) {
       const items = group.items.filter((item) => !item.admin || state.role === 'admin');
       if (!items.length) continue;
-      const block = el('div', { class: 'nav-group' }, el('p', { class: 'nav-label' }, group.group));
+      const block = el('div', { class: 'nav-group' }, group.group ? el('p', { class: 'nav-label' }, group.group) : null);
       for (const item of items) {
         const link = el('a', { href: item.href, class: 'nav-link', title: item.label }, icon(item.icon), el('span', { class: 'side-label' }, item.label));
         if (item.id === active) link.setAttribute('aria-current', 'page');
@@ -90,13 +89,10 @@ export function createShell(root) {
     }
     tabbar.replaceChildren();
     for (const item of TABS) {
-      const link = el('a', { href: item.href, 'aria-label': item.label, title: item.label }, icon(item.icon));
-      if (item.id === active) link.setAttribute('aria-current', 'page');
+      const link = el('a', { href: item.href, class: item.plus ? 'plus' : '', 'aria-label': item.label, title: item.label }, icon(item.icon), item.plus ? null : el('span', { class: 'tab-label' }, item.label));
+      if (item.id === active || (item.plus && active === 'studio')) link.setAttribute('aria-current', 'page');
       tabbar.append(link);
     }
-    const more = el('button', { type: 'button', 'aria-label': 'بیشتر', title: 'بیشتر', onClick: openDrawer }, icon('menu'));
-    if (active === 'more') more.setAttribute('aria-current', 'page');
-    tabbar.append(more);
     if (active === 'profile') profileFoot.setAttribute('aria-current', 'page');
     else profileFoot.removeAttribute('aria-current');
     requestAnimationFrame(paintThumb);
@@ -115,7 +111,9 @@ export function createShell(root) {
   function paintUser() {
     const profile = loadProfile(state.ownerId);
     const name = profile.name || state.user?.name || (state.role === 'guest' ? 'مهمان' : 'حساب من');
-    const plan = state.role === 'admin' ? 'مدیر' : state.role === 'guest' ? 'آزمایش رایگان' : (state.user?.plan === 'pro' ? 'حرفه‌ای' : state.user?.plan === 'shop' ? 'فروشگاه' : 'رایگان');
+    const activePlan = state.role === 'admin' ? 'pro' : effectivePlan(state.user);
+    const plan = state.role === 'admin' ? 'مدیر' : state.role === 'guest' ? 'آزمایش رایگان' : (activePlan === 'pro' ? 'پرو' : activePlan === 'shop' ? 'فروشگاهی' : activePlan === 'base' ? 'پایه' : 'رایگان');
+    paintPlan(activePlan);
     const avatar = profile.avatar
       ? el('img', { class: 'avatar', src: profile.avatar, alt: '' })
       : el('span', { class: 'avatar' }, name.slice(0, 1) || 'س');
@@ -125,8 +123,7 @@ export function createShell(root) {
     topAvatar.replaceChildren(profile.avatar ? el('img', { class: 'avatar', src: profile.avatar, alt: '' }) : el('span', { class: 'avatar' }, name.slice(0, 1) || 'س'), el('span', {}, name));
     shopButton.textContent = state.shop?.name || loadPage().handle || 'پیج من';
     guest.hidden = state.role !== 'guest';
-    const limits = state.role === 'admin' ? { gens: 800 } : null;
-    const max = limits?.gens || (state.user?.plan === 'pro' ? 800 : state.user?.plan === 'shop' ? 200 : 15);
+    const max = state.role === 'admin' ? 800 : resolveLimits(activePlan, state.settings).gens;
     const used = state.usageCount || 0;
     usageFill.style.width = `${Math.min(100, Math.round((used / max) * 100))}%`;
     usageText.textContent = `${num(used)} از ${num(max)} تولید این ماه`;
@@ -195,15 +192,37 @@ export function createShell(root) {
 
   primary.addEventListener('click', () => primaryFn?.());
 
-  const profileFoot = el('a', { href: '#/app/profile', class: 'nav-link side-foot-link' }, icon('user'), el('span', { class: 'side-label' }, 'پروفایل'));
+  const profileFoot = el('a', { href: '#/app/profile', class: 'nav-link side-foot-link' }, icon('user'), el('span', { class: 'side-label' }, 'پشتیبانی و پروفایل'));
   const logoutFoot = el('button', { type: 'button', class: 'nav-link side-foot-link', onClick: async () => { await logout(); location.hash = '#/'; } }, icon('logout', true), el('span', { class: 'side-label' }, 'خروج از حساب'));
+  const planCard = el('div', { class: 'plan-card' });
+  function paintPlan(planId) {
+    const pro = planId === 'pro';
+    const planName = pro ? 'پلن پرو' : planId === 'shop' ? 'پلن فروشگاهی' : planId === 'base' ? 'پلن پایه' : 'پلن رایگان';
+    document.querySelectorAll('.side-plan').forEach((node) => { node.textContent = planName; });
+    planCard.replaceChildren(
+      el('span', { class: 'grow-mark', 'aria-hidden': 'true' }, '◆'),
+      el('p', { class: 'plan-kicker' }, pro ? 'پرو فعال' : 'هوشمندتر رشد کن'),
+      el('p', { class: 'plan-perks' }, pro ? 'تولید گسترده، یوزر فلو و تحلیل رقیب روشن است.' : 'ایدهٔ محتوا، مسیر کاربر و تحلیل رقیب.'),
+      el('p', { class: 'plan-perks' }, pro ? 'همین حالا روی پلن پرو هستی.' : 'یک نما برای رشد پیج.'),
+      pro
+        ? el('span', { class: 'pro-badge' }, 'پرو فعال')
+        : el('a', { class: 'btn btn-primary plan-upgrade', href: '#/app/tariff' }, 'ارتقا به پرو'),
+    );
+  }
   const sidebar = el('aside', { class: 'sidebar' },
-    el('a', { class: 'side-brand wordmark', href: '#/app' }, 'ویرا'),
+    el('div', { class: 'side-head' },
+      el('span', { class: 'brand-orb', 'aria-hidden': 'true' }),
+      el('div', {}, el('a', { class: 'side-brand wordmark', href: '#/app' }, 'ویرا'), el('span', { class: 'side-plan' }, 'پلن رایگان')),
+      icon('crown'),
+    ),
     shopButton,
     sideScroll,
-    el('div', { class: 'side-meta' }, userRow),
+    el('hr', { class: 'side-rule' }),
+    planCard,
+    el('hr', { class: 'side-rule' }),
     el('div', { class: 'side-foot' }, profileFoot, logoutFoot),
   );
+  void userRow;
 
   root.replaceChildren(
     offline,
@@ -211,12 +230,16 @@ export function createShell(root) {
     el('div', { class: 'shell' },
       sidebar,
       el('div', { class: 'workspace' },
-        el('header', { class: 'topbar' },
+        el('header', { class: 'topbar util-bar' },
           title,
-          el('button', { type: 'button', class: 'icon-btn', 'aria-label': 'جستجوی حافظه', onClick: openSearch }, icon('search')),
-          themeBtn,
-          topAvatar,
-          primary,
+          el('div', { class: 'util-brand' }, el('a', { href: '#/لندینگ' }, 'ویرا'), el('span', {}, 'رشد اینستاگرام • محتوا • فروش')),
+          el('div', { class: 'util-actions' },
+            el('a', { class: 'btn btn-primary util-upgrade', href: '#/app/tariff' }, '★ ارتقا به پرو'),
+            el('button', { type: 'button', class: 'icon-btn bell', 'aria-label': 'جستجو', onClick: openSearch }, icon('search')),
+            themeBtn,
+            topAvatar,
+            primary,
+          ),
         ),
         main,
       ),

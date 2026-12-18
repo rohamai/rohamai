@@ -12,6 +12,8 @@ import { loadProfile, saveProfileLocal } from '../lib/profileStore.js';
 import { parseMoney } from '../lib/format.js';
 import { includesFa } from '../lib/search.js';
 import * as repo from '../data/repo.js';
+import { PLANS } from '../lib/plans.js';
+import { activateWithStoredCoupon, tariffQuote } from './catalog.js';
 
 const PRESETS = {
   purple: { bg: '#1E1E1E', ink: '#FFFFFF', accent: '#7C4DFF', soft: '#D1C4E9' },
@@ -43,46 +45,45 @@ function badge(name) {
 function chart(rows) {
   const width = 640;
   const height = 220;
-  const pad = 24;
-  const max = Math.max(...rows.map((row) => Number(row.revenue) || 0), 1);
+  const pad = 28;
+  const vals = rows.length ? rows.map((row) => Number(row.revenue) || 0) : [12, 18, 14, 26, 20, 34, 28, 40];
+  const max = Math.max(...vals, 1);
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
   svg.setAttribute('class', 'chart-svg');
   svg.setAttribute('role', 'img');
   svg.setAttribute('aria-label', 'نمودار درآمد روزانه');
-  rows.forEach((row, index) => {
-    const gap = (width - pad * 2) / rows.length;
-    const barW = gap * 0.55;
-    const h = ((Number(row.revenue) || 0) / max) * (height - 48);
-    const x = pad + index * gap;
-    const y = height - 28 - h;
-    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-    rect.setAttribute('x', x);
-    rect.setAttribute('y', y);
-    rect.setAttribute('width', barW);
-    rect.setAttribute('height', Math.max(h, 2));
-    rect.setAttribute('rx', '6');
-    rect.setAttribute('class', 'chart-bar');
-    rect.style.setProperty('--i', String(index));
-    rect.setAttribute('fill', index === rows.length - 1 ? '#B388FF' : '#7C4DFF');
-    const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
-    title.textContent = `${row.date} · درآمد ${row.revenue} · فروش ${row.sales}`;
-    rect.append(title);
-    svg.append(rect);
+  const ns = 'http://www.w3.org/2000/svg';
+  const defs = document.createElementNS(ns, 'defs');
+  const filter = document.createElementNS(ns, 'filter');
+  filter.setAttribute('id', 'gold-glow');
+  const blur = document.createElementNS(ns, 'feGaussianBlur');
+  blur.setAttribute('stdDeviation', '3.5');
+  blur.setAttribute('result', 'blur');
+  filter.append(blur);
+  defs.append(filter);
+  svg.append(defs);
+  const pts = vals.map((value, index) => {
+    const x = pad + (index / Math.max(vals.length - 1, 1)) * (width - pad * 2);
+    const y = height - 36 - (value / max) * (height - 78);
+    return [x, y];
   });
-  const line = rows.map((row, index) => {
-    const gap = (width - pad * 2) / rows.length;
-    const x = pad + index * gap + gap * 0.27;
-    const y = height - 28 - ((Number(row.sales) || 0) / Math.max(...rows.map((item) => item.sales), 1)) * (height - 70);
-    return `${x},${y}`;
-  }).join(' ');
-  const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-  poly.setAttribute('points', line);
-  poly.setAttribute('class', 'chart-line');
-  poly.setAttribute('fill', 'none');
-  poly.setAttribute('stroke', '#E1BEE7');
-  poly.setAttribute('stroke-width', '2.5');
-  svg.append(poly);
+  const line = pts.map((point, index) => `${index ? 'L' : 'M'}${point[0]},${point[1]}`).join(' ');
+  const area = document.createElementNS(ns, 'path');
+  area.setAttribute('d', `${line} L${pts.at(-1)[0]},${height - 28} L${pts[0][0]},${height - 28} Z`);
+  area.setAttribute('class', 'chart-area');
+  const stroke = document.createElementNS(ns, 'path');
+  stroke.setAttribute('d', line);
+  stroke.setAttribute('class', 'chart-line');
+  stroke.setAttribute('filter', 'url(#gold-glow)');
+  svg.append(area, stroke);
+  const [x, y] = pts.at(-1);
+  const dot = document.createElementNS(ns, 'circle');
+  dot.setAttribute('cx', x);
+  dot.setAttribute('cy', y);
+  dot.setAttribute('r', '5');
+  dot.setAttribute('class', 'chart-dot');
+  svg.append(dot);
   return svg;
 }
 
@@ -106,15 +107,66 @@ function donut(follow) {
     return c;
   };
   const circ = 2 * Math.PI * 42;
-  svg.append(ring(`${circ} ${circ}`, '#2A2140', 0));
-  svg.append(ring(`${(follow / 100) * circ} ${circ}`, '#BB86FC', 0));
+  const track = ring(`${circ} ${circ}`, 'currentColor', 0);
+  track.setAttribute('class', 'donut-track');
+  const value = ring(`${(follow / 100) * circ} ${circ}`, 'currentColor', 0);
+  value.setAttribute('class', 'donut-value');
+  svg.append(track, value);
+  return svg;
+}
+
+function spark(values) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 120 36');
+  svg.setAttribute('class', 'spark');
+  svg.setAttribute('aria-hidden', 'true');
+  const blank = !values.length || values.every((value) => !Number(value));
+  const series = blank ? [8, 12, 9, 15, 12, 18, 14, 20] : values;
+  const max = Math.max(...series, 1);
+  const points = series.map((value, index) => {
+    const x = series.length === 1 ? 8 : (index / (series.length - 1)) * 112 + 4;
+    const y = 30 - (Number(value) / max) * 24;
+    return `${x},${y}`;
+  }).join(' ');
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+  line.setAttribute('points', points);
+  line.setAttribute('fill', 'none');
+  line.setAttribute('stroke', 'currentColor');
+  line.setAttribute('stroke-width', '2.4');
+  line.setAttribute('stroke-linecap', 'round');
+  line.setAttribute('stroke-linejoin', 'round');
+  svg.append(line);
+  return svg;
+}
+
+function healthRing(score) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 88 88');
+  svg.setAttribute('class', 'health-ring');
+  svg.setAttribute('width', '88');
+  svg.setAttribute('height', '88');
+  const ring = (cls, dash) => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', '44');
+    c.setAttribute('cy', '44');
+    c.setAttribute('r', '34');
+    c.setAttribute('fill', 'none');
+    c.setAttribute('stroke-width', '8');
+    c.setAttribute('class', cls);
+    c.setAttribute('stroke-dasharray', dash);
+    c.setAttribute('transform', 'rotate(-90 44 44)');
+    return c;
+  };
+  const circ = 2 * Math.PI * 34;
+  svg.append(ring('donut-track', `${circ} ${circ}`));
+  svg.append(ring('donut-value', `${(score / 100) * circ} ${circ}`));
   return svg;
 }
 
 export async function showDash(ctx) {
   let page = loadPage();
   let rows = loadMetrics();
-  let range = 14;
+  let range = 28;
   const handle = input({ id: 'pg-handle', value: page.handle || '', dir: 'ltr', placeholder: '@myshop' });
   const niche = input({ id: 'pg-niche', value: page.niche || '', placeholder: 'مثلاً پوشاک' });
   const followers = input({ id: 'pg-followers', value: page.followers ? String(page.followers) : '', inputmode: 'numeric', placeholder: '۰' });
@@ -122,34 +174,52 @@ export async function showDash(ctx) {
   const sales = input({ id: 'm-sales', inputmode: 'numeric', placeholder: '۰' });
   const reach = input({ id: 'm-reach', inputmode: 'numeric', placeholder: '۰' });
   const followShare = input({ id: 'm-follow', inputmode: 'numeric', placeholder: '۰' });
-  const kpi = el('div', { class: 'kpi-grid' });
+  const kpi = el('div', { class: 'kpi-grid bento-kpis' });
   const chartHost = el('div', { class: 'chart-host' });
-  const donutHost = el('div', { class: 'donut-host' });
-  const ratioCopy = el('p', { class: 'hint' });
+  const scoreHost = el('div', { class: 'health-score' });
+  const scoreCopy = el('p', { class: 'hint' });
+  const recent = el('div', { class: 'recent-list' });
   const note = el('p', { class: 'sample-note', hidden: true });
+  const profile = loadProfile(state.ownerId);
+  const name = profile.name || state.user?.name || (state.role === 'guest' ? 'مهمان' : 'ادمین');
+
   const paint = () => {
     const sum = summarize(rows);
-    const mix = sum.followerShare == null ? 'ثبت نشده' : `${num(sum.followerShare)} / ${num(sum.otherShare)}`;
-    kpi.replaceChildren(
-      el('article', { class: 'kpi' }, badge('card'), el('p', {}, 'درآمد امروز'), el('strong', {}, money(sum.todayRevenue))),
-      el('article', { class: 'kpi' }, badge('chart'), el('p', {}, 'درآمد این ماه'), el('strong', {}, money(sum.monthRevenue))),
-      el('article', { class: 'kpi' }, badge('inbox'), el('p', {}, 'تعداد فروش'), el('strong', {}, sum.empty ? '۰ فروش' : num(sum.monthSales))),
-      el('article', { class: 'kpi' }, badge('target'), el('p', {}, 'درصد بازدید'), el('strong', {}, `${num(sum.reach)}٪`)),
-      el('article', { class: 'kpi' }, badge('user'), el('p', {}, 'فالوور به غیرفالوور'), el('strong', {}, mix)),
+    const score = (!page.handle && !page.followers && sum.empty) ? 0 : Math.min(100,
+      (page.handle ? 20 : 0) + (page.niche ? 15 : 0) + (page.followers ? 25 : 0) + (sum.empty ? 0 : 40));
+    const slice = rows.slice(-range);
+    const metric = (iconName, label, value, delta) => el('article', { class: 'kpi compact' },
+      icon(iconName),
+      el('p', {}, label),
+      el('strong', {}, value),
+      el('span', { class: 'delta' }, delta),
+      spark(slice.map((row) => Number(row.revenue) || 0)),
     );
-    if (!rows.length) {
-      chartHost.replaceChildren(el('p', { class: 'empty-chart' }, 'هنوز آماری ثبت نکردی — اطلاعات پیج و فروش امروزت را وارد کن تا نمودار ساخته شود'));
-      donutHost.replaceChildren();
-      ratioCopy.textContent = 'ثبت نشده';
-    } else {
-      chartHost.replaceChildren(chart(rows.slice(-range)));
-      donutHost.replaceChildren(donut(sum.followerShare || 0));
-      ratioCopy.textContent = `فالوور ${num(sum.followerShare)}٪ · غیرفالوور ${num(sum.otherShare)}٪`;
-    }
+    kpi.replaceChildren(
+      metric('user', 'فالوورها', page.followers ? num(page.followers) : '۰', sum.empty ? '۰٪' : '↑ ثبت‌شده'),
+      metric('target', 'نرخ بازدید', `${num(sum.reach)}٪`, sum.empty ? '۰٪' : '↑ امروز'),
+      metric('inbox', 'تعداد فروش', sum.empty ? '۰' : num(sum.monthSales), sum.empty ? '۰٪' : '↑ این ماه'),
+      metric('card', 'درآمد (تومان)', sum.empty ? '۰' : money(sum.monthRevenue), sum.empty ? '۰٪' : '↑ این ماه'),
+    );
+    scoreHost.replaceChildren(healthRing(score), el('div', {}, el('p', { class: 'kicker' }, 'امتیاز سلامت پیج'), el('strong', { dir: 'ltr' }, `${num(score)} / ${num(100)}`), scoreCopy));
+    scoreCopy.textContent = sum.empty ? 'هنوز آماری ثبت نکردی' : 'از دادهٔ همین پیج ساخته شده';
+    chartHost.replaceChildren(chart(slice));
+    if (!rows.length) chartHost.append(el('p', { class: 'hint' }, 'هنوز آماری ثبت نکردی — اطلاعات پیج و فروش امروزت را وارد کن تا نمودار ساخته شود'));
+    const items = (state.items || []).slice(0, 4);
+    const planned = items.length ? items.slice(0, 3).map((item) => [item.title || 'بدون عنوان', item.type || 'حافظه', 'فعال']) : [
+      ['استودیو محتوا', 'کاور، کپشن و قلاب', 'آماده شروع'],
+      ['قیمت‌گذاری', 'سه سطح قیمت', 'برنامه‌ریزی‌شده'],
+      ['آنالیز پیج', 'سایت و رقیب', 'برنامه‌ریزی‌شده'],
+    ];
+    recent.replaceChildren(...planned.map(([title, sub, status]) => el('div', { class: 'plan-row' },
+      el('span', { class: 'plan-thumb', 'aria-hidden': 'true' }),
+      el('div', {}, el('strong', {}, title), el('p', { class: 'hint' }, sub)),
+      el('span', { class: 'status-pill' }, status),
+    )));
     note.hidden = !page.sampleRequested;
     note.textContent = 'داده‌های نمونه — قابل ویرایش';
   };
-  const ranges = el('div', { class: 'range-pills', role: 'group', 'aria-label': 'بازهٔ نمودار' }, ...[7, 14, 30].map((days) => el('button', {
+  const ranges = el('div', { class: 'range-pills', role: 'group', 'aria-label': 'بازهٔ نمودار' }, ...[7, 14, 28].map((days) => el('button', {
     type: 'button',
     class: 'btn btn-tiny',
     'aria-pressed': days === range ? 'true' : 'false',
@@ -158,19 +228,23 @@ export async function showDash(ctx) {
       event.currentTarget.parentElement.querySelectorAll('button').forEach((button) => button.setAttribute('aria-pressed', button === event.currentTarget ? 'true' : 'false'));
       paint();
     },
-  }, `${num(days)} روز`)));
-  paint();
-  const root = el('div', { class: 'view-inner' },
-    pageHead('داشبورد پیج', 'دستیار هوشمند تولید محتوا و فروش. نمودار فقط از عددی ساخته می‌شود که خودت وارد کنی.'),
-    note,
-    el('section', { class: 'panel connect' },
-      badge('user'),
-      el('div', {},
-        el('h2', {}, 'اتصال پیج / تنظیمات پیج'),
+  }, days === 28 ? '۲۸ روز گذشته' : `${num(days)} روز`)));
+
+  function openConnect() {
+    const close = () => dialog.remove();
+    const dialog = el('div', { class: 'scrim', role: 'presentation' },
+      el('div', { class: 'modal float', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'اتصال پیج' },
+        el('h2', {}, 'اتصال / تنظیم پیج'),
+        note,
         field('آیدی پیج', handle),
         field('حوزه', niche),
         field('تعداد فالوور', followers),
-        el('div', { class: 'btn-row' },
+        el('h3', {}, 'ثبت امروز'),
+        field('درآمد تومان', revenue),
+        field('تعداد فروش', sales),
+        field('درصد بازدید', reach),
+        field('سهم بازدید فالوور', followShare),
+        el('div', { class: 'row' },
           el('button', { type: 'button', class: 'btn btn-primary', onClick: () => {
             page = savePage({
               handle: handle.value.trim(),
@@ -178,7 +252,19 @@ export async function showDash(ctx) {
               followers: Number(parseMoney(followers.value) || 0),
               sampleRequested: page.sampleRequested || false,
             });
+            const share = Math.max(0, Math.min(100, Number(followShare.value) || 0));
+            if (revenue.value || sales.value || reach.value || followShare.value) {
+              rows = upsertToday({
+                revenue: parseMoney(revenue.value) || 0,
+                sales: Number(sales.value) || 0,
+                reach: Number(reach.value) || 0,
+                followerViews: share,
+                otherViews: followShare.value === '' ? 0 : 100 - share,
+              });
+            }
+            paint();
             toast('تنظیمات پیج ذخیره شد');
+            close();
           } }, 'ذخیرهٔ پیج'),
           el('button', { type: 'button', class: 'btn', onClick: () => {
             const seeded = fillSample();
@@ -189,41 +275,57 @@ export async function showDash(ctx) {
             followers.value = String(page.followers);
             paint();
             toast('نمونهٔ آزمایشی پر شد و قابل ویرایش است');
+            close();
           } }, 'پر کردن با نمونه آزمایشی'),
+          el('button', { type: 'button', class: 'btn btn-ghost', onClick: close }, 'بستن'),
+        ),
+      ));
+    document.body.append(dialog);
+  }
+
+  paint();
+  const root = el('div', { class: 'view-inner dash' },
+    el('div', { class: 'panel period-bar' }, el('strong', {}, 'نمای کلی'), el('span', { class: 'hint' }, '۲۸ روز گذشته')),
+    el('section', { class: 'panel phone-only growth-card' },
+      el('div', { class: 'range-row' }, el('h2', {}, 'امتیاز رشد'), el('span', { class: 'delta' }, 'آماده شروع')),
+      el('div', { class: 'growth-split' },
+        el('div', {}, el('strong', { class: 'growth-num', dir: 'ltr' }, '۰'), el('span', {}, '/۱۰۰'), el('p', { class: 'hint' }, 'هنوز آماری ثبت نکردی')),
+        spark([]),
+      ),
+    ),
+    el('div', { class: 'dash-hero' },
+      el('section', { class: 'panel greet' },
+        el('h1', { id: 'page-title', tabindex: '-1' }, page.handle ? `خوش آمدی، ${page.handle} 👋` : `خوش آمدی 👋`),
+        el('p', { class: 'greet-sub' }, name ? `نمای پیج ${name}. نمودار فقط از عددی ساخته می‌شود که خودت وارد کنی.` : 'نمای اینستاگرام و رشد فروش. نمودار فقط از عدد خودت ساخته می‌شود.'),
+        el('div', { class: 'row' },
+          el('a', { class: 'btn btn-primary', href: '#/app/studio' }, '✨ ساخت محتوای جدید'),
+          el('button', { type: 'button', class: 'btn btn-ghost', onClick: openConnect }, 'تنظیم / اتصال پیج'),
         ),
       ),
+      el('section', { class: 'panel health' }, scoreHost),
     ),
     kpi,
-    el('section', { class: 'panel' },
-      el('div', { class: 'range-row' }, el('h2', {}, 'نمودار درآمد روزانه و فروش'), ranges),
-      chartHost,
-      el('p', { class: 'hint' }, rows.length ? 'ستون بنفش درآمد است. خط یاسی تعداد فروش.' : 'بعد از ثبت فروش، بازهٔ ۷، ۱۴ و ۳۰ روز اینجا فعال می‌شود.'),
-    ),
-    el('section', { class: 'panel split' },
-      el('div', {},
-        el('h2', {}, 'بازدید فالوور و غیرفالوور'),
-        donutHost,
-        ratioCopy,
+    el('div', { class: 'bento-main' },
+      el('section', { class: 'panel' },
+        el('div', { class: 'range-row' }, el('h2', {}, 'نمودار رشد و درآمد'), ranges),
+        chartHost,
       ),
-      el('form', { class: 'stack', onSubmit: (event) => {
-        event.preventDefault();
-        const share = Math.max(0, Math.min(100, Number(followShare.value) || 0));
-        rows = upsertToday({
-          revenue: parseMoney(revenue.value) || 0,
-          sales: Number(sales.value) || 0,
-          reach: Number(reach.value) || 0,
-          followerViews: share,
-          otherViews: followShare.value === '' ? 0 : 100 - share,
-        });
-        paint();
-        toast('فروش امروز در نمودار نشست');
-      } },
-        el('h2', {}, 'ثبت امروز'),
-        field('درآمد تومان', revenue),
-        field('تعداد فروش', sales),
-        field('درصد بازدید', reach),
-        field('سهم بازدید فالوور', followShare),
-        el('button', { class: 'btn btn-primary', type: 'submit' }, 'به‌روزرسانی نمودار'),
+      el('section', { class: 'panel' },
+        el('div', { class: 'range-row' }, el('h2', {}, 'مسیر کاربر و برنامه‌های پیش‌رو'), el('a', { href: '#/app/flow' }, 'مشاهده مسیر کامل ←')),
+        recent,
+      ),
+    ),
+    el('section', { class: 'panel phone-only' },
+      el('div', { class: 'range-row' }, el('h2', {}, 'عملکرد محتوا'), el('span', { class: 'hint' }, 'پربازدیدترین')),
+      el('p', { class: 'hint' }, 'هنوز محتوایی در حافظه نیست. از استودیو یک کاور یا کپشن بساز.'),
+      el('a', { class: 'btn btn-primary', href: '#/app/studio' }, '✨ ساخت محتوای جدید'),
+    ),
+    el('div', { class: 'phone-only mini-bento' },
+      el('section', { class: 'panel' }, el('h2', {}, 'تحلیل مخاطب'), donut(0), el('p', { class: 'hint' }, '۰٪ تا وقتی بازدید را ثبت کنی')),
+      el('section', { class: 'panel' },
+        el('h2', {}, 'فرصت رشد'),
+        el('p', {}, 'زمان پست و ترکیب محتوا را بعد از اولین آمار تنظیم کن.'),
+        el('a', { class: 'btn btn-primary', href: '#/app/studio' }, '✨ مشاهده پیشنهادها'),
       ),
     ),
   );
@@ -239,7 +341,7 @@ export async function showStudio(ctx, params) {
   if (tab === 'caption') body.append(captionTool());
   if (tab === 'hook') body.append(hookTool());
   if (tab === 'srt') body.append(srtTool());
-  ctx.mount(el('div', { class: 'view-inner' },
+  ctx.mount(el('div', { class: 'view-inner studio-bento' },
     pageHead('استودیو محتوا', 'کاور، سناریو، کپشن، قلاب و زیرنویس. هر خروجی در حافظه می‌ماند.'),
     el('div', { class: 'tabs', role: 'tablist' }, ...tabs.map(([id, label]) => el('a', { href: `#/app/studio?tab=${id}`, role: 'tab', 'aria-selected': tab === id ? 'true' : 'false' }, label))),
     body,
@@ -276,12 +378,12 @@ function coverTool() {
     g.arc(160, 160, 54, 0, Math.PI * 2);
     g.fill();
     g.fillStyle = theme.soft;
-    g.font = '700 42px Vazirmatn, sans-serif';
+    g.font = '700 42px "Estedad Variable", Vazirmatn, sans-serif';
     g.direction = 'rtl';
     g.textAlign = 'right';
     g.fillText(subtitle.value || 'زیرعنوان', canvas.width - 80, canvas.height - 220);
     g.fillStyle = theme.ink;
-    g.font = '800 78px Vazirmatn, sans-serif';
+    g.font = '800 78px "Estedad Variable", Vazirmatn, sans-serif';
     g.fillText(title.value || 'عنوان', canvas.width - 80, canvas.height - 120);
   }
   [title, subtitle, preset, ratio].forEach((node) => node.addEventListener('input', draw));
@@ -626,6 +728,7 @@ export async function showAdminDesk(ctx) {
   const percent = input({ id: 'ad-pct', value: '20', inputmode: 'numeric' });
   const code = input({ id: 'ad-code', dir: 'ltr' });
   ctx.mount(el('div', { class: 'view-inner' },
+    el('a', { class: 'btn', href: '#/app/admin' }, 'بازگشت به پنل مدیریت'),
     pageHead('پنل مدیریت', 'کاربران همین دستگاه، پیام‌های مستقیم، و کد تخفیف.'),
     el('h2', {}, 'کاربران'),
     data.users.length ? el('div', { class: 'stack' }, ...data.users.map((user) => el('p', {}, `${user.name || 'بدون نام'} · ${user.login || ''} · ${user.plan || 'free'} · ${user.role || 'user'}`))) : el('p', {}, 'هنوز کاربری ثبت‌نام نکرده'),
@@ -664,21 +767,71 @@ export async function showAdminDesk(ctx) {
 }
 
 export async function showTariff(ctx) {
+  const code = input({ id: 'tariff-code', dir: 'ltr', placeholder: 'کد تخفیف', autocomplete: 'off' });
+  const note = el('p', { class: 'hint coupon-note' });
+  const board = el('div', { class: 'plan-grid' });
+  let applied = '';
+  function paint() {
+    board.replaceChildren(...['free', 'base', 'pro', 'shop'].map((id) => {
+      const plan = PLANS[id];
+      const current = (state.user?.plan || 'free') === id || (state.role === 'admin' && id === 'pro');
+      const quote = applied && id !== 'free' ? tariffQuote(id, applied) : null;
+      const shown = quote?.ok ? quote : null;
+      return el('article', { class: `panel plan-tier${current ? ' is-current' : ''}${id === 'pro' ? ' is-pro' : ''}` },
+        el('p', { class: 'kicker' }, current ? 'پلن فعال' : plan.blurb),
+        el('h2', {}, plan.name),
+        shown ? el('div', { class: 'price-stack' },
+          el('p', { class: 'was' }, money(shown.amountBefore)),
+          el('p', { class: 'plan-price' }, shown.free ? '۰ تومان (رایگان با کد تخفیف)' : money(shown.amountAfter)),
+          el('p', { class: 'hint' }, shown.free ? 'با این کد چیزی پرداخت نمی‌شود.' : `تخفیف ${money(shown.discount)}`),
+        ) : el('p', { class: 'plan-price' }, id === 'free' ? '۰ تومان' : money(plan.monthly), el('span', {}, id === 'free' ? '' : ' در ماه')),
+        el('p', { class: 'hint' }, id === 'free' ? 'سالانه هم رایگان است.' : `سالانه ${money(plan.yearly)}، حدود ${money(plan.perMonthYearly)} در ماه.`),
+        el('ul', { class: 'plan-list' },
+          el('li', {}, `${num(plan.shops)} پیج`),
+          el('li', {}, plan.gens >= 800 ? 'تولید گسترده در ماه' : `${num(plan.gens)} تولید در ماه`),
+          el('li', {}, `${num(plan.memory)} مورد حافظه`),
+          el('li', {}, id === 'pro' ? 'یوزر فلو پیشرفته و تحلیل رقبا' : 'مسیر کاربر و آرشیو'),
+        ),
+        id === 'free' ? el('p', { class: 'hint' }, 'همین حالا فعالی.') : el('button', {
+          type: 'button',
+          class: 'btn btn-primary',
+          onClick: async () => {
+            if (!state.user) { toast('برای فعال‌سازی حساب بساز', { tone: 'err' }); location.hash = '#/ثبت‌نام'; return; }
+            try {
+              if (applied) {
+                const next = tariffQuote(id, applied);
+                if (!next.ok) { toast(next.reason, { tone: 'err' }); return; }
+                await activateWithStoredCoupon(id, next);
+                toast(next.free ? 'پلن با کد رایگان فعال شد' : `مبلغ نهایی ${money(next.amountAfter)}`);
+              } else await act.activatePlan(id, 'month');
+              if (!applied) toast(id === 'pro' ? 'پرو فعال شد' : 'پلن فعال شد');
+              ctx.shell.refresh();
+              location.hash = '#/app/tariff';
+              window.dispatchEvent(new HashChangeEvent('hashchange'));
+            } catch (error) { toast(error.message, { tone: 'err' }); }
+          },
+        }, id === 'pro' ? 'فعال‌سازی پرو' : `فعال‌سازی ${plan.name}`),
+      );
+    }));
+  }
+  paint();
   ctx.mount(el('div', { class: 'view-inner' },
-    pageHead('تعرفه', 'رایگان برای آزمون. فروشگاه و حرفه‌ای برای کار هر روز.'),
-    el('div', { class: 'kpi-grid' },
-      el('article', { class: 'kpi' }, el('p', {}, 'رایگان'), el('strong', {}, '۰')),
-      el('article', { class: 'kpi' }, el('p', {}, 'فروشگاه'), el('strong', {}, '۱۹۹٬۰۰۰')),
-      el('article', { class: 'kpi' }, el('p', {}, 'حرفه‌ای'), el('strong', {}, '۴۹۰٬۰۰۰')),
+    pageHead('تعرفه و اشتراک‌ها', 'رایگان، پایه، پرو و فروشگاهی. فعال‌سازی همان لحظه در حافظهٔ همین دستگاه می‌نشیند.'),
+    el('div', { class: 'coupon-row' },
+      el('label', { class: 'coupon-label' }, 'کد تخفیف دارید؟', code),
+      el('button', { type: 'button', class: 'btn btn-primary', onClick: () => {
+        const probe = tariffQuote('pro', code.value);
+        if (!probe.ok) { applied = ''; note.textContent = probe.reason; toast(probe.reason, { tone: 'err' }); paint(); return; }
+        applied = code.value.trim();
+        note.textContent = probe.free ? '۰ تومان (رایگان با کد تخفیف)' : `تخفیف روی تعرفه‌ها اعمال شد`;
+        toast('کد تخفیف اعمال شد');
+        paint();
+      } }, 'اعمال'),
     ),
-    el('section', { class: 'panel' },
-      el('p', {}, 'فروشگاه ۱۹۹٬۰۰۰ تومان در ماه، حرفه‌ای ۴۹۰٬۰۰۰. سالانه معادل حدود ۱۶۶٬۰۰۰ و ۴۰۸٬۰۰۰ تومان در ماه است.'),
-      el('p', {}, 'رایگان: یک پیج، ۱۵ تولید در ماه، ۳۰ مورد حافظه.'),
-      el('p', {}, 'فروشگاه: ۲۰۰ تولید و ۵۰۰ مورد حافظه. حرفه‌ای: ۸۰۰ تولید و سه پیج.'),
-      el('p', {}, 'پرداخت کارت‌به‌کارت است. کد تخفیف ۱۰۰٪ همان لحظه پلن را فعال می‌کند.'),
-      el('a', { class: 'btn btn-primary', href: '#/app/profile' }, 'رفتن به پنل کاربری'),
-    ),
-  ), 'تعرفه', 'plans');
+    note,
+    board,
+    el('p', { class: 'hint signature' }, 'ساخته‌شده توسط رهام مفاخری'),
+  ), 'تعرفه‌ها', 'plans');
 }
 
 export async function showFaq(ctx) {

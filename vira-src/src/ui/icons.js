@@ -28,6 +28,8 @@ const PATHS = {
   image: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
   send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
   chevron: '<path d="m6 9 6 6 6-6"/>',
+  flow: '<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M8 6h4a4 4 0 0 1 4 4v0M8 18h4a4 4 0 0 0 4-4v0"/>',
+  crown: '<path d="M3 17h18l-2-9-5 4-2-6-2 6-5-4-2 9z"/><path d="M5 20h14"/>',
 };
 
 export function icon(name, dir = false) {
