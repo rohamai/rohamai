@@ -13,6 +13,7 @@ import { parseMoney } from '../lib/format.js';
 import { includesFa } from '../lib/search.js';
 import * as repo from '../data/repo.js';
 import { PLANS } from '../lib/plans.js';
+import { activateWithStoredCoupon, tariffQuote } from './catalog.js';
 
 const PRESETS = {
   purple: { bg: '#1E1E1E', ink: '#FFFFFF', accent: '#7C4DFF', soft: '#D1C4E9' },
@@ -727,6 +728,7 @@ export async function showAdminDesk(ctx) {
   const percent = input({ id: 'ad-pct', value: '20', inputmode: 'numeric' });
   const code = input({ id: 'ad-code', dir: 'ltr' });
   ctx.mount(el('div', { class: 'view-inner' },
+    el('a', { class: 'btn', href: '#/app/admin' }, 'بازگشت به پنل مدیریت'),
     pageHead('پنل مدیریت', 'کاربران همین دستگاه، پیام‌های مستقیم، و کد تخفیف.'),
     el('h2', {}, 'کاربران'),
     data.users.length ? el('div', { class: 'stack' }, ...data.users.map((user) => el('p', {}, `${user.name || 'بدون نام'} · ${user.login || ''} · ${user.plan || 'free'} · ${user.role || 'user'}`))) : el('p', {}, 'هنوز کاربری ثبت‌نام نکرده'),
@@ -765,47 +767,69 @@ export async function showAdminDesk(ctx) {
 }
 
 export async function showTariff(ctx) {
-  const code = input({ id: 'tariff-code', dir: 'ltr', placeholder: 'کد تخفیف' });
-  const cards = ['free', 'base', 'pro', 'shop'].map((id) => {
-    const plan = PLANS[id];
-    const current = (state.user?.plan || 'free') === id || (state.role === 'admin' && id === 'pro');
-    return el('article', { class: `panel plan-tier${current ? ' is-current' : ''}${id === 'pro' ? ' is-pro' : ''}` },
-      el('p', { class: 'kicker' }, current ? 'پلن فعال' : plan.blurb),
-      el('h2', {}, plan.name),
-      el('p', { class: 'plan-price' }, id === 'free' ? '۰ تومان' : money(plan.monthly), el('span', {}, id === 'free' ? '' : ' در ماه')),
-      el('p', { class: 'hint' }, id === 'free' ? 'سالانه هم رایگان است.' : `سالانه ${money(plan.yearly)}، حدود ${money(plan.perMonthYearly)} در ماه.`),
-      el('ul', { class: 'plan-list' },
-        el('li', {}, `${num(plan.shops)} پیج`),
-        el('li', {}, plan.gens >= 800 ? 'تولید گسترده در ماه' : `${num(plan.gens)} تولید در ماه`),
-        el('li', {}, `${num(plan.memory)} مورد حافظه`),
-        el('li', {}, id === 'pro' ? 'یوزر فلو پیشرفته و تحلیل رقبا' : 'مسیر کاربر و آرشیو'),
-      ),
-      id === 'free' ? el('p', { class: 'hint' }, 'همین حالا فعالی.') : el('button', {
-        type: 'button',
-        class: 'btn btn-primary',
-        onClick: async () => {
-          if (!state.user) { toast('برای فعال‌سازی حساب بساز', { tone: 'err' }); location.hash = '#/ثبت‌نام'; return; }
-          const typed = code.value.trim();
-          try {
-            if (typed) {
-              const quote = await act.quoteCode(id, 'month', typed);
-              if (!quote.ok) { toast(quote.reason, { tone: 'err' }); return; }
-              if (quote.direct) await act.activateFree(id, 'month', typed);
-              else { toast('این کد ۱۰۰٪ نیست. از پنل کاربری رسید را ثبت کن.'); location.hash = '#/app/plans'; return; }
-            } else await act.activatePlan(id, 'month');
-            toast(id === 'pro' ? 'پرو فعال شد' : 'پلن فعال شد');
-            ctx.shell.refresh();
-            location.hash = '#/app/tariff';
-            window.dispatchEvent(new HashChangeEvent('hashchange'));
-          } catch (error) { toast(error.message, { tone: 'err' }); }
-        },
-      }, id === 'pro' ? 'فعال‌سازی پرو' : `فعال‌سازی ${plan.name}`),
-    );
-  });
+  const code = input({ id: 'tariff-code', dir: 'ltr', placeholder: 'کد تخفیف', autocomplete: 'off' });
+  const note = el('p', { class: 'hint coupon-note' });
+  const board = el('div', { class: 'plan-grid' });
+  let applied = '';
+  function paint() {
+    board.replaceChildren(...['free', 'base', 'pro', 'shop'].map((id) => {
+      const plan = PLANS[id];
+      const current = (state.user?.plan || 'free') === id || (state.role === 'admin' && id === 'pro');
+      const quote = applied && id !== 'free' ? tariffQuote(id, applied) : null;
+      const shown = quote?.ok ? quote : null;
+      return el('article', { class: `panel plan-tier${current ? ' is-current' : ''}${id === 'pro' ? ' is-pro' : ''}` },
+        el('p', { class: 'kicker' }, current ? 'پلن فعال' : plan.blurb),
+        el('h2', {}, plan.name),
+        shown ? el('div', { class: 'price-stack' },
+          el('p', { class: 'was' }, money(shown.amountBefore)),
+          el('p', { class: 'plan-price' }, shown.free ? '۰ تومان (رایگان با کد تخفیف)' : money(shown.amountAfter)),
+          el('p', { class: 'hint' }, shown.free ? 'با این کد چیزی پرداخت نمی‌شود.' : `تخفیف ${money(shown.discount)}`),
+        ) : el('p', { class: 'plan-price' }, id === 'free' ? '۰ تومان' : money(plan.monthly), el('span', {}, id === 'free' ? '' : ' در ماه')),
+        el('p', { class: 'hint' }, id === 'free' ? 'سالانه هم رایگان است.' : `سالانه ${money(plan.yearly)}، حدود ${money(plan.perMonthYearly)} در ماه.`),
+        el('ul', { class: 'plan-list' },
+          el('li', {}, `${num(plan.shops)} پیج`),
+          el('li', {}, plan.gens >= 800 ? 'تولید گسترده در ماه' : `${num(plan.gens)} تولید در ماه`),
+          el('li', {}, `${num(plan.memory)} مورد حافظه`),
+          el('li', {}, id === 'pro' ? 'یوزر فلو پیشرفته و تحلیل رقبا' : 'مسیر کاربر و آرشیو'),
+        ),
+        id === 'free' ? el('p', { class: 'hint' }, 'همین حالا فعالی.') : el('button', {
+          type: 'button',
+          class: 'btn btn-primary',
+          onClick: async () => {
+            if (!state.user) { toast('برای فعال‌سازی حساب بساز', { tone: 'err' }); location.hash = '#/ثبت‌نام'; return; }
+            try {
+              if (applied) {
+                const next = tariffQuote(id, applied);
+                if (!next.ok) { toast(next.reason, { tone: 'err' }); return; }
+                await activateWithStoredCoupon(id, next);
+                toast(next.free ? 'پلن با کد رایگان فعال شد' : `مبلغ نهایی ${money(next.amountAfter)}`);
+              } else await act.activatePlan(id, 'month');
+              if (!applied) toast(id === 'pro' ? 'پرو فعال شد' : 'پلن فعال شد');
+              ctx.shell.refresh();
+              location.hash = '#/app/tariff';
+              window.dispatchEvent(new HashChangeEvent('hashchange'));
+            } catch (error) { toast(error.message, { tone: 'err' }); }
+          },
+        }, id === 'pro' ? 'فعال‌سازی پرو' : `فعال‌سازی ${plan.name}`),
+      );
+    }));
+  }
+  paint();
   ctx.mount(el('div', { class: 'view-inner' },
     pageHead('تعرفه و اشتراک‌ها', 'رایگان، پایه، پرو و فروشگاهی. فعال‌سازی همان لحظه در حافظهٔ همین دستگاه می‌نشیند.'),
-    field('کد تخفیف، اگر داری', code),
-    el('div', { class: 'plan-grid' }, ...cards),
+    el('div', { class: 'coupon-row' },
+      el('label', { class: 'coupon-label' }, 'کد تخفیف دارید؟', code),
+      el('button', { type: 'button', class: 'btn btn-primary', onClick: () => {
+        const probe = tariffQuote('pro', code.value);
+        if (!probe.ok) { applied = ''; note.textContent = probe.reason; toast(probe.reason, { tone: 'err' }); paint(); return; }
+        applied = code.value.trim();
+        note.textContent = probe.free ? '۰ تومان (رایگان با کد تخفیف)' : `تخفیف روی تعرفه‌ها اعمال شد`;
+        toast('کد تخفیف اعمال شد');
+        paint();
+      } }, 'اعمال'),
+    ),
+    note,
+    board,
     el('p', { class: 'hint signature' }, 'ساخته‌شده توسط رهام مفاخری'),
   ), 'تعرفه‌ها', 'plans');
 }

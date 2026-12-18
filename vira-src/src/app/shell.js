@@ -17,6 +17,8 @@ const NAV = [
     { id: 'audit', href: '#/app/analyze', label: 'آنالیز و رقیب', icon: 'search' },
     { id: 'price', href: '#/app/pricing', label: 'قیمت‌گذاری', icon: 'card' },
     { id: 'memory', href: '#/app/memory', label: 'آرشیو و حافظه', icon: 'archive' },
+    { id: 'blog', href: '#/وبلاگ', label: 'وبلاگ‌ها', icon: 'pen' },
+    { id: 'courses', href: '#/دوره-ها', label: 'دوره‌ها', icon: 'story' },
     { id: 'support', href: '#/app/support', label: 'پشتیبانی', icon: 'chat' },
     { id: 'profile', href: '#/app/profile', label: 'تنظیمات و پروفایل', icon: 'user' },
     { id: 'admin', href: '#/app/admin', label: 'پنل مدیریت', icon: 'shield', admin: true },

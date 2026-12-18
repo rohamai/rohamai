@@ -5,6 +5,7 @@ import * as screens from '../views/screens.js';
 import * as product from '../views/product.js';
 import { enhanceLanding } from '../views/landing.js';
 import { showFlow } from '../views/flow.js';
+import { showCatalog, showOwnerAdmin, showPublicCatalog } from '../views/catalog.js';
 
 let shell;
 
@@ -91,6 +92,16 @@ export async function render() {
     h.focus();
     return;
   }
+  const catalogKind = path === '/دوره-ها' || path.startsWith('/دوره-ها/') ? 'courses' : (path === '/وبلاگ' || path.startsWith('/وبلاگ/') ? 'blog' : '');
+  if (catalogKind) {
+    const piece = decodeURIComponent(path.split('/')[2] || '');
+    if (state.session) {
+      await loadShopContext();
+      return showCatalog(ctx, catalogKind, piece);
+    }
+    shell.hide();
+    return showPublicCatalog(catalogKind, piece);
+  }
   if (!state.session) await enterGuest();
   await loadShopContext();
   if (path === '/') return product.showDash(ctx);
@@ -110,7 +121,7 @@ export async function render() {
   if (path === '/app/tariff') return product.showTariff(ctx);
   if (path === '/app/faq') return product.showFaq(ctx);
   if (path === '/app/plans') return screens.showPlans(ctx);
-  if (path === '/app/admin') return product.showAdminDesk(ctx);
+  if (path === '/app/admin') return params.get('tab') === 'legacy' ? product.showAdminDesk(ctx) : showOwnerAdmin(ctx);
   return screens.showMissing(ctx);
 }
 

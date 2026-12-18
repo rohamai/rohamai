@@ -12,6 +12,7 @@ import { sessionLabel, sessionStatus } from '../lib/session.js';
 import { summarizeUser, sumSummaries, sessionBuckets } from '../lib/admin-stats.js';
 import { lintCaption } from '../lib/engine.js';
 import { includesFa } from '../lib/search.js';
+import { consumeCoupon, loadCoupons, quoteCoupon, routeAfterLogin } from '../lib/catalog.js';
 
 function focusTitle() {
   document.getElementById('page-title')?.focus();
@@ -46,7 +47,7 @@ export async function showAuth(ctx, mode) {
       } else {
         await act.login({ login: login.value, password: password.value });
         toast('ورود شد');
-        go('#/app');
+        go(routeAfterLogin(state.role));
       }
     } catch (error) {
       errorBox.textContent = error.message || 'ورود انجام نشد.';
@@ -580,6 +581,22 @@ export async function showPlans(ctx) {
   const payments = state.user ? await act.myPayments() : [];
   async function apply() {
     try {
+      const local = quoteCoupon(code.value, { coupons: loadCoupons(), scope: 'subs', price: priceOf(planId, period) });
+      if (local.ok || local.reason !== 'این کد وجود ندارد.') {
+        if (!local.ok) { quoteBox.replaceChildren(el('p', { class: 'err' }, local.reason)); return; }
+        quoteBox.replaceChildren(
+          el('p', { class: 'was' }, money(local.amountBefore)),
+          el('p', {}, local.free ? '۰ تومان (رایگان با کد تخفیف)' : `تخفیف ${money(local.discount)} · نهایی ${money(local.amountAfter)}`),
+          el('button', { type: 'button', class: 'btn btn-primary', onClick: async () => {
+            const spent = consumeCoupon(local.coupon.id);
+            if (!spent.ok) { toast(spent.reason, { tone: 'err' }); return; }
+            await act.activatePlan(planId, period);
+            toast(local.free ? 'پلن با کد رایگان فعال شد' : 'پلن با قیمت تخفیف‌خورده فعال شد');
+            go('#/app');
+          } }, local.free ? 'فعال‌سازی رایگان' : 'فعال‌سازی با این قیمت'),
+        );
+        return;
+      }
       const quote = await act.quoteCode(planId, period, code.value);
       if (!quote.ok) { quoteBox.replaceChildren(el('p', { class: 'err' }, quote.reason)); return; }
       quoteBox.replaceChildren(
