@@ -1,7 +1,10 @@
 import { generateCaptions, generateDm, generateStory, scorePractice, DRILLS, SAMPLE_PRODUCT, SAMPLE_SHOP } from '../lib/engine.js';
 import { parseMoney } from '../lib/format.js';
-import { createLead } from '../app/actions.js';
-import { key, toggleTheme } from '../app/state.js';
+import { createLead, enterGuest } from '../app/actions.js';
+import { key, state, toggleTheme } from '../app/state.js';
+import { PLANS } from '../lib/plans.js';
+import { money, num } from '../ui/widgets.js';
+import { toast } from '../ui/toast.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -18,8 +21,92 @@ function paintThemeButtons() {
   });
 }
 
+function paintPlans() {
+  const host = document.querySelector('#plan-cards');
+  if (!host) return;
+  const order = ['free', 'base', 'pro', 'shop'];
+  host.replaceChildren(...order.map((id) => {
+    const plan = PLANS[id];
+    const card = document.createElement('article');
+    card.className = `panel plan-tier${id === 'pro' ? ' is-pro' : ''}`;
+    const price = id === 'free' ? '۰ تومان' : money(plan.monthly);
+    const year = id === 'free' ? 'همین مسیر، بدون کارت' : `سالانه ${money(plan.yearly)}`;
+    const features = [
+      `${num(plan.shops)} پیج`,
+      plan.gens >= 800 ? 'تولید گسترده در ماه' : `${num(plan.gens)} تولید در ماه`,
+      `${num(plan.memory)} مورد حافظه`,
+      plan.calendar ? 'تقویم محتوا' : 'بدون تقویم',
+    ];
+    card.innerHTML = `<p class="kicker">${plan.blurb}</p><h3>${plan.name}</h3><p class="plan-price">${price}</p><p class="hint">${year}</p><ul class="plan-list">${features.map((line) => `<li>${line}</li>`).join('')}</ul>`;
+    const link = document.createElement('a');
+    link.className = 'btn btn-primary';
+    link.href = id === 'free' ? '#lead' : '#/ثبت‌نام';
+    link.textContent = id === 'pro' ? 'شروع با پرو' : id === 'free' ? 'شروع رایگان' : `شروع با ${plan.name}`;
+    card.append(link);
+    return card;
+  }));
+}
+
+function validHandle(value) {
+  const handle = String(value || '').trim().replace(/^@/, '');
+  return /^[A-Za-z0-9._]{2,30}$/.test(handle) ? handle : '';
+}
+
+function validContact(value) {
+  const text = String(value || '').trim();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) return text;
+  const digits = text.replace(/[^\d۰-۹]/g, '').replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+  if (/^09\d{9}$/.test(digits)) return digits;
+  return '';
+}
+
 export function enhanceLanding() {
   paintThemeButtons();
+  paintPlans();
+  document.querySelectorAll('[data-enter]').forEach((link) => {
+    if (state.role === 'user' || state.role === 'admin') link.setAttribute('href', '#/app');
+  });
+  const video = document.querySelector('#hero-intro');
+  const fallback = document.querySelector('#hero-fallback');
+  const mute = document.querySelector('#hero-mute');
+  if (video && fallback) {
+    video.hidden = true;
+    const showFallback = () => { fallback.hidden = false; video.hidden = true; if (mute) mute.hidden = true; };
+    const showVideo = () => { fallback.hidden = true; video.hidden = false; if (mute) mute.hidden = false; };
+    video.autoplay = true;
+    video.dataset.src = './vira-hero-intro.mp4';
+    video.addEventListener('loadeddata', showVideo);
+    video.addEventListener('error', showFallback);
+    showFallback();
+  }
+  mute?.addEventListener('click', () => {
+    if (!video) return;
+    video.muted = !video.muted;
+    mute.setAttribute('aria-pressed', video.muted ? 'true' : 'false');
+    mute.textContent = video.muted ? 'بی‌صدا' : 'با صدا';
+    mute.setAttribute('aria-label', video.muted ? 'وصل کردن صدا' : 'قطع صدا');
+  });
+  document.querySelector('#lead')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const error = document.querySelector('#lead-error');
+    const handle = validHandle(document.querySelector('#lead-handle')?.value);
+    const contact = validContact(document.querySelector('#lead-contact')?.value);
+    if (!handle) { error.textContent = 'آیدی پیج را با حروف انگلیسی، عدد، نقطه یا زیرخط بنویسید.'; return; }
+    if (!contact) { error.textContent = 'شماره را با ۰۹ بنویسید، یا یک ایمیل کامل.'; return; }
+    error.textContent = '';
+    let leads = [];
+    try { const parsed = JSON.parse(localStorage.getItem('vira_leads_v1') || '[]'); if (Array.isArray(parsed)) leads = parsed; } catch { leads = []; }
+    leads.push({ handle: `@${handle}`, contact, at: Date.now() });
+    localStorage.setItem('vira_leads_v1', JSON.stringify(leads));
+    let page = {};
+    try { page = JSON.parse(localStorage.getItem('sellar_page') || '{}') || {}; } catch { page = {}; }
+    localStorage.setItem('sellar_page', JSON.stringify({ ...page, handle: `@${handle}` }));
+    sessionStorage.setItem(key('prefill'), contact);
+    try { await createLead(contact.includes('@') ? handle : contact, 'landing'); } catch { /* نسخهٔ محلی کافی است */ }
+    toast('مسیر پیج ثبت شد');
+    await enterGuest();
+    location.hash = '#/app';
+  });
   document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
     button.addEventListener('click', () => {
       toggleTheme();
@@ -162,17 +249,17 @@ export function enhanceLanding() {
   };
   syncVideo();
   window.addEventListener('hashchange', syncVideo);
-  const video = document.querySelector('#demo-video');
-  if (video) {
-    const frame = video.closest('.video-frame');
+  const demoVideo = document.querySelector('#demo-video');
+  if (demoVideo) {
+    const frame = demoVideo.closest('.video-frame');
     if (!reduced) {
       const io = new IntersectionObserver((entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) video.play().catch(() => {});
-          else video.pause();
+          if (entry.isIntersecting) demoVideo.play().catch(() => {});
+          else demoVideo.pause();
         }
       }, { threshold: 0.4 });
-      io.observe(video);
+      io.observe(demoVideo);
       frame?.classList.add('drift');
     }
   }

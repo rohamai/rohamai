@@ -230,7 +230,7 @@ export function createShell(root) {
       el('div', { class: 'workspace' },
         el('header', { class: 'topbar util-bar' },
           title,
-          el('div', { class: 'util-brand' }, el('strong', {}, 'ویرا'), el('span', {}, 'رشد اینستاگرام • محتوا • فروش')),
+          el('div', { class: 'util-brand' }, el('a', { href: '#/لندینگ' }, 'ویرا'), el('span', {}, 'رشد اینستاگرام • محتوا • فروش')),
           el('div', { class: 'util-actions' },
             el('a', { class: 'btn btn-primary util-upgrade', href: '#/app/tariff' }, '★ ارتقا به پرو'),
             el('button', { type: 'button', class: 'icon-btn bell', 'aria-label': 'جستجو', onClick: openSearch }, icon('search')),

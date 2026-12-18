@@ -39,11 +39,16 @@ export async function render() {
   const anchorEl = !path.startsWith('/app') && path !== '/' ? document.getElementById(path.slice(1)) : null;
   const anchor = anchorEl && site.contains(anchorEl) ? anchorEl : null;
   const ctx = { shell, mount, params, path };
-  if (path === '/معرفی' || (anchor && path !== '/')) {
+  const signedIn = state.role === 'user' || state.role === 'admin';
+  if (path === '/' && signedIn) {
+    await loadShopContext();
+    return product.showDash(ctx);
+  }
+  if (path === '/' || path === '/لندینگ' || path === '/معرفی' || (anchor && !path.startsWith('/app'))) {
     shell.hide();
     gate.hidden = true;
     site.hidden = false;
-    document.title = 'ویرا — حافظهٔ پیجت، دستیار فروشت';
+    document.title = 'ویرا — ادمین هوشمند پیج اینستاگرام';
     if (anchor) anchor.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     return;
   }

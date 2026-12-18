@@ -30,227 +30,146 @@
     } catch (e) {}
     document.documentElement.classList.add('js');
   </script>
-  <script type="module" crossorigin src="./assets/index-gSkcuhzV.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BbK4ELLu.css">
+  <script type="module" crossorigin src="./assets/index-DDj5mVo3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-JK1Lw0Sx.css">
 </head>
 <body>
   <div class="sky" id="sky" aria-hidden="true"><div class="aura"></div><div class="dots"></div></div>
   <a class="skip" href="#content">رفتن به محتوا</a>
-  <div id="site">
+  <div id="site" class="lead-page">
     <header class="land-header">
       <div class="land-inner wrap">
         <a class="brand wordmark" href="#/" aria-label="ویرا، صفحهٔ اصلی">ویرا</a>
-        <nav class="land-nav" aria-label="بخش‌های صفحه">
-          <a href="#how">چطور کار می‌کند</a>
-          <a href="#pricing">تعرفه</a>
-          <a href="#faq">سؤالات</a>
-        </nav>
         <div class="header-spacer"></div>
         <div class="actions">
-          <button class="icon-btn" type="button" data-theme-toggle title="حالت روشن" aria-label="حالت روشن"></button>
-          <a class="quiet header-login" href="#/ورود">ورود</a>
-          <a class="btn btn-primary header-cta" href="#/مهمان">امتحان رایگان</a>
-          <button class="header-menu menu-btn" id="nav-open" type="button" aria-label="منو">منو</button>
+          <a class="quiet header-login" data-enter href="#/ورود">ورود به پنل</a>
+          <a class="btn btn-primary header-cta" href="#lead">شروع رایگان</a>
         </div>
       </div>
     </header>
-    <div id="nav-drawer" class="nav-drawer" hidden>
-      <button type="button" id="nav-close" class="btn btn-ghost">بستن</button>
-      <a href="#how">چطور کار می‌کند</a>
-      <a href="#pricing">تعرفه</a>
-      <a href="#faq">سؤالات</a>
-      <a class="btn btn-ghost" href="#/ورود">ورود</a>
-      <a class="btn btn-primary" href="#/مهمان">امتحان رایگان</a>
-    </div>
     <main id="content">
       <section class="hero-section">
         <div class="wrap hero-grid">
           <div>
-            <h1>دستیار محتوا و فروش <em>ادمین پیج اینستاگرام</em></h1>
-            <p class="lede">درآمد پیج، کاور، کپشن، قلاب، سناریوی ریلز و قیمت‌گذاری. ویرا برای ادمین است، نه ویترین کاتالوگ کالا.</p>
-            <div class="cta-row">
-              <a class="btn btn-primary" href="#/مهمان">امتحان رایگان</a>
-              <a class="quiet" href="#/ورود">ورود</a>
+            <h1>ادمین هوشمند پیج اینستاگرام شما</h1>
+            <p class="lede">از سردرگمی روزمره برای ایده، سناریوی ریلز و تقویم محتوا راحت شوید و مدیریت پیج را منظم و حرفه‌ای پیش ببرید.</p>
+            <form class="lead-card" id="lead" aria-label="دریافت مسیر رایگان">
+              <label for="lead-handle">آیدی پیج اینستاگرام (مثلاً @myshop)</label>
+              <input class="input" id="lead-handle" name="handle" dir="ltr" autocomplete="username" placeholder="@myshop">
+              <label for="lead-contact">شماره موبایل یا ایمیل</label>
+              <input class="input" id="lead-contact" name="contact" dir="ltr" autocomplete="email" placeholder="0912… یا name@email.com">
+              <p id="lead-error" class="err" role="alert"></p>
+              <button class="btn btn-primary" type="submit">دریافت مسیر رایگان پیج</button>
+            </form>
+            <p class="by">ساخته‌شده توسط رهام مفاخری</p>
+          </div>
+          <div class="hero-video" aria-label="ویدیو معرفی ویرا">
+            <video id="hero-intro" autoplay muted loop playsinline poster="./media/poster.jpg"></video>
+            <div class="hero-fallback" id="hero-fallback">
+              <p>ویدیو معرفی ویرا به‌زودی همین‌جا پخش می‌شود.</p>
+              <p class="hint">قاب آماده است؛ فایل ویدیو را در کنار همین صفحه می‌گذاریم.</p>
             </div>
-            <p class="by">ساخته‌شده توسط رهام مفاخری، برای ادمین‌های واقعی پیج‌های فروشگاهی.</p>
+            <button class="mute-btn" id="hero-mute" type="button" aria-label="قطع صدا" aria-pressed="true">بی‌صدا</button>
           </div>
-          <div class="hero-stage" aria-label="پیش‌نمایش داشبورد تیره">
-            <article class="hero-mock">
-              <div class="ig-top"><strong>داشبورد پیج</strong><span class="sample-tag">داده‌های نمونه</span></div>
-              <div class="hero-kpis">
-                <p>درآمد امروز<b>۲٫۴ میلیون</b></p>
-                <p>بازدید<b>۲۲٪</b></p>
-                <p>فروش ماه<b>۹۶</b></p>
-                <p>فالوور<b>۴۶ / ۵۴</b></p>
-              </div>
-              <div class="hero-bars" aria-hidden="true"><span style="height:42%"></span><span style="height:68%"></span><span style="height:54%"></span><span style="height:80%"></span><span style="height:61%"></span><span style="height:90%"></span><span style="height:74%"></span></div>
-              <p class="hint">استودیو محتوا: کاور، کپشن، قلاب، سناریو، زیرنویس</p>
-            </article>
-          </div>
-        </div>
-        <div class="feature-row wrap" data-rise>
-          <article><h3>داشبورد پیج</h3><p>درآمد، فروش، بازدید و نسبت فالوور.</p></article>
-          <article><h3>استودیو محتوا</h3><p>کاور، سناریو، کپشن، قلاب و زیرنویس.</p></article>
-          <article><h3>تحلیل</h3><p>سایت، پیج و رقبا، با چک‌لیست.</p></article>
-          <article><h3>قیمت‌گذاری</h3><p>اقتصادی، پیشنهادی و پرمیوم.</p></article>
-        </div>
-      </section>
-
-      <section class="section" id="video">
-        <div class="wrap" data-rise>
-          <h2>سی ثانیه از خود ویرا</h2>
-          <p class="lede">داشبورد پیج، استودیو محتوا و حافظه. ویدیو نمونه است و دادهٔ واقعی پیج را نشان نمی‌دهد.</p>
-          <div class="video-frame">
-            <video id="demo-video" controls muted loop playsinline preload="metadata" poster="./media/poster.jpg" width="1280" height="720">
-              <source src="./media/demo.mp4" type="video/mp4">
-            </video>
-          </div>
-        </div>
-      </section>
-
-      <section class="section problem">
-        <div class="wrap">
-          <h2 data-rise>کار روزانهٔ ادمین پیج</h2>
-          <p data-rise>درآمد امروز و درصد بازدید را روی نمودار ببین، نه داخل یادداشت پراکنده.</p>
-          <p data-rise>کاور پست، قلاب سه‌ثانیه‌ای و زیرنویس ریلز را از یک استودیو بگیر.</p>
-          <p data-rise>قیمت را از هزینهٔ تمام‌شده حساب کن: اقتصادی، پیشنهادی، پرمیوم.</p>
         </div>
       </section>
 
       <section class="section" id="how">
         <div class="wrap">
-          <h2 data-rise>سه قدم</h2>
+          <h2>سه قدم، بدون شلوغی</h2>
           <div class="snake" id="snake">
             <svg class="snake-svg" id="snake-svg" aria-hidden="true">
               <path class="track" fill="none" stroke-width="3" stroke-linecap="round" pathLength="100"></path>
               <path class="glow" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 112" pathLength="100"></path>
             </svg>
-            <div class="snake-row to-right"><span class="snake-num">۱</span><p><strong>پیج را وصل کن</strong> آیدی، حوزه و تعداد فالوور. فروش و بازدید روزانه را خودت ثبت می‌کنی.</p></div>
-            <div class="snake-row to-left"><span class="snake-num">۲</span><p><strong>محتوا را بساز</strong> کاور، سناریوی ریلز، سه کپشن، قلاب و فایل زیرنویس.</p></div>
-            <div class="snake-row to-right"><span class="snake-num">۳</span><p><strong>تحلیل و قیمت</strong> سایت، رقبا و سه سطح قیمت در حافظه می‌مانند.</p></div>
+            <div class="snake-row to-right"><span class="snake-num">۰۱</span><p><strong>معرفی پیج و هدف</strong> آیدی و حوزه پیج را وارد می‌کنید تا ویرا لحن و مخاطب شما را بشناسد.</p></div>
+            <div class="snake-row to-left"><span class="snake-num">۰۲</span><p><strong>نقشه و تقویم محتوا</strong> تقویم هفتگی، سناریوی ریلز، قلاب و کپشن اختصاصی پیج آماده می‌شود.</p></div>
+            <div class="snake-row to-right"><span class="snake-num">۰۳</span><p><strong>تحلیل رقبا و رشد منظم</strong> لینک رقبا را بررسی می‌کنید و روند پیج را یکجا و منظم جلو می‌برید.</p></div>
           </div>
-          <article class="ui-fragment" data-rise>
-            <p class="sample-tag">نمونه</p>
-            <h3>کیف چرم روزمره</h3>
-            <p>قیمت همین مدل ۸۹۰٬۰۰۰ تومان است.</p>
-            <p>منبع: لحن صمیمی · قانون ارسال</p>
-          </article>
         </div>
       </section>
 
-      <section class="section" id="demo">
-        <div class="wrap" data-rise>
-          <h2>خروجی را همین‌جا ببین</h2>
-          <div class="row" role="tablist">
-            <button class="btn" type="button" data-demo="caption" aria-pressed="true">کپشن</button>
-            <button class="btn" type="button" data-demo="dm" aria-pressed="false">دایرکت</button>
-            <button class="btn" type="button" data-demo="story" aria-pressed="false">استوری</button>
+      <section class="section" id="preview">
+        <div class="wrap">
+          <h2>فضای کار، وقتی وارد می‌شوید</h2>
+          <p class="lede">همین شیشهٔ سرمه‌ای و طلایی. عددها تا وقتی خودتان وارد نکنید صفر می‌مانند.</p>
+          <div class="preview-stage">
+            <aside class="preview-side" aria-hidden="true">
+              <strong>ویرا</strong>
+              <span>داشبورد</span>
+              <span>استودیو محتوا</span>
+              <span>مسیر کاربر</span>
+            </aside>
+            <div class="preview-main">
+              <p class="preview-hello">خوش آمدی</p>
+              <div class="preview-kpis">
+                <p>فالوور<b>۰</b></p>
+                <p>بازدید<b>۰٪</b></p>
+                <p>فروش<b>۰</b></p>
+                <p>درآمد<b>۰</b></p>
+              </div>
+            </div>
           </div>
-          <article class="ui-fragment" data-demo-panel="caption"><p class="sample-tag">نمونه</p><p>قلاب، یک درخواست، و حداکثر پنج هشتگ. لینک داخل کپشن نمی‌آید.</p></article>
-          <article class="ui-fragment" data-demo-panel="dm" hidden><p class="sample-tag">نمونه</p><p id="demo-dm">قیمت از کاتالوگ نمونه خوانده می‌شود، نه از حدس.</p></article>
-          <article class="ui-fragment" data-demo-panel="story" hidden><p class="sample-tag">نمونه</p><p id="demo-story">پنج فریم، و فریم چهارم استیکر درخواست است.</p></article>
+          <div class="preview-phone" aria-hidden="true">
+            <p>ویرا</p>
+            <p class="preview-hello">امتیاز رشد <b>۰</b></p>
+            <nav class="preview-pill"><span>خانه</span><span class="plus">+</span><span>پشتیبانی</span></nav>
+          </div>
         </div>
       </section>
 
-      <section class="section band-surface" id="memory">
-        <div class="wrap split-landing">
-          <div data-rise>
-            <h2>چرا ویرا یادش می‌ماند</h2>
-            <p>هر جواب کنار خودش منبع را نشان می‌دهد: قانون ارسال، کاتالوگ، یا لحن پیج. اگر قانون لازم خالی باشد، به جایش واقعیت ساخته نمی‌شود.</p>
+      <section class="section" id="caps">
+        <div class="wrap">
+          <h2>چه کارهایی از روی پیج برداشته می‌شود</h2>
+          <div class="cap-grid">
+            <article><h3>استودیو محتوا و ریلز</h3><p>کاور، سناریو، قلاب، کپشن و زیرنویس از یک جا، با لحن خود پیج.</p></article>
+            <article><h3>مسیر رشد و تقویم پیج</h3><p>گام‌های هفته را می‌بینید و می‌دانید قدم بعدی چیست.</p></article>
+            <article><h3>تحلیل لینک و پیج رقبا</h3><p>سایت و رقیب را کنار هم می‌گذارید، بدون حدس از بیرون.</p></article>
+            <article><h3>حافظهٔ دائمی لحن برند</h3><p>قانون ارسال، لحن و محصول می‌ماند تا جواب بعدی از همان حافظه بیاید.</p></article>
           </div>
-          <article class="ui-fragment" data-rise>
-            <p>پست پیشتاز، سه تا پنج روز کاری، هزینه با خریدار.</p>
-            <p class="hint">منبع: قانون ارسال · اطمینان بالا</p>
-          </article>
         </div>
       </section>
 
-      <section class="section" id="practice">
-        <div class="wrap" data-rise>
-          <h2>با امتیاز بهتر می‌شوی</h2>
-          <p>فقط خط اول را بنویس. محصول: کیف چرم روزمره. قیمت ۸۹۰٬۰۰۰ تومان. مزیت: بندش تنظیم می‌شود. لحن صمیمی.</p>
-          <label for="practice-answer">قلاب تو</label>
-          <textarea class="input area" id="practice-answer"></textarea>
-          <p><button class="btn" type="button" id="practice-go">امتیاز</button></p>
-          <div id="practice-out"></div>
-        </div>
-      </section>
-
-      <section class="section band-ink" id="pricing">
-        <div class="wrap" data-rise>
-          <h2>رایگان واقعی، ارزان‌تر از یک ادمین</h2>
-          <p>بیشتر پیج‌ها با فروشگاه شروع می‌کنند: ۱۹۹٬۰۰۰ تومان در ماه. ورود از بازهٔ ربات‌های دایرکت پایین‌تر است، چون ویرا پیام را ارسال نمی‌کند.</p>
-          <div class="row" role="group" aria-label="دورهٔ پرداخت">
-            <button class="btn" type="button" data-period="month" aria-pressed="true">ماهانه</button>
-            <button class="btn" type="button" data-period="year" aria-pressed="false">سالانه، دو ماه رایگان</button>
-          </div>
-          <table class="cmp">
-            <thead><tr><th>امکان</th><th>رایگان</th><th>فروشگاه <span class="plan-flag">محبوب‌ترین</span></th><th>حرفه‌ای</th></tr></thead>
-            <tbody>
-              <tr><th>قیمت</th><td data-label="رایگان"><span class="price" data-month="۰" data-year="۰">۰</span> <span data-period-label>در ماه</span></td><td data-label="فروشگاه"><span class="price" data-month="۱۹۹٬۰۰۰" data-year="۱٬۹۹۰٬۰۰۰">۱۹۹٬۰۰۰</span> <span data-period-label>در ماه</span></td><td data-label="حرفه‌ای"><span class="price" data-month="۴۹۰٬۰۰۰" data-year="۴٬۹۰۰٬۰۰۰">۴۹۰٬۰۰۰</span> <span data-period-label>در ماه</span></td></tr>
-              <tr><th>پیج</th><td data-label="رایگان">۱</td><td data-label="فروشگاه">۱</td><td data-label="حرفه‌ای">۳</td></tr>
-              <tr><th>تولید در ماه</th><td data-label="رایگان">۱۵</td><td data-label="فروشگاه">۲۰۰</td><td data-label="حرفه‌ای">۸۰۰</td></tr>
-              <tr><th>حافظه</th><td data-label="رایگان">۳۰</td><td data-label="فروشگاه">۵۰۰</td><td data-label="حرفه‌ای">نامحدود با سقف منصفانه</td></tr>
-              <tr><th>تمرین</th><td data-label="رایگان">۳ در روز</td><td data-label="فروشگاه">نامحدود</td><td data-label="حرفه‌ای">نامحدود و گزارش</td></tr>
-              <tr><th>تقویم و گزارش</th><td data-label="رایگان">ندارد</td><td data-label="فروشگاه">دارد</td><td data-label="حرفه‌ای">دارد</td></tr>
-              <tr><th>همکار</th><td data-label="رایگان">۰</td><td data-label="فروشگاه">۰</td><td data-label="حرفه‌ای">۲</td></tr>
-              <tr><th>خروجی و حذف حساب</th><td data-label="رایگان">همیشه</td><td data-label="فروشگاه">همیشه</td><td data-label="حرفه‌ای">همیشه</td></tr>
-            </tbody>
-          </table>
-          <p class="muted">سالانه معادل حدود ۱۶۶٬۰۰۰ و ۴۰۸٬۰۰۰ تومان در ماه است. برای بیشتر از سه پیج، داخل اپ از پروفایل درخواست تیم را ثبت کن.</p>
-          <p><a class="btn btn-primary" href="#start">شروع با رایگان</a> <a class="btn" href="#/ثبت‌نام">ساخت حساب فروشگاه</a></p>
+      <section class="section" id="pricing">
+        <div class="wrap">
+          <h2>تعرفه‌ها، به تومان</h2>
+          <p class="lede">همان عددهایی که داخل پنل می‌بینید. چیزی این‌جا جدا قیمت‌گذاری نشده.</p>
+          <div class="plan-grid" id="plan-cards"></div>
         </div>
       </section>
 
       <section class="section" id="faq">
-        <div class="wrap" data-rise>
-          <h2>سؤال‌های روشن</h2>
-          <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q1">آیا ویرا خودش دایرکت را می‌فرستد؟</button></h3><div id="q1" class="acc-panel"><div><p>نه. پیش‌نویس می‌سازد. ارسال با تأیید خودت است و رمز پیج گرفته نمی‌شود.</p></div></div></div>
-          <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q2">داده کجا می‌ماند؟</button></h3><div id="q2" class="acc-panel"><div><p>در همین مرورگر، تا وقتی بک‌اند وصل شود. خروجی JSON و حذف حساب در پروفایل است.</p></div></div></div>
-          <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q3">رایگان واقعاً بدون کارت است؟</button></h3><div id="q3" class="acc-panel"><div><p>بله. یک پیج، ۱۵ تولید در ماه، ۳۰ مورد حافظه و سه تمرین در روز.</p></div></div></div>
-          <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q4">پرداخت چطور است؟</button></h3><div id="q4" class="acc-panel"><div><p>کارت‌به‌کارت و بعد کد فعال‌سازی. کد تخفیف ۱۰۰٪ همان لحظه پلن را فعال می‌کند. شماره کارت در سایت ثابت نشده و مدیریت آن را ثبت می‌کند.</p></div></div></div>
-          <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q5">اگر قانون ارسال را ننوشته باشم؟</button></h3><div id="q5" class="acc-panel"><div><p>جواب دایرکت آن را اختراع نمی‌کند و می‌گوید قانونش را اضافه کن.</p></div></div></div>
-        </div>
-      </section>
-
-      <section class="section band-surface" id="maker">
-        <div class="wrap" data-rise>
-          <h2>ساخته‌شده توسط رهام مفاخری</h2>
-          <p>ویرا برای این ساخته شده که قانون ارسال، لحن و محصول پیج یک‌جا بماند و کپشن و جواب دایرکت از همان حافظه دربیاید.</p>
-          <p>سازندهٔ ویرا رهام مفاخری است. اینجا زندگی‌نامهٔ ساختگی نیست؛ فقط نام کسی که این ابزار را ساخته و قول محصول.</p>
-          <p>اگر چیزی در حافظه نباشد، ویرا همان را می‌گوید و واقعیت نمی‌سازد.</p>
-        </div>
-      </section>
-
-      <section class="section band-accent" id="start">
         <div class="wrap">
-          <h2>شروع رایگان</h2>
-          <p>شمارهٔ موبایل یا آیدی پیج را بگذار. حساب اجباری نیست تا دمو را ببینی.</p>
-          <form id="lead-form">
-            <div class="field">
-              <label for="lead-value">شمارهٔ موبایل یا آیدی اینستاگرام</label>
-              <input class="input" id="lead-value" name="lead" dir="ltr" autocomplete="username">
-            </div>
-            <button class="btn btn-primary" type="submit">شروع رایگان</button>
-            <p id="lead-note"></p>
-          </form>
-          <noscript><p>برای ثبت این فرم جاوااسکریپت لازم است. متن صفحه بدون آن خوانده می‌شود.</p></noscript>
+          <h2>سؤال‌های عملی</h2>
+          <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q1">آیا رمز اینستاگرام لازم است؟</button></h3><div id="q1" class="acc-panel"><div><p>خیر. ویرا به پیج وصل نمی‌شود و رمز نمی‌گیرد. آیدی را می‌نویسید و کار داخل همین ابزار پیش می‌رود.</p></div></div></div>
+          <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q2">برای چه پیج‌هایی مناسب است؟</button></h3><div id="q2" class="acc-panel"><div><p>برای ادمین پیج فروشگاهی که هر هفته باید ایده، ریلز، کپشن و قیمت داشته باشد و نمی‌خواهد همه‌چیز در یادداشت پراکنده بماند.</p></div></div></div>
+          <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q3">نسخهٔ رایگان شامل چیست؟</button></h3><div id="q3" class="acc-panel"><div><p>یک پیج، ۱۵ تولید در ماه، ۳۰ مورد حافظه و سه تمرین در روز. بدون کارت.</p></div></div></div>
+          <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q4">پشتیبانی و حرف با رهام مفاخری؟</button></h3><div id="q4" class="acc-panel"><div><p>از داخل پنل، بخش پشتیبانی، پیام می‌ماند روی همین دستگاه تا وقتی پاسخ داده شود. سازندهٔ ویرا رهام مفاخری است.</p></div></div></div>
+          <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q5">اگر قانون ارسال را ننوشته باشم؟</button></h3><div id="q5" class="acc-panel"><div><p>جواب دایرکت آن را اختراع نمی‌کند. می‌گوید قانون را اضافه کنید.</p></div></div></div>
+        </div>
+      </section>
+
+      <section class="section band-accent" id="close">
+        <div class="wrap">
+          <h2>مسیر پیج را از همین‌جا بردارید</h2>
+          <p>آیدی و یک راه تماس. بعد مستقیم وارد فضای کار می‌شوید.</p>
+          <p><a class="btn btn-primary" href="#lead">دریافت مسیر رایگان پیج</a></p>
         </div>
       </section>
     </main>
-    <footer class="site-footer band-ink">
+    <footer class="site-footer">
       <div class="wrap">
         <p class="footer-word">ویرا</p>
-        <p>ساخته‌شده توسط رهام مفاخری · © ۱۴۰۵</p>
+        <p>ساخته‌شده توسط رهام مفاخری</p>
         <nav aria-label="پایدار">
           <a href="#/قوانین">قوانین</a>
           <a href="#/حریم-خصوصی">حریم خصوصی</a>
-          <a href="#/لغو-و-بازپرداخت">لغو و بازپرداخت</a>
-          <a href="#/ورود">ورود</a>
+          <a href="#/ورود">ورود به پنل</a>
         </nav>
       </div>
     </footer>
   </div>
+
   <div id="gate" class="gate-wrap" hidden></div>
   <div id="app" hidden></div>
 </body>
