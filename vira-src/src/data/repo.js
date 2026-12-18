@@ -90,13 +90,38 @@ export async function put(store, record) {
   if (!row.createdAt) row.createdAt = Date.now();
   row.updatedAt = Date.now();
   await transaction(store, 'readwrite', (s) => s.put(row));
+  mirrorPut(store, row);
   emit();
   try { await navigator.storage?.persist?.(); } catch { /* optional */ }
   return row;
 }
 
+const MIRROR = new Set(['items', 'products', 'shops', 'payments', 'users']);
+
+function mirrorRead(store) {
+  try {
+    const rows = JSON.parse(localStorage.getItem(`sellar_ls_${store}`) || '[]');
+    return Array.isArray(rows) ? rows : [];
+  } catch {
+    return [];
+  }
+}
+
+function mirrorWrite(store, rows) {
+  try { localStorage.setItem(`sellar_ls_${store}`, JSON.stringify(rows.slice(-200))); } catch { /* quota */ }
+}
+
+function mirrorPut(store, row) {
+  if (!MIRROR.has(store)) return;
+  const safe = store === 'users' ? { ...row, passHash: undefined } : row;
+  const next = mirrorRead(store).filter((item) => item.id !== safe.id);
+  next.push(safe);
+  mirrorWrite(store, next);
+}
+
 export async function remove(store, id) {
   await transaction(store, 'readwrite', (s) => s.delete(id));
+  if (MIRROR.has(store)) mirrorWrite(store, mirrorRead(store).filter((item) => item.id !== id));
   emit();
 }
 

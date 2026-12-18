@@ -100,7 +100,7 @@ h1:focus, h1:focus-visible, h2:focus, h2:focus-visible, #page-title:focus, #page
   cursor: pointer;
   text-decoration: none;
 }
-.btn-primary { background: var(--c-accent); border-color: transparent; color: #fff; }
+.btn-primary { background: var(--c-accent); border-color: transparent; color: var(--c-on-accent); box-shadow: 0 8px 22px color-mix(in srgb, var(--c-accent) 28%, transparent); }
 .btn-ghost { background: transparent; border: 1px solid var(--c-border-strong); color: var(--c-ink); }
 .quiet { min-height: 48px; display: inline-flex; align-items: center; padding: 0 8px; color: var(--c-ink-2); font-weight: 700; text-decoration: none; }
 .btn-tiny { min-height: 48px; padding: 8px 14px; font-size: 16px; }
@@ -221,7 +221,7 @@ html[data-palette="bronze"] .palette-switch a[data-palette-link="bronze"] { colo
   place-items: center;
   flex: none;
   background: var(--c-accent);
-  color: #fff;
+  color: var(--c-on-accent);
 }
 .toast-mark.is-err { background: var(--c-err); }
 .toast-mark .icon { width: 16px; height: 16px; }
@@ -230,7 +230,7 @@ html[data-palette="bronze"] .palette-switch a[data-palette-link="bronze"] { colo
   .btn:hover { background: var(--c-surface-2); }
   .btn-primary:hover {
     background: var(--c-accent-hover);
-    color: #fff;
+    color: var(--c-on-accent);
     box-shadow: 0 10px 24px color-mix(in srgb, var(--c-accent) 34%, transparent);
   }
   .icon-btn:hover, .quiet:hover { background: var(--c-accent-soft); }

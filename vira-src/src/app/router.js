@@ -4,6 +4,7 @@ import { boot, enterGuest, loadShopContext } from './actions.js';
 import * as screens from '../views/screens.js';
 import * as product from '../views/product.js';
 import { enhanceLanding } from '../views/landing.js';
+import { showFlow } from '../views/flow.js';
 
 let shell;
 
@@ -96,6 +97,7 @@ export async function render() {
   }
   if (path === '/app') return product.showDash(ctx);
   if (path === '/app/studio') return product.showStudio(ctx, params);
+  if (path === '/app/flow') return showFlow(ctx);
   if (path === '/app/analyze') return product.showAudit(ctx);
   if (path === '/app/competitors') return product.showRivals(ctx);
   if (path === '/app/pricing') return product.showPrice(ctx);

@@ -12,6 +12,7 @@ import { loadProfile, saveProfileLocal } from '../lib/profileStore.js';
 import { parseMoney } from '../lib/format.js';
 import { includesFa } from '../lib/search.js';
 import * as repo from '../data/repo.js';
+import { PLANS } from '../lib/plans.js';
 
 const PRESETS = {
   purple: { bg: '#1E1E1E', ink: '#FFFFFF', accent: '#7C4DFF', soft: '#D1C4E9' },
@@ -664,21 +665,49 @@ export async function showAdminDesk(ctx) {
 }
 
 export async function showTariff(ctx) {
+  const code = input({ id: 'tariff-code', dir: 'ltr', placeholder: 'کد تخفیف' });
+  const cards = ['free', 'base', 'pro', 'shop'].map((id) => {
+    const plan = PLANS[id];
+    const current = (state.user?.plan || 'free') === id || (state.role === 'admin' && id === 'pro');
+    return el('article', { class: `panel plan-tier${current ? ' is-current' : ''}${id === 'pro' ? ' is-pro' : ''}` },
+      el('p', { class: 'kicker' }, current ? 'پلن فعال' : plan.blurb),
+      el('h2', {}, plan.name),
+      el('p', { class: 'plan-price' }, id === 'free' ? '۰ تومان' : money(plan.monthly), el('span', {}, id === 'free' ? '' : ' در ماه')),
+      el('p', { class: 'hint' }, id === 'free' ? 'سالانه هم رایگان است.' : `سالانه ${money(plan.yearly)}، حدود ${money(plan.perMonthYearly)} در ماه.`),
+      el('ul', { class: 'plan-list' },
+        el('li', {}, `${num(plan.shops)} پیج`),
+        el('li', {}, plan.gens >= 800 ? 'تولید گسترده در ماه' : `${num(plan.gens)} تولید در ماه`),
+        el('li', {}, `${num(plan.memory)} مورد حافظه`),
+        el('li', {}, id === 'pro' ? 'یوزر فلو پیشرفته و تحلیل رقبا' : 'مسیر کاربر و آرشیو'),
+      ),
+      id === 'free' ? el('p', { class: 'hint' }, 'همین حالا فعالی.') : el('button', {
+        type: 'button',
+        class: 'btn btn-primary',
+        onClick: async () => {
+          if (!state.user) { toast('برای فعال‌سازی حساب بساز', { tone: 'err' }); location.hash = '#/ثبت‌نام'; return; }
+          const typed = code.value.trim();
+          try {
+            if (typed) {
+              const quote = await act.quoteCode(id, 'month', typed);
+              if (!quote.ok) { toast(quote.reason, { tone: 'err' }); return; }
+              if (quote.direct) await act.activateFree(id, 'month', typed);
+              else { toast('این کد ۱۰۰٪ نیست. از پنل کاربری رسید را ثبت کن.'); location.hash = '#/app/plans'; return; }
+            } else await act.activatePlan(id, 'month');
+            toast(id === 'pro' ? 'پرو فعال شد' : 'پلن فعال شد');
+            ctx.shell.refresh();
+            location.hash = '#/app/tariff';
+            window.dispatchEvent(new HashChangeEvent('hashchange'));
+          } catch (error) { toast(error.message, { tone: 'err' }); }
+        },
+      }, id === 'pro' ? 'فعال‌سازی پرو' : `فعال‌سازی ${plan.name}`),
+    );
+  });
   ctx.mount(el('div', { class: 'view-inner' },
-    pageHead('تعرفه', 'رایگان برای آزمون. فروشگاه و حرفه‌ای برای کار هر روز.'),
-    el('div', { class: 'kpi-grid' },
-      el('article', { class: 'kpi' }, el('p', {}, 'رایگان'), el('strong', {}, '۰')),
-      el('article', { class: 'kpi' }, el('p', {}, 'فروشگاه'), el('strong', {}, '۱۹۹٬۰۰۰')),
-      el('article', { class: 'kpi' }, el('p', {}, 'حرفه‌ای'), el('strong', {}, '۴۹۰٬۰۰۰')),
-    ),
-    el('section', { class: 'panel' },
-      el('p', {}, 'فروشگاه ۱۹۹٬۰۰۰ تومان در ماه، حرفه‌ای ۴۹۰٬۰۰۰. سالانه معادل حدود ۱۶۶٬۰۰۰ و ۴۰۸٬۰۰۰ تومان در ماه است.'),
-      el('p', {}, 'رایگان: یک پیج، ۱۵ تولید در ماه، ۳۰ مورد حافظه.'),
-      el('p', {}, 'فروشگاه: ۲۰۰ تولید و ۵۰۰ مورد حافظه. حرفه‌ای: ۸۰۰ تولید و سه پیج.'),
-      el('p', {}, 'پرداخت کارت‌به‌کارت است. کد تخفیف ۱۰۰٪ همان لحظه پلن را فعال می‌کند.'),
-      el('a', { class: 'btn btn-primary', href: '#/app/profile' }, 'رفتن به پنل کاربری'),
-    ),
-  ), 'تعرفه', 'plans');
+    pageHead('تعرفه و اشتراک‌ها', 'رایگان، پایه، پرو و فروشگاهی. فعال‌سازی همان لحظه در حافظهٔ همین دستگاه می‌نشیند.'),
+    field('کد تخفیف، اگر داری', code),
+    el('div', { class: 'plan-grid' }, ...cards),
+    el('p', { class: 'hint signature' }, 'ساخته‌شده توسط رهام مفاخری'),
+  ), 'تعرفه‌ها', 'plans');
 }
 
 export async function showFaq(ctx) {

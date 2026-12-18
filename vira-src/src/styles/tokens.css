@@ -1,18 +1,19 @@
-/* ویرا — Roham AI navy / electric blue. Motion timings stay Vira's. */
+/* ویرا — frosted midnight navy and warm gold. Motion timings stay Vira's. */
 :root{
   color-scheme: dark;
-  --bg:#0B1220;
+  --bg:#050C1F;
   --text:#F5F5F7;
   --secondary:#98A2B3;
   --muted:#98A2B3;
-  --accent:#0A84FF;
-  --accent-2:#0066CC;
+  --accent:#FFD028;
+  --accent-2:#FACC15;
   --ink:#FFFFFF;
-  --soft:#1E2839;
-  --card:#141C2C;
-  --player:#0B1220;
-  --line:#283347;
-  --line-strong:#3A4860;
+  --soft:#101C36;
+  --card:#0C1733;
+  --player:#060E24;
+  --line:#243044;
+  --line-strong:#314158;
+  --hair:rgba(255,255,255,.09);
   --danger:#FF453A;
   --ok:#7DD3A8;
   --warn:#E8C27A;
@@ -44,8 +45,8 @@
   --c-accent:var(--accent);
   --c-accent-2:var(--accent-2);
   --c-accent-hover:var(--accent-2);
-  --c-on-accent:#FFFFFF;
-  --c-accent-text:#9ECAFF;
+  --c-on-accent:#050C1F;
+  --c-accent-text:#FFD028;
   --c-accent-soft:color-mix(in srgb, var(--accent) 18%, var(--soft));
   --c-lavender:var(--c-accent-text);
   --c-lavender-2:var(--soft);
@@ -58,9 +59,9 @@
   --c-player:var(--player);
   --c-veil:var(--veil);
   --c-focus:var(--focus);
-  --c-chart-hot:#7CC4FF;
-  --c-chart-line:#B7D9FF;
-  --c-chart-track:#283347;
+  --c-chart-hot:#FFE58A;
+  --c-chart-line:#FFD028;
+  --c-chart-track:#243044;
   --c-elev:0 12px 32px rgba(0,0,0,.28);
   --c-toast-shadow:0 12px 28px rgba(0,0,0,.38), 0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
   --c-ok:var(--ok);
@@ -77,18 +78,19 @@
 }
 html[data-theme="light"]{
   color-scheme: light;
-  --bg:#FBFBFD;
-  --text:#0B1220;
-  --secondary:#6E6E73;
-  --muted:#6E6E73;
-  --accent:#0A84FF;
-  --accent-2:#0066CC;
+  --bg:#FBF7F0;
+  --text:#050C1F;
+  --secondary:#5C6578;
+  --muted:#5C6578;
+  --accent:#C99700;
+  --accent-2:#8F6B00;
   --ink:#FFFFFF;
-  --soft:#F0F2F6;
+  --soft:#F3EEE4;
   --card:#FFFFFF;
   --player:#1D1D1F;
-  --line:#E3E5EA;
-  --line-strong:#D5D8DE;
+  --line:#E6E0D4;
+  --line-strong:#D4CBBA;
+  --hair:rgba(5,12,31,.12);
   --danger:#D70015;
   --ok:#0A7A51;
   --warn:#8F6000;
@@ -96,12 +98,12 @@ html[data-theme="light"]{
   --glow:color-mix(in srgb, var(--accent) 6%, transparent);
   --card-glow:color-mix(in srgb, var(--accent) 3%, transparent);
   --focus:color-mix(in srgb, var(--accent) 40%, transparent);
-  --c-accent-text:#0066CC;
+  --c-accent-text:#8A6500;
   --c-accent-soft:color-mix(in srgb, var(--accent) 12%, var(--soft));
-  --c-badge-ink:#0066CC;
-  --c-chart-hot:#0066CC;
-  --c-chart-line:#0A84FF;
-  --c-chart-track:#E3E5EA;
+  --c-badge-ink:#8A6500;
+  --c-chart-hot:#8F6B00;
+  --c-chart-line:#C99700;
+  --c-chart-track:#E6E0D4;
   --c-elev:0 1px 2px rgba(11,18,32,.05), 0 12px 28px rgba(11,18,32,.08);
   --c-toast-shadow:0 10px 28px rgba(11,18,32,.12), 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
 }

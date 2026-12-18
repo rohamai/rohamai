@@ -155,7 +155,7 @@ html:not(.js) [data-rise] { opacity: 1; transform: none; }
   border: 1px solid var(--c-border-strong); transition: background .22s var(--ease), color .22s var(--ease), box-shadow .22s var(--ease);
 }
 .snake-num.on {
-  background: var(--c-accent); color: #fff; border-color: transparent;
+  background: var(--c-accent); color: var(--c-on-accent); border-color: transparent;
   box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-accent) 35%, transparent), 0 0 24px color-mix(in srgb, var(--c-accent) 50%, transparent);
 }
 .snake-row p { margin: 0; font-weight: 700; color: var(--c-ink); max-width: 22rem; direction: rtl; text-align: start; }
