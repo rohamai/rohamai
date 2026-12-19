@@ -13,6 +13,8 @@ import { summarizeUser, sumSummaries, sessionBuckets } from '../lib/admin-stats.
 import { lintCaption } from '../lib/engine.js';
 import { includesFa } from '../lib/search.js';
 import { consumeCoupon, loadCoupons, quoteCoupon, routeAfterLogin } from '../lib/catalog.js';
+import { saveGrowth } from '../lib/growth.js';
+import { savePage, loadPage } from '../lib/metrics.js';
 
 function focusTitle() {
   document.getElementById('page-title')?.focus();
@@ -135,44 +137,41 @@ export async function showDashboard(ctx) {
 }
 
 export async function showOnboarding(ctx) {
-  const data = { name: '', handle: '', niche: 'سایر', tone: 'صمیمی', audience: '', hours: '', product: '', price: '', benefit: '' };
-  const step = el('div');
-  let index = 0;
+  const answers = { level: '', kind: '', goal: '' };
+  const questions = [
+    { key: 'level', n: '۱', title: 'سطح فعلی پیج', options: ['تازه‌کار', 'در حال رشد', 'منظم و فعال'] },
+    { key: 'kind', n: '۲', title: 'نوع پیج', options: ['فروشگاهی', 'خدماتی', 'آموزشی', 'شخصی'] },
+    { key: 'goal', n: '۳', title: 'هدف اصلی', options: ['فروش بیشتر', 'نظم محتوا', 'رشد فالوور'] },
+  ];
+  const board = el('div', { class: 'onboard-board' });
   function paint() {
-    step.replaceChildren();
-    if (index === 0) {
-      const name = input({ id: 'on-name', value: data.name });
-      const handle = input({ id: 'on-handle', value: data.handle, dir: 'ltr' });
-      const niche = select({ id: 'on-niche' }, NICHES.map((item) => ({ value: item, label: item })), data.niche);
-      step.append(field('نام فروشگاه', name), field('آیدی اینستاگرام', handle), field('حوزه', niche),
-        el('button', { type: 'button', class: 'btn btn-primary', onClick: () => { data.name = name.value; data.handle = handle.value.replace(/^@/, ''); data.niche = niche.value; index = 1; paint(); } }, 'لحن پیج'));
-    } else if (index === 1) {
-      const tone = select({ id: 'on-tone' }, TONES.map((item) => ({ value: item, label: item })), data.tone);
-      const audience = input({ id: 'on-audience', value: data.audience });
-      const hours = input({ id: 'on-hours', value: data.hours });
-      step.append(field('لحن', tone), field('مخاطب', audience), field('ساعات پاسخ', hours),
-        el('button', { type: 'button', class: 'btn btn-primary', onClick: () => { data.tone = tone.value; data.audience = audience.value; data.hours = hours.value; index = 2; paint(); } }, 'اولین محصول'));
-    } else {
-      const product = input({ id: 'on-product', value: data.product });
-      const price = input({ id: 'on-price', value: data.price, inputmode: 'numeric' });
-      const benefit = input({ id: 'on-benefit', value: data.benefit });
-      step.append(field('نام محصول', product), field('قیمت به تومان', price), field('یک مزیت واقعی', benefit),
-        el('button', { type: 'button', class: 'btn btn-primary', onClick: async () => {
-          data.product = product.value.trim();
-          data.price = parseMoney(price.value);
-          data.benefit = benefit.value.trim();
-          await act.saveShop({ name: data.name, handle: data.handle, niche: data.niche, tone: data.tone, audience: data.audience, hours: data.hours });
-          if (data.product) await act.saveProduct({ name: data.product, price: data.price, benefits: data.benefit ? [data.benefit] : [], stock: '' });
-          sessionStorage.setItem('sellar_caption_seed', JSON.stringify({ name: data.product, price: data.price || '', benefit: data.benefit }));
-          go('#/app/captions');
-        } }, 'رفتن به اولین کپشن'));
-    }
+    board.replaceChildren(...questions.map((question) => el('section', { class: 'panel onboard-q' },
+      el('p', { class: 'kicker' }, `${question.n} ${question.title}`),
+      el('div', { class: 'pill-row' }, ...question.options.map((option) => el('button', {
+        type: 'button',
+        class: `btn pill-choice${answers[question.key] === option ? ' btn-primary' : ''}`,
+        onClick: () => { answers[question.key] = option; paint(); },
+      }, option))),
+    )));
   }
   paint();
-  ctx.mount(el('div', { class: 'view-inner narrow' },
-    pageHead('پیج را معرفی کن', 'سه قدم تا اولین کپشن. هر وقت خواستی از حافظه ادامه می‌دهی.'),
-    step,
-    el('button', { type: 'button', class: 'btn', onClick: () => { sessionStorage.setItem('sellar_skip_onboard', '1'); go('#/app'); } }, 'بعداً در حافظه کامل می‌کنم'),
+  ctx.mount(el('div', { class: 'view-inner narrow onboard' },
+    el('section', { class: 'panel' },
+      el('p', { class: 'kicker' }, icon('spark'), ' شروع'),
+      el('h1', { id: 'page-title', tabindex: '-1' }, 'از کجا شروع کنیم؟'),
+      el('p', { class: 'lede' }, 'سه سؤال کوتاه. بعد فضای کار با صفر واقعی ساخته می‌شود.'),
+    ),
+    board,
+    el('button', { type: 'button', class: 'btn btn-primary onboard-go', onClick: async () => {
+      if (!answers.level || !answers.kind || !answers.goal) { toast('هر سه سؤال را انتخاب کن.', { tone: 'err' }); return; }
+      saveGrowth({ onboard: answers });
+      const page = loadPage();
+      savePage({ ...page, niche: answers.kind });
+      try { await act.ensureShop({ name: 'پیج من', niche: answers.kind }); } catch { /* مهمان هم می‌تواند ادامه دهد */ }
+      toast('فضای کاری آماده شد');
+      location.hash = '#/app';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    } }, 'ساخت فضای کاری من'),
   ), 'شروع', 'dashboard');
 }
 

@@ -5,11 +5,10 @@ import { key, state, toggleTheme } from '../app/state.js';
 import { PLANS } from '../lib/plans.js';
 import { money, num } from '../ui/widgets.js';
 import { toast } from '../ui/toast.js';
+import { icon, iconMarkup } from '../ui/icons.js';
+import { loadBlog, loadCourses } from '../lib/catalog.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const SUN = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
-const MOON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 
 function paintThemeButtons() {
   const dark = document.documentElement.getAttribute('data-theme') !== 'light';
@@ -17,15 +16,20 @@ function paintThemeButtons() {
   document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
     button.title = label;
     button.setAttribute('aria-label', label);
-    button.innerHTML = dark ? SUN : MOON;
+    button.replaceChildren(icon(dark ? 'sun' : 'moon'));
+    if (button.classList.contains('rail-theme')) button.append(document.createTextNode('حالت روز / شب'));
   });
 }
 
 function paintPlans() {
   const host = document.querySelector('#plan-cards');
   if (!host) return;
-  const order = ['free', 'base', 'pro', 'shop'];
-  host.replaceChildren(...order.map((id) => {
+  const order = [
+    { id: 'free', label: 'پایه / رایگان' },
+    { id: 'pro', label: 'پرو' },
+    { id: 'shop', label: 'تیمی / طلایی' },
+  ];
+  host.replaceChildren(...order.map(({ id, label }) => {
     const plan = PLANS[id];
     const card = document.createElement('article');
     card.className = `panel plan-tier${id === 'pro' ? ' is-pro' : ''}`;
@@ -37,14 +41,65 @@ function paintPlans() {
       `${num(plan.memory)} مورد حافظه`,
       plan.calendar ? 'تقویم محتوا' : 'بدون تقویم',
     ];
-    card.innerHTML = `<p class="kicker">${plan.blurb}</p><h3>${plan.name}</h3><p class="plan-price">${price}</p><p class="hint">${year}</p><ul class="plan-list">${features.map((line) => `<li>${line}</li>`).join('')}</ul>`;
+    card.innerHTML = `<p class="kicker">${id === 'pro' ? 'پیشنهاد ویرا' : plan.blurb}</p><h3>${label}</h3><p class="plan-price">${price}</p><p class="hint">${year}</p><ul class="plan-list">${features.map((line) => `<li>${line}</li>`).join('')}</ul>`;
     const link = document.createElement('a');
     link.className = 'btn btn-primary';
     link.href = id === 'free' ? '#lead' : '#/ثبت‌نام';
-    link.textContent = id === 'pro' ? 'شروع با پرو' : id === 'free' ? 'شروع رایگان' : `شروع با ${plan.name}`;
+    link.innerHTML = `${iconMarkup(id === 'pro' ? 'rocket' : 'spark')} ${id === 'pro' ? 'شروع با پرو' : id === 'free' ? 'شروع رایگان' : `شروع با ${label}`}`;
     card.append(link);
     return card;
   }));
+}
+
+function paintShowcase() {
+  const courses = document.querySelector('#land-courses');
+  const blog = document.querySelector('#land-blog');
+  if (courses) {
+    courses.replaceChildren(...loadCourses().map((course) => {
+      const card = document.createElement('a');
+      card.className = 'showcase-card';
+      card.href = `#/دوره-ها/${course.id}`;
+      card.innerHTML = `${iconMarkup('book')}<p class="kicker">${course.level}</p><h3>${course.title}</h3><p>${course.summary}</p><span class="btn btn-primary">مشاهده دوره</span>`;
+      return card;
+    }));
+  }
+  if (blog) {
+    blog.replaceChildren(...loadBlog().slice(0, 3).map((post) => {
+      const card = document.createElement('a');
+      card.className = 'showcase-card';
+      card.href = `#/وبلاگ/${post.id}`;
+      card.innerHTML = `${iconMarkup('layers')}<p class="kicker">${post.category}</p><h3>${post.title}</h3><p>${post.excerpt}</p><span class="btn btn-primary">خواندن مطلب</span>`;
+      return card;
+    }));
+  }
+}
+
+function paintLandingIcons() {
+  const map = {
+    hero: 'play', compare: 'columns', path: 'route', preview: 'layout', caps: 'spark',
+    pricing: 'card', faq: 'help',
+  };
+  document.querySelectorAll('#rail-nav a').forEach((link) => {
+    if (link.querySelector('.icon')) return;
+    const href = link.getAttribute('href') || '';
+    const name = href.includes('دوره') ? 'book' : href.includes('وبلاگ') ? 'layers' : map[link.dataset.section] || 'spark';
+    link.insertAdjacentHTML('afterbegin', iconMarkup(name));
+  });
+  document.querySelectorAll('.rail-foot .btn, .hero-ctas .btn, .mobile-bar .btn').forEach((node) => {
+    if (node.querySelector('.icon')) return;
+    const text = node.textContent.trim();
+    node.insertAdjacentHTML('afterbegin', iconMarkup(text.includes('ورود') ? 'login' : 'rocket'));
+  });
+  document.querySelectorAll('.dock a').forEach((link) => {
+    if (link.querySelector('.icon')) return;
+    const id = link.dataset.dock;
+    const name = id === 'plus' ? 'plus' : id === 'path' ? 'route' : id === 'courses' ? 'book' : id === 'panel' ? 'user' : 'home';
+    link.insertAdjacentHTML('afterbegin', iconMarkup(name));
+  });
+  document.querySelectorAll('.cmp-card h3, .path-step h3, .cap-grid h3, .section h2').forEach((node) => {
+    if (node.querySelector('.icon')) return;
+    node.insertAdjacentHTML('afterbegin', iconMarkup('spark'));
+  });
 }
 
 function validHandle(value) {
@@ -63,6 +118,8 @@ function validContact(value) {
 export function enhanceLanding() {
   paintThemeButtons();
   paintPlans();
+  paintShowcase();
+  paintLandingIcons();
   document.querySelectorAll('[data-enter]').forEach((link) => {
     if (state.role === 'user' || state.role === 'admin') link.setAttribute('href', '#/app');
   });
@@ -73,7 +130,7 @@ export function enhanceLanding() {
     const showFallback = () => { fallback.hidden = false; if (mute) mute.hidden = true; };
     const showVideo = () => { fallback.hidden = true; if (mute) mute.hidden = false; };
     video.addEventListener('loadeddata', showVideo);
-    video.addEventListener('playing', showVideo);
+    video.addEventListener('playing', () => { showVideo(); video.removeAttribute('poster'); });
     video.addEventListener('error', showFallback);
     if (video.readyState >= 2) showVideo();
     video.play().catch(() => {});
@@ -104,7 +161,7 @@ export function enhanceLanding() {
     try { await createLead(contact.includes('@') ? handle : contact, 'landing'); } catch { /* نسخهٔ محلی کافی است */ }
     toast('مسیر پیج ثبت شد');
     await enterGuest();
-    location.hash = '#/app';
+    location.hash = '#/app/onboarding';
   });
   document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -315,6 +372,25 @@ export function enhanceLanding() {
     if (glow) glow.style.strokeDashoffset = String(12 - head);
     nums.forEach((node, index) => node.classList.toggle('on', head >= index * 100 / (nums.length - 1)));
   }
+  const spy = () => {
+    const ids = ['hero', 'compare', 'path', 'preview', 'caps', 'pricing', 'faq'];
+    let current = 'hero';
+    for (const id of ids) {
+      const node = document.getElementById(id);
+      if (node && node.getBoundingClientRect().top < 180) current = id;
+    }
+    document.querySelectorAll('#rail-nav a[data-section]').forEach((link) => {
+      link.classList.toggle('is-active', link.dataset.section === current);
+    });
+    document.querySelectorAll('.path-step').forEach((step, index) => {
+      const path = document.querySelector('#path');
+      if (!path) return;
+      const head = Math.max(0, Math.min(1, (window.innerHeight * 0.6 - path.getBoundingClientRect().top) / Math.max(path.offsetHeight, 1)));
+      step.classList.toggle('on', head >= index / 3);
+    });
+  };
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
   window.addEventListener('scroll', scrubSnake, { passive: true });
   window.addEventListener('resize', drawSnake);
   if (document.fonts?.ready) document.fonts.ready.then(drawSnake);

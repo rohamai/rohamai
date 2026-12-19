@@ -1,4 +1,5 @@
 import { el } from '../ui/dom.js';
+import { icon } from '../ui/icons.js';
 import { toast } from '../ui/toast.js';
 import { copyText, field, input, money, num, pageHead, select } from '../ui/widgets.js';
 import { formatJalali } from '../lib/format.js';
@@ -42,7 +43,7 @@ function couponRow(scope, price, onQuote) {
   const box = input({ dir: 'ltr', placeholder: 'کد تخفیف', autocomplete: 'off' });
   const note = el('p', { class: 'hint coupon-note' });
   const row = el('div', { class: 'coupon-row' },
-    el('label', { class: 'coupon-label' }, 'کد تخفیف دارید؟', box),
+    el('label', { class: 'coupon-label coupon-pill' }, icon('ticket'), 'کد تخفیف دارید؟', box),
     el('button', { type: 'button', class: 'btn btn-primary', onClick: () => {
       const quote = quoteCoupon(box.value, { coupons: loadCoupons(), scope, price });
       if (!quote.ok) {
