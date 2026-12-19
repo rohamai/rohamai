@@ -11,12 +11,11 @@ import { num } from '../ui/widgets.js';
 
 const NAV = [
   { group: '', items: [
-    { id: 'dashboard', href: '#/app', label: 'داشبورد', icon: 'dashboard' },
-    { id: 'path', href: '#/app/path', label: 'مسیر پیج', icon: 'route' },
-    { id: 'studio', href: '#/app/studio', label: 'استودیو محتوا', icon: 'pen' },
-    { id: 'rivals', href: '#/app/competitors', label: 'تحلیل رقبا', icon: 'search' },
-    { id: 'courses', href: '#/دوره-ها', label: 'دوره‌ها', icon: 'book' },
-    { id: 'blog', href: '#/وبلاگ', label: 'وبلاگ‌ها', icon: 'layers' },
+    { id: 'dashboard', href: '#/', label: 'خانه', icon: 'home' },
+    { id: 'path', href: '#/app/path', label: 'مسیر رشد', icon: 'route' },
+    { id: 'studio', href: '#/app/studio?tab=script', label: 'سناریوساز', icon: 'film' },
+    { id: 'courses', href: '#/دوره-ها', label: 'دوره‌ها', icon: 'graduation' },
+    { id: 'blog', href: '#/وبلاگ', label: 'وبلاگ‌ها', icon: 'bookOpen' },
     { id: 'plans', href: '#/app/tariff', label: 'اشتراک‌ها', icon: 'card' },
     { id: 'support', href: '#/app/support', label: 'پشتیبانی', icon: 'chat' },
     { id: 'profile', href: '#/app/profile', label: 'پروفایل', icon: 'user' },
@@ -28,7 +27,7 @@ const NAV = [
 ];
 
 const TABS = [
-  { id: 'dashboard', href: '#/app', label: 'خانه', icon: 'home' },
+  { id: 'dashboard', href: '#/', label: 'خانه', icon: 'home' },
   { id: 'path', href: '#/app/path', label: 'مسیر', icon: 'route' },
   { id: 'studio', href: '#/app/studio', label: 'ساخت', icon: 'plus', plus: true },
   { id: 'courses', href: '#/دوره-ها', label: 'دوره‌ها', icon: 'book' },

@@ -50,20 +50,19 @@ export async function render() {
     document.querySelector('#mobile-bar')?.toggleAttribute('hidden', !on);
     document.querySelector('#dock')?.toggleAttribute('hidden', !on);
   };
-  if (path === '/' && signedIn) {
+  if (path === '/' || path === '/لندینگ' || path === '/معرفی' || path === '/app') {
+    if (!state.session) await enterGuest();
     await loadShopContext();
+    site.hidden = true;
     landChrome(false);
-    if (needsOnboarding()) return showOnboarding(ctx);
     return product.showDash(ctx);
   }
-  if (path === '/' || path === '/لندینگ' || path === '/معرفی' || (anchor && !path.startsWith('/app'))) {
-    shell.hide();
-    gate.hidden = true;
-    site.hidden = false;
-    landChrome(true);
-    document.title = 'ویرا — ادمین هوشمند پیج اینستاگرام';
-    if (anchor) anchor.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    return;
+  if (anchor && !path.startsWith('/app')) {
+    if (!state.session) await enterGuest();
+    await loadShopContext();
+    site.hidden = true;
+    landChrome(false);
+    return product.showDash(ctx);
   }
   if (path === '/مهمان') {
     await enterGuest();
@@ -109,21 +108,15 @@ export async function render() {
   const catalogKind = path === '/دوره-ها' || path.startsWith('/دوره-ها/') ? 'courses' : (path === '/وبلاگ' || path.startsWith('/وبلاگ/') ? 'blog' : '');
   if (catalogKind) {
     const piece = decodeURIComponent(path.split('/')[2] || '');
-    if (state.session) {
-      await loadShopContext();
-      landChrome(false);
-      return showCatalog(ctx, catalogKind, piece);
-    }
-    shell.hide();
-    landChrome(true);
-    return showPublicCatalog(catalogKind, piece);
+    if (!state.session) await enterGuest();
+    await loadShopContext();
+    landChrome(false);
+    return showCatalog(ctx, catalogKind, piece);
   }
   if (!state.session) await enterGuest();
   await loadShopContext();
   landChrome(false);
-  if (path === '/app/onboarding' || ((path === '/' || path === '/app') && needsOnboarding())) return showOnboarding(ctx);
-  if (path === '/') return product.showDash(ctx);
-  if (path === '/app') return product.showDash(ctx);
+  if (path === '/app/onboarding') return showOnboarding(ctx);
   if (path === '/app/path') return showGrowth(ctx);
   if (path === '/app/studio') return product.showStudio(ctx, params);
   if (path === '/app/flow') return showFlow(ctx);
