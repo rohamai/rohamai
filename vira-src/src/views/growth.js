@@ -14,7 +14,7 @@ export function showGrowth(ctx) {
   ctx.mount(el('div', { class: 'view-inner' },
     el('section', { class: 'obsidian-card growth-head' },
       el('p', { class: 'kicker' }, icon('route'), ' مسیر پیج'),
-      el('h1', { id: 'page-title', tabindex: '-1' }, 'مسیر ۶مرحله‌ای رشد'),
+      el('h1', { id: 'page-title', tabindex: '-1' }, 'مسیر رشد پیج'),
       el('p', {}, page.handle ? `پیج ${page.handle} · ${percent}٪ انجام شده` : 'هنوز آیدی پیج ثبت نشده. عددها صفر می‌مانند تا خودت وارد کنی.'),
       el('div', { class: 'usage-track' }, el('span', { class: 'usage-fill', style: `width:${percent}%` })),
     ),

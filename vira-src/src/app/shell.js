@@ -82,7 +82,7 @@ export function createShell(root) {
       if (!items.length) continue;
       const block = el('div', { class: 'nav-group' }, group.group ? el('p', { class: 'nav-label' }, group.group) : null);
       for (const item of items) {
-        const link = el('a', { href: item.href, class: 'nav-link', title: item.label }, icon(item.icon), el('span', { class: 'side-label' }, item.label));
+        const link = el('a', { href: item.href, class: 'nav-link', title: item.label }, el('span', { class: 'nav-ico' }, icon(item.icon)), el('span', { class: 'side-label' }, item.label));
         if (item.id === active) link.setAttribute('aria-current', 'page');
         if (item.id === 'dm' && state.draftDms > 0) link.append(el('span', { class: 'count' }, num(state.draftDms)));
         block.append(link);
@@ -104,7 +104,7 @@ export function createShell(root) {
     const label = 'حالت روز / شب';
     themeBtn.title = label;
     themeBtn.setAttribute('aria-label', label);
-    themeBtn.replaceChildren(icon(dark ? 'sun' : 'moon'), document.createTextNode(label));
+    themeBtn.replaceChildren(icon('sun'), icon('moon'), document.createTextNode('حالت نمایش'));
   }
   paintTheme();
   const topAvatar = el('a', { href: '#/app/profile', class: 'top-user' });
@@ -208,7 +208,7 @@ export function createShell(root) {
   }
   const sidebar = el('aside', { class: 'sidebar rail-app' },
     el('div', { class: 'side-head' },
-      el('div', {}, el('a', { class: 'side-brand wordmark', href: '#/app' }, 'ویرا'), el('span', { class: 'side-plan' }, 'ادمین هوشمند اینستاگرام')),
+      el('div', {}, el('a', { class: 'side-brand wordmark', href: '#/app' }, 'ویرا'), el('span', { class: 'side-plan' }, 'ادمین هوشمند پیج اینستاگرام')),
     ),
     shopButton,
     sideScroll,

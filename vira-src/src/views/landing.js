@@ -16,8 +16,12 @@ function paintThemeButtons() {
   document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
     button.title = label;
     button.setAttribute('aria-label', label);
-    button.replaceChildren(icon(dark ? 'sun' : 'moon'));
-    if (button.classList.contains('rail-theme')) button.append(document.createTextNode('حالت روز / شب'));
+    if (button.classList.contains('rail-theme')) {
+      const pair = button.querySelector('.theme-pair');
+      if (pair) pair.innerHTML = `${iconMarkup('sun')}${iconMarkup('moon')}`;
+    } else {
+      button.replaceChildren(icon(dark ? 'sun' : 'moon'));
+    }
   });
 }
 
@@ -25,9 +29,9 @@ function paintPlans() {
   const host = document.querySelector('#plan-cards');
   if (!host) return;
   const order = [
-    { id: 'free', label: 'پایه / رایگان' },
-    { id: 'pro', label: 'پرو' },
-    { id: 'shop', label: 'تیمی / طلایی' },
+    { id: 'free', label: 'رایگان' },
+    { id: 'pro', label: 'حرفه‌ای' },
+    { id: 'shop', label: 'تیمی / تجاری' },
   ];
   host.replaceChildren(...order.map(({ id, label }) => {
     const plan = PLANS[id];
@@ -54,51 +58,52 @@ function paintPlans() {
 function paintShowcase() {
   const courses = document.querySelector('#land-courses');
   const blog = document.querySelector('#land-blog');
+  const posts = loadBlog();
+  const count = document.querySelector('#blog-count');
+  if (count) count.textContent = `${posts.length} مطلب`;
   if (courses) {
     courses.replaceChildren(...loadCourses().map((course) => {
-      const card = document.createElement('a');
-      card.className = 'showcase-card';
-      card.href = `#/دوره-ها/${course.id}`;
-      card.innerHTML = `${iconMarkup('book')}<p class="kicker">${course.level}</p><h3>${course.title}</h3><p>${course.summary}</p><span class="btn btn-primary">مشاهده دوره</span>`;
-      return card;
+      const row = document.createElement('a');
+      row.className = 'learn-row';
+      row.href = `#/دوره-ها/${course.id}`;
+      row.innerHTML = `<strong>${course.title}</strong><span>${course.level} · ${course.price ? 'با کد تخفیف قابل باز شدن' : 'رایگان'}</span>`;
+      return row;
     }));
   }
   if (blog) {
-    blog.replaceChildren(...loadBlog().slice(0, 3).map((post) => {
-      const card = document.createElement('a');
-      card.className = 'showcase-card';
-      card.href = `#/وبلاگ/${post.id}`;
-      card.innerHTML = `${iconMarkup('layers')}<p class="kicker">${post.category}</p><h3>${post.title}</h3><p>${post.excerpt}</p><span class="btn btn-primary">خواندن مطلب</span>`;
-      return card;
+    blog.replaceChildren(...posts.map((post) => {
+      const row = document.createElement('a');
+      row.className = 'learn-row';
+      row.href = `#/وبلاگ/${post.id}`;
+      row.innerHTML = `<strong>${post.title}</strong><span>${post.author || 'رهام مفاخری'} · ${post.category}</span>`;
+      return row;
     }));
   }
 }
 
 function paintLandingIcons() {
-  const map = {
-    hero: 'play', compare: 'columns', path: 'route', preview: 'layout', caps: 'spark',
-    pricing: 'card', faq: 'help',
-  };
   document.querySelectorAll('#rail-nav a').forEach((link) => {
-    if (link.querySelector('.icon')) return;
-    const href = link.getAttribute('href') || '';
-    const name = href.includes('دوره') ? 'book' : href.includes('وبلاگ') ? 'layers' : map[link.dataset.section] || 'spark';
-    link.insertAdjacentHTML('afterbegin', iconMarkup(name));
+    const box = link.querySelector('.nav-ico');
+    if (box && !box.querySelector('.icon')) box.innerHTML = iconMarkup(link.dataset.icon || 'spark');
   });
-  document.querySelectorAll('.rail-foot .btn, .hero-ctas .btn, .mobile-bar .btn').forEach((node) => {
-    if (node.querySelector('.icon')) return;
-    const text = node.textContent.trim();
-    node.insertAdjacentHTML('afterbegin', iconMarkup(text.includes('ورود') ? 'login' : 'rocket'));
+  document.querySelectorAll('[data-icon]').forEach((node) => {
+    if (node.closest('#rail-nav') || node.querySelector('.icon')) return;
+    node.insertAdjacentHTML('afterbegin', iconMarkup(node.dataset.icon));
+  });
+  document.querySelectorAll('.rail-cta, .hero-cta').forEach((node) => {
+    if (!node.querySelector('.icon')) node.insertAdjacentHTML('afterbegin', iconMarkup('zap'));
+  });
+  document.querySelectorAll('.rail-foot .btn-glass, .hero-login, .mobile-bar .btn').forEach((node) => {
+    if (!node.querySelector('.icon')) node.insertAdjacentHTML('afterbegin', iconMarkup('login'));
+  });
+  document.querySelectorAll('.theme-pair').forEach((node) => {
+    if (!node.querySelector('.icon')) node.innerHTML = `${iconMarkup('sun')}${iconMarkup('moon')}`;
   });
   document.querySelectorAll('.dock a').forEach((link) => {
     if (link.querySelector('.icon')) return;
     const id = link.dataset.dock;
-    const name = id === 'plus' ? 'plus' : id === 'path' ? 'route' : id === 'courses' ? 'book' : id === 'panel' ? 'user' : 'home';
+    const name = id === 'plus' ? 'plus' : id === 'path' ? 'route' : id === 'courses' ? 'graduation' : id === 'panel' ? 'user' : 'home';
     link.insertAdjacentHTML('afterbegin', iconMarkup(name));
-  });
-  document.querySelectorAll('.cmp-card h3, .path-step h3, .cap-grid h3, .section h2').forEach((node) => {
-    if (node.querySelector('.icon')) return;
-    node.insertAdjacentHTML('afterbegin', iconMarkup('spark'));
   });
 }
 
@@ -135,6 +140,13 @@ export function enhanceLanding() {
     if (video.readyState >= 2) showVideo();
     video.play().catch(() => {});
   }
+  document.querySelector('#hero-play')?.addEventListener('click', () => {
+    if (!video) return;
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+    const playBtn = document.querySelector('#hero-play');
+    if (playBtn) playBtn.textContent = video.paused ? 'پخش' : 'توقف';
+  });
   mute?.addEventListener('click', () => {
     if (!video) return;
     video.muted = !video.muted;

@@ -32,37 +32,38 @@
     document.documentElement.classList.add('js');
   </script>
 </head>
-<body class="has-rail has-dock">
-  <div class="sky" id="sky" aria-hidden="true"><div class="aura"></div><div class="dots"></div></div>
+<body class="has-rail has-dock on-land">
+  <div class="sky" id="sky" aria-hidden="true"></div>
   <a class="skip" href="#content">رفتن به محتوا</a>
 
   <aside class="rail" id="rail" aria-label="ناوبری ویرا">
     <div class="rail-brand">
       <a class="wordmark" href="#/" aria-label="ویرا، صفحهٔ اصلی">ویرا</a>
-      <p class="rail-sub">ادمین هوشمند اینستاگرام</p>
+      <p class="rail-sub">ادمین هوشمند پیج اینستاگرام</p>
     </div>
     <nav class="rail-nav" id="rail-nav">
-      <a href="#hero" data-section="hero">شروع و ویدیو</a>
-      <a href="#compare" data-section="compare">مقایسه</a>
-      <a href="#path" data-section="path">مسیر رشد</a>
-      <a href="#preview" data-section="preview">پیش‌نمایش اپ</a>
-      <a href="#caps" data-section="caps">امکانات</a>
-      <a href="#/دوره-ها">دوره‌ها</a>
-      <a href="#/وبلاگ">وبلاگ‌ها</a>
-      <a href="#pricing" data-section="pricing">تعرفه‌ها</a>
-      <a href="#faq" data-section="faq">سوالات متداول</a>
+      <a href="#hero" data-section="hero" data-icon="playCircle"><span class="nav-ico"></span><span>شروع و ویدیو</span></a>
+      <a href="#compare" data-section="compare" data-icon="columns"><span class="nav-ico"></span><span>مقایسه</span></a>
+      <a href="#path" data-section="path" data-icon="trending"><span class="nav-ico"></span><span>مسیر رشد</span></a>
+      <a href="#caps" data-section="caps" data-icon="layoutGrid"><span class="nav-ico"></span><span>امکانات</span></a>
+      <a href="#/دوره-ها" data-icon="graduation"><span class="nav-ico"></span><span>دوره‌ها</span></a>
+      <a href="#/وبلاگ" data-icon="bookOpen"><span class="nav-ico"></span><span>وبلاگ‌ها</span></a>
+      <a href="#pricing" data-section="pricing" data-icon="card"><span class="nav-ico"></span><span>تعرفه‌ها</span></a>
     </nav>
     <div class="rail-foot">
-      <button class="rail-theme" type="button" data-theme-toggle>حالت روز / شب</button>
-      <a class="btn btn-ghost" data-enter href="#/ورود">ورود به پنل</a>
-      <a class="btn btn-primary" href="#lead">شروع رایگان</a>
+      <a class="btn btn-primary rail-cta" href="#lead">شروع رایگان</a>
+      <a class="btn btn-glass" data-enter href="#/ورود">ورود به پنل</a>
+      <button class="rail-theme" type="button" data-theme-toggle>
+        <span class="theme-pair" aria-hidden="true"></span>
+        <span>حالت نمایش</span>
+      </button>
     </div>
   </aside>
 
   <header class="mobile-bar" id="mobile-bar">
     <a class="wordmark" href="#/" aria-label="ویرا، صفحهٔ اصلی">ویرا</a>
     <span class="header-spacer"></span>
-    <button class="icon-btn" type="button" data-theme-toggle aria-label="حالت روز / شب"></button>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="حالت نمایش"></button>
     <a class="btn btn-ghost" data-enter href="#/ورود">ورود به پنل</a>
   </header>
 
@@ -77,34 +78,34 @@
   <div id="site" class="lead-page">
     <main id="content">
       <section class="hero-section band-obsidian" id="hero">
-        <div class="wrap hero-grid">
+        <div class="hero-grid">
           <div class="hero-copy">
-            <p class="hero-kicker">ویرا</p>
-            <h1>ادمین هوشمند پیج اینستاگرام شما</h1>
+            <p class="hero-badge">نسخه جدید ویرا · بدون نیاز به رمز پیج</p>
+            <h1>ادمین هوشمند <span>پیج اینستاگرام</span> شما</h1>
             <p class="lede">از سردرگمی روزمره برای ایده، سناریوی ریلز و تقویم محتوا راحت شو و با لحن واقعی برند خودت منظم رشد کن.</p>
             <div class="cta-row hero-ctas">
               <a class="btn btn-primary hero-cta" href="#lead">شروع رایگان</a>
-              <a class="btn btn-ghost hero-login" data-enter href="#/ورود">ورود به پنل</a>
+              <a class="btn btn-glass hero-login" data-enter href="#/ورود">ورود به پنل</a>
             </div>
-            <p class="hero-micro">شروع رایگان • بدون نیاز به رمز پیج اینستاگرام</p>
           </div>
           <div class="hero-video" aria-label="ویدیو معرفی ویرا">
             <video id="hero-intro" src="./vira-hero-intro.mp4" autoplay muted loop playsinline poster="./media/poster.jpg"></video>
             <div class="hero-fallback" id="hero-fallback" hidden>
               <p>ویدیو معرفی ویرا به‌زودی همین‌جا پخش می‌شود.</p>
-              <p class="hint">قاب آماده است؛ فایل ویدیو را در کنار همین صفحه می‌گذاریم.</p>
             </div>
-            <button class="mute-btn" id="hero-mute" type="button" aria-label="وصل کردن صدا" aria-pressed="true">بی‌صدا</button>
+            <div class="hero-controls">
+              <button class="mute-btn" id="hero-play" type="button" aria-label="توقف ویدیو">توقف</button>
+              <button class="mute-btn" id="hero-mute" type="button" aria-label="وصل کردن صدا" aria-pressed="true">بی‌صدا</button>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="section band-light" id="compare">
         <div class="wrap">
-          <p class="section-kicker">قبل و بعد از ویرا</p>
-          <h2>از کار پراکنده تا مدیریت منظم</h2>
           <div class="cmp-grid">
             <article class="cmp-card">
+              <p class="icon-badge muted-badge" data-icon="columns"></p>
               <h3>ادمین دستی و پراکنده</h3>
               <ul>
                 <li>سردرگمی روزانه برای ایده و کپشن</li>
@@ -113,7 +114,9 @@
               </ul>
             </article>
             <article class="cmp-card is-after">
-              <h3>مدیریت منظم با ویرا</h3>
+              <p class="cmp-tag">پیشنهاد ویرا</p>
+              <p class="icon-badge" data-icon="sparkles"></p>
+              <h3>مدیریت هوشمند با ویرا</h3>
               <ul>
                 <li>تقویم هفتگی آماده برای همان پیج</li>
                 <li>قلاب و سناریو ریلز با لحن برند</li>
@@ -121,116 +124,65 @@
               </ul>
             </article>
           </div>
-        </div>
-      </section>
-
-      <section class="section band-obsidian" id="path">
-        <div class="wrap">
-          <p class="section-kicker">مسیر رشد</p>
-          <h2>سه قدم روشن، بدون شلوغی</h2>
-          <p class="lede">از معرفی پیج تا اجرای منظم. هر قدم با اسکرول روشن می‌شود.</p>
-          <div class="snake" id="snake">
-            <svg class="snake-svg" id="snake-svg" aria-hidden="true">
-              <path class="track" fill="none" stroke-width="3" stroke-linecap="round" pathLength="100"></path>
-              <path class="glow" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 112" pathLength="100"></path>
-            </svg>
-            <div class="snake-row to-right"><span class="snake-num">۰۱</span><p><strong>معرفی پیج</strong> آیدی و حوزه را می‌نویسی تا ویرا لحن و مخاطب را بشناسد.</p></div>
-            <div class="snake-row to-left"><span class="snake-num">۰۲</span><p><strong>نقشه و تقویم محتوا</strong> تقویم هفتگی، سناریوی ریلز، قلاب و کپشن اختصاصی آماده می‌شود.</p></div>
-            <div class="snake-row to-right"><span class="snake-num">۰۳</span><p><strong>اجرا و رشد منظم</strong> قدم بعدی مشخص است و کار هفته در یک فضا جلو می‌رود.</p></div>
-          </div>
-          <div class="path-steps" id="path-steps">
-            <article class="path-step" data-step="1"><span class="path-num">۰۱</span><h3>معرفی پیج</h3><p>آیدی، حوزه و هدف را ثبت می‌کنی.</p></article>
-            <article class="path-step" data-step="2"><span class="path-num">۰۲</span><h3>نقشه و تقویم محتوا</h3><p>هفته را با ریلز، پست و استوری می‌چینی.</p></article>
-            <article class="path-step" data-step="3"><span class="path-num">۰۳</span><h3>اجرا و رشد منظم</h3><p>هر روز می‌دانی قدم بعدی چیست.</p></article>
+          <div class="path-steps" id="path">
+            <article class="path-step"><span class="path-ico" data-icon="playCircle"></span><h3>۰۱ · معرفی پیج</h3><p>آیدی، حوزه و هدف را ثبت می‌کنی.</p></article>
+            <article class="path-step"><span class="path-ico" data-icon="pen"></span><h3>۰۲ · نقشه و سناریو</h3><p>تقویم هفته و سناریوی ریلز آماده می‌شود.</p></article>
+            <article class="path-step"><span class="path-ico" data-icon="trending"></span><h3>۰۳ · رشد منظم</h3><p>هر روز می‌دانی قدم بعدی چیست.</p></article>
           </div>
         </div>
       </section>
 
-      <section class="section band-light" id="preview">
-        <div class="wrap">
-          <p class="section-kicker">پیش‌نمایش اپ</p>
-          <h2>فضای کار، وقتی وارد می‌شوی</h2>
-          <p class="lede">بوم روشن، کارت تیرهٔ دستیار، و عدد صفر تا وقتی خودت داده وارد کنی.</p>
-          <div class="preview-stage">
-            <aside class="preview-side" aria-hidden="true">
-              <strong>ویرا</strong>
-              <span class="is-on">داشبورد</span>
-              <span>مسیر پیج</span>
-              <span>استودیو محتوا</span>
-              <span>دوره‌ها</span>
-            </aside>
-            <div class="preview-main">
-              <div class="preview-ai">
-                <p class="hero-kicker">دستیار هوشمند ویرا</p>
-                <p>ایدهٔ ریلز امروز را با لحن پیج خودت بساز.</p>
-              </div>
-              <p class="preview-hello">خوش آمدی</p>
-              <div class="preview-kpis">
-                <p>فالوور<b>۰</b></p>
-                <p>بازدید<b>۰٪</b></p>
-                <p>فروش<b>۰</b></p>
-                <p>درآمد<b>۰</b></p>
-              </div>
-            </div>
-          </div>
-          <div class="preview-phone" aria-hidden="true">
-            <p>ویرا</p>
-            <div class="preview-ai"><p>دستیار هوشمند ویرا</p></div>
-            <p class="preview-hello">امتیاز رشد <b>۰</b></p>
-            <nav class="preview-pill"><span>خانه</span><span>مسیر</span><span class="plus">+</span><span>دوره</span><span>وبلاگ</span></nav>
-          </div>
-        </div>
-      </section>
-
-      <section class="section band-white" id="caps">
-        <div class="wrap">
-          <p class="section-kicker">امکانات</p>
-          <h2>چهار کار اصلی، در یک نگاه</h2>
-          <div class="cap-grid">
-            <article><h3>استودیو ریلز و قلاب ۳ ثانیه اول</h3><p>سناریو، قلاب، کپشن و زیرنویس از یک جا، با لحن خود پیج.</p></article>
-            <article><h3>مسیر ۶مرحله‌ای رشد پیج</h3><p>از معرفی تا اجرا، قدم بعدی همیشه مشخص است.</p></article>
-            <article><h3>تحلیل لینک رقبا</h3><p>سایت و رقیب را کنار هم می‌گذاری، بدون حدس از بیرون.</p></article>
-            <article><h3>حافظه دائمی لحن برند</h3><p>قانون ارسال، لحن و محصول می‌ماند تا جواب بعدی از همان حافظه بیاید.</p></article>
-          </div>
+      <section class="section band-light" id="caps">
+        <div class="wrap cap-mini">
+          <article><span class="path-ico" data-icon="film"></span><h3>استودیو ریلز</h3><p>قلاب ۳ ثانیه اول، سناریو و کپشن.</p></article>
+          <article><span class="path-ico" data-icon="route"></span><h3>مسیر ۶مرحله‌ای</h3><p>از معرفی تا اجرای منظم پیج.</p></article>
+          <article><span class="path-ico" data-icon="search"></span><h3>تحلیل رقبا</h3><p>لینک رقیب، بدون عدد ساختگی.</p></article>
+          <article><span class="path-ico" data-icon="archive"></span><h3>حافظه لحن برند</h3><p>قانون و محصول برای جواب بعدی می‌ماند.</p></article>
         </div>
       </section>
 
       <section class="section band-light" id="learn">
-        <div class="wrap showcase">
-          <div>
-            <p class="section-kicker">دوره‌ها</p>
-            <h2>دوره‌های زندهٔ ویرا</h2>
-            <p class="lede">همان دوره‌هایی که داخل پنل می‌بینی. با کد تخفیف، دورهٔ پولی هم باز می‌شود.</p>
-            <div class="showcase-grid" id="land-courses"></div>
-            <p><a class="btn btn-ghost" href="#/دوره-ها">همهٔ دوره‌ها</a></p>
-          </div>
-          <div>
-            <p class="section-kicker">وبلاگ‌ها</p>
-            <h2>یادداشت‌های عملی ادمین پیج</h2>
-            <div class="showcase-grid" id="land-blog"></div>
-            <p><a class="btn btn-ghost" href="#/وبلاگ">همهٔ وبلاگ‌ها</a></p>
-          </div>
+        <div class="wrap learn-grid">
+          <article class="learn-card-land">
+            <header>
+              <span class="icon-badge" data-icon="graduation"></span>
+              <div>
+                <h2>دوره‌های آموزشی ویرا</h2>
+                <p class="pill">پشتیبانی از کد تخفیف</p>
+              </div>
+            </header>
+            <div class="learn-rows" id="land-courses"></div>
+            <a class="btn btn-ghost" href="#/دوره-ها">همهٔ دوره‌ها</a>
+          </article>
+          <article class="learn-card-land">
+            <header>
+              <span class="icon-badge" data-icon="bookOpen"></span>
+              <div>
+                <h2>وبلاگ تخصصی اینستاگرام</h2>
+                <p class="pill" id="blog-count">۰ مطلب</p>
+              </div>
+            </header>
+            <div class="learn-rows" id="land-blog"></div>
+            <a class="btn btn-ghost" href="#/وبلاگ">همهٔ وبلاگ‌ها</a>
+          </article>
         </div>
       </section>
 
-      <section class="section band-light" id="pricing">
+      <section class="section band-white" id="pricing">
         <div class="wrap">
-          <p class="section-kicker">تعرفه‌ها</p>
           <h2>تعرفه‌ها، به تومان</h2>
-          <p class="lede">همان عددهایی که داخل پنل می‌بینی. چیزی این‌جا جدا قیمت‌گذاری نشده.</p>
           <p class="price-note">کد تخفیف روی اشتراک‌ها و دوره‌ها کار می‌کند</p>
           <div class="plan-grid" id="plan-cards"></div>
         </div>
       </section>
 
-      <section class="section band-white" id="faq">
+      <section class="section band-light" id="faq">
         <div class="wrap">
-          <p class="section-kicker">سوالات متداول</p>
           <h2>سؤال‌های عملی</h2>
           <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q1">آیا رمز اینستاگرام لازم است؟</button></h3><div id="q1" class="acc-panel"><div><p>خیر. ویرا به پیج وصل نمی‌شود و رمز نمی‌گیرد. آیدی را می‌نویسی و کار داخل همین ابزار پیش می‌رود.</p></div></div></div>
-          <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q2">برای چه پیج‌هایی مناسب است؟</button></h3><div id="q2" class="acc-panel"><div><p>برای ادمین پیج فروشگاهی که هر هفته باید ایده، ریلز، کپشن و قیمت داشته باشد و نمی‌خواهد همه‌چیز در یادداشت پراکنده بماند.</p></div></div></div>
+          <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q2">برای چه پیج‌هایی مناسب است؟</button></h3><div id="q2" class="acc-panel"><div><p>برای ادمین پیج فروشگاهی که هر هفته باید ایده، ریلز، کپشن و قیمت داشته باشد.</p></div></div></div>
           <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q3">نسخهٔ رایگان شامل چیست؟</button></h3><div id="q3" class="acc-panel"><div><p>یک پیج، ۱۵ تولید در ماه، ۳۰ مورد حافظه و سه تمرین در روز. بدون کارت.</p></div></div></div>
-          <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q4">پشتیبانی و حرف با رهام مفاخری؟</button></h3><div id="q4" class="acc-panel"><div><p>از داخل پنل، بخش پشتیبانی، پیام می‌ماند روی همین دستگاه تا وقتی پاسخ داده شود. سازندهٔ ویرا رهام مفاخری است.</p></div></div></div>
+          <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q4">پشتیبانی و حرف با رهام مفاخری؟</button></h3><div id="q4" class="acc-panel"><div><p>از داخل پنل، بخش پشتیبانی، پیام می‌ماند روی همین دستگاه. سازندهٔ ویرا رهام مفاخری است.</p></div></div></div>
           <div class="acc"><h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="q5">اگر قانون ارسال را ننوشته باشم؟</button></h3><div id="q5" class="acc-panel"><div><p>جواب دایرکت آن را اختراع نمی‌کند. می‌گوید قانون را اضافه کنید.</p></div></div></div>
         </div>
       </section>
@@ -238,7 +190,6 @@
       <section class="section lead-band band-light" id="close">
         <div class="wrap">
           <h2>مسیر پیج را از همین‌جا بردار</h2>
-          <p class="lede">آیدی و یک راه تماس. بعد مستقیم وارد فضای کار می‌شوی.</p>
           <form class="lead-card" id="lead" aria-label="دریافت مسیر رایگان">
             <div class="lead-fields">
               <label for="lead-handle">آیدی پیج
