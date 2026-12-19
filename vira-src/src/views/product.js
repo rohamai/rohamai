@@ -14,6 +14,9 @@ import { includesFa } from '../lib/search.js';
 import * as repo from '../data/repo.js';
 import { PLANS } from '../lib/plans.js';
 import { activateWithStoredCoupon, tariffQuote } from './catalog.js';
+import { loadBlog, loadCourses } from '../lib/catalog.js';
+import { loadGrowth, GROWTH_STEPS } from '../lib/growth.js';
+import { toggleTheme } from '../app/state.js';
 
 const PRESETS = {
   purple: { bg: '#1E1E1E', ink: '#FFFFFF', accent: '#7C4DFF', soft: '#D1C4E9' },
@@ -284,52 +287,67 @@ export async function showDash(ctx) {
   }
 
   paint();
-  const root = el('div', { class: 'view-inner dash' },
-    el('div', { class: 'panel period-bar' }, el('strong', {}, 'نمای کلی'), el('span', { class: 'hint' }, '۲۸ روز گذشته')),
-    el('section', { class: 'panel phone-only growth-card' },
-      el('div', { class: 'range-row' }, el('h2', {}, 'امتیاز رشد'), el('span', { class: 'delta' }, 'آماده شروع')),
-      el('div', { class: 'growth-split' },
-        el('div', {}, el('strong', { class: 'growth-num', dir: 'ltr' }, '۰'), el('span', {}, '/۱۰۰'), el('p', { class: 'hint' }, 'هنوز آماری ثبت نکردی')),
-        spark([]),
+  const growth = loadGrowth();
+  const doneCount = growth.done.length + (page.handle && !growth.done.includes('intro') ? 1 : 0);
+  const percent = Math.round((Math.min(doneCount, GROWTH_STEPS.length) / GROWTH_STEPS.length) * 100);
+  const courses = loadCourses().slice(0, 3);
+  const posts = loadBlog().slice(0, 3);
+  const prompt = input({ name: 'prompt', placeholder: 'از کجا شروع کنیم؟', 'aria-label': 'پرسش از دستیار ویرا' });
+  const root = el('div', { class: 'view-inner dash home-dash' },
+    el('div', { class: 'home-greet' },
+      el('div', {},
+        el('h1', { id: 'page-title', tabindex: '-1' }, `سلام، ${name || 'مهمان'}`),
+        el('p', { class: 'greet-sub' }, 'امروز روی چه محتوایی کار کنیم؟'),
+      ),
+      el('div', { class: 'home-actions' },
+        el('button', { type: 'button', class: 'icon-btn', 'aria-label': 'حالت نمایش', onClick: () => toggleTheme() }, icon(document.documentElement.getAttribute('data-theme') === 'dark' ? 'sun' : 'moon')),
+        el('a', { class: 'login-pill', href: state.role === 'guest' ? '#/ورود' : '#/app/profile' }, el('span', { class: 'avatar' }, (name || 'م').slice(0, 1)), state.role === 'guest' ? 'ورود' : 'پنل'),
       ),
     ),
-    el('div', { class: 'dash-hero' },
-      el('section', { class: 'panel greet' },
-        el('h1', { id: 'page-title', tabindex: '-1' }, page.handle ? `خوش آمدی، ${page.handle} 👋` : `خوش آمدی 👋`),
-        el('p', { class: 'greet-sub' }, name ? `نمای پیج ${name}. نمودار فقط از عددی ساخته می‌شود که خودت وارد کنی.` : 'نمای اینستاگرام و رشد فروش. نمودار فقط از عدد خودت ساخته می‌شود.'),
-        el('div', { class: 'row' },
-          el('a', { class: 'btn btn-primary', href: '#/app/studio' }, '✨ ساخت محتوای جدید'),
-          el('button', { type: 'button', class: 'btn btn-ghost', onClick: openConnect }, 'تنظیم / اتصال پیج'),
+    el('section', { class: 'obsidian-card ai-hero' },
+      el('div', { class: 'ai-top' },
+        el('span', { class: 'icon-badge spark-box' }, icon('sparkles')),
+        el('div', {},
+          el('p', { class: 'kicker' }, 'دستیار هوشمند ویرا'),
+          el('p', { class: 'ai-sub' }, 'همراه رشد پیج شما'),
         ),
+        el('span', { class: 'online-pill' }, '● آنلاین'),
       ),
-      el('section', { class: 'panel health' }, scoreHost),
-    ),
-    kpi,
-    el('div', { class: 'bento-main' },
-      el('section', { class: 'panel' },
-        el('div', { class: 'range-row' }, el('h2', {}, 'نمودار رشد و درآمد'), ranges),
-        chartHost,
-      ),
-      el('section', { class: 'panel' },
-        el('div', { class: 'range-row' }, el('h2', {}, 'مسیر کاربر و برنامه‌های پیش‌رو'), el('a', { href: '#/app/flow' }, 'مشاهده مسیر کامل ←')),
-        recent,
+      el('form', { class: 'ai-prompt', onSubmit: (event) => {
+        event.preventDefault();
+        sessionStorage.setItem('vira_ai_prompt', prompt.value.trim());
+        location.hash = '#/app/support';
+      } },
+        prompt,
+        el('button', { class: 'ai-send', type: 'submit', 'aria-label': 'ارسال' }, icon('arrowUp')),
       ),
     ),
-    el('section', { class: 'panel phone-only' },
-      el('div', { class: 'range-row' }, el('h2', {}, 'عملکرد محتوا'), el('span', { class: 'hint' }, 'پربازدیدترین')),
-      el('p', { class: 'hint' }, 'هنوز محتوایی در حافظه نیست. از استودیو یک کاور یا کپشن بساز.'),
-      el('a', { class: 'btn btn-primary', href: '#/app/studio' }, '✨ ساخت محتوای جدید'),
-    ),
-    el('div', { class: 'phone-only mini-bento' },
-      el('section', { class: 'panel' }, el('h2', {}, 'تحلیل مخاطب'), donut(0), el('p', { class: 'hint' }, '۰٪ تا وقتی بازدید را ثبت کنی')),
-      el('section', { class: 'panel' },
-        el('h2', {}, 'فرصت رشد'),
-        el('p', {}, 'زمان پست و ترکیب محتوا را بعد از اولین آمار تنظیم کن.'),
-        el('a', { class: 'btn btn-primary', href: '#/app/studio' }, '✨ مشاهده پیشنهادها'),
+    el('h2', { class: 'home-label' }, 'پیج‌های من'),
+    el('a', { class: 'panel page-card', href: '#/app/path' },
+      el('span', { class: 'icon-badge' }, icon('image')),
+      el('div', {},
+        el('strong', {}, page.handle || 'پیج من'),
+        el('p', { class: 'hint' }, page.handle ? 'هویت پیج ثبت شده' : 'هنوز آیدی پیج ثبت نشده'),
+        el('div', { class: 'usage-track' }, el('span', { class: 'usage-fill', style: `width:${percent}%` })),
       ),
+      el('span', { class: 'status-pill' }, 'در حال رشد'),
     ),
+    el('h2', { class: 'home-label' }, 'ابزارهای سریع'),
+    el('div', { class: 'tool-grid' },
+      el('a', { class: 'panel tool-card', href: '#/app/studio?tab=script' }, el('span', { class: 'icon-badge' }, icon('film')), el('h2', {}, 'سناریوساز ریلز'), el('p', { class: 'hint' }, 'قلاب و صحنه با لحن برند')),
+      el('a', { class: 'panel tool-card', href: state.role === 'admin' ? '#/app/admin' : '#/ورود' }, el('span', { class: 'icon-badge dark-box' }, icon('shield')), el('h2', {}, 'پنل مدیریت'), el('p', { class: 'hint' }, 'کد تخفیف، وبلاگ و دوره‌ها')),
+      el('a', { class: 'panel tool-card', href: '#/وبلاگ' }, el('span', { class: 'icon-badge' }, icon('bookOpen')), el('h2', {}, 'وبلاگ‌ها'), el('p', { class: 'hint' }, 'یادداشت‌های رهام مفاخری')),
+      el('a', { class: 'panel tool-card', href: '#/app/tariff' }, el('span', { class: 'icon-badge' }, icon('ticket')), el('h2', {}, 'کد تخفیف'), el('p', { class: 'hint' }, 'اعمال روی اشتراک و دوره')),
+    ),
+    el('h2', { class: 'home-label' }, 'دوره‌ها و وبلاگ'),
+    el('div', { class: 'learn-home' },
+      ...courses.map((course) => el('a', { class: 'panel learn-row-card', href: `#/دوره-ها/${course.id}` }, el('span', { class: 'icon-badge' }, icon('graduation')), el('div', {}, el('strong', {}, course.title), el('p', { class: 'hint' }, course.price ? 'دوره آموزشی ویرا' : 'رایگان')))),
+      ...posts.map((post) => el('a', { class: 'panel learn-row-card', href: `#/وبلاگ/${post.id}` }, el('span', { class: 'icon-badge' }, icon('bookOpen')), el('div', {}, el('strong', {}, post.title), el('p', { class: 'hint' }, 'رهام مفاخری')))),
+    ),
+    el('p', { class: 'signature' }, 'ساخته‌شده توسط رهام مفاخری'),
   );
-  ctx.mount(root, 'داشبورد', 'dashboard');
+  void scoreHost; void kpi; void ranges; void chartHost; void recent; void openConnect;
+  ctx.mount(root, 'خانه', 'dashboard');
 }
 
 export async function showStudio(ctx, params) {
@@ -772,19 +790,20 @@ export async function showTariff(ctx) {
   const board = el('div', { class: 'plan-grid' });
   let applied = '';
   function paint() {
-    board.replaceChildren(...['free', 'base', 'pro', 'shop'].map((id) => {
+    board.replaceChildren(...['free', 'pro', 'shop'].map((id) => {
       const plan = PLANS[id];
+      const label = id === 'free' ? 'پایه' : id === 'pro' ? 'حرفه‌ای' : 'تیمی';
       const current = (state.user?.plan || 'free') === id || (state.role === 'admin' && id === 'pro');
       const quote = applied && id !== 'free' ? tariffQuote(id, applied) : null;
       const shown = quote?.ok ? quote : null;
       return el('article', { class: `panel plan-tier${current ? ' is-current' : ''}${id === 'pro' ? ' is-pro' : ''}` },
-        el('p', { class: 'kicker' }, current ? 'پلن فعال' : plan.blurb),
-        el('h2', {}, plan.name),
+        el('p', { class: 'kicker' }, id === 'pro' ? 'پیشنهاد ویرا' : current ? 'پلن فعال' : plan.blurb),
+        el('h2', {}, label),
         shown ? el('div', { class: 'price-stack' },
           el('p', { class: 'was' }, money(shown.amountBefore)),
           el('p', { class: 'plan-price' }, shown.free ? '۰ تومان (رایگان با کد تخفیف)' : money(shown.amountAfter)),
           el('p', { class: 'hint' }, shown.free ? 'با این کد چیزی پرداخت نمی‌شود.' : `تخفیف ${money(shown.discount)}`),
-        ) : el('p', { class: 'plan-price' }, id === 'free' ? '۰ تومان' : money(plan.monthly), el('span', {}, id === 'free' ? '' : ' در ماه')),
+        ) : el('p', { class: 'plan-price' }, id === 'free' ? 'رایگان' : `${money(plan.monthly)} / ماه`),
         el('p', { class: 'hint' }, id === 'free' ? 'سالانه هم رایگان است.' : `سالانه ${money(plan.yearly)}، حدود ${money(plan.perMonthYearly)} در ماه.`),
         el('ul', { class: 'plan-list' },
           el('li', {}, `${num(plan.shops)} پیج`),
@@ -816,17 +835,17 @@ export async function showTariff(ctx) {
   }
   paint();
   ctx.mount(el('div', { class: 'view-inner' },
-    pageHead('تعرفه و اشتراک‌ها', 'رایگان، پایه، پرو و فروشگاهی. فعال‌سازی همان لحظه در حافظهٔ همین دستگاه می‌نشیند.'),
-    el('div', { class: 'coupon-row' },
-      el('label', { class: 'coupon-label' }, 'کد تخفیف دارید؟', code),
-      el('button', { type: 'button', class: 'btn btn-primary', onClick: () => {
+    pageHead('اشتراک‌ها', 'پایه، حرفه‌ای و تیمی. کد تخفیف همین‌جا اعمال می‌شود.'),
+    el('div', { class: 'coupon-row coupon-pill-bar' },
+      el('label', { class: 'coupon-label coupon-pill' }, icon('ticket'), 'کد تخفیف دارید؟', code),
+      el('button', { type: 'button', class: 'btn coupon-apply', onClick: () => {
         const probe = tariffQuote('pro', code.value);
         if (!probe.ok) { applied = ''; note.textContent = probe.reason; toast(probe.reason, { tone: 'err' }); paint(); return; }
         applied = code.value.trim();
         note.textContent = probe.free ? '۰ تومان (رایگان با کد تخفیف)' : `تخفیف روی تعرفه‌ها اعمال شد`;
         toast('کد تخفیف اعمال شد');
         paint();
-      } }, 'اعمال'),
+      } }, 'اعمال کد'),
     ),
     note,
     board,

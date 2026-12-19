@@ -24,7 +24,7 @@ test('full discount activates without a remainder', () => {
 });
 
 test('partial discount rounds to a thousand tomans', () => {
-  assert.equal(applyPercent(199000, 20), 159000);
+  assert.equal(applyPercent(899000, 20), 719000);
   const quote = evaluateDiscount('HALF', {
     now: 10,
     userId: 'u1',
@@ -34,8 +34,8 @@ test('partial discount rounds to a thousand tomans', () => {
     redemptions: [],
   });
   assert.equal(quote.direct, false);
-  assert.equal(quote.amountBefore, 199000);
-  assert.equal(quote.amountAfter, 159000);
+  assert.equal(quote.amountBefore, 899000);
+  assert.equal(quote.amountAfter, 719000);
 });
 
 test('used, expired and foreign codes fail clearly', () => {
