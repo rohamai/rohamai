@@ -6,7 +6,7 @@ Static Persian site for GitHub Pages: `index.html`, `assets/demo.mp4` (shared le
 
 Sections change with the URL hash (`#home`, `#chat`, `#image`, `#code`, `#assistant`, `#blogs`, `#plans`, `#admin`). That does not reload the page, so the aura and dot-field background keep running.
 
-On a phone, a floating pill dock sits above the bottom edge for خانه، دوره‌ها، گفتگو، تصویر، and پروفایل. Laptop navigation stays in the header and the side column.
+On a phone, a floating pill dock sits above the bottom edge for خانه، دوره‌ها، گفتگو، تصویر، and پروفایل. Laptop navigation stays in the header and the side column. On a laptop, a small button at the top of that side column collapses it to a slim icon rail; the choice is kept in `localStorage`.
 
 The landing header is open on a laptop: خانه، دوره‌ها، ۳ قدم، قیمت‌ها، پرسش‌ها، and وبلاگ sit in a horizontal bar, with the theme button and درس اول را رایگان ببین. On a phone that bar collapses to the three-line menu, which opens the same landing sheet.
 
