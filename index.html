@@ -191,7 +191,7 @@ html[data-theme="light"] .mascot-grid{opacity:.38}
 .mascot-chip-slot.s1{top:62px;inset-inline-start:12px;transform:translate3d(calc(var(--px,0) * 14px),calc(var(--py,0) * 10px),0)}
 .mascot-chip-slot.s2{top:78px;inset-inline-end:12px;transform:translate3d(calc(var(--px,0) * -12px),calc(var(--py,0) * 9px),0)}
 .mascot-chip-slot.s3{bottom:86px;inset-inline-start:14px;transform:translate3d(calc(var(--px,0) * 16px),calc(var(--py,0) * 11px),0)}
-.mascot-chip{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:var(--r-pill);border:1px solid var(--mascot-glass-line);background:var(--mascot-glass);color:var(--mascot-ink);font-family:var(--font);font-size:.78rem;font-weight:700;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 10px 22px rgba(0,0,0,.14);animation:mascot-chip-float 4.8s ease-in-out infinite}
+.mascot-chip{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:36px;max-width:min(46vw,168px);padding:6px 12px;border-radius:var(--r-pill);border:1px solid var(--mascot-glass-line);background:var(--mascot-glass);color:var(--mascot-ink);font-family:var(--font);font-size:.72rem;font-weight:700;line-height:1.3;text-align:start;white-space:normal;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 10px 22px rgba(0,0,0,.14);animation:mascot-chip-float 4.8s ease-in-out infinite}
 .mascot-chip-slot.s2 .mascot-chip{animation-delay:.7s}
 .mascot-chip-slot.s3 .mascot-chip{animation-delay:1.3s}
 .mascot-chip i{width:8px;height:8px;border-radius:50%;background:var(--mascot-glow);box-shadow:0 0 8px var(--mascot-glow-2);flex:none}
@@ -547,7 +547,7 @@ html[data-theme="dark"] .tabbar .dock-dot,html[data-theme="dark"] .tabbar .dock-
   .hero-stage{order:2;min-height:0;margin-top:28px;width:100%}
   .hero-slot{width:100%;aspect-ratio:4/5.15;height:auto;max-height:none;border-radius:var(--r-xl)}
   .mascot-kicker{top:10px;font-size:.74rem;min-height:30px;padding:0 11px}
-  .mascot-chip{min-height:32px;padding:0 10px;font-size:.7rem}
+  .mascot-chip{min-height:32px;max-width:min(44vw,148px);padding:5px 9px;font-size:.64rem}
   .mascot-chip-slot.s1{top:50px;inset-inline-start:8px}
   .mascot-chip-slot.s2{top:50px;inset-inline-end:8px}
   .mascot-chip-slot.s3{bottom:78px;left:50%;right:auto;inset-inline:auto;transform:translate3d(calc(-50% + var(--px,0) * 10px),calc(var(--py,0) * 8px),0)}
@@ -849,7 +849,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   <div class="wrap hero">
     <div>
       <h1>هوش مصنوعی را از درس اول تا ساختن با دستیار، همین‌جا یاد بگیر.</h1>
-      <p class="lede">مدرسه‌ای برای ۱۵ تا ۲۰ سال. سه دوره: کربن، نئون، و تیتانیوم. درس اول هر دوره رایگان است.</p>
+      <p class="lede">مدرسه‌ای برای ۱۵ تا ۲۰ سال. سه دوره: پرامپت‌نویسی و گفتگو، خلق تصویر با AI، و کدنویسی با دستیار. درس اول هر دوره رایگان است.</p>
       <div class="cta-row">
         <button type="button" class="btn mint pill" data-act="show-signup">شروع ثبت‌نام</button>
         <button type="button" class="hero-gift" data-act="watch-first">هدیه‌ی ما به شما</button>
@@ -864,9 +864,9 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
           <div class="mascot-motes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="mascot-kicker" id="mascot-status"><i></i><span>رهام AI • همراه هوشمند تو</span></div>
-        <div class="mascot-chip-slot s1"><button type="button" class="mascot-chip" data-chip="chat"><i></i>کربن</button></div>
-        <div class="mascot-chip-slot s2"><button type="button" class="mascot-chip" data-chip="image"><i></i>نئون</button></div>
-        <div class="mascot-chip-slot s3"><button type="button" class="mascot-chip" data-chip="code"><i></i>تیتانیوم</button></div>
+        <div class="mascot-chip-slot s1"><button type="button" class="mascot-chip" data-chip="chat"><i></i>پرامپت‌نویسی و گفتگو</button></div>
+        <div class="mascot-chip-slot s2"><button type="button" class="mascot-chip" data-chip="image"><i></i>خلق تصویر با AI</button></div>
+        <div class="mascot-chip-slot s3"><button type="button" class="mascot-chip" data-chip="code"><i></i>کدنویسی با دستیار</button></div>
         <div class="mascot-stage">
           <button type="button" class="mascot-hit" id="mascot-hit" aria-label="با ربات رهام سلام کن">
             <svg class="mascot-svg" viewBox="0 0 320 360" role="img" aria-hidden="true">
@@ -998,11 +998,11 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
 
   <div class="land-band">
   <section class="section" id="features"><div class="wrap reveal">
-    <h2 class="display">سه دوره، یک مسیر</h2>
+    <h2 class="display">مسیرهای یادگیری</h2>
     <div class="grid-3">
-      <article class="card pad"><span class="tile"><span class="ico" data-ico="chat"></span></span><h3>کربن</h3><p class="course-sub">گفتگو و پرامپت فارسی</p><p class="muted">پرومپت خوب، پرسش دقیق، خلاصه و بازنویسی، استفادهٔ درست، و محدودیت‌های مدل.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="chat">درس‌ها</button></article>
-      <article class="card pad"><span class="tile"><span class="ico" data-ico="image"></span></span><h3>نئون</h3><p class="course-sub">ساخت و خلق تصویر</p><p class="muted">توصیف سوژه، سبک و نور، اصلاح تصویر، و استفاده در یک پروژه.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="image">درس‌ها</button></article>
-      <article class="card pad"><span class="tile"><span class="ico" data-ico="code"></span></span><h3>تیتانیوم</h3><p class="course-sub">کدنویسی و ساخت با دستیار</p><p class="muted">توضیح کد به فارسی، رفع خطا، ساختن یک صفحهٔ کوچک، و بررسی خروجی دستیار.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="code">درس‌ها</button></article>
+      <article class="card pad"><span class="tile"><span class="ico" data-ico="chat"></span></span><h3>پرامپت‌نویسی و گفتگو</h3><p class="course-sub">گفتگو و پرامپت فارسی</p><p class="muted">پرومپت خوب، پرسش دقیق، خلاصه و بازنویسی، استفادهٔ درست، و محدودیت‌های مدل.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="chat">درس‌ها</button></article>
+      <article class="card pad"><span class="tile"><span class="ico" data-ico="image"></span></span><h3>خلق تصویر با AI</h3><p class="course-sub">ساخت و طراحی تصویر</p><p class="muted">توصیف سوژه، سبک و نور، اصلاح تصویر، و استفاده در یک پروژه.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="image">درس‌ها</button></article>
+      <article class="card pad"><span class="tile"><span class="ico" data-ico="code"></span></span><h3>کدنویسی با دستیار</h3><p class="course-sub">کدنویسی و ساخت محصول</p><p class="muted">توضیح کد به فارسی، رفع خطا، ساختن یک صفحهٔ کوچک، و بررسی خروجی دستیار.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="code">درس‌ها</button></article>
     </div>
   </div></section>
 
@@ -1054,8 +1054,8 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     <h2 class="display">دو پلن برای ادامه</h2>
     <p class="muted plan-note">درس اول هر دوره رایگان است. برای درس‌های بعدی یکی از این دو پلن را انتخاب کن.</p>
     <div class="plan-grid">
-      <article class="card pad plan-card"><h3>کوبالت</h3><div class="price"><span class="price-now" data-base="249000" data-suffix="">۲۴۹٬۰۰۰ تومان</span></div><ul class="features"><li>دسترسی دائمی به یک دوره دلخواه از کربن، نئون یا تیتانیوم</li><li>درس‌های بعدی همان دوره</li><li>انتخاب دوره هنگام خرید</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="کوبالت">خرید</button></article>
-      <article class="card pad plan-card"><h3>پلاتینیوم</h3><div class="price"><span class="price-now" data-base="199000" data-lead="" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span></div><ul class="features"><li>دسترسی کامل به هر سه دوره کربن، نئون و تیتانیوم</li><li>گفتگو و تصویر بدون سقف جدا</li><li>ماهانه، ۳ ماهه یا سالانه</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="پلاتینیوم">خرید</button></article>
+      <article class="card pad plan-card"><h3>نئون</h3><div class="price"><span class="price-now" data-base="249000" data-suffix="">۲۴۹٬۰۰۰ تومان</span></div><ul class="features"><li>دسترسی دائمی به یک دوره دلخواه از پرامپت‌نویسی و گفتگو، خلق تصویر با AI، یا کدنویسی با دستیار</li><li>درس‌های بعدی همان دوره</li><li>انتخاب دوره هنگام خرید</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="نئون">خرید</button></article>
+      <article class="card pad plan-card"><h3>تیتانیوم</h3><div class="price"><span class="price-now" data-base="199000" data-lead="" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span></div><ul class="features"><li>دسترسی کامل به هر سه دوره پرامپت‌نویسی و گفتگو، خلق تصویر با AI و کدنویسی با دستیار</li><li>گفتگو و تصویر بدون سقف جدا</li><li>ماهانه، ۳ ماهه یا سالانه</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="تیتانیوم">خرید</button></article>
     </div>
     <div class="compare" id="plan-chart">
       <h3 class="compare-head">نمودار تفاوت پلن‌ها</h3>
@@ -1066,8 +1066,8 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
             <tr>
               <th scope="col">مورد</th>
               <th scope="col">رایگان</th>
-              <th scope="col">کوبالت</th>
-              <th scope="col">پلاتینیوم</th>
+              <th scope="col">نئون</th>
+              <th scope="col">تیتانیوم</th>
             </tr>
           </thead>
           <tbody>
@@ -1080,7 +1080,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
             <tr>
               <th scope="row">درس‌های بعدی</th>
               <td><span class="no" aria-label="ندارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></td>
-              <td><span class="yes" aria-label="دارد، همان دورهٔ کوبالت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="cell-note">همان دورهٔ کوبالت</span></span></td>
+              <td><span class="yes" aria-label="دارد، همان دورهٔ نئون"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="cell-note">همان دورهٔ نئون</span></span></td>
               <td><span class="yes" aria-label="دارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="cell-note">هر سه دوره</span></span></td>
             </tr>
             <tr>
@@ -1134,7 +1134,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   <section class="section"><div class="wrap reveal">
     <div class="card closing">
       <h2>هوش مصنوعی را از درس اول تا ساختن با دستیار، همین‌جا یاد بگیر.</h2>
-      <p class="muted">درس اول هر دوره باز است. بقیه با پلن کوبالت یا پلاتینیوم، بعد از کد فعال‌سازی.</p>
+      <p class="muted">درس اول هر دوره باز است. بقیه با پلن نئون یا تیتانیوم، بعد از کد فعال‌سازی.</p>
       <div class="cta-row" style="justify-content:center"><button type="button" class="btn mint pill" data-act="watch-first">هدیه‌ی ما به شما</button></div>
     </div>
   </div></section>
@@ -1273,7 +1273,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       </div>
       <div class="home-rest">
       <div class="card hello" id="home-hello"><h2 id="greet">به رهام خوش آمدی</h2><p class="muted" id="dash-plan">پلن رایگان</p><p class="muted" id="dash-quota"></p><p id="dash-next">قدم بعد: درس اول گفت‌وگو.</p></div>
-      <div class="card pad" id="home-empty"><h3>هنوز درسی باز نشده</h3><p class="muted">درس اول هر سه دوره رایگان است. از کربن شروع کن، بعد همان را در گفتگو تمرین کن.</p><button type="button" class="btn mint" data-act="watch-first">هدیه‌ی ما به شما</button></div>
+      <div class="card pad" id="home-empty"><h3>هنوز درسی باز نشده</h3><p class="muted">درس اول هر سه دوره رایگان است. از پرامپت‌نویسی و گفتگو شروع کن، بعد همان را در گفتگو تمرین کن.</p><button type="button" class="btn mint" data-act="watch-first">هدیه‌ی ما به شما</button></div>
       <button type="button" class="card pad continue" id="continue-card" data-act="continue-lesson" hidden><h3>ادامهٔ درس قبلی</h3><p class="muted" id="continue-title"></p></button>
       <div id="dash-progress" class="stack"></div>
       <div class="grid-3 mini">
@@ -1349,7 +1349,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       <form id="offer-form-app" class="card pad offer-box" action="#courses" novalidate onsubmit="return false">
         <div>
           <h3>کد تخفیف</h3>
-          <p class="muted">کد مدیر را بنویس. تخفیف کامل همان‌جا پلن پلاتینیوم می‌شود. تخفیف جزئی قیمت را کم می‌کند و پرداخت همچنان کارت‌به‌کارت است.</p>
+          <p class="muted">کد مدیر را بنویس. تخفیف کامل همان‌جا پلن تیتانیوم می‌شود. تخفیف جزئی قیمت را کم می‌کند و پرداخت همچنان کارت‌به‌کارت است.</p>
         </div>
         <div class="offer-row">
           <label class="field"><span>کد</span><input id="offer-code-app" dir="ltr" autocomplete="off" placeholder="RH…"></label>
@@ -1358,9 +1358,9 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
         <p id="offer-error-app" class="err" role="alert"></p>
         <p id="offer-status-app" class="muted"></p>
         <div id="offer-prices-app" class="offer-prices">
-          <p><span>کوبالت</span><span class="price-now" data-base="249000">۲۴۹٬۰۰۰ تومان</span></p>
-          <p><span>پلاتینیوم، ماه</span><span class="price-now" data-base="199000" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span></p>
-          <p><span>پلاتینیوم، سال</span><span class="price-now" data-base="1290000" data-suffix=" در سال">۱٬۲۹۰٬۰۰۰ تومان در سال</span></p>
+          <p><span>نئون</span><span class="price-now" data-base="249000">۲۴۹٬۰۰۰ تومان</span></p>
+          <p><span>تیتانیوم، ماه</span><span class="price-now" data-base="199000" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span></p>
+          <p><span>تیتانیوم، سال</span><span class="price-now" data-base="1290000" data-suffix=" در سال">۱٬۲۹۰٬۰۰۰ تومان در سال</span></p>
         </div>
       </form>
       </div>
@@ -1537,7 +1537,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     <button type="button" class="icon-btn ring" data-act="close-checkout" aria-label="بستن"><span class="ico" data-ico="close"></span></button>
   </div>
   <div id="checkout-form" class="checkout-scroll">
-    <h2 id="checkout-plan-name">پلن پلاتینیوم</h2>
+    <h2 id="checkout-plan-name">پلن تیتانیوم</h2>
     <ul class="checkout-highlights" id="checkout-highlights"></ul>
     <div class="checkout-block" id="checkout-settings">
       <h3 id="checkout-settings-title">مدت زمان</h3>
@@ -1597,10 +1597,11 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       "بخش «هفتهٔ اول» از صفحهٔ معرفی برداشته شد.",
       "متن‌های ریز بالای تیترهای صفحه برداشته شد.",
       "راهنمای خودکار بعد از ورود برداشته شد.",
-      "سه دوره حالا کربن، نئون و تیتانیوم نام دارند.",
+      "تیتر دوره‌ها حالا «مسیرهای یادگیری» است.",
+      "سه دوره حالا پرامپت‌نویسی و گفتگو، خلق تصویر با AI، و کدنویسی با دستیار نام دارند.",
       "اکسپلور تصویر حالا فقط پرامپت‌های عکاسی از محصول را نشان می‌دهد.",
       "مسکات صفحهٔ معرفی به یک همراه تیره و دقیق‌تر تبدیل شد.",
-      "پلن‌های پرداختی حالا کوبالت و پلاتینیوم نام دارند."
+      "پلن‌های پرداختی حالا نئون و تیتانیوم نام دارند."
     ] },
     { version: "2.5.0", notes: [
       "بخش قیمت فقط دو پلن پرداختی را کنار هم نشان می‌دهد و کارت رایگان از این بخش برداشته شد.",
@@ -1625,7 +1626,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       "راهنمای بعد از ورود دیگر پوستهٔ روشن و تیره را عوض نمی‌کند."
     ] },
     { version: "2.0.0", notes: [
-      "مدیر می‌تواند کد تخفیف بسازد. کد ۱۰۰٪ پلن پلاتینیوم می‌شود و کد جزئی فقط قیمت را کم می‌کند.",
+      "مدیر می‌تواند کد تخفیف بسازد. کد ۱۰۰٪ پلن تیتانیوم می‌شود و کد جزئی فقط قیمت را کم می‌کند.",
       "خروج از حساب، مهمان و کاربر را به صفحهٔ معرفی برمی‌گرداند."
     ] },
     { version: "1.9.0", notes: [
@@ -1671,37 +1672,37 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   const SESSION = "roham_session";
   const COUNTRIES = [["🇮🇷","ایران","+98"],["🇦🇫","افغانستان","+93"],["🇹🇷","ترکیه","+90"],["🇮🇶","عراق","+964"],["🇦🇪","امارات","+971"],["🇩🇪","آلمان","+49"],["🇬🇧","بریتانیا","+44"],["🇺🇸","آمریکا","+1"]];
   const BLOGS = [
-    ["پرومپت خوب چه شکلی است","یک درخواست خوب با موضوع شروع می‌شود، نه با «یه چیزی بنویس».\n\nاول بگو مخاطب کیست و متن کجا استفاده می‌شود: تکلیف، پیام، یا خلاصهٔ درس. بعد طول را مشخص کن، مثلاً یک پاراگراف یا پنج گلوله. اگر لحن مهم است، همان را بنویس: رسمی، ساده، یا توضیحی برای هم‌کلاسی.\n\nدر پایان یک معیار بده. مثلاً «اگر اصطلاحی آمد، همان‌جا معنی‌اش را بنویس.» این معیار جلوی جواب کلی را می‌گیرد.\n\nاین یادداشت به درس اول دورهٔ کربن وصل است. قبل از فرستادن، درخواست را یک بار بلند بخوان و ببین جای خالی دارد یا نه."],
-    ["پرسش دقیق، نه پرسش کلی","«هوش مصنوعی را توضیح بده» یک موضوع است، نه یک پرسش. پرسش دقیق مرز دارد.\n\nبهتر است بپرسی مدل در این تکلیف خاص چه کار می‌کند و چه کار نمی‌کند. مثلاً: «فرق خلاصه و بازنویسی را با یک بند از کتاب درسی نشان بده.» نمونه باعث می‌شود جواب قابل مقایسه باشد.\n\nاگر جواب اول سطحی بود، همان را اصلاح کن. بگو کدام بخش کم است و چه مثالی باید اضافه شود. این دنباله از پرسیدن دوباره از صفر بهتر است.\n\nدر دورهٔ کربن، درس پرسش دقیق همین عادت را تمرین می‌کند: مرز، نمونه، و اصلاح."],
-    ["سوژه، نور، سبک","تصویر خوب از سه جمله ساخته می‌شود. سوژه را نام ببر، نور را بگو، سبک را انتخاب کن.\n\n«یک شهر» مبهم است. «خیابان عصر با نور نارنجی و سایه‌های بلند، سبک عکس واقع‌گرا» قابل ساختن است. اگر چیزی نباید در تصویر باشد، آن را هم بنویس.\n\nاصلاح یعنی یک متغیر را عوض کنی. اگر نور غلط است، فقط نور را عوض کن و سوژه را تکرار کن. عوض کردن همه‌چیز با هم، علت تغییر را گم می‌کند.\n\nاین متن کنار دورهٔ نئون خوانده می‌شود. درس اول همان توصیف سوژه است و رایگان باز می‌شود."],
-    ["خروجی دستیار را باور نکن، بررسی کن","دستیار می‌تواند کد یا متنی بدهد که روان است و غلط. بررسی کار توست.\n\nبرای متن، یک ادعای مشخص را با منبع خودت مقایسه کن. برای کد، همان قطعه را اجرا کن و پیام خطا را بخوان، نه اینکه فقط ظاهر کد را بپذیری.\n\nاگر خروجی را در پروژه می‌گذاری، بگو پروژه چیست: پوستر، صفحهٔ ساده، یا جواب یک تمرین. بدون زمینه، دستیار یک نمونهٔ عمومی می‌سازد.\n\nدورهٔ تیتانیوم یک درس جدا برای همین بررسی دارد. تا آن درس باز شود، حداقل خروجی را یک بار خودت اجرا کن."],
-    ["سقف رایگان برای تمرین است","پلن رایگان سقف زمانی ندارد. سقف استفاده دارد: ده گفتگو و دو تصویر در هر ماه، به‌علاوهٔ درس اول هر دوره.\n\nاین سقف برای تمرین یک مهارت است، نه برای تولید انبوه. اگر به درس‌های بعدی یک دوره نیاز داری، همان دوره را جدا می‌گیری. اگر هر سه دوره را می‌خواهی، پلن پلاتینیوم است.\n\nپرداخت با کارت‌به‌کارت است. شماره کارت رسمی در سایت نوشته نشده. بعد از واریز، کد فعال‌سازی را در همان درخواست وارد می‌کنی.\n\nقبل از خرید، درس اول را ببین تا بدانی لحن دوره به کارت می‌آید یا نه."],
-    ["یک صفحهٔ کوچک را با دستیار بساز","صفحهٔ کوچک یعنی یک عنوان، یک پاراگراف، و یک دکمه. بیشتر از این برای تمرین اول لازم نیست.\n\nاز دستیار بخواه همان سه بخش را با HTML ساده بنویسد و هر بخش را در یک جمله توضیح دهد. بعد خودت فایل را باز کن. اگر دکمه کار نکرد، متن خطا را برگردان، نه اینکه بگویی «درستش کن».\n\nوقتی صفحه باز شد، یک چیز را عوض کن: متن دکمه یا رنگ پس‌زمینه. این تغییر کوچک نشان می‌دهد کد را فهمیده‌ای.\n\nدرس «ساختن یک صفحهٔ کوچک» در دورهٔ تیتانیوم همین مسیر را قدم‌به‌قدم می‌گوید."]
+    ["پرومپت خوب چه شکلی است","یک درخواست خوب با موضوع شروع می‌شود، نه با «یه چیزی بنویس».\n\nاول بگو مخاطب کیست و متن کجا استفاده می‌شود: تکلیف، پیام، یا خلاصهٔ درس. بعد طول را مشخص کن، مثلاً یک پاراگراف یا پنج گلوله. اگر لحن مهم است، همان را بنویس: رسمی، ساده، یا توضیحی برای هم‌کلاسی.\n\nدر پایان یک معیار بده. مثلاً «اگر اصطلاحی آمد، همان‌جا معنی‌اش را بنویس.» این معیار جلوی جواب کلی را می‌گیرد.\n\nاین یادداشت به درس اول دورهٔ پرامپت‌نویسی و گفتگو وصل است. قبل از فرستادن، درخواست را یک بار بلند بخوان و ببین جای خالی دارد یا نه."],
+    ["پرسش دقیق، نه پرسش کلی","«هوش مصنوعی را توضیح بده» یک موضوع است، نه یک پرسش. پرسش دقیق مرز دارد.\n\nبهتر است بپرسی مدل در این تکلیف خاص چه کار می‌کند و چه کار نمی‌کند. مثلاً: «فرق خلاصه و بازنویسی را با یک بند از کتاب درسی نشان بده.» نمونه باعث می‌شود جواب قابل مقایسه باشد.\n\nاگر جواب اول سطحی بود، همان را اصلاح کن. بگو کدام بخش کم است و چه مثالی باید اضافه شود. این دنباله از پرسیدن دوباره از صفر بهتر است.\n\nدر دورهٔ پرامپت‌نویسی و گفتگو، درس پرسش دقیق همین عادت را تمرین می‌کند: مرز، نمونه، و اصلاح."],
+    ["سوژه، نور، سبک","تصویر خوب از سه جمله ساخته می‌شود. سوژه را نام ببر، نور را بگو، سبک را انتخاب کن.\n\n«یک شهر» مبهم است. «خیابان عصر با نور نارنجی و سایه‌های بلند، سبک عکس واقع‌گرا» قابل ساختن است. اگر چیزی نباید در تصویر باشد، آن را هم بنویس.\n\nاصلاح یعنی یک متغیر را عوض کنی. اگر نور غلط است، فقط نور را عوض کن و سوژه را تکرار کن. عوض کردن همه‌چیز با هم، علت تغییر را گم می‌کند.\n\nاین متن کنار دورهٔ خلق تصویر با AI خوانده می‌شود. درس اول همان توصیف سوژه است و رایگان باز می‌شود."],
+    ["خروجی دستیار را باور نکن، بررسی کن","دستیار می‌تواند کد یا متنی بدهد که روان است و غلط. بررسی کار توست.\n\nبرای متن، یک ادعای مشخص را با منبع خودت مقایسه کن. برای کد، همان قطعه را اجرا کن و پیام خطا را بخوان، نه اینکه فقط ظاهر کد را بپذیری.\n\nاگر خروجی را در پروژه می‌گذاری، بگو پروژه چیست: پوستر، صفحهٔ ساده، یا جواب یک تمرین. بدون زمینه، دستیار یک نمونهٔ عمومی می‌سازد.\n\nدورهٔ کدنویسی با دستیار یک درس جدا برای همین بررسی دارد. تا آن درس باز شود، حداقل خروجی را یک بار خودت اجرا کن."],
+    ["سقف رایگان برای تمرین است","پلن رایگان سقف زمانی ندارد. سقف استفاده دارد: ده گفتگو و دو تصویر در هر ماه، به‌علاوهٔ درس اول هر دوره.\n\nاین سقف برای تمرین یک مهارت است، نه برای تولید انبوه. اگر به درس‌های بعدی یک دوره نیاز داری، همان دوره را جدا می‌گیری. اگر هر سه دوره را می‌خواهی، پلن تیتانیوم است.\n\nپرداخت با کارت‌به‌کارت است. شماره کارت رسمی در سایت نوشته نشده. بعد از واریز، کد فعال‌سازی را در همان درخواست وارد می‌کنی.\n\nقبل از خرید، درس اول را ببین تا بدانی لحن دوره به کارت می‌آید یا نه."],
+    ["یک صفحهٔ کوچک را با دستیار بساز","صفحهٔ کوچک یعنی یک عنوان، یک پاراگراف، و یک دکمه. بیشتر از این برای تمرین اول لازم نیست.\n\nاز دستیار بخواه همان سه بخش را با HTML ساده بنویسد و هر بخش را در یک جمله توضیح دهد. بعد خودت فایل را باز کن. اگر دکمه کار نکرد، متن خطا را برگردان، نه اینکه بگویی «درستش کن».\n\nوقتی صفحه باز شد، یک چیز را عوض کن: متن دکمه یا رنگ پس‌زمینه. این تغییر کوچک نشان می‌دهد کد را فهمیده‌ای.\n\nدرس «ساختن یک صفحهٔ کوچک» در دورهٔ کدنویسی با دستیار همین مسیر را قدم‌به‌قدم می‌گوید."]
   ];
   const PHOTOS = ["assets/blog/prompt.webp","assets/blog/question.webp","assets/blog/image.webp","assets/blog/check.webp","assets/blog/quota.webp","assets/blog/page.webp"];
   const FAQ = [
-    ["درس اول واقعاً رایگان است؟","بله. درس اول هر سه دوره باز است، حتی برای مهمان. بقیهٔ درس‌ها با پلن کوبالت یا پلاتینیوم باز می‌شود."],
+    ["درس اول واقعاً رایگان است؟","بله. درس اول هر سه دوره باز است، حتی برای مهمان. بقیهٔ درس‌ها با پلن نئون یا تیتانیوم باز می‌شود."],
     ["سقف پلن رایگان چیست؟","بدون محدودیت زمانی. در هر ماه ۱۰ گفتگو و ۲ تصویر، به‌علاوهٔ درس اول هر دوره."],
-    ["پلن کوبالت یعنی چه؟","۲۴۹٬۰۰۰ تومان، یک بار. دسترسی دائمی به یک دوره دلخواه از کربن، نئون یا تیتانیوم."],
-    ["پلن پلاتینیوم چه فرقی دارد؟","۱۹۹٬۰۰۰ تومان در ماه، ۵۰۷٬۴۵۰ تومان برای ۳ ماه، یا ۱٬۲۹۰٬۰۰۰ تومان در سال. دسترسی کامل به هر سه دوره کربن، نئون و تیتانیوم، به‌علاوهٔ گفتگو و تصویر بدون سقف جدا."],
+    ["پلن نئون یعنی چه؟","۲۴۹٬۰۰۰ تومان، یک بار. دسترسی دائمی به یک دوره دلخواه از پرامپت‌نویسی و گفتگو، خلق تصویر با AI، یا کدنویسی با دستیار."],
+    ["پلن تیتانیوم چه فرقی دارد؟","۱۹۹٬۰۰۰ تومان در ماه، ۵۰۷٬۴۵۰ تومان برای ۳ ماه، یا ۱٬۲۹۰٬۰۰۰ تومان در سال. دسترسی کامل به هر سه دوره پرامپت‌نویسی و گفتگو، خلق تصویر با AI و کدنویسی با دستیار، به‌علاوهٔ گفتگو و تصویر بدون سقف جدا."],
     ["پرداخت چطور انجام می‌شود؟","از دکمهٔ خرید، تنظیمات پلن و کد تخفیف را انتخاب می‌کنی. فعال‌سازی در همین مرورگر نمایشی است و کارت بانکی واقعی کسر نمی‌شود."],
     ["ثبت‌نام با شماره هم ممکن است؟","بله. ایمیل یا شماره را خودت انتخاب می‌کنی. پیامک جداگانه‌ای از این صفحه فرستاده نمی‌شود."]
   ];
   const COURSES = [
-    { id:"chat", title:"کربن", sub:"گفتگو و پرامپت فارسی", blurb:"از یک درخواست مبهم به یک پرسش قابل استفاده برس.", lessons:[
+    { id:"chat", title:"پرامپت‌نویسی و گفتگو", sub:"گفتگو و پرامپت فارسی", blurb:"از یک درخواست مبهم به یک پرسش قابل استفاده برس.", lessons:[
       { id:"chat-1", title:"پرومپت خوب", free:true, about:"موضوع، مخاطب، طول و معیار را در همان درخواست بنویس. اگر یکی از این چهار تا نباشد، جواب کلی می‌شود.\n\nتمرین: یک تکلیف واقعی را در چهار خط توصیف کن و ببین کدام خط هنوز مبهم است." },
       { id:"chat-2", title:"پرسش دقیق", free:false, about:"پرسش دقیق مرز دارد و یک نمونه همراهش است. «توضیح بده» مرز نیست. «این بند را در سه جمله خلاصه کن و یک اصطلاح را معنی کن» مرز است.\n\nاگر جواب اول کم بود، همان متن را نقل کن و بگو کدام بخش باید دقیق‌تر شود." },
       { id:"chat-3", title:"خلاصه و بازنویسی", free:false, about:"خلاصه کوتاه می‌کند و معنی را نگه می‌دارد. بازنویسی لحن یا مخاطب را عوض می‌کند. این دو را با هم قاطی نکن.\n\nیک پاراگراف را یک بار خلاصه کن و یک بار برای هم‌کلاسی بازنویسی کن. فرق را خودت علامت بزن." },
       { id:"chat-4", title:"استفادهٔ درست", free:false, about:"دستیار جای منبع درسی را نمی‌گیرد. برای واقعیت‌ها به کتاب یا معلم برگرد. برای روشن کردن جمله و ساختن تمرین، از دستیار استفاده کن.\n\nقبل از تحویل هر متن، یک ادعای آن را با منبع خودت مقایسه کن." },
       { id:"chat-5", title:"محدودیت‌های مدل", free:false, about:"مدل می‌تواند مطمئن و غلط جواب دهد. تاریخ، نقل‌قول و محاسبه را جدا بررسی کن.\n\nاگر جواب بیش از حد صیقلی است، بپرس کدام بخش حدس است و کدام بخش از متن تو آمده." }
     ]},
-    { id:"image", title:"نئون", sub:"ساخت و خلق تصویر", blurb:"سوژه، نور و سبک را طوری بنویس که تصویر قابل اصلاح باشد.", lessons:[
+    { id:"image", title:"خلق تصویر با AI", sub:"ساخت و طراحی تصویر", blurb:"سوژه، نور و سبک را طوری بنویس که تصویر قابل اصلاح باشد.", lessons:[
       { id:"image-1", title:"توصیف سوژه", free:true, about:"سوژه را با اسم مشخص کن: شخص، شیء، یا مکان. بعد یک جزئیات دیدنی اضافه کن، نه ده تا.\n\nتمرین: «یک شهر» را به یک جمله با مکان، زمان روز، و یک شیء جلوی تصویر تبدیل کن." },
       { id:"image-2", title:"سبک و نور", free:false, about:"نور جهت دارد: عصر، ظهر، یا نور پنجره. سبک را یکی انتخاب کن: عکس، طراحی، یا تصویرسازی تخت.\n\nاگر هر دو را با هم عوض کنی، نمی‌فهمی کدام تغییر اثر داشته است." },
       { id:"image-3", title:"اصلاح تصویر", free:false, about:"اصلاح یعنی یک متغیر. سوژه را تکرار کن و فقط نور، یا فقط پس‌زمینه، را عوض کن.\n\nنتیجهٔ بد را پاک نکن. کنار نتیجهٔ بعدی بگذار تا فرق را ببینی." },
       { id:"image-4", title:"استفاده در یک پروژه", free:false, about:"بگو تصویر کجا می‌نشیند: جلد جزوه، اسلاید، یا پوستر تمرین. اندازه و خلوتی پس‌زمینه از همین‌جا می‌آید.\n\nیک پروژهٔ واقعی انتخاب کن و فقط همان را توصیف کن." }
     ]},
-    { id:"code", title:"تیتانیوم", sub:"کدنویسی و ساخت با دستیار", blurb:"کد را به فارسی بفهم، خطا را جدا کن، و خروجی را خودت اجرا کن.", lessons:[
+    { id:"code", title:"کدنویسی با دستیار", sub:"کدنویسی و ساخت محصول", blurb:"کد را به فارسی بفهم، خطا را جدا کن، و خروجی را خودت اجرا کن.", lessons:[
       { id:"code-1", title:"توضیح کد به فارسی", free:true, about:"از دستیار بخواه هر بخش را در یک جملهٔ فارسی بگوید: این خط چه را نگه می‌دارد و آن خط چه را نشان می‌دهد.\n\nاگر جمله‌ای را نفهمیدی، همان خط را دوباره بپرس. توضیح کلی کافی نیست." },
       { id:"code-2", title:"رفع خطا", free:false, about:"متن خطا را کامل بفرست، همراه با همان چند خط اطرافش. نگو «خراب است».\n\nبعد از پیشنهاد دستیار، همان قطعه را اجرا کن. اگر خطای تازه آمد، آن را جدا بفرست." },
       { id:"code-3", title:"ساختن یک صفحهٔ کوچک", free:false, about:"عنوان، پاراگراف، دکمه. از دستیار همین سه بخش را بخواه و خودت فایل را باز کن.\n\nیک تغییر کوچک بده تا مطمئن شوی ساختار را دیدی، نه فقط کپی کردی." },
@@ -1713,12 +1714,12 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   const fa = new Intl.NumberFormat("fa-IR");
   function canonPlan(plan) {
     const value = String(plan || "");
-    if (value === "یک دوره" || value === "کوبالت") return "کوبالت";
-    if (value === "دانش‌آموزی" || value === "پلاتینیوم") return "پلاتینیوم";
+    if (value === "یک دوره" || value === "کوبالت" || value === "نئون") return "نئون";
+    if (value === "دانش‌آموزی" || value === "پلاتینیوم" || value === "تیتانیوم") return "تیتانیوم";
     return value || "رایگان";
   }
   let users = [], session = null, dial = "+98", dial2 = "+98", channel = "phone", signupMode = "email", busy = false, chatToken = 0, pendingPlan = "", pendingCourse = "", pendingBilling = "", pendingCheckout = null, activePanel = "home";
-  let checkout = { plan: "پلاتینیوم", courseId: "chat", billing: "month", promo: null, done: false, needAuth: false };
+  let checkout = { plan: "تیتانیوم", courseId: "chat", billing: "month", promo: null, done: false, needAuth: false };
 
   function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
   function sha256Pure(bytes) {
@@ -1816,7 +1817,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     ["offer-status-app"].forEach((id) => {
       const el = $(id); if (!el) return;
       if (!session || session.role === "guest") { el.textContent = ""; return; }
-      if (session.plan === "پلاتینیوم" && session.offer && Number(session.offer.percent) === 100) el.textContent = "این حساب با کد کامل روی پلن پلاتینیوم است.";
+      if (session.plan === "تیتانیوم" && session.offer && Number(session.offer.percent) === 100) el.textContent = "این حساب با کد کامل روی پلن تیتانیوم است.";
       else if (pct) el.textContent = "تخفیف " + fa.format(pct) + "٪ روی قیمت‌ها نشسته. مانده را هنوز با کارت‌به‌کارت و کد فعال‌سازی می‌پردازی.";
       else el.textContent = "";
     });
@@ -1835,14 +1836,14 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const offer = { percent: parsed.percent, nonce: parsed.nonce };
     rememberNonce("roham_used_offers", parsed.nonce);
     if (parsed.percent === 100) {
-      user.plan = "پلاتینیوم";
+      user.plan = "تیتانیوم";
       user.billing = "discount";
       user.ownedCourses = COURSES.map((c) => c.id);
       user.pending = null;
       user.offer = offer;
       if (!persist()) { if (err) err.textContent = "ذخیره نشد."; return; }
       session.plan = user.plan; session.billing = user.billing; session.ownedCourses = user.ownedCourses; session.pending = null; session.offer = offer;
-      saveSession(); paintWho(); paintPrices(); toast("کد کامل پذیرفته شد. پلن پلاتینیوم فعال است.");
+      saveSession(); paintWho(); paintPrices(); toast("کد کامل پذیرفته شد. پلن تیتانیوم فعال است.");
       if (!$("app").hidden) openPanel("courses");
       return;
     }
@@ -2864,7 +2865,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   }
   function takeQuota(kind) {
     if (session && session.role === "admin") return true;
-    if (session && session.plan === "پلاتینیوم") return true;
+    if (session && session.plan === "تیتانیوم") return true;
     const state = usageState();
     const cap = kind === "images" ? 2 : 10;
     if ((state.row[kind] || 0) >= cap) {
@@ -2940,7 +2941,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   }
   function courseOpen(course) {
     if (!session || session.role === "guest") return false;
-    if (session.role === "admin" || session.plan === "پلاتینیوم") return true;
+    if (session.role === "admin" || session.plan === "تیتانیوم") return true;
     return (session.ownedCourses || []).indexOf(course.id) >= 0;
   }
   function markProgress(lessonId, done) {
@@ -2989,13 +2990,13 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const profile = $("profile-level"); if (profile) profile.textContent = text;
   }
   function quotaOpen(kind) {
-    if (session && (session.role === "admin" || session.plan === "پلاتینیوم")) return true;
+    if (session && (session.role === "admin" || session.plan === "تیتانیوم")) return true;
     const cap = kind === "images" ? 2 : 10;
     return (usageState().row[kind] || 0) < cap;
   }
   function upgradeCopy(kind) {
-    if (kind === "images") return "سقف تصویر این ماه پر شده: ۲ تصویر. در پلن رایگان و کوبالت همین سقف است. پلن پلاتینیوم سقف جدا ندارد.";
-    return "سقف گفتگوی این ماه پر شده: ۱۰ گفتگو. در پلن رایگان و کوبالت همین سقف است. پلن پلاتینیوم سقف جدا ندارد.";
+    if (kind === "images") return "سقف تصویر این ماه پر شده: ۲ تصویر. در پلن رایگان و نئون همین سقف است. پلن تیتانیوم سقف جدا ندارد.";
+    return "سقف گفتگوی این ماه پر شده: ۱۰ گفتگو. در پلن رایگان و نئون همین سقف است. پلن تیتانیوم سقف جدا ندارد.";
   }
   let challengeKind = "explain";
   let challengeLeft = 60;
@@ -3180,7 +3181,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const plan = session ? (session.plan || "رایگان") : "رایگان";
     if (planEl) planEl.textContent = "پلن " + plan;
     if (quotaEl) {
-      if (session && (session.role === "admin" || session.plan === "پلاتینیوم")) quotaEl.textContent = "گفتگو و تصویر این ماه سقف جدا ندارد.";
+      if (session && (session.role === "admin" || session.plan === "تیتانیوم")) quotaEl.textContent = "گفتگو و تصویر این ماه سقف جدا ندارد.";
       else {
         const u = usageState();
         const chats = Math.max(0, 10 - (u.row.chats || 0));
@@ -3199,7 +3200,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     if (empty) empty.hidden = !!found;
     const next = $("dash-next");
     if (next) {
-      if (!found) next.textContent = "قدم بعد: درس اول گفت‌وگو.";
+      if (!found) next.textContent = "قدم بعد: درس اول پرامپت‌نویسی و گفتگو.";
       else if (prog.done.indexOf(found.lesson.id) < 0) next.textContent = "قدم بعد: ادامهٔ «" + found.lesson.title + "».";
       else next.textContent = "قدم بعد: درس بعدی، یا تمرین همان مهارت در گفتگو.";
     }
@@ -3235,8 +3236,8 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     if (lesson.free) return true;
     if (!session || session.role === "guest") return false;
     if (session.role === "admin") return true;
-    if (session.plan === "پلاتینیوم") return true;
-    return (session.ownedCourses || []).indexOf(findLesson(lesson.id).course.id) >= 0 && session.plan === "کوبالت";
+    if (session.plan === "تیتانیوم") return true;
+    return (session.ownedCourses || []).indexOf(findLesson(lesson.id).course.id) >= 0 && session.plan === "نئون";
   }
   function renderCourseBoard() {
     const board = $("course-board"); const detail = $("course-detail");
@@ -3316,8 +3317,8 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       const prac = $("lesson-practice"); if (prac) prac.hidden = true;
       const pbox = $("practice-box"); if (pbox) pbox.hidden = true;
       lock.replaceChildren();
-      const p = document.createElement("p"); p.textContent = "این درس با خرید همین دوره، یا با پلن پلاتینیوم، بعد از کد فعال‌سازی باز می‌شود.";
-      const buy = document.createElement("button"); buy.type = "button"; buy.className = "btn mint"; buy.dataset.act = "open-checkout"; buy.dataset.plan = "کوبالت"; buy.dataset.course = found.course.id; buy.textContent = "خرید";
+      const p = document.createElement("p"); p.textContent = "این درس با خرید همین دوره، یا با پلن تیتانیوم، بعد از کد فعال‌سازی باز می‌شود.";
+      const buy = document.createElement("button"); buy.type = "button"; buy.className = "btn mint"; buy.dataset.act = "open-checkout"; buy.dataset.plan = "نئون"; buy.dataset.course = found.course.id; buy.textContent = "خرید";
       lock.append(p, buy);
     }
   }
@@ -3346,7 +3347,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     return { id: "month", label: "ماهانه", months: 1, save: 0, price: 199000 };
   }
   function checkoutQuote() {
-    const isCourse = checkout.plan === "کوبالت";
+    const isCourse = checkout.plan === "نئون";
     const duration = isCourse ? { id: "lifetime", label: "دائمی", months: 0, save: 0, price: 249000 } : studentDuration(checkout.billing);
     const base = isCourse ? 249000 : duration.months * 199000;
     const periodOff = Math.max(0, base - duration.price);
@@ -3380,22 +3381,22 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const title = $("checkout-title");
     if (title) title.textContent = checkout.done ? "فعال‌سازی انجام شد" : "خرید پلن";
     const name = $("checkout-plan-name");
-    if (name) name.textContent = checkout.plan === "کوبالت" ? "پلن کوبالت" : "پلن پلاتینیوم";
+    if (name) name.textContent = checkout.plan === "نئون" ? "پلن نئون" : "پلن تیتانیوم";
     const settingsTitle = $("checkout-settings-title");
-    if (settingsTitle) settingsTitle.textContent = checkout.plan === "کوبالت" ? "انتخاب دوره" : "مدت زمان";
+    if (settingsTitle) settingsTitle.textContent = checkout.plan === "نئون" ? "انتخاب دوره" : "مدت زمان";
     const highlights = $("checkout-highlights");
     if (highlights) {
       highlights.replaceChildren();
-      const items = checkout.plan === "کوبالت"
+      const items = checkout.plan === "نئون"
         ? ["دسترسی دائمی", "درس‌های بعدی همان دوره", "یک بار پرداخت"]
-        : ["کربن، نئون و تیتانیوم", "بدون سقف جدا", q.duration.label];
+        : ["هر سه دوره", "بدون سقف جدا", q.duration.label];
       items.forEach((text) => { const li = document.createElement("li"); li.textContent = text; highlights.append(li); });
     }
     const picks = $("checkout-picks");
     if (picks) {
       picks.replaceChildren();
-      picks.classList.toggle("billing", checkout.plan !== "کوبالت");
-      if (checkout.plan === "کوبالت") {
+      picks.classList.toggle("billing", checkout.plan !== "نئون");
+      if (checkout.plan === "نئون") {
         COURSES.forEach((course) => {
           const b = document.createElement("button");
           b.type = "button"; b.className = "checkout-pick" + (checkout.courseId === course.id ? " on" : "");
@@ -3437,14 +3438,14 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const doneText = $("checkout-done-text");
     if (doneText && checkout.done) {
       const course = findCourse(checkout.courseId);
-      doneText.textContent = checkout.plan === "کوبالت"
-        ? ("پلن کوبالت برای «" + (course ? course.title : "دوره") + "» در این مرورگر فعال شد. کارت بانکی کسر نشد.")
-        : ("پلن پلاتینیوم " + q.duration.label + " در این مرورگر فعال شد. کارت بانکی کسر نشد.");
+      doneText.textContent = checkout.plan === "نئون"
+        ? ("پلن نئون برای «" + (course ? course.title : "دوره") + "» در این مرورگر فعال شد. کارت بانکی کسر نشد.")
+        : ("پلن تیتانیوم " + q.duration.label + " در این مرورگر فعال شد. کارت بانکی کسر نشد.");
     }
   }
   function openCheckout(plan, courseId, billing) {
     checkout = {
-      plan: plan === "کوبالت" ? "کوبالت" : "پلاتینیوم",
+      plan: canonPlan(plan) === "نئون" ? "نئون" : "تیتانیوم",
       courseId: courseId || "chat",
       billing: billing === "year" || billing === "quarter" ? billing : "month",
       promo: null,
@@ -3524,16 +3525,16 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       user.offer = { percent: checkout.promo.percent, nonce: checkout.promo.nonce };
     }
     if (checkout.promo && checkout.promo.percent === 100) {
-      user.plan = "پلاتینیوم";
+      user.plan = "تیتانیوم";
       user.billing = "discount";
       user.ownedCourses = COURSES.map((c) => c.id);
-    } else if (checkout.plan === "پلاتینیوم") {
-      user.plan = "پلاتینیوم";
+    } else if (checkout.plan === "تیتانیوم") {
+      user.plan = "تیتانیوم";
       user.billing = checkout.billing;
       user.ownedCourses = COURSES.map((c) => c.id);
     } else {
-      if (user.plan !== "پلاتینیوم") user.plan = "کوبالت";
-      user.billing = user.plan === "پلاتینیوم" ? user.billing : "lifetime";
+      if (user.plan !== "تیتانیوم") user.plan = "نئون";
+      user.billing = user.plan === "تیتانیوم" ? user.billing : "lifetime";
       user.ownedCourses = Array.isArray(user.ownedCourses) ? user.ownedCourses.slice() : [];
       if (checkout.courseId && user.ownedCourses.indexOf(checkout.courseId) < 0) user.ownedCourses.push(checkout.courseId);
     }
@@ -3602,11 +3603,11 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const list = readCodes();
     const item = list.find((c) => String(c.code).toUpperCase() === code && !c.used);
     if (!item) { if (err) err.textContent = "این کد پیدا نشد یا قبلاً استفاده شده."; return; }
-    user.plan = item.plan || user.plan;
+    user.plan = canonPlan(item.plan || user.plan);
     user.billing = item.billing || "";
     user.ownedCourses = Array.isArray(user.ownedCourses) ? user.ownedCourses.slice() : [];
-    if (user.plan === "پلاتینیوم") user.ownedCourses = COURSES.map((c) => c.id);
-    if (user.plan === "کوبالت" && item.courseId && user.ownedCourses.indexOf(item.courseId) < 0) user.ownedCourses.push(item.courseId);
+    if (user.plan === "تیتانیوم") user.ownedCourses = COURSES.map((c) => c.id);
+    if (user.plan === "نئون" && item.courseId && user.ownedCourses.indexOf(item.courseId) < 0) user.ownedCourses.push(item.courseId);
     user.pending = null;
     item.used = true;
     writeCodes(list);
@@ -3729,7 +3730,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       const list = readCodes();
       const code = "RH" + Math.random().toString(36).slice(2, 8).toUpperCase();
       const user = users.find((u) => u.id === node.dataset.id);
-      const spec = (user && user.pending) || { plan: "پلاتینیوم", courseId: "", billing: "month" };
+      const spec = (user && user.pending) || { plan: "تیتانیوم", courseId: "", billing: "month" };
       list.push({ code: code, plan: spec.plan, courseId: spec.courseId || "", billing: spec.billing || "", used: false });
       writeCodes(list);
       toast("کد: " + code);
@@ -4021,9 +4022,9 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const lines = ["سلام! آماده یادگیری؟", "بزن روی شروع ثبت‌نام!", "اولین درس رایگانه!"];
     const prompts = {
-      chat: "کربن: «این درس را خیلی ساده برایم توضیح بده.»",
-      image: "نئون: «عطر لوکس روی سنگ آتشفشانی خیس، نور لبه.»",
-      code: "تیتانیوم: «این خطا را به فارسی و قدم‌به‌قدم بگو.»"
+      chat: "پرامپت‌نویسی و گفتگو: «این درس را خیلی ساده برایم توضیح بده.»",
+      image: "خلق تصویر با AI: «عطر لوکس روی سنگ آتشفشانی خیس، نور لبه.»",
+      code: "کدنویسی با دستیار: «این خطا را به فارسی و قدم‌به‌قدم بگو.»"
     };
     let line = 0;
     let bubbleTimer = 0;
