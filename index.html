@@ -97,8 +97,56 @@ body.calm .aura{opacity:.35}
 .lede{color:var(--secondary);font-size:1.08rem;max-width:38rem}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .hero-stage{position:relative;min-height:0;display:grid;place-items:center}
-.hero-slot{width:min(560px,100%);aspect-ratio:16/9;border-radius:var(--r-xl);position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-#hero-visual{width:100%;height:100%;object-fit:contain;background:var(--card);border:0;display:block}
+.hero-slot{width:min(440px,100%);aspect-ratio:4/4.35;border-radius:var(--r-xl);position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.mascot-card{
+  --mascot-pearl:#F4F7FB;--mascot-silver:#D5DEEA;--mascot-shade:#8FA0B6;--mascot-deep:#5C6C84;
+  --mascot-face:#101826;--mascot-eye:#7DD3FC;--mascot-eye-core:#E8F7FF;--mascot-glow:#168cff;--mascot-glow-2:#38bdf8;
+  --mascot-card:radial-gradient(120% 90% at 50% 18%, color-mix(in srgb,var(--mascot-glow) 16%,transparent), transparent 58%),
+    linear-gradient(180deg,#121A2A 0%,#0C1320 100%);
+  --mascot-floor:rgba(8,14,24,.55);--mascot-pill:rgba(16,24,38,.72);--mascot-bubble:#F7FAFF;--mascot-bubble-text:#122033;
+  background:var(--mascot-card);border-color:color-mix(in srgb,var(--mascot-glow) 22%,var(--line));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 40px rgba(0,0,0,.22);
+}
+html[data-theme="light"] .mascot-card{
+  --mascot-pearl:#FFFFFF;--mascot-silver:#E7EEF6;--mascot-shade:#B7C4D6;--mascot-deep:#8A9BB0;
+  --mascot-face:#172033;--mascot-eye:#168cff;--mascot-eye-core:#F4FBFF;--mascot-glow:#168cff;--mascot-glow-2:#38bdf8;
+  --mascot-card:radial-gradient(120% 90% at 50% 16%, color-mix(in srgb,var(--mascot-glow) 12%,transparent), transparent 56%),
+    linear-gradient(180deg,#FFFFFF 0%,#F3F6FB 100%);
+  --mascot-floor:rgba(22,40,70,.16);--mascot-pill:rgba(255,255,255,.82);--mascot-bubble:#122033;--mascot-bubble-text:#F7FAFF;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 36px rgba(18,32,51,.08);
+}
+.mascot-stage{position:absolute;inset:0;display:grid;place-items:center;padding:18px 16px 22px}
+.mascot-hit{appearance:none;border:0;background:transparent;padding:0;width:min(100%,340px);height:100%;max-height:390px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;border-radius:28px}
+.mascot-hit:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.mascot-svg{width:100%;height:100%;overflow:visible;display:block}
+.mascot-float,.mascot-tilt,.mascot-head,.mascot-crest,.mascot-arm,.mascot-eye,.mascot-pupil,.mascot-lid,.mascot-smile{transform-box:fill-box;transform-origin:center}
+.mascot-float{animation:mascot-float 4.4s ease-in-out infinite;will-change:transform}
+.mascot-tilt{transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotate(var(--tilt,0deg));will-change:transform}
+.mascot-head{transform:translate3d(var(--hx,0px),var(--hy,0px),0) rotate(var(--htilt,0deg));will-change:transform}
+.mascot-crest{animation:mascot-crest 3.6s ease-in-out infinite;transform-origin:50% 80%}
+.mascot-arm-l{transform-origin:80% 20%}
+.mascot-arm-r{transform-origin:20% 20%}
+.mascot-pupil{transform:translate3d(var(--ex,0px),var(--ey,0px),0);will-change:transform}
+.mascot-lid{transform:scaleY(var(--blink,0));transform-origin:center top}
+.mascot-card.is-happy .mascot-eye-open{opacity:0}
+.mascot-card.is-happy .mascot-eye-happy{opacity:1}
+.mascot-card.is-happy .mascot-smile{transform:scaleX(1.12) translateY(1px)}
+.mascot-card.is-happy .mascot-eye-glow{opacity:.9}
+.mascot-eye-happy{opacity:0}
+.mascot-eye-glow{opacity:.42;transition:opacity .2s var(--ease);pointer-events:none}
+.mascot-card.is-bounce .mascot-float{animation:mascot-bounce .7s var(--ease)}
+.mascot-card.is-wave .mascot-arm-r{animation:mascot-wave .7s var(--ease)}
+.mascot-floor{transform-box:fill-box;transform-origin:center;animation:mascot-floor 4.4s ease-in-out infinite}
+.mascot-status,.mascot-bubble{position:absolute;z-index:2;pointer-events:none;font-family:var(--font);font-weight:700}
+.mascot-status{top:14px;inset-inline-start:14px;display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border-radius:var(--r-pill);background:var(--mascot-pill);border:1px solid color-mix(in srgb,var(--mascot-glow) 24%,var(--line));color:var(--text);font-size:.78rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.mascot-status i{width:7px;height:7px;border-radius:50%;background:var(--mascot-glow-2);box-shadow:0 0 10px var(--mascot-glow);display:block}
+.mascot-bubble{left:50%;bottom:18px;transform:translate3d(-50%,8px,0);max-width:min(86%,260px);padding:9px 14px;border-radius:16px 16px 16px 6px;background:var(--mascot-bubble);color:var(--mascot-bubble-text);font-size:.86rem;line-height:1.55;box-shadow:0 10px 24px rgba(0,0,0,.16);opacity:0;transition:opacity .22s var(--ease),transform .22s var(--ease)}
+.mascot-bubble.show{opacity:1;transform:translate3d(-50%,0,0)}
+@keyframes mascot-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-9px,0)}}
+@keyframes mascot-floor{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.86);opacity:.55}}
+@keyframes mascot-crest{0%,100%{transform:translate3d(0,0,0) rotate(-4deg)}50%{transform:translate3d(0,-3px,0) rotate(5deg)}}
+@keyframes mascot-bounce{0%{transform:translate3d(0,0,0) scale(1)}35%{transform:translate3d(0,-16px,0) scale(1.04)}70%{transform:translate3d(0,2px,0) scale(.98)}100%{transform:translate3d(0,0,0) scale(1)}}
+@keyframes mascot-wave{0%,100%{transform:rotate(0)}30%{transform:rotate(-18deg)}60%{transform:rotate(12deg)}}
 .auth-brand{display:flex;flex-direction:column;align-items:center;gap:10px}
 .auth-still{width:min(100%,320px);aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card);display:block}
 .chip{display:none}
@@ -321,8 +369,10 @@ html[data-theme="dark"] .tabbar .dock-dot,html[data-theme="dark"] .tabbar .dock-
   .hero .cta-row .btn.mint{width:100%;min-height:52px}
   .hero .cta-row .btn.ghost{width:100%;background:transparent;border:0;color:var(--text);min-height:44px}
   .hero-stage{order:2;min-height:0;margin-top:28px;width:100%}
-  .hero-slot{width:100%;aspect-ratio:16/9;height:auto;border-radius:var(--r-xl)}
-  #hero-visual{width:100%;height:100%;object-fit:contain;border-radius:var(--r-xl);background:var(--card)}
+  .hero-slot{width:100%;aspect-ratio:4/4.55;height:auto;max-height:none;border-radius:var(--r-xl)}
+  .mascot-stage{padding:26px 10px 40px}
+  .mascot-status{top:12px;inset-inline-start:12px}
+  .mascot-bubble{bottom:14px;font-size:.82rem}
   .chip{display:none}
   .panel[data-panel="profile"] .card{border-radius:var(--r-lg)}
   #profile-form .btn,#guest-prompt .btn,.phone-more .btn{width:100%;min-height:52px}
@@ -540,8 +590,9 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   .explore-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 }
 @media(prefers-reduced-motion:reduce){
-  .aura,.hero-slot,.track,.reveal,.panel.on,.auth-card,.tabbar .tab-pill{animation:none!important;transition:none!important}
+  .aura,.hero-slot,.track,.reveal,.panel.on,.auth-card,.tabbar .tab-pill,.mascot-float,.mascot-crest,.mascot-floor,.mascot-card.is-bounce .mascot-float,.mascot-card.is-wave .mascot-arm-r{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
+  .mascot-tilt,.mascot-head,.mascot-pupil{transform:none!important}
 }
 </style>
 </head>
@@ -581,10 +632,144 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       </div>
     </div>
     <div class="hero-stage">
-      <div class="hero-slot" id="hero-slot">
-        <video id="hero-visual" poster="assets/product-tour-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="گردش در صفحهٔ رهام: درس‌ها، قیمت و ثبت‌نام">
-          <source src="assets/product-tour.mp4" type="video/mp4">
-        </video>
+      <div class="hero-slot mascot-card" id="hero-slot">
+        <div class="mascot-status" id="mascot-status"><i></i><span>همراه یادگیری</span></div>
+        <div class="mascot-stage">
+          <button type="button" class="mascot-hit" id="mascot-hit" aria-label="با ربات رهام سلام کن">
+            <svg class="mascot-svg" viewBox="0 0 320 360" role="img" aria-hidden="true">
+              <defs>
+                <radialGradient id="mHead3d" cx="36%" cy="26%" r="74%">
+                  <stop offset="0" stop-color="#FFFFFF"/>
+                  <stop offset=".38" stop-color="var(--mascot-pearl)"/>
+                  <stop offset=".74" stop-color="var(--mascot-silver)"/>
+                  <stop offset="1" stop-color="var(--mascot-shade)"/>
+                </radialGradient>
+                <radialGradient id="mBody3d" cx="38%" cy="24%" r="78%">
+                  <stop offset="0" stop-color="#FFFFFF"/>
+                  <stop offset=".4" stop-color="var(--mascot-pearl)"/>
+                  <stop offset=".78" stop-color="var(--mascot-silver)"/>
+                  <stop offset="1" stop-color="var(--mascot-shade)"/>
+                </radialGradient>
+                <linearGradient id="mPearlSide" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="var(--mascot-silver)"/>
+                  <stop offset="1" stop-color="var(--mascot-deep)"/>
+                </linearGradient>
+                <linearGradient id="mFacetL" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="var(--mascot-deep)" stop-opacity=".38"/>
+                  <stop offset="1" stop-color="var(--mascot-deep)" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="mFacetR" x1="1" y1="0" x2="0" y2="0">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+                  <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+                <radialGradient id="mSpec" cx="32%" cy="20%" r="52%">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+                  <stop offset=".42" stop-color="#fff" stop-opacity=".18"/>
+                  <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="mSocket" cx="50%" cy="38%" r="62%">
+                  <stop offset="0" stop-color="#1A2740"/>
+                  <stop offset="1" stop-color="#0B1220"/>
+                </radialGradient>
+                <linearGradient id="mPrismL" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#9BE7FF"/>
+                  <stop offset="1" stop-color="#168cff"/>
+                </linearGradient>
+                <linearGradient id="mPrismR" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#38bdf8"/>
+                  <stop offset="1" stop-color="#0A6FE0"/>
+                </linearGradient>
+                <linearGradient id="mPrismT" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#F4FCFF"/>
+                  <stop offset="1" stop-color="#38bdf8"/>
+                </linearGradient>
+                <radialGradient id="mGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#38bdf8" stop-opacity=".62"/>
+                  <stop offset="1" stop-color="#168cff" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="mSoft" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="4"/>
+                </filter>
+              </defs>
+              <ellipse class="mascot-floor" cx="160" cy="332" rx="62" ry="11" fill="var(--mascot-floor)"/>
+              <ellipse cx="160" cy="326" rx="36" ry="7" fill="url(#mGlow)"/>
+              <g class="mascot-float">
+                <g class="mascot-tilt" id="mascot-tilt">
+                  <ellipse cx="160" cy="292" rx="58" ry="10" fill="#0B1220" opacity=".16" filter="url(#mSoft)"/>
+                  <g class="mascot-arm mascot-arm-l">
+                    <rect x="86" y="214" width="26" height="56" rx="13" fill="url(#mPearlSide)"/>
+                    <rect x="89" y="216" width="21" height="50" rx="10.5" fill="url(#mBody3d)"/>
+                    <ellipse cx="97" cy="228" rx="5.5" ry="9" fill="#fff" opacity=".28"/>
+                  </g>
+                  <g class="mascot-arm mascot-arm-r">
+                    <rect x="208" y="214" width="26" height="56" rx="13" fill="url(#mPearlSide)"/>
+                    <rect x="210" y="216" width="21" height="50" rx="10.5" fill="url(#mBody3d)"/>
+                    <ellipse cx="223" cy="228" rx="5.5" ry="9" fill="#fff" opacity=".22"/>
+                  </g>
+                  <g>
+                    <path d="M112 206c0-10 10-18 22-18h52c12 0 22 8 22 18v52c0 22-16 38-48 38s-48-16-48-38z" fill="url(#mPearlSide)"/>
+                    <path d="M116 202c0-9 9-16 20-16h48c11 0 20 7 20 16v52c0 20-14 34-44 34s-44-14-44-34z" fill="url(#mBody3d)"/>
+                    <path d="M116 214c0 18 0 40 0 40 8 0 10-28 10-40z" fill="url(#mFacetL)"/>
+                    <path d="M204 214c0 18 0 40 0 40-8 0-10-28-10-40z" fill="url(#mFacetR)"/>
+                    <ellipse cx="146" cy="214" rx="28" ry="12" fill="url(#mSpec)"/>
+                    <g transform="translate(160 246)">
+                      <polygon points="0,-15 12,0 0,15 -12,0" fill="url(#mPrismL)"/>
+                      <polygon points="0,-15 12,0 0,4" fill="url(#mPrismT)"/>
+                      <polygon points="0,-15 0,4 -12,0" fill="#9BE7FF"/>
+                      <polygon points="0,4 12,0 0,15" fill="url(#mPrismR)"/>
+                      <polygon points="0,4 -12,0 0,15" fill="#0A6FE0"/>
+                      <polygon points="0,-8 5,0 0,3 -5,0" fill="#fff" opacity=".5"/>
+                    </g>
+                  </g>
+                  <rect x="146" y="186" width="28" height="16" rx="8" fill="#1A2740"/>
+                  <rect x="150" y="188" width="20" height="8" rx="4" fill="#38bdf8" opacity=".55"/>
+                  <g class="mascot-head" id="mascot-head">
+                    <ellipse cx="160" cy="196" rx="52" ry="9" fill="#0B1220" opacity=".18" filter="url(#mSoft)"/>
+                    <path d="M96 96c0-30 24-50 64-50s64 20 64 50v52c0 30-24 50-64 50s-64-20-64-50z" fill="url(#mPearlSide)"/>
+                    <path d="M102 92c0-27 22-46 58-46s58 19 58 46v50c0 27-22 46-58 46s-58-19-58-46z" fill="url(#mHead3d)"/>
+                    <path d="M102 104c0 22 0 40 0 40 10 0 12-26 12-40z" fill="url(#mFacetL)"/>
+                    <path d="M218 104c0 22 0 40 0 40-10 0-12-26-12-40z" fill="url(#mFacetR)"/>
+                    <ellipse cx="138" cy="80" rx="26" ry="12" fill="url(#mSpec)"/>
+                    <path d="M122 88c14-12 62-12 76 0" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2.4" stroke-linecap="round"/>
+                    <ellipse class="mascot-eye-glow" cx="132" cy="124" rx="20" ry="22" fill="url(#mGlow)"/>
+                    <ellipse class="mascot-eye-glow" cx="188" cy="124" rx="20" ry="22" fill="url(#mGlow)"/>
+                    <g class="mascot-eye mascot-eye-open">
+                      <ellipse cx="132" cy="124" rx="18" ry="22" fill="url(#mSocket)"/>
+                      <ellipse cx="188" cy="124" rx="18" ry="22" fill="url(#mSocket)"/>
+                      <ellipse cx="132" cy="124" rx="18" ry="22" fill="none" stroke="#38bdf8" stroke-opacity=".28" stroke-width="1.4"/>
+                      <ellipse cx="188" cy="124" rx="18" ry="22" fill="none" stroke="#38bdf8" stroke-opacity=".28" stroke-width="1.4"/>
+                      <g class="mascot-pupil">
+                        <ellipse cx="132" cy="126" rx="8.5" ry="11" fill="var(--mascot-eye)"/>
+                        <ellipse cx="188" cy="126" rx="8.5" ry="11" fill="var(--mascot-eye)"/>
+                        <ellipse cx="129" cy="121" rx="3" ry="4" fill="var(--mascot-eye-core)"/>
+                        <ellipse cx="185" cy="121" rx="3" ry="4" fill="var(--mascot-eye-core)"/>
+                      </g>
+                      <ellipse class="mascot-lid" cx="132" cy="124" rx="18" ry="22" fill="var(--mascot-silver)"/>
+                      <ellipse class="mascot-lid" cx="188" cy="124" rx="18" ry="22" fill="var(--mascot-silver)"/>
+                    </g>
+                    <g class="mascot-eye mascot-eye-happy">
+                      <path d="M118 128c7-14 21-14 28 0" fill="none" stroke="var(--mascot-eye)" stroke-width="5.2" stroke-linecap="round"/>
+                      <path d="M174 128c7-14 21-14 28 0" fill="none" stroke="var(--mascot-eye)" stroke-width="5.2" stroke-linecap="round"/>
+                    </g>
+                    <path class="mascot-smile" d="M146 156c8 8 20 8 28 0" fill="none" stroke="#7E90A8" stroke-width="3.2" stroke-linecap="round"/>
+                  </g>
+                  <g class="mascot-crest" id="mascot-crest">
+                    <ellipse cx="160" cy="54" rx="24" ry="11" fill="url(#mGlow)"/>
+                    <g transform="translate(160 38)">
+                      <polygon points="0,-22 17,0 0,22 -17,0" fill="url(#mPrismL)"/>
+                      <polygon points="0,-22 17,0 0,5" fill="url(#mPrismT)"/>
+                      <polygon points="0,-22 0,5 -17,0" fill="#B7F0FF"/>
+                      <polygon points="0,5 17,0 0,22" fill="url(#mPrismR)"/>
+                      <polygon points="0,5 -17,0 0,22" fill="#0B6AD4"/>
+                      <polygon points="0,-13 7,0 0,4 -7,0" fill="#fff" opacity=".55"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </button>
+        </div>
+        <div class="mascot-bubble" id="mascot-bubble" role="status" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -3356,26 +3541,153 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     scrubSnake();
     if (!$("landing").hidden) paintDock();
   }, { passive: true });
+  function initHeroMascot() {
+    const card = $("hero-slot");
+    const hit = $("mascot-hit");
+    const bubble = $("mascot-bubble");
+    const status = $("mascot-status");
+    const hero = document.querySelector(".hero");
+    const cta = document.querySelector('.hero [data-act="show-signup"]');
+    if (!card || !hit || !hero) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const lines = ["سلام! آماده یادگیری؟", "بزن روی شروع ثبت‌نام!", "اولین درس رایگانه!"];
+    let line = 0;
+    let bubbleTimer = 0;
+    let happyTimer = 0;
+    let blinkTimer = 0;
+    let raf = 0;
+    let running = false;
+    let lookCta = false;
+    let pointer = { x: 0, y: 0, on: false };
+    const state = { tx: 0, ty: 0, tilt: 0, hx: 0, hy: 0, htilt: 0, ex: 0, ey: 0, blink: 0 };
+    const target = { tx: 0, ty: 0, tilt: 0, hx: 0, hy: 0, htilt: 0, ex: 0, ey: 0, blink: 0 };
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+    function setVars() {
+      card.style.setProperty("--tx", state.tx.toFixed(2) + "px");
+      card.style.setProperty("--ty", state.ty.toFixed(2) + "px");
+      card.style.setProperty("--tilt", state.tilt.toFixed(2) + "deg");
+      card.style.setProperty("--hx", state.hx.toFixed(2) + "px");
+      card.style.setProperty("--hy", state.hy.toFixed(2) + "px");
+      card.style.setProperty("--htilt", state.htilt.toFixed(2) + "deg");
+      card.style.setProperty("--ex", state.ex.toFixed(2) + "px");
+      card.style.setProperty("--ey", state.ey.toFixed(2) + "px");
+      card.style.setProperty("--blink", state.blink.toFixed(3));
+    }
+    function aimFromPoint(x, y) {
+      const box = hit.getBoundingClientRect();
+      const cx = box.left + box.width / 2;
+      const cy = box.top + box.height * 0.42;
+      const nx = clamp((x - cx) / Math.max(box.width * 0.7, 1), -1, 1);
+      const ny = clamp((y - cy) / Math.max(box.height * 0.7, 1), -1, 1);
+      target.ex = nx * 5.5;
+      target.ey = ny * 4.2;
+      target.hx = nx * 5;
+      target.hy = ny * 3.4;
+      target.htilt = nx * 5.5;
+      target.tx = nx * 4;
+      target.ty = ny * 2.4;
+      target.tilt = nx * 3.2;
+    }
+    function aimCta() {
+      if (!cta) return;
+      const b = cta.getBoundingClientRect();
+      aimFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+      target.ex *= 1.15;
+      target.ey *= 1.1;
+    }
+    function idleAim() {
+      target.tx = 0; target.ty = 0; target.tilt = 0;
+      target.hx = 0; target.hy = 0; target.htilt = 0;
+      target.ex = 0; target.ey = 0;
+    }
+    function showBubble(text) {
+      if (!bubble) return;
+      bubble.textContent = text;
+      bubble.classList.add("show");
+      clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 2400);
+    }
+    function react() {
+      card.classList.remove("is-bounce", "is-wave");
+      void card.offsetWidth;
+      card.classList.add("is-happy", "is-bounce", "is-wave");
+      if (status) status.querySelector("span").textContent = "خوشحال";
+      showBubble(lines[line % lines.length]);
+      line += 1;
+      clearTimeout(happyTimer);
+      happyTimer = setTimeout(() => {
+        card.classList.remove("is-happy", "is-bounce", "is-wave");
+        if (status) status.querySelector("span").textContent = lookCta ? "نگاه به ثبت‌نام" : "همراه یادگیری";
+      }, 1800);
+    }
+    function scheduleBlink() {
+      clearTimeout(blinkTimer);
+      if (reduce.matches) return;
+      blinkTimer = setTimeout(() => {
+        if (!card.classList.contains("is-happy")) {
+          target.blink = 1;
+          setTimeout(() => { target.blink = 0; }, 120);
+        }
+        scheduleBlink();
+      }, 2600 + Math.random() * 2800);
+    }
+    function tick() {
+      if (!running) return;
+      if (lookCta) aimCta();
+      else if (pointer.on) aimFromPoint(pointer.x, pointer.y);
+      else idleAim();
+      const k = reduce.matches ? 1 : 0.14;
+      state.tx = lerp(state.tx, target.tx, k);
+      state.ty = lerp(state.ty, target.ty, k);
+      state.tilt = lerp(state.tilt, target.tilt, k);
+      state.hx = lerp(state.hx, target.hx, k);
+      state.hy = lerp(state.hy, target.hy, k);
+      state.htilt = lerp(state.htilt, target.htilt, k);
+      state.ex = lerp(state.ex, target.ex, k);
+      state.ey = lerp(state.ey, target.ey, k);
+      state.blink = lerp(state.blink, target.blink, reduce.matches ? 1 : 0.45);
+      if (!reduce.matches) setVars();
+      raf = requestAnimationFrame(tick);
+    }
+    function start() {
+      if (running || $("landing").hidden || document.hidden) return;
+      running = true;
+      raf = requestAnimationFrame(tick);
+      scheduleBlink();
+    }
+    function stop() {
+      running = false;
+      cancelAnimationFrame(raf);
+      clearTimeout(blinkTimer);
+    }
+    hit.addEventListener("click", react);
+    hero.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      pointer.x = e.clientX; pointer.y = e.clientY; pointer.on = true;
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => { pointer.on = false; });
+    if (cta) {
+      const on = () => { lookCta = true; card.classList.add("is-happy"); if (status) status.querySelector("span").textContent = "نگاه به ثبت‌نام"; };
+      const off = () => { lookCta = false; if (!card.classList.contains("is-bounce")) card.classList.remove("is-happy"); if (status) status.querySelector("span").textContent = "همراه یادگیری"; };
+      cta.addEventListener("pointerenter", on);
+      cta.addEventListener("pointerleave", off);
+      cta.addEventListener("focus", on);
+      cta.addEventListener("blur", off);
+    }
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else start(); });
+    const landingWatch = new MutationObserver(() => { if ($("landing").hidden) stop(); else start(); });
+    landingWatch.observe($("landing"), { attributes: true, attributeFilter: ["hidden"] });
+    if (reduce.addEventListener) reduce.addEventListener("change", () => { if (reduce.matches) { idleAim(); setVars(); } });
+    start();
+  }
   paintIcons();
   paintDock();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawSnake); else drawSnake();
   const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("in"); }), { threshold: 0.18 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-  const heroVideo = $("hero-visual");
-  if (heroVideo && heroVideo.tagName === "VIDEO") {
-    const showTourPoster = () => {
-      if (!heroVideo.parentNode) return;
-      const img = document.createElement("img");
-      img.id = "hero-visual";
-      img.src = heroVideo.getAttribute("poster") || "assets/product-tour-poster.jpg";
-      img.alt = "نمایی از صفحهٔ رهام";
-      heroVideo.replaceWith(img);
-    };
-    heroVideo.addEventListener("error", showTourPoster);
-    const heroSource = heroVideo.querySelector("source");
-    if (heroSource) heroSource.addEventListener("error", showTourPoster);
-  }
+  initHeroMascot();
   try { renderBlogs(); renderFaq(); setSignupMode("email"); fillCountries("country-list-2", "country-search-2", 2); }
   catch (e) { try { renderBlogs(); } catch (err) {} }
   setTimeout(() => document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in")), 1200);
