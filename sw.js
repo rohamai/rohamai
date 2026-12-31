@@ -1,8 +1,9 @@
-const CACHE = "roham-ai-v2";
+const CACHE = "roham-ai-v3";
 const PRECACHE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./favicon-64.png",
   "./icon-192.png",
   "./icon-512.png",
   "./icon-512-maskable.png",
