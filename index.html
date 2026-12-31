@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="رهام AI — گفت‌وگو، تصویر و کدنویسی.">
 <meta name="theme-color" content="#0B1220">
 <script>
@@ -113,8 +113,8 @@ body.calm .aura{opacity:.35}
 .snake-num.on{background:var(--accent);color:#fff;border-color:transparent;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 35%,transparent),0 0 24px color-mix(in srgb,var(--accent) 50%,transparent)}
 .snake-row p{margin:0;font-weight:700;color:var(--text);max-width:16rem}
 .center{text-align:center}
-.land-scrim{position:fixed;inset:0;z-index:45;background:rgba(11,18,32,.5)}
-.land-sheet{position:fixed;z-index:46;top:8px;inset-inline:12px;background:var(--card);border:1px solid var(--line);border-radius:0 0 var(--r-xl) var(--r-xl);padding:6px 8px 14px;display:grid;box-shadow:0 24px 48px color-mix(in srgb,var(--bg) 40%,transparent)}
+.land-scrim{position:fixed;inset:0;z-index:1000;background:rgba(11,18,32,.5)}
+.land-sheet{position:fixed;z-index:1001;top:8px;inset-inline:12px;background:var(--card);border:1px solid var(--line);border-radius:0 0 var(--r-xl) var(--r-xl);padding:6px 8px 14px;display:grid;box-shadow:0 24px 48px color-mix(in srgb,var(--bg) 40%,transparent)}
 .sheet-head{min-height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 6px}
 .sheet-head strong{font-size:1.05rem}
 .sheet-row{min-height:52px;display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);text-align:start;padding:0 10px;font-weight:600;border-radius:0}
@@ -250,7 +250,7 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .admin-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .admin-tools input{flex:1 1 220px}
 .count{min-height:48px;display:inline-flex;align-items:center;padding:0 12px;border-radius:var(--r-sm);border:1px solid var(--line-strong);font-weight:800}
-.tour{position:fixed;inset:0;z-index:96}
+.tour{position:fixed;inset:0;z-index:1002}
 .tour[hidden]{display:none!important;pointer-events:none!important}
 .tour-shade{position:absolute;inset:0}
 .tour-hole{position:fixed;border-radius:var(--r-lg);box-shadow:0 0 0 9999px var(--veil),0 0 0 2px var(--accent);pointer-events:none;transition:top .55s var(--ease),left .55s var(--ease),width .55s var(--ease),height .55s var(--ease)}
@@ -260,17 +260,30 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .tour-bar{height:3px;border-radius:var(--r-pill);background:var(--line);overflow:hidden;margin-bottom:12px}
 .tour-bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .5s var(--ease)}
 @keyframes tour-rise{from{opacity:0;transform:translateX(-50%) translateY(16px)}to{opacity:1;transform:translateX(-50%)}}
-.toast{position:fixed;z-index:90;left:50%;bottom:16px;transform:translateX(-50%) translateY(10px);opacity:0;pointer-events:none;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px;transition:.2s}
+.toast{position:fixed;z-index:1003;left:50%;bottom:16px;transform:translateX(-50%) translateY(10px);opacity:0;pointer-events:none;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px;transition:.2s}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .foot-note{text-align:center;margin-top:8px}
 .ver{border:0;background:transparent;color:var(--muted);font-weight:600;min-height:44px;padding:0 8px}
 .ver:hover{color:var(--text)}
-.ver-sheet{position:fixed;z-index:85;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));padding:8px 16px 16px;border-radius:var(--r-lg)}
+.ver-sheet{position:fixed;z-index:1001;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));padding:8px 16px 16px;border-radius:var(--r-lg)}
 .ver-sheet ul{margin:8px 0 14px;padding-inline-start:1.1em}
 .ver-sheet li{color:var(--secondary);margin:6px 0}
 .practice .btn{max-width:none;white-space:normal;text-align:start;height:auto;min-height:48px;padding:10px 14px}
 .menu{display:none}
 .tabbar{display:none}
+.tabbar button{position:relative;flex:1;min-width:0;height:64px;border:0;background:transparent;color:var(--text);display:grid;place-items:center;padding:0;-webkit-tap-highlight-color:transparent}
+.tabbar .tab-pill{position:relative;display:grid;place-items:center;height:46px;min-width:46px;padding:0 12px;border-radius:9999px;transition:background .38s cubic-bezier(.22,1.2,.36,1),padding .38s cubic-bezier(.22,1.2,.36,1),transform .18s cubic-bezier(.22,1,.36,1),min-width .38s cubic-bezier(.22,1.2,.36,1)}
+.tabbar button:active .tab-pill{transform:scale(.9)}
+.tabbar button.active .tab-pill{padding:0 20px;min-width:64px;background:#F0F1F5}
+.tabbar .ico,.tabbar .ico svg{width:26px;height:26px}
+.tabbar .dock-ava-wrap{position:relative;display:grid;place-items:center;width:28px;height:28px}
+.tabbar .dock-ava{width:28px;height:28px;font-size:.78rem;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--text) 18%,transparent)}
+.tabbar button.active .dock-ava{box-shadow:0 0 0 2px var(--text)}
+.tabbar .dock-dot,.tabbar .dock-status{position:absolute;width:8px;height:8px;border-radius:50%;background:#FF3B30;border:1.5px solid #fff;pointer-events:none}
+.tabbar .dock-dot{top:7px;inset-inline-end:11px}
+.tabbar .dock-status{right:-1px;bottom:-1px}
+html[data-theme="dark"] .tabbar button.active .tab-pill,html:not([data-theme="light"]) .tabbar button.active .tab-pill{background:rgba(255,255,255,.14)}
+html[data-theme="dark"] .tabbar .dock-dot,html[data-theme="dark"] .tabbar .dock-status,html:not([data-theme="light"]) .tabbar .dock-dot,html:not([data-theme="light"]) .tabbar .dock-status{border-color:#1C2433}
 @media(max-width:760px){
   .land-header,.land-inner{height:68px}
   .land-inner{flex-wrap:nowrap;gap:8px;padding:0}
@@ -312,13 +325,14 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
   .shell{display:block}
   .side{display:none}
   .app-top .menu{display:none}
-  .app-main{display:flex;flex-direction:column;min-height:calc(100dvh - 64px);padding:8px 16px calc(136px + env(safe-area-inset-bottom))}
+  .app-main{display:flex;flex-direction:column;min-height:calc(100dvh - 64px);padding:8px 16px 96px}
   .panel[data-panel="home"] .mini{margin-bottom:8px}
-  body.in-app .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:70;bottom:0;inset-inline:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-  .tabbar button{min-height:56px;border:0;background:transparent;color:var(--secondary);font-size:13px;font-weight:700;border-radius:var(--r-pill);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-  .tabbar button .ico{width:24px;height:24px}
-  .tabbar button.active{color:var(--ink);background:var(--accent)}
-  body.in-app .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+  body:not(.in-auth) .tabbar{display:flex;align-items:center;justify-content:space-evenly;position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:16px;right:16px;max-width:420px;margin:0 auto;height:64px;border-radius:9999px;z-index:999;padding:0 8px;background:rgba(255,255,255,.86);border:1px solid rgba(15,23,42,.08);box-shadow:0 10px 30px rgba(0,0,0,.14);backdrop-filter:blur(22px) saturate(1.45);-webkit-backdrop-filter:blur(22px) saturate(1.45)}
+  html[data-theme="dark"] body:not(.in-auth) .tabbar,html:not([data-theme="light"]) body:not(.in-auth) .tabbar{background:rgba(20,28,44,.82);border-color:rgba(255,255,255,.1)}
+  html[data-theme="light"] body:not(.in-auth) .tabbar{background:rgba(255,255,255,.9);border-color:rgba(15,23,42,.08)}
+  body.overlay-open .tabbar{display:none}
+  body:not(.in-auth) #landing,body.in-app .app-main{padding-bottom:96px}
+  body:not(.in-auth) .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
   .panel[data-panel="chat"]:not([hidden]),.panel[data-panel="image"]:not([hidden]){flex:1;display:flex;flex-direction:column;min-height:0}
   .panel[data-panel="chat"] .card,.panel[data-panel="image"] form.card{flex:1;display:flex;flex-direction:column;min-height:0}
   .log{flex:1;min-height:0;max-height:none}
@@ -439,7 +453,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
 .week-photo{width:min(100%,720px);margin:8px auto 22px}
 .side-who{width:100%;justify-content:flex-start;padding:6px 8px}
 @media(prefers-reduced-motion:reduce){
-  .aura,.hero-slot,.track,.reveal,.panel.on,.auth-card{animation:none!important;transition:none!important}
+  .aura,.hero-slot,.track,.reveal,.panel.on,.auth-card,.tabbar .tab-pill{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
 </style>
@@ -960,11 +974,12 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   </div>
 </div>
 
-<nav class="tabbar" aria-label="ناوبری اصلی">
-  <button type="button" data-act="open-panel" data-panel="home"><span class="ico" data-ico="home"></span>خانه</button>
-  <button type="button" data-act="open-panel" data-panel="chat"><span class="ico" data-ico="chat"></span>گفتگو</button>
-  <button type="button" data-act="open-panel" data-panel="courses"><span class="ico" data-ico="book"></span>دوره‌ها</button>
-  <button type="button" data-act="open-panel" data-panel="profile"><span class="ico" data-ico="user"></span>پروفایل</button>
+<nav class="tabbar" id="dock" aria-label="ناوبری اصلی">
+  <button type="button" class="active" data-act="dock" data-dock="home" aria-label="خانه" aria-current="page"><span class="tab-pill"><span class="ico" data-ico="home"></span></span></button>
+  <button type="button" data-act="dock" data-dock="courses" aria-label="دوره‌ها"><span class="tab-pill"><span class="ico" data-ico="book"></span></span></button>
+  <button type="button" data-act="dock" data-dock="chat" aria-label="گفتگو"><span class="tab-pill"><span class="ico" data-ico="chat"></span><span class="dock-dot" aria-hidden="true"></span></span></button>
+  <button type="button" data-act="dock" data-dock="image" aria-label="ساخت تصویر"><span class="tab-pill"><span class="ico" data-ico="image"></span></span></button>
+  <button type="button" data-act="dock" data-dock="profile" aria-label="پروفایل"><span class="tab-pill"><span class="dock-ava-wrap"><span class="ava dock-ava" id="dock-ava">ر</span><span class="dock-status" aria-hidden="true"></span></span></span></button>
 </nav>
 <div id="tour" class="tour" hidden>
   <div class="tour-shade"></div>
@@ -980,8 +995,12 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
 <div id="toast" class="toast" role="status"></div>
 <script>
 (function () {
-  const VERSION = "2.1.0";
+  const VERSION = "2.2.0";
   const CHANGELOG = [
+    { version: "2.2.0", notes: [
+      "در گوشی، ناوبری پایین به شکل یک نوار معلق شبیه اینستاگرام درآمد.",
+      "پنج میانبر خانه، دوره‌ها، گفتگو، تصویر و پروفایل از همین نوار باز می‌شوند."
+    ] },
     { version: "2.1.0", notes: [
       "کد تخفیف از صفحهٔ معرفی و خانه برداشته شد و فقط در دوره‌ها ماند.",
       "بخش‌های معرفی کنار هم جمع شدند تا صفحه پراکنده نباشد.",
@@ -1328,6 +1347,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     document.querySelectorAll("[data-act='theme']").forEach((b) => b.classList.toggle("on", b.dataset.theme === theme));
     document.querySelectorAll("[data-theme-ico]").forEach((el) => { el.dataset.ico = theme === "light" ? "moon" : "sun"; delete el.dataset.drawn; });
     paintIcons();
+    paintDock();
   }
   function savePrefs() { try { localStorage.setItem("roham_prefs", JSON.stringify(prefs)); } catch (e) {} applyTheme(); }
   function loadPrefs() {
@@ -1358,6 +1378,12 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />',
     help:'<circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" />'
   };
+  const ICO_FILL = {
+    home:'<path fill="currentColor" stroke="none" d="M12.7 2.7a1.2 1.2 0 0 0-1.4 0l-8 6.2A2.2 2.2 0 0 0 2.4 10.7V20a1.8 1.8 0 0 0 1.8 1.8h4.3v-6.2a1.2 1.2 0 0 1 1.2-1.2h4.6a1.2 1.2 0 0 1 1.2 1.2v6.2h4.3A1.8 1.8 0 0 0 21.6 20v-9.3a2.2 2.2 0 0 0-.9-1.8z"/>',
+    book:'<path fill="currentColor" stroke="none" d="M4 3.2A1.8 1.8 0 0 0 2.2 5v12.2A1.8 1.8 0 0 0 4 19h5.1A3.4 3.4 0 0 1 12 21.2 3.4 3.4 0 0 1 14.9 19H20a1.8 1.8 0 0 0 1.8-1.8V5A1.8 1.8 0 0 0 20 3.2h-5.2A4.2 4.2 0 0 0 12 5.4 4.2 4.2 0 0 0 9.2 3.2H4zm7.1 3.3v12.2a4.8 4.8 0 0 0-2-.5H5.1V6.1h4a2.6 2.6 0 0 1 2 1.4zm1.8 0A2.6 2.6 0 0 1 14.9 6.1h4v12.1h-4a4.8 4.8 0 0 0-2 .5V6.5z"/>',
+    chat:'<path fill="currentColor" stroke="none" d="M12 3.1c-4.75 0-8.6 3.28-8.6 7.32 0 2.22 1.16 4.2 3.02 5.52L5.2 20.7a.7.7 0 0 0 .96.86l3.72-1.78c.68.16 1.39.24 2.12.24 4.75 0 8.6-3.28 8.6-7.32S16.75 3.1 12 3.1z"/>',
+    image:'<path fill="currentColor" stroke="none" d="M5 3.2A2.8 2.8 0 0 0 2.2 6v12A2.8 2.8 0 0 0 5 20.8h14a2.8 2.8 0 0 0 2.8-2.8V6A2.8 2.8 0 0 0 19 3.2H5zm4.1 4.3a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM5.2 18.4l4.3-4.3a1.4 1.4 0 0 1 2 0l1.3 1.3 2.5-2.5a1.4 1.4 0 0 1 2 0l2.5 2.5v3H5.2z"/>'
+  };
   function paintIcons(root) {
     (root || document).querySelectorAll(".ico[data-ico]").forEach((el) => {
       const name = el.dataset.ico;
@@ -1365,6 +1391,60 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICO[name] || ICO.help) + "</svg>";
       el.dataset.drawn = name;
     });
+  }
+  function dockSlot() {
+    if (!$("app").hidden) {
+      if (activePanel === "courses" || activePanel === "blog") return "courses";
+      if (activePanel === "chat") return "chat";
+    if (activePanel === "quiz") return "home";
+      if (activePanel === "image" || activePanel === "code") return "image";
+      if (activePanel === "profile" || activePanel === "settings" || activePanel === "pay" || activePanel === "admin") return "profile";
+      return "home";
+    }
+    if ($("landing").hidden) return "home";
+    const features = $("features");
+    if (features) {
+      const top = features.getBoundingClientRect().top;
+      if (top < window.innerHeight * 0.42) return "courses";
+    }
+    return "home";
+  }
+  function paintDock() {
+    const slot = dockSlot();
+    document.querySelectorAll(".tabbar button").forEach((btn) => {
+      const on = btn.dataset.dock === slot;
+      btn.classList.toggle("active", on);
+      if (on) btn.setAttribute("aria-current", "page"); else btn.removeAttribute("aria-current");
+      const ico = btn.querySelector(".ico[data-ico]");
+      if (!ico) return;
+      const name = ico.dataset.ico;
+      const mark = on && ICO_FILL[name] ? name + "-fill" : name;
+      if (ico.dataset.drawn === mark) return;
+      ico.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ((on && ICO_FILL[name]) || ICO[name] || ICO.help) + "</svg>";
+      ico.dataset.drawn = mark;
+    });
+  }
+  function openDock(slot) {
+    closeOverlays();
+    if (slot === "home") {
+      if (!$("app").hidden) { openPanel("home"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      else { showScreen("landing"); window.scrollTo({ top: 0, behavior: "smooth" }); paintDock(); }
+      return;
+    }
+    if (slot === "courses") {
+      if (!$("app").hidden) openPanel("courses");
+      else scrollToSection("features");
+      paintDock();
+      return;
+    }
+    if (!session) {
+      session = { role: "guest", name: guestName(), email: "", phone: "", plan: "رایگان" };
+      saveSession();
+    }
+    if ($("app").hidden) { showScreen("app"); paintWho(); }
+    if (slot === "chat") openPanel("chat");
+    else if (slot === "image") openPanel("image");
+    else openPanel("profile");
   }
   function initials(name) { return ((name || "ر").trim().slice(0, 1)) || "ر"; }
   function paintAvatar(el, name, src) {
@@ -1382,7 +1462,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     const photo = session ? session.avatar : "";
     $("who").textContent = name;
     const side = $("side-name"); if (side) side.textContent = name || "پروفایل";
-    ["who-ava", "side-ava"].forEach((id) => paintAvatar($(id), name, photo));
+    ["who-ava", "side-ava", "dock-ava"].forEach((id) => paintAvatar($(id), name || "ر", photo));
     const btn = $("who-btn"); if (btn) btn.hidden = !session;
     const isAdmin = !!(session && session.role === "admin");
     $("admin-entry").hidden = !isAdmin;
@@ -1399,15 +1479,18 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     $("signup").hidden = name !== "signup";
     $("app").hidden = name !== "app";
     document.body.classList.toggle("in-app", name === "app");
+    document.body.classList.toggle("in-auth", name === "signin" || name === "signup");
     if (name !== "landing") window.scrollTo(0, 0);
+    paintDock();
   }
   function openPanel(name) {
     if (!TITLES[name]) name = "home";
     if (name === "admin" && !(session && session.role === "admin")) { toast("این بخش فقط برای مدیر است."); return; }
     document.querySelectorAll(".panel").forEach((p) => { const on = p.dataset.panel === name; p.hidden = !on; p.classList.toggle("on", on); });
-    document.querySelectorAll(".side .navitem, .tabbar button").forEach((b) => b.classList.toggle("active", b.dataset.panel === name));
+    document.querySelectorAll(".side .navitem").forEach((b) => b.classList.toggle("active", b.dataset.panel === name));
     $("app-title").textContent = TITLES[name];
     activePanel = name;
+    paintDock();
     $("side").classList.remove("open");
     if (name === "admin") { renderAdmin(); paintOfferList(); }
     if (name === "profile") paintProfile();
@@ -1418,6 +1501,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   function closeOverlays() {
     hideTour();
     ["land-sheet", "land-scrim", "ver-sheet", "ver-scrim"].forEach((id) => { const el = $(id); if (el) el.hidden = true; });
+    document.body.classList.remove("overlay-open");
     closeCountries();
   }
   function enterApp(startTour) {
@@ -1533,11 +1617,13 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     if (onlyNewer && !items.length) return;
     const title = $("ver-title"); if (title) title.textContent = onlyNewer ? "نسخه جدید" : "تغییرات";
     $("ver-sheet").hidden = false; $("ver-scrim").hidden = false;
+    document.body.classList.add("overlay-open");
   }
   function closeChangelog(mark) {
     if (mark) { try { localStorage.setItem("roham_seen_version", VERSION); } catch (e) {} }
     if ($("ver-sheet")) $("ver-sheet").hidden = true;
     if ($("ver-scrim")) $("ver-scrim").hidden = true;
+    document.body.classList.remove("overlay-open");
   }
   function checkVersion() {
     const label = $("site-version"); if (label) label.textContent = faVersion(VERSION);
@@ -2398,7 +2484,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     $("tour-text").textContent = step.text;
     $("tour-progress").textContent = fa.format(tourIndex + 1) + " از " + fa.format(total);
     const tab = document.querySelector(".tabbar");
-    const tabH = tab && getComputedStyle(tab).display !== "none" ? tab.getBoundingClientRect().height : 0;
+    const tabH = tab && getComputedStyle(tab).display !== "none" ? Math.max(0, window.innerHeight - tab.getBoundingClientRect().top) : 0;
     card.style.bottom = (tabH + 12) + "px";
     const cardTop = card.getBoundingClientRect().top;
     const top = Math.max(8, r.top);
@@ -2522,10 +2608,11 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       document.body.classList.toggle("calm");
       if ($("set-calm")) $("set-calm").checked = document.body.classList.contains("calm");
     }
-    else if (act === "close-sheet") { $("land-sheet").hidden = true; $("land-scrim").hidden = true; }
+    else if (act === "close-sheet") { $("land-sheet").hidden = true; $("land-scrim").hidden = true; document.body.classList.remove("overlay-open"); }
     else if (act === "toggle-land-nav") {
       const open = $("land-sheet").hidden;
       $("land-sheet").hidden = !open; $("land-scrim").hidden = !open;
+      document.body.classList.toggle("overlay-open", open);
       document.querySelector(".land-header").classList.remove("hide");
     }
     else if (act === "toggle-side") { if (window.innerWidth < 901) $("side").classList.toggle("open"); }
@@ -2542,6 +2629,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     }
     else if (act === "show-terms") $("terms-box").hidden = false;
     else if (act === "hide-terms") $("terms-box").hidden = true;
+    else if (act === "dock") openDock(node.dataset.dock);
     else if (act === "open-panel") { if ($("app").hidden) { guest(); } openPanel(node.dataset.panel); }
     else if (act === "enter-panel") { if (!session) guest(); else if ($("app").hidden) enterApp(false); openPanel(node.dataset.panel); }
     else if (act === "logout") {
@@ -2637,7 +2725,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     const countryPanel2 = $("country-panel-2");
     if (countryPanel2 && !event.target.closest("#country2")) countryPanel2.hidden = true;
     const scroll = event.target.closest("[data-scroll]");
-    if (scroll) { event.preventDefault(); const nav = $("land-nav"); if (nav) nav.classList.remove("open"); $("land-sheet").hidden = true; $("land-scrim").hidden = true; scrollToSection(scroll.getAttribute("data-scroll")); return; }
+    if (scroll) { event.preventDefault(); const nav = $("land-nav"); if (nav) nav.classList.remove("open"); $("land-sheet").hidden = true; $("land-scrim").hidden = true; document.body.classList.remove("overlay-open"); scrollToSection(scroll.getAttribute("data-scroll")); return; }
     const act = event.target.closest("[data-act]");
     if (act) {
       if (act.getAttribute("data-act") !== "do-login") event.preventDefault();
@@ -2747,8 +2835,10 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     }
     lastY = y;
     scrubSnake();
+    if (!$("landing").hidden) paintDock();
   }, { passive: true });
   paintIcons();
+  paintDock();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawSnake); else drawSnake();
   const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("in"); }), { threshold: 0.18 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
