@@ -79,9 +79,9 @@ body.calm .aura{opacity:.35}
 .header-menu:hover{border-color:color-mix(in srgb,var(--cyan) 36%,var(--line-strong));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
 .cta-long{display:none}
 .header-cta{flex:none;min-height:44px;padding:0 16px}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.brand{display:inline-flex;align-items:center;justify-content:center;gap:0;font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
 .brand small{display:none}
-.mark{width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-items:center;background:var(--cta);color:#fff;font-weight:800;font-size:.95rem;box-shadow:0 0 0 1px color-mix(in srgb,var(--cyan) 32%,transparent),0 8px 18px color-mix(in srgb,var(--violet) 26%,transparent)}
+.brand-logo,.mark{width:38px;height:38px;border-radius:10px;display:block;object-fit:cover;background:#070815;border:1px solid color-mix(in srgb,var(--cyan) 34%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--violet) 22%,transparent),0 8px 18px color-mix(in srgb,var(--violet) 26%,transparent)}
 .brand b{color:var(--text);font-weight:800}
 .land-nav{display:flex;align-items:center;gap:4px}
 .land-nav a{color:var(--muted);font-size:15px;font-weight:600;background:transparent;border:0;min-height:40px;padding:0 14px;border-radius:var(--r-pill);display:inline-flex;align-items:center;cursor:pointer;white-space:nowrap}
@@ -104,6 +104,9 @@ body.calm .aura{opacity:.35}
 .hero h1{font-size:clamp(2.35rem,4.2vw,3.35rem);line-height:1.28;font-weight:800;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
 .quiet{min-height:48px;border:0;background:transparent;color:var(--muted);font-weight:700;padding:0 8px}
 .quiet:hover{color:var(--text)}
+.hero-gift{min-height:52px;padding:0 22px;border-radius:var(--r-pill);border:1px solid color-mix(in srgb,var(--cyan) 55%,var(--line-strong));background:color-mix(in srgb,var(--cyan) 8%,transparent);color:var(--text);font-weight:800;box-shadow:0 0 0 1px color-mix(in srgb,var(--violet) 18%,transparent),0 0 18px color-mix(in srgb,var(--cyan) 16%,transparent);text-decoration:underline;text-decoration-color:var(--cyan);text-underline-offset:5px;text-decoration-thickness:1.5px}
+.hero-gift:hover{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 14%,var(--soft));box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 22%,transparent),0 10px 22px color-mix(in srgb,var(--violet) 22%,transparent);text-decoration-color:var(--ice-2)}
+html[data-theme="light"] .hero-gift{border-color:color-mix(in srgb,var(--accent) 42%,var(--line-strong));background:color-mix(in srgb,var(--accent) 6%,#fff);text-decoration-color:var(--accent)}
 .hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--cyan),var(--violet) 58%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
 html[data-theme="light"] .hero h1 em{background:linear-gradient(135deg,var(--accent),var(--violet) 62%,#0E7490);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{color:var(--secondary);font-size:1.08rem;max-width:38rem}
@@ -425,7 +428,7 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
   html[data-side="rail"] .side{padding:14px 8px 12px;gap:10px;align-items:center}
   html[data-side="rail"] .side-head{flex-direction:column;justify-content:center;gap:8px;width:100%}
   html[data-side="rail"] .side-head .brand{justify-content:center}
-  html[data-side="rail"] .side-head .brand > span:not(.mark){display:none}
+  html[data-side="rail"] .side-head .brand{justify-content:center}
   html[data-side="rail"] .side-toggle .ico{transform:scaleX(-1)}
   html[data-side="rail"] .side nav,html[data-side="rail"] .side-foot{width:100%;align-items:center}
   html[data-side="rail"] .side button.navitem{width:48px;min-width:48px;padding:0;justify-content:center;gap:0}
@@ -463,10 +466,15 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .watch-list li,.week-list li{color:var(--secondary)}
 #notes .wrap > .muted{max-width:40rem}
 #land-blogs{margin-top:22px}
-#land-blogs article{display:flex;flex-direction:column;gap:8px;min-height:210px}
+#land-blogs article{display:flex;flex-direction:column;gap:0;min-height:210px;padding:0;overflow:hidden}
+#land-blogs .blog-cover{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--soft);border-bottom:1px solid color-mix(in srgb,var(--violet) 22%,var(--line))}
+#land-blogs .blog-cover img{width:100%;height:100%;object-fit:cover;display:block}
+#land-blogs .blog-cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 42%,color-mix(in srgb,#070815 55%,transparent)),linear-gradient(135deg,color-mix(in srgb,#2563EB 18%,transparent),transparent 46%,color-mix(in srgb,#7C3AED 16%,transparent))}
+#land-blogs .blog-body{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
 #land-blogs h3{margin:0}
 #land-blogs p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 #land-blogs .btn{margin-top:auto}
+#land-reader .card-photo,#reader .card-photo{border-radius:var(--r-md);border:1px solid color-mix(in srgb,var(--violet) 22%,var(--line));box-shadow:0 10px 24px color-mix(in srgb,var(--violet) 16%,transparent)}
 .log{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow:auto;padding:8px 0}
 .msg{max-width:min(84%,520px);padding:12px 14px;border-radius:var(--r-lg);line-height:1.8}
 .msg.bot{background:var(--soft);border:1px solid var(--line)}
@@ -531,7 +539,7 @@ html[data-theme="dark"] .tabbar .dock-dot,html[data-theme="dark"] .tabbar .dock-
   .land-nav,.header-login,.theme-icon,.brand small,.cta-long{display:none}
   .header-menu{display:grid}
   .cta-short{display:inline}
-  .header-cta{min-height:42px;padding:0 14px}
+  .header-cta{min-height:42px;padding:0 12px;font-size:.86rem;white-space:nowrap}
   .brand,.actions .btn.mint,.theme-toggle{white-space:nowrap;flex:none}
   .actions{margin-inline-start:auto;gap:8px}
   .actions .btn.mint{min-height:44px;padding:0 14px}
@@ -541,9 +549,9 @@ html[data-theme="dark"] .tabbar .dock-dot,html[data-theme="dark"] .tabbar .dock-
   .hero h1{font-size:clamp(2.35rem,10.5vw,3rem);line-height:1.28;font-weight:800}
   .lede{margin-inline:auto}
   .lede{font-size:17px}
-  .hero .cta-row{flex-direction:column;align-items:stretch;gap:4px}
+  .hero .cta-row{flex-direction:column;align-items:stretch;gap:10px}
   .hero .cta-row .btn.mint{width:100%;min-height:52px;background:var(--cta)}
-  .hero .cta-row .btn.ghost{width:100%;background:transparent;border:0;color:var(--text);min-height:44px}
+  .hero .cta-row .hero-gift{width:100%;min-height:52px}
   .hero-stage{order:2;min-height:0;margin-top:28px;width:100%}
   .hero-slot{width:100%;aspect-ratio:4/5.15;height:auto;max-height:none;border-radius:var(--r-xl)}
   .mascot-kicker{top:10px;font-size:.74rem;min-height:30px;padding:0 11px}
@@ -817,7 +825,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
 <div id="landing" class="screen">
 <header class="land-header">
   <div class="wrap land-inner">
-    <a class="brand" href="#top" data-act="go-landing"><span class="mark">ر</span><span>رهام</span></a>
+    <a class="brand" href="#top" data-act="go-landing" aria-label="رهام AI"><img class="brand-logo" src="./icon-192.png" width="38" height="38" alt="رهام AI"></a>
     <nav id="land-nav" class="land-nav" aria-label="معرفی">
       <a href="#top" data-scroll="top">خانه</a>
       <a href="#features" data-scroll="features">دوره‌ها</a>
@@ -829,14 +837,14 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     <div class="header-spacer"></div>
     <div class="land-actions">
       <button type="button" class="theme-icon" data-act="theme-flip" aria-label="پوسته"><span class="ico" data-ico="sun" data-theme-ico="1"></span></button>
-      <button type="button" class="btn mint header-cta" data-act="watch-first"><span class="cta-short">درس اول</span><span class="cta-long">درس اول را رایگان ببین</span></button>
+      <button type="button" class="btn mint header-cta" data-act="watch-first"><span class="cta-short">هدیه‌ی ما به شما</span><span class="cta-long">هدیه‌ی ما به شما</span></button>
     </div>
     <button type="button" class="header-menu" data-act="toggle-land-nav" aria-label="منو" aria-expanded="false" aria-controls="land-sheet"><span class="ico" data-ico="menu"></span></button>
   </div>
 </header>
 <div id="land-scrim" class="land-scrim" hidden data-act="close-sheet"></div>
 <nav id="land-sheet" class="land-sheet" hidden aria-label="منوی صفحه">
-  <div class="sheet-head"><strong>منو</strong><button type="button" class="icon-btn ring" data-act="close-sheet" aria-label="بستن"><span class="ico" data-ico="close"></span></button></div>
+  <div class="sheet-head"><a class="brand" href="#top" data-act="go-landing" aria-label="رهام AI"><img class="brand-logo" src="./icon-192.png" width="38" height="38" alt="رهام AI"></a><button type="button" class="icon-btn ring" data-act="close-sheet" aria-label="بستن"><span class="ico" data-ico="close"></span></button></div>
   <button type="button" class="sheet-row" data-scroll="features"><span class="ico" data-ico="book"></span><span>دوره‌ها</span></button>
   <button type="button" class="sheet-row" data-scroll="steps"><span class="ico" data-ico="route"></span><span>شروع در ۳ قدم</span></button>
   <button type="button" class="sheet-row" data-scroll="start"><span class="ico" data-ico="flag"></span><span>هفتهٔ اول</span></button>
@@ -854,7 +862,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       <p class="lede">مدرسه‌ای برای ۱۵ تا ۲۰ سال. سه دوره: گفت‌وگوی فارسی، ساخت تصویر، و کدنویسی با دستیار. درس اول هر دوره رایگان است.</p>
       <div class="cta-row">
         <button type="button" class="btn mint pill" data-act="show-signup">شروع ثبت‌نام</button>
-        <button type="button" class="quiet" data-act="watch-first">درس اول را رایگان ببین</button>
+        <button type="button" class="hero-gift" data-act="watch-first">هدیه‌ی ما به شما</button>
       </div>
     </div>
     <div class="hero-stage">
@@ -1169,12 +1177,12 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     <div class="card closing">
       <h2>هوش مصنوعی را از درس اول تا ساختن با دستیار، همین‌جا یاد بگیر.</h2>
       <p class="muted">درس اول هر دوره باز است. بقیه با یک دوره یا پلن دانش‌آموزی، بعد از کد فعال‌سازی.</p>
-      <div class="cta-row" style="justify-content:center"><button type="button" class="btn mint pill" data-act="watch-first">درس اول را رایگان ببین</button></div>
+      <div class="cta-row" style="justify-content:center"><button type="button" class="btn mint pill" data-act="watch-first">هدیه‌ی ما به شما</button></div>
     </div>
   </div></section>
 </main>
 <footer class="foot"><div class="wrap foot-grid">
-  <div><a class="brand" href="#top" data-act="go-landing"><span class="mark">ر</span><span>رهام <b>AI</b></span></a><p class="muted">گفت‌وگو، تصویر و کد در یک جا. حساب‌ها تا آمدن بک‌اند فقط در همین مرورگر می‌مانند.</p></div>
+  <div><a class="brand" href="#top" data-act="go-landing" aria-label="رهام AI"><img class="brand-logo" src="./icon-192.png" width="38" height="38" alt="رهام AI"></a><p class="muted">گفت‌وگو، تصویر و کد در یک جا. حساب‌ها تا آمدن بک‌اند فقط در همین مرورگر می‌مانند.</p></div>
   <div><h3>محصول</h3><button class="link" type="button" data-scroll="features">دوره‌ها</button><br><button class="link" type="button" data-scroll="start">از کجا شروع کنم</button><br><button class="link" type="button" data-scroll="after">پس از درس</button><br><button class="link" type="button" data-scroll="notes">وبلاگ</button><br><button class="link" type="button" data-scroll="pricing">قیمت‌ها</button></div>
   <div><h3>شروع</h3><button class="link" type="button" data-act="show-signup">ثبت‌نام</button><br><button class="link" type="button" data-act="show-signin">ورود</button><br><button class="link" type="button" data-act="guest">ورود مهمان</button><br><button class="link" type="button" data-act="to-top">بازگشت به بالا</button></div>
 </div><div class="wrap foot-note"><p class="muted">© ۲۰۲۶ رهام AI</p><button type="button" class="ver" id="site-version" data-act="open-changelog">نسخه</button></div></footer>
@@ -1190,7 +1198,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   <div class="card auth-card" id="signin">
     <div class="auth-brand">
       <img class="auth-still" src="assets/product-tour-poster.jpg" alt="نمایی از صفحهٔ رهام">
-      <a class="brand" href="#top" data-act="go-landing"><span class="mark">ر</span><span>رهام <b>AI</b></span></a>
+      <a class="brand" href="#top" data-act="go-landing" aria-label="رهام AI"><img class="brand-logo" src="./icon-192.png" width="38" height="38" alt="رهام AI"></a>
     </div>
     <h1>ورود به رهام</h1>
     <form id="signin-form" class="stack" novalidate onsubmit="return false">
@@ -1206,7 +1214,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   <div class="card auth-card" id="signup" hidden>
     <div class="auth-brand">
       <img class="auth-still" src="assets/product-tour-poster.jpg" alt="نمایی از صفحهٔ رهام">
-      <a class="brand" href="#top" data-act="go-landing"><span class="mark">ر</span><span>رهام <b>AI</b></span></a>
+      <a class="brand" href="#top" data-act="go-landing" aria-label="رهام AI"><img class="brand-logo" src="./icon-192.png" width="38" height="38" alt="رهام AI"></a>
     </div>
     <h1>حسابت را بساز</h1>
     <div class="row-between" style="margin-bottom:8px">
@@ -1244,7 +1252,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
 <div id="app" class="screen shell" hidden>
   <aside class="side" id="side">
     <div class="side-head">
-      <a class="brand" href="#app" data-act="open-panel" data-panel="home"><span class="mark">ر</span><span>رهام <b>AI</b><small>برنامه</small></span></a>
+      <a class="brand" href="#app" data-act="open-panel" data-panel="home" aria-label="رهام AI"><img class="brand-logo" src="./icon-192.png" width="38" height="38" alt="رهام AI"></a>
       <button type="button" class="side-toggle" id="side-toggle" data-act="toggle-side-rail" aria-controls="side" aria-expanded="true" aria-label="جمع کردن منو" title="جمع کردن منو"><span class="ico" data-ico="chevron-rail"></span></button>
     </div>
     <nav aria-label="برنامه">
@@ -1310,7 +1318,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       </div>
       <div class="home-rest">
       <div class="card hello" id="home-hello"><p class="kicker" id="greet-kicker">سلام</p><h2 id="greet">به رهام خوش آمدی</h2><p class="muted" id="dash-plan">پلن رایگان</p><p class="muted" id="dash-quota"></p><p id="dash-next">قدم بعد: درس اول گفت‌وگو.</p></div>
-      <div class="card pad" id="home-empty"><p class="kicker">شروع</p><h3>هنوز درسی باز نشده</h3><p class="muted">درس اول هر سه دوره رایگان است. از گفت‌وگوی فارسی شروع کن، بعد همان را در گفتگو تمرین کن.</p><button type="button" class="btn mint" data-act="watch-first">درس اول را رایگان ببین</button></div>
+      <div class="card pad" id="home-empty"><p class="kicker">شروع</p><h3>هنوز درسی باز نشده</h3><p class="muted">درس اول هر سه دوره رایگان است. از گفت‌وگوی فارسی شروع کن، بعد همان را در گفتگو تمرین کن.</p><button type="button" class="btn mint" data-act="watch-first">هدیه‌ی ما به شما</button></div>
       <button type="button" class="card pad continue" id="continue-card" data-act="continue-lesson" hidden><p class="kicker">ادامه</p><h3>ادامهٔ درس قبلی</h3><p class="muted" id="continue-title"></p></button>
       <div id="dash-progress" class="stack"></div>
       <div class="grid-3 mini">
@@ -1645,8 +1653,13 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
 </div>
 <script>
 (function () {
-  const VERSION = "2.5.0";
+  const VERSION = "2.6.0";
   const CHANGELOG = [
+    { version: "2.6.0", notes: [
+      "لوگوی سایت فقط آیکن برنامه است و نوشتهٔ کنار آن برداشته شد.",
+      "هر یادداشت وبلاگ یک عکس جلد جدا دارد.",
+      "دکمهٔ درس اول رایگان حالا «هدیه‌ی ما به شما» است و کنار ثبت‌نام به‌صورت دکمهٔ خط‌دار دیده می‌شود."
+    ] },
     { version: "2.5.0", notes: [
       "بخش قیمت فقط دو پلن پرداختی را کنار هم نشان می‌دهد و کارت رایگان از این بخش برداشته شد.",
       "هر پلن یک دکمهٔ خرید دارد. تنظیمات دوره و کد تخفیف داخل پنجرهٔ خرید باز می‌شود."
@@ -1723,8 +1736,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     ["سقف رایگان برای تمرین است","پلن رایگان سقف زمانی ندارد. سقف استفاده دارد: ده گفتگو و دو تصویر در هر ماه، به‌علاوهٔ درس اول هر دوره.\n\nاین سقف برای تمرین یک مهارت است، نه برای تولید انبوه. اگر به درس‌های بعدی یک دوره نیاز داری، همان دوره را جدا می‌گیری. اگر هر سه دوره را می‌خواهی، پلن دانش‌آموزی است.\n\nپرداخت با کارت‌به‌کارت است. شماره کارت رسمی در سایت نوشته نشده. بعد از واریز، کد فعال‌سازی را در همان درخواست وارد می‌کنی.\n\nقبل از خرید، درس اول را ببین تا بدانی لحن دوره به کارت می‌آید یا نه."],
     ["یک صفحهٔ کوچک را با دستیار بساز","صفحهٔ کوچک یعنی یک عنوان، یک پاراگراف، و یک دکمه. بیشتر از این برای تمرین اول لازم نیست.\n\nاز دستیار بخواه همان سه بخش را با HTML ساده بنویسد و هر بخش را در یک جمله توضیح دهد. بعد خودت فایل را باز کن. اگر دکمه کار نکرد، متن خطا را برگردان، نه اینکه بگویی «درستش کن».\n\nوقتی صفحه باز شد، یک چیز را عوض کن: متن دکمه یا رنگ پس‌زمینه. این تغییر کوچک نشان می‌دهد کد را فهمیده‌ای.\n\nدرس «ساختن یک صفحهٔ کوچک» در دورهٔ کدنویسی همین مسیر را قدم‌به‌قدم می‌گوید."]
   ];
-  const PHOTOS = ["assets/note-prompt.jpg","assets/note-question.jpg","assets/note-image.jpg","assets/note-check.jpg","assets/note-practice.jpg","assets/note-page.jpg"];
-  const PHOTO_CARDS = { 0: true, 2: true, 5: true };
+  const PHOTOS = ["assets/blog/prompt.webp","assets/blog/question.webp","assets/blog/image.webp","assets/blog/check.webp","assets/blog/quota.webp","assets/blog/page.webp"];
   const FAQ = [
     ["درس اول واقعاً رایگان است؟","بله. درس اول هر سه دوره باز است، حتی برای مهمان. بقیهٔ درس‌ها با خرید همان دوره یا پلن دانش‌آموزی باز می‌شود."],
     ["سقف پلن رایگان چیست؟","بدون محدودیت زمانی. در هر ماه ۱۰ گفتگو و ۲ تصویر، به‌علاوهٔ درس اول هر دوره."],
@@ -2767,15 +2779,15 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       const box = $(id); if (!box) return;
       box.replaceChildren();
       BLOGS.forEach((item, i) => {
-        const art = document.createElement("article"); art.className = "card pad";
+        const art = document.createElement("article"); art.className = "card";
+        const cover = document.createElement("div"); cover.className = "blog-cover";
+        const img = document.createElement("img"); img.src = PHOTOS[i] || ""; img.alt = item[0]; img.width = 1280; img.height = 720;
+        cover.append(img);
+        const body = document.createElement("div"); body.className = "blog-body";
         const h = document.createElement("h3"); h.textContent = item[0];
         const p = document.createElement("p"); p.className = "muted"; p.textContent = String(item[1]).split("\n\n")[0];
         const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.dataset.act = "read"; b.dataset.i = String(i); b.dataset.where = id === "land-blogs" ? "land" : "app"; b.textContent = "مطالعه";
-        if (PHOTO_CARDS[i]) {
-          const img = document.createElement("img"); img.className = "card-photo"; img.src = PHOTOS[i] || ""; img.alt = item[0];
-          art.append(img);
-        }
-        art.append(h, p, b); box.append(art);
+        body.append(h, p, b); art.append(cover, body); box.append(art);
       });
     });
   }
@@ -3722,7 +3734,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   function run(act, node) {
-    if (act === "go-landing") { showScreen("landing"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    if (act === "go-landing") { closeOverlays(); showScreen("landing"); window.scrollTo({ top: 0, behavior: "smooth" }); }
     else if (act === "to-top") window.scrollTo({ top: 0, behavior: "smooth" });
     else if (act === "show-signin") { closeOverlays(); showScreen("signin"); }
     else if (act === "show-signup") { closeOverlays(); showScreen("signup"); }
