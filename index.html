@@ -266,7 +266,7 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .tour-bar{height:3px;border-radius:var(--r-pill);background:var(--line);overflow:hidden;margin-bottom:12px}
 .tour-bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .5s var(--ease)}
 @keyframes tour-rise{from{opacity:0;transform:translateX(-50%) translateY(16px)}to{opacity:1;transform:translateX(-50%)}}
-.toast{position:fixed;z-index:1003;left:50%;bottom:16px;transform:translateX(-50%) translateY(10px);opacity:0;pointer-events:none;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px;transition:.2s}
+.toast{position:fixed;z-index:1003;left:50%;bottom:16px;transform:translateX(-50%) translateY(10px);opacity:0;pointer-events:none;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:12px 18px;font-weight:800;box-shadow:0 12px 28px rgba(15,23,42,.16);transition:.2s}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .foot-note{text-align:center;margin-top:8px}
 .ver{border:0;background:transparent;color:var(--muted);font-weight:600;min-height:44px;padding:0 8px}
@@ -468,24 +468,34 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
 .invite-progress{display:grid;gap:6px}
 .invite-progress p{margin:0;font-weight:700}
 .invite-progress .muted{font-weight:600}
-.prompt-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:start;padding:16px 18px;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:var(--r-lg);cursor:pointer}
-.prompt-entry:hover{border-color:var(--accent)}
-.prompt-entry h3{margin:0 0 4px;font-size:1.05rem}
-.prompt-entry p{margin:0}
-.prompt-lib{display:grid;gap:12px;margin-bottom:12px}
-.prompt-lib-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.prompt-lib-head h2{margin:0;font-size:1.15rem}
-.prompt-filters{display:flex;flex-wrap:wrap;gap:8px}
-.prompt-filters button{border-radius:var(--r-pill);border:1px solid var(--line-strong);background:var(--soft);color:var(--text);min-height:40px;padding:0 12px;font-weight:700}
-.prompt-filters button.on{background:var(--accent);color:#fff;border-color:transparent}
-.prompt-list{display:grid;gap:10px}
-.prompt-card{display:grid;gap:10px;padding:16px}
-.prompt-card h3{margin:0;font-size:1.02rem}
-.prompt-card .muted{margin:0}
-.prompt-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.prompt-pill{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:var(--r-pill);background:var(--soft);color:var(--accent);font-weight:800;font-size:.82rem}
-.prompt-actions{display:flex;flex-wrap:wrap;gap:8px}
-.prompt-actions .btn{min-height:42px;padding:0 14px}
+.image-switch{display:flex;gap:6px;padding:4px;margin:0 0 12px;border-radius:var(--r-pill);background:var(--soft);border:1px solid var(--line)}
+.image-switch button{flex:1;min-height:42px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--secondary);font-weight:800}
+.image-switch button.on{background:var(--card);color:var(--text);box-shadow:0 1px 0 var(--line)}
+.explore-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.explore-search{flex:1;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:var(--r-pill);background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+.explore-search input{border:0;background:transparent;min-height:42px;padding:0;box-shadow:none}
+.explore-search input:focus{box-shadow:none}
+.explore-save-toggle{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center}
+.explore-save-toggle.on{background:var(--accent);color:#fff;border-color:transparent}
+.explore-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.explore-chips::-webkit-scrollbar{display:none}
+.explore-chips button{flex:none;border-radius:var(--r-pill);border:1px solid var(--line-strong);background:var(--soft);color:var(--text);min-height:36px;padding:0 12px;font-weight:700}
+.explore-chips button.on{background:var(--accent);color:#fff;border-color:transparent}
+.explore-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.explore-tile{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
+.explore-hit{position:absolute;inset:0;border:0;padding:0;background:transparent;color:#fff;cursor:pointer}
+.explore-hit img{width:100%;height:100%;object-fit:cover;display:block}
+.explore-label{position:absolute;inset-inline:0;bottom:0;padding:28px 8px 8px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-size:.72rem;font-weight:800;text-align:start;line-height:1.35}
+.explore-tools{position:absolute;top:6px;inset-inline-end:6px;display:flex;gap:4px;z-index:2}
+.explore-tools button{width:24px;height:24px;border:0;border-radius:50%;background:rgba(0,0,0,.42);color:#fff;display:grid;place-items:center;padding:0}
+.explore-tools .ico,.explore-tools .ico svg{width:14px;height:14px}
+.explore-tile.copied{animation:explore-pulse .45s ease}
+@keyframes explore-pulse{50%{filter:brightness(1.18);transform:scale(.985)}}
+.explore-empty{padding:28px 16px;text-align:center;color:var(--secondary)}
+.explore-sheet{position:fixed;z-index:1005;inset-inline:12px;bottom:max(12px,env(safe-area-inset-bottom));background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:8px 16px 18px;display:grid;gap:12px;box-shadow:0 24px 48px color-mix(in srgb,var(--bg) 40%,transparent);max-height:min(78vh,640px);overflow:auto}
+.explore-sheet img{width:100%;height:168px;object-fit:cover;border-radius:var(--r-md)}
+.explore-code{margin:0;padding:12px;border-radius:var(--r-md);background:var(--soft);border:1px solid var(--line);direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.55;white-space:pre-wrap}
+.prompt-pill{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:var(--r-pill);background:var(--soft);color:var(--accent);font-weight:800;font-size:.82rem;margin:0}
 .invite-callout{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
 .invite-callout p{margin:0}
 .invite-callout .btn{flex:none;min-height:42px}
@@ -496,14 +506,25 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
 .pwa-steps i{width:36px;height:36px;border-radius:var(--r-pill);display:grid;place-items:center;background:var(--soft);color:var(--accent);font-style:normal;font-weight:800}
 .special-lesson{display:grid;gap:8px}
 @media(max-width:760px){
-  .prompt-lib{padding-bottom:8px}
+  body.in-app .app-main:has(.panel[data-panel="image"].on){padding-inline:0}
+  body.in-app .app-main:has(.panel[data-panel="image"].on) .app-top{min-height:48px;margin-bottom:8px}
+  body.in-app .app-main:has(.panel[data-panel="image"].on) .app-top,
+  .panel[data-panel="image"] .image-switch,
+  .panel[data-panel="image"] .explore-top,
+  .panel[data-panel="image"] .explore-chips,
+  .panel[data-panel="image"] #studio-view{padding-inline:16px}
+  .panel[data-panel="image"] .explore-chips{padding-inline:16px}
   .invite-callout{flex-direction:column;align-items:stretch}
   .invite-callout .btn{width:100%}
   .grow-actions .btn{flex:1 1 140px}
 }
+@media(min-width:761px){
+  .explore-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .explore-tile{border-radius:8px}
+}
 @media(min-width:901px){
   .profile-layout{grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);max-width:1040px}
-  .prompt-list{grid-template-columns:1fr 1fr}
+  .explore-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 }
 @media(prefers-reduced-motion:reduce){
   .aura,.hero-slot,.track,.reveal,.panel.on,.auth-card,.tabbar .tab-pill{animation:none!important;transition:none!important}
@@ -793,7 +814,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       <button type="button" class="navitem" data-act="open-panel" data-panel="profile" data-tour="profile"><span class="ico" data-ico="user"></span>پروفایل</button>
       <button type="button" class="navitem" data-act="open-panel" data-panel="quiz"><span class="ico" data-ico="help"></span>آزمون</button>
       <button type="button" class="navitem" id="side-admin" data-act="open-panel" data-panel="admin" hidden><span class="ico" data-ico="users"></span>مدیریت</button>
-      <button type="button" class="navitem" data-act="open-panel" data-panel="image" data-tour="image"><span class="ico" data-ico="image"></span>ساخت تصویر</button>
+      <button type="button" class="navitem" data-act="open-panel" data-panel="image" data-tour="image"><span class="ico" data-ico="image"></span>تصویر</button>
       <button type="button" class="navitem" data-act="open-panel" data-panel="code" data-tour="code"><span class="ico" data-ico="code"></span>کدنویسی</button>
       <button type="button" class="navitem" data-act="open-panel" data-panel="settings" data-tour="settings"><span class="ico" data-ico="settings"></span>تنظیمات</button>
     </nav>
@@ -856,7 +877,6 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
         <button type="button" class="card" data-act="open-panel" data-panel="image"><span class="tile"><span class="ico" data-ico="image"></span></span><h3>تصویر</h3><p class="muted">یک توصیف بنویس.</p></button>
         <button type="button" class="card" data-act="open-panel" data-panel="code"><span class="tile"><span class="ico" data-ico="code"></span></span><h3>کد</h3><p class="muted">خطا را این‌جا بیاور.</p></button>
       </div>
-      <button type="button" class="prompt-entry" data-act="open-prompts"><span><h3>پرامپت‌های آماده</h3><p class="muted">درس، محتوا، کد و تصویر. یک ضربه تا گفتگو.</p></span><span class="ico" data-ico="spark"></span></button>
       <article class="card invite-callout" id="home-invite">
         <div><p class="kicker">دعوت از دوستان</p><p class="muted" id="home-invite-copy">۰ از ۲ دوست دعوت شده → باز شدن درس ویژه</p></div>
         <button type="button" class="btn ghost" data-act="open-panel" data-panel="profile">دعوت</button>
@@ -869,31 +889,42 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
         <button type="button" data-act="chip" data-text="یک سؤال تمرینی از این موضوع بده">سؤال تمرینی</button>
         <button type="button" data-act="chip" data-text="کمکم کن یک پرومپت خوب بنویسم">نوشتن پرومپت</button>
         <button type="button" data-act="chip" data-text="کمکم کن یک پروژهٔ کوچک را شروع کنم">شروع پروژه</button>
-        <button type="button" data-act="toggle-prompts" id="prompt-toggle">پرامپت‌های آماده</button>
         <button type="button" data-act="clear-chat">پاک‌سازی</button>
-      </div>
-      <div class="prompt-lib card pad" id="prompt-lib" hidden>
-        <div class="prompt-lib-head"><h2>کتابخانه‌ی پرامپت</h2><button type="button" class="btn ghost" data-act="toggle-prompts">بستن</button></div>
-        <div class="prompt-filters" id="prompt-filters" role="tablist" aria-label="دستهٔ پرامپت">
-          <button type="button" class="on" data-act="prompt-filter" data-cat="all">همه</button>
-          <button type="button" data-act="prompt-filter" data-cat="study">درس و تحقیق</button>
-          <button type="button" data-act="prompt-filter" data-cat="content">تولید محتوا</button>
-          <button type="button" data-act="prompt-filter" data-cat="code">کدنویسی</button>
-          <button type="button" data-act="prompt-filter" data-cat="image">ساخت تصویر</button>
-        </div>
-        <div class="prompt-list" id="prompt-list"></div>
       </div>
       <div class="card pad"><div id="log" class="log"><div class="msg bot">دستیار رهام اینجاست. درخواست را با موضوع، مخاطب و طول مشخص بنویس.</div></div>
         <form id="chat-form" class="composer" action="#chat" onsubmit="return false"><input id="message" placeholder="درخواست خود را بنویسید..."><button class="btn mint" type="submit">ارسال</button></form>
       </div>
     </section>
     <section class="panel" data-panel="image" hidden>
-      <div class="chips"><button type="button" data-act="sample-image" data-text="میز مطالعه کنار پنجره، نور عصر، عکس واقع‌گرا">میز مطالعه</button><button type="button" data-act="sample-image" data-text="یک کتاب باز روی میز، نور نرم، پس‌زمینه خلوت">کتاب</button></div>
-      <form id="image-form" class="card pad stack" action="#image" onsubmit="return false">
-        <label class="field"><span>توصیف تصویر</span><input id="image-prompt" placeholder="سوژه، نور، سبک"></label>
-        <button class="btn mint" type="submit">بساز</button>
-        <div class="shot" id="image-shot"><span class="ico" data-ico="image"></span><p class="muted">تصویر این‌جا می‌آید.</p></div>
-      </form>
+      <div class="image-switch" role="tablist" aria-label="بخش تصویر">
+        <button type="button" class="on" data-act="image-mode" data-mode="explore">اکسپلور پرامپت</button>
+        <button type="button" data-act="image-mode" data-mode="studio">ساخت تصویر</button>
+      </div>
+      <div id="explore-view">
+        <div class="explore-top">
+          <label class="explore-search"><span class="ico" data-ico="search"></span><input id="explore-q" type="search" placeholder="جستجوی پرامپت..." autocomplete="off"></label>
+          <button type="button" class="explore-save-toggle" id="explore-saved-btn" data-act="explore-saved" aria-label="پرامپت‌های ذخیره‌شده"><span class="ico" data-ico="bookmark"></span></button>
+        </div>
+        <div class="explore-chips" id="explore-chips" role="tablist" aria-label="دستهٔ پرامپت تصویر">
+          <button type="button" class="on" data-act="explore-filter" data-cat="all">همه</button>
+          <button type="button" data-act="explore-filter" data-cat="portrait">پرتره</button>
+          <button type="button" data-act="explore-filter" data-cat="product">محصول</button>
+          <button type="button" data-act="explore-filter" data-cat="3d">سه‌بعدی</button>
+          <button type="button" data-act="explore-filter" data-cat="cyber">سایبرپانک</button>
+          <button type="button" data-act="explore-filter" data-cat="anime">انیمه</button>
+          <button type="button" data-act="explore-filter" data-cat="poster">پوستر</button>
+        </div>
+        <div class="explore-grid" id="explore-grid"></div>
+        <p class="explore-empty" id="explore-empty" hidden>پرامپتی با این جستجو پیدا نشد.</p>
+      </div>
+      <div id="studio-view" hidden>
+        <div class="chips"><button type="button" data-act="sample-image" data-text="میز مطالعه کنار پنجره، نور عصر، عکس واقع‌گرا">میز مطالعه</button><button type="button" data-act="sample-image" data-text="یک کتاب باز روی میز، نور نرم، پس‌زمینه خلوت">کتاب</button></div>
+        <form id="image-form" class="card pad stack" action="#image" onsubmit="return false">
+          <label class="field"><span>توصیف تصویر</span><input id="image-prompt" placeholder="سوژه، نور، سبک"></label>
+          <button class="btn mint" type="submit">بساز</button>
+          <div class="shot" id="image-shot"><span class="ico" data-ico="image"></span><p class="muted">تصویر این‌جا می‌آید.</p></div>
+        </form>
+      </div>
     </section>
     <section class="panel" data-panel="code" hidden>
       <div class="chips"><button type="button" data-act="sample-code" data-text="این HTML را توضیح بده">HTML</button><button type="button" data-act="sample-code" data-text="خطای JavaScript را چطور پیدا کنم؟">رفع خطا</button></div>
@@ -905,7 +936,6 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     </section>
     <section class="panel" data-panel="courses" hidden>
       <div id="course-home" class="stack">
-      <button type="button" class="prompt-entry" data-act="open-prompts"><span><h3>پرامپت‌های آماده</h3><p class="muted">بعد از درس، همان مهارت را با یک پرامپت آماده تمرین کن.</p></span><span class="ico" data-ico="spark"></span></button>
       <article class="card pad special-lesson" id="special-lesson">
         <p class="kicker">درس ویژه</p>
         <h3 id="special-lesson-title">با دعوت دو دوست باز می‌شود</h3>
@@ -1081,7 +1111,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   <button type="button" class="active" data-act="dock" data-dock="home" aria-label="خانه" aria-current="page"><span class="tab-pill"><span class="ico" data-ico="home"></span></span></button>
   <button type="button" data-act="dock" data-dock="courses" aria-label="دوره‌ها"><span class="tab-pill"><span class="ico" data-ico="book"></span></span></button>
   <button type="button" data-act="dock" data-dock="chat" aria-label="گفتگو"><span class="tab-pill"><span class="ico" data-ico="chat"></span><span class="dock-dot" aria-hidden="true"></span></span></button>
-  <button type="button" data-act="dock" data-dock="image" aria-label="ساخت تصویر"><span class="tab-pill"><span class="ico" data-ico="image"></span></span></button>
+  <button type="button" data-act="dock" data-dock="image" aria-label="تصویر"><span class="tab-pill"><span class="ico" data-ico="image"></span></span></button>
   <button type="button" data-act="dock" data-dock="profile" aria-label="پروفایل"><span class="tab-pill"><span class="dock-ava-wrap"><span class="ava dock-ava" id="dock-ava">ر</span><span class="dock-status" aria-hidden="true"></span></span></span></button>
 </nav>
 <div id="tour" class="tour" hidden>
@@ -1105,14 +1135,27 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   </ol>
   <button type="button" class="btn mint full" data-act="close-pwa-sheet">فهمیدم</button>
 </div>
+<div id="explore-scrim" class="pwa-scrim" hidden data-act="close-explore-sheet"></div>
+<div id="explore-sheet" class="explore-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="explore-sheet-title">
+  <div class="sheet-head"><strong id="explore-sheet-title">پرامپت</strong><button type="button" class="icon-btn ring" data-act="close-explore-sheet" aria-label="بستن"><span class="ico" data-ico="close"></span></button></div>
+  <img id="explore-sheet-img" alt="">
+  <p class="prompt-pill" id="explore-sheet-cat"></p>
+  <pre class="explore-code" id="explore-sheet-text"></pre>
+  <button type="button" class="btn mint full" data-act="copy-explore-sheet">کپی پرامپت</button>
+  <button type="button" class="btn ghost full" data-act="studio-explore-sheet">باز کردن در ساخت تصویر</button>
+</div>
 <div id="toast" class="toast" role="status"></div>
 <script>
 (function () {
-  const VERSION = "2.3.0";
+  const VERSION = "2.4.0";
   const CHANGELOG = [
+    { version: "2.4.0", notes: [
+      "اکسپلور پرامپت تصویر با شبکهٔ سه‌ستونه از آیکن تصویر باز می‌شود.",
+      "با یک ضربه روی هر عکس، پرامپت انگلیسی همان تصویر کپی می‌شود.",
+      "کتابخانهٔ متنی پرامپت از صفحهٔ گفتگو برداشته شد."
+    ] },
     { version: "2.3.0", notes: [
       "نصب اپلیکیشن روی گوشی از پروفایل و منوی صفحهٔ معرفی در دسترس است.",
-      "کتابخانهٔ پرامپت داخل گفتگو، خانه و دوره‌ها اضافه شد.",
       "دعوت از دوستان با لینک، کپی، فرستادن، و پیشرفت درس ویژه اضافه شد."
     ] },
     { version: "2.2.0", notes: [
@@ -1209,7 +1252,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       { id:"code-4", title:"بررسی خروجی دستیار", free:false, about:"کدِ روان هنوز ممکن است غلط باشد. اجرا، مقایسه با خواسته، و یک تغییر کوچک سه آزمون ساده‌اند.\n\nاگر خروجی را در تمرین می‌گذاری، بنویس کدام بخش را خودت بررسی کردی." }
     ]}
   ];
-  const TITLES = {home:"خانه",courses:"دوره‌ها",chat:"گفتگو",image:"ساخت تصویر",code:"کدنویسی",blog:"وبلاگ",profile:"پروفایل",settings:"تنظیمات",admin:"مدیریت",pay:"پرداخت",quiz:"آزمون"};
+  const TITLES = {home:"خانه",courses:"دوره‌ها",chat:"گفتگو",image:"اکسپلور پرامپت",code:"کدنویسی",blog:"وبلاگ",profile:"پروفایل",settings:"تنظیمات",admin:"مدیریت",pay:"پرداخت",quiz:"آزمون"};
   const $ = (id) => document.getElementById(id);
   const fa = new Intl.NumberFormat("fa-IR");
   let users = [], session = null, dial = "+98", dial2 = "+98", channel = "phone", signupMode = "email", busy = false, chatToken = 0, pendingPlan = "", pendingCourse = "", pendingBilling = "", tourIndex = 0, activePanel = "home";
@@ -1499,7 +1542,8 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     spark:'<path d="M12 3v4" /><path d="M12 17v4" /><path d="M3 12h4" /><path d="M17 12h4" /><path d="m6.2 6.2 2.5 2.5" /><path d="m15.3 15.3 2.5 2.5" /><path d="m17.8 6.2-2.5 2.5" /><path d="m8.7 15.3-2.5 2.5" />',
     copy:'<rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16V6a2 2 0 0 1 2-2h10" />',
     bookmark:'<path d="M7 4h10a1 1 0 0 1 1 1v16l-6-3.5L6 21V5a1 1 0 0 1 1-1z" />',
-    share:'<circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4" /><path d="m15.4 6.5-6.8 4" />'
+    share:'<circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4" /><path d="m15.4 6.5-6.8 4" />',
+    search:'<circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />'
   };
   const ICO_FILL = {
     home:'<path fill="currentColor" stroke="none" d="M12.7 2.7a1.2 1.2 0 0 0-1.4 0l-8 6.2A2.2 2.2 0 0 0 2.4 10.7V20a1.8 1.8 0 0 0 1.8 1.8h4.3v-6.2a1.2 1.2 0 0 1 1.2-1.2h4.6a1.2 1.2 0 0 1 1.2 1.2v6.2h4.3A1.8 1.8 0 0 0 21.6 20v-9.3a2.2 2.2 0 0 0-.9-1.8z"/>',
@@ -1508,30 +1552,28 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     image:'<path fill="currentColor" stroke="none" d="M5 3.2A2.8 2.8 0 0 0 2.2 6v12A2.8 2.8 0 0 0 5 20.8h14a2.8 2.8 0 0 0 2.8-2.8V6A2.8 2.8 0 0 0 19 3.2H5zm4.1 4.3a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM5.2 18.4l4.3-4.3a1.4 1.4 0 0 1 2 0l1.3 1.3 2.5-2.5a1.4 1.4 0 0 1 2 0l2.5 2.5v3H5.2z"/>'
   };
 
-  const PROMPTS = [
-    { id:"s1", cat:"study", title:"خلاصهٔ فصل برای امتحان", preview:"فصل را در چند بند کوتاه کن و سه نکتهٔ امتحانی جدا کن.", text:"این فصل کتاب درسی را برای یک دانش‌آموز ۱۵ تا ۲۰ ساله خلاصه کن. موضوع فصل را خودم می‌نویسم. خلاصه حداکثر ۸ خط باشد. بعد سه نکته بنویس که معمولاً در امتحان می‌آید. اگر چیزی در متن من نبود، حدس نزن و بگو منبع لازم است." },
-    { id:"s2", cat:"study", title:"سؤال تمرینی با جواب کوتاه", preview:"پنج سؤال از همین درس بساز؛ جواب را جدا نگه دار.", text:"از موضوعی که می‌نویسم پنج سؤال تمرینی بساز. سطح متوسطه تا اوایل دانشگاه باشد. اول فقط سؤال‌ها را بده. جواب‌ها را در بخش جدا و کوتاه بنویس. اگر سؤال مبهم است، همان را دقیق‌تر کن." },
-    { id:"s3", cat:"study", title:"توضیح ساده با یک مثال", preview:"مفهوم سخت را با زبان روزمره و یک مثال کلاسی بگو.", text:"این مفهوم را طوری توضیح بده که یک هم‌کلاسی بدون پیش‌زمینه بفهمد. اول یک جملهٔ ساده، بعد یک مثال از زندگی مدرسه، بعد یک اشتباه رایج. اصطلاح تخصصی را همان‌جا معنی کن. متن من را عیناً نقل نکن مگر لازم باشد." },
-    { id:"s4", cat:"study", title:"برنامهٔ مرور یک‌هفته‌ای", preview:"برای امتحان هفتهٔ بعد، هر روز یک کار مشخص بچین.", text:"برای امتحان این درس یک برنامهٔ ۷ روزه بچین. هر روز حداکثر ۴۵ دقیقه کار داشته باشد. روزها را با کار مشخص بنویس: مرور، تمرین، و یک آزمون کوتاه. اگر وقت من کمتر است، برنامه را کوتاه کن و بگو چه چیزی حذف شد." },
-    { id:"c1", cat:"content", title:"کپشن کوتاه برای پروژه", preview:"یک کپشن فارسی بنویس که پروژه را بدون اغراق معرفی کند.", text:"برای پروژهٔ کلاسی من یک کپشن فارسی بنویس. حداکثر ۴ خط. لحن دوستانه و دقیق باشد. اغراق نکن. در خط آخر یک سؤال کوتاه از مخاطب بپرس. هشتگ زیاد نگذار؛ حداکثر سه تا." },
-    { id:"c2", cat:"content", title:"ایدهٔ استوری سه‌قسمتی", preview:"سه قاب پشت‌سرهم برای نشان دادن یک مهارت یا پروژه.", text:"برای نشان دادن این مهارت یا پروژه سه قاب استوری پشت‌سرهم طراحی کن. برای هر قاب بنویس روی تصویر چه دیده شود و متن روی قاب چه باشد. متن هر قاب حداکثر ۱۲ کلمه باشد. قاب آخر دعوت به دیدن کار کامل باشد." },
-    { id:"c3", cat:"content", title:"معرفی کار در یک دقیقه", preview:"متنی که بشود در یک دقیقه برای معلم یا دوست خواند.", text:"یک متن معرفی یک‌دقیقه‌ای برای این کار بنویس. ساختار: مسئله، کاری که کردم، نتیجه، و چیزی که هنوز کامل نیست. جمله‌ها کوتاه باشند. اگر عددی لازم است و من نداده‌ام، جای خالی بگذار." },
-    { id:"c4", cat:"content", title:"بازنویسی برای هم‌کلاسی", preview:"متن رسمی را به زبان خودمانی و روشن برگردان.", text:"این متن را برای یک هم‌کلاسی بازنویسی کن. معنی عوض نشود. جمله‌ها کوتاه‌تر شوند. اصطلاح سخت معنی شود. در پایان یک جمله بنویس که کدام بخش هنوز مبهم مانده است." },
-    { id:"k1", cat:"code", title:"توضیح خط‌به‌خط کد", preview:"هر بخش کد را در یک جملهٔ فارسی بگو چه کار می‌کند.", text:"این کد را خط‌به‌خط به فارسی توضیح بده. برای هر بخش بگو چه چیزی را نگه می‌دارد و چه چیزی را نشان می‌دهد. اگر خطی را نمی‌شود با اطمینان معنی کرد، همان را جدا علامت بزن. کد را عوض نکن مگر من بخواهم." },
-    { id:"k2", cat:"code", title:"پیدا کردن خطا با متن کامل", preview:"متن خطا و چند خط اطرافش را بده تا علت جدا شود.", text:"این خطا را پیدا کن. متن خطا و چند خط اطرافش را می‌فرستم. اول بگو خطا از کدام خط است. بعد علت را در یک بند بگو. بعد یک اصلاح کوچک پیشنهاد بده. اگر اطلاعات کم است، دقیقاً بگو چه چیزی را باید بفرستم." },
-    { id:"k3", cat:"code", title:"صفحهٔ کوچک با سه بخش", preview:"عنوان، پاراگراف و دکمه؛ بعد خودت فایل را باز کن.", text:"یک صفحهٔ HTML کوچک بساز با عنوان، یک پاراگراف و یک دکمه. موضوع را خودم می‌نویسم. CSS ساده و خوانا باشد. در پایان بگو فایل را با چه نامی ذخیره کنم و چطور در مرورگر باز کنم. کد اضافه و کتابخانهٔ بیرونی نگذار." },
-    { id:"k4", cat:"code", title:"بررسی خروجی دستیار", preview:"کد پیشنهادی را با سه آزمون ساده محک بزن.", text:"این کد را بررسی کن. بگو آیا خواسته را انجام می‌دهد یا نه. سه آزمون ساده پیشنهاد بده: اجرا، مقایسه با خواسته، و یک تغییر کوچک. اگر باگ دیدی، خط را مشخص کن. تعریف کلی نکن." },
-    { id:"i1", cat:"image", title:"پوستر پروژهٔ کلاسی", preview:"سوژه، نور و جای خالی برای عنوان را دقیق توصیف کن.", text:"پوستر عمودی برای پروژهٔ کلاسی. سوژه در مرکز، پس‌زمینه خلوت، نور نرم عصر. بالای تصویر جای خالی برای عنوان بماند. سبک عکس واقع‌گرا. متن فارسی روی تصویر ننویس." },
-    { id:"i2", cat:"image", title:"جلد جزوهٔ درس", preview:"یک شیء مشخص، نور پنجره، و فضای خالی برای اسم درس.", text:"جلد جزوه. یک شیء مشخص مربوط به درس روی میز چوبی، نور پنجره از سمت چپ، پس‌زمینه خلوت. پایین تصویر فضای خالی برای نوشتن اسم درس باشد. سبک تصویرسازی تخت، رنگ‌ها محدود." },
-    { id:"i3", cat:"image", title:"تصویر مفهومی یک درس", preview:"مفهوم درس را با یک صحنهٔ ساده و قابل فهم نشان بده.", text:"یک تصویر مفهومی برای این درس بساز. فقط یک صحنه. سوژه مشخص باشد. استعاره شلوغ نگذار. نور روز، پس‌زمینه ساده. اگر مفهوم انتزاعی است، آن را با یک شیء یا مکان واقعی نشان بده." },
-    { id:"i4", cat:"image", title:"اصلاح فقط یک متغیر", preview:"همان توصیف قبلی را نگه دار و فقط نور یا پس‌زمینه را عوض کن.", text:"توصیف قبلی تصویر را نگه دار و فقط یک چیز را عوض کن: نور، یا پس‌زمینه، یا فاصلهٔ دوربین. سوژه عوض نشود. در جواب اول توصیف کامل جدید را بنویس، بعد در یک خط بگو کدام متغیر تغییر کرد." },
-    { id:"sp1", cat:"study", special:true, title:"درس ویژه: پرسش چندمرحله‌ای", preview:"یک مسئله را در سه پرسش پشت‌سرهم پیش ببر.", text:"این مسئله را در سه پرسش پشت‌سرهم پیش ببر. پرسش اول فقط تعریف را روشن کند. پرسش دوم یک مثال نقض بخواهد. پرسش سوم از من بخواهد جواب خودم را با منبع مقایسه کنم. جواب کامل را یکجا نده؛ هر مرحله را جدا نگه دار." }
+  const EXPLORE = [
+    { id:"portrait-cafe", cat:"portrait", title:"پرتره کافه‌ی بارانی", file:"portrait-cafe.jpg", prompt:"A young woman reading a book by a rain-streaked window in a cosy cafe, warm lamp light, soft reflections on the glass, realistic photo, 85mm lens, shallow depth of field, vertical 4:5." },
+    { id:"product-perfume", cat:"product", title:"عطر روی سنگ خیس", file:"product-perfume.jpg", prompt:"A glass perfume bottle on a wet black stone, water drops on the glass, single rim light from behind, dark studio background, premium product photo, square 1:1." },
+    { id:"product-sneakers", cat:"product", title:"کتونی معلق در هوا", file:"product-sneakers.jpg", prompt:"A pair of white sneakers floating in mid-air against a pastel blue background, soft shadow below, clean studio lighting, product photo, square 1:1." },
+    { id:"3d-bookshop", cat:"3d", title:"کتابفروشی مینیاتوری سه‌بعدی", file:"3d-bookshop.jpg", prompt:"3D render of a tiny cosy bookshop inside a glass jar, warm lights, miniature books and a sleeping cat, soft studio lighting, isometric view, square 1:1." },
+    { id:"3d-chai", cat:"3d", title:"فنجان چای خمیری سه‌بعدی", file:"3d-chai.jpg", prompt:"Cute 3D clay-style character of a smiling chai cup with little arms, pastel background, soft shadows, playful look, square 1:1." },
+    { id:"poster-coffee", cat:"poster", title:"پوستر افتتاحیه کافی‌شاپ", file:"poster-coffee.jpg", prompt:"Minimal poster for a coffee shop opening with a steaming cup illustration and the text \"Grand Opening\" at the top and \"Sunday 10 AM\" below, warm brown and cream colours, vertical 2:3." },
+    { id:"cyber-alley", cat:"cyber", title:"کوچه‌ی سایبرپانک بارانی", file:"cyber-alley.jpg", prompt:"Rain-soaked cyberpunk alleyway at night, neon signs in Japanese and English reflecting in every puddle, pink and cyan and orange washing the wet concrete, steam rising from grates, a lone figure in a trench coat, overhead cables strung with lanterns, low angle perspective, cinematic neon noir, high detail." },
+    { id:"anime-samurai", cat:"anime", title:"سامورایی سایبرپانک انیمه", file:"anime-samurai.jpg", prompt:"Cyberpunk samurai with neon-lit katana, traditional armor with chrome and circuit-board details, standing on rooftop overlooking neon megacity, dramatic backlight from giant holographic billboard, anime style, 2:3." },
+    { id:"anime-hacker", cat:"anime", title:"هکر نئونی توکیو", file:"anime-hacker.jpg", prompt:"Cyberpunk anime portrait, female hacker with neon pink hair and glowing cybernetic eye, leather jacket with chrome details, neon-lit Tokyo alley at night, rain reflecting purple and pink signs, Akira-inspired, 2:3." },
+    { id:"3d-mailbox", cat:"3d", title:"آیکون سه‌بعدی صندوق پست", file:"3d-mailbox.jpg", prompt:"3D icon of a mailbox with an envelope sticking out, made of smooth matte clay. Rounded edges, soft pastel blue and yellow. Centered, isometric view, soft studio light, plain white background. One object only, no text." },
+    { id:"poster-bottle", cat:"poster", title:"پوستر بطری نوشیدنی", file:"poster-bottle.jpg", prompt:"A 4:5 vertical commercial poster for a sparkling water brand. One frosted glass bottle stands in the center on wet dark slate, with fresh lime slices at its base. Plain deep green background, soft light from the upper left, realistic water drops and reflections." },
+    { id:"product-mug", cat:"product", title:"ماگ سرامیکی مینیمال", file:"product-mug.jpg", prompt:"A product photo for an online store. A matte sage-green ceramic travel mug with a cork lid stands on a pale stone block. Soft light from the upper left, one clean shadow to the right, warm off-white background." }
   ];
-  const PROMPT_CATS = { study:"درس و تحقیق", content:"تولید محتوا", code:"کدنویسی", image:"ساخت تصویر" };
+  const EXPLORE_CATS = { portrait:"پرتره", product:"محصول", "3d":"سه‌بعدی", cyber:"سایبرپانک", anime:"انیمه", poster:"پوستر" };
+  const SPECIAL_LESSON = "این مسئله را در سه پرسش پشت‌سرهم پیش ببر. پرسش اول فقط تعریف را روشن کند. پرسش دوم یک مثال نقض بخواهد. پرسش سوم از من بخواهد جواب خودم را با منبع مقایسه کنم. جواب کامل را یکجا نده؛ هر مرحله را جدا نگه دار.";
   const INVITE_BASE = "https://rohamai.github.io/rohamai/";
   let deferredInstall = null;
-  let promptCat = "all";
-  let promptOpen = false;
+  let exploreCat = "all";
+  let exploreSavedOnly = false;
+  let exploreSheetId = "";
+  let imageMode = "explore";
 
   function isStandalone() {
     return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -1661,7 +1703,7 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     if ($("home-invite-copy")) $("home-invite-copy").textContent = label + " → باز شدن درس ویژه";
     const unlocked = state.invited >= 2;
     if ($("special-lesson-title")) $("special-lesson-title").textContent = unlocked ? "درس ویژه باز شد" : "با دعوت دو دوست باز می‌شود";
-    if ($("special-lesson-copy")) $("special-lesson-copy").textContent = unlocked ? "پرامپت پرسش چندمرحله‌ای در کتابخانه آماده است." : label + " → باز شدن درس ویژه. لینک دعوت در پروفایل است.";
+    if ($("special-lesson-copy")) $("special-lesson-copy").textContent = unlocked ? "درس پرسش چندمرحله‌ای باز شد. آن را در گفتگو امتحان کن." : label + " → باز شدن درس ویژه. لینک دعوت در پروفایل است.";
     const specialBtn = document.querySelector("#special-lesson [data-act='open-special-lesson']");
     if (specialBtn) specialBtn.hidden = !unlocked;
   }
@@ -1682,70 +1724,120 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       history.replaceState(null, "", clean);
     } catch (e) {}
   }
-  function renderPrompts() {
-    const list = $("prompt-list");
-    const lib = $("prompt-lib");
-    if (!list || !lib) return;
-    lib.hidden = !promptOpen;
-    const chatBox = document.querySelector('.panel[data-panel="chat"] > .card.pad:not(.prompt-lib)');
-    if (chatBox) chatBox.hidden = promptOpen;
-    const toggle = $("prompt-toggle");
-    if (toggle) toggle.classList.toggle("on", promptOpen);
-    document.querySelectorAll("#prompt-filters button").forEach((b) => b.classList.toggle("on", b.dataset.cat === promptCat));
+  function exploreById(id) { return EXPLORE.find((item) => item.id === id); }
+  function exploreQuery() {
+    const input = $("explore-q");
+    return ((input && input.value) || "").trim().toLowerCase();
+  }
+  function paintImageMode() {
+    const explore = imageMode !== "studio";
+    if ($("explore-view")) $("explore-view").hidden = !explore;
+    if ($("studio-view")) $("studio-view").hidden = explore;
+    document.querySelectorAll("[data-act='image-mode']").forEach((b) => b.classList.toggle("on", b.dataset.mode === imageMode));
+    if (activePanel === "image") $("app-title").textContent = explore ? "اکسپلور پرامپت" : "ساخت تصویر";
+  }
+  function renderExplore() {
+    const grid = $("explore-grid");
+    if (!grid) return;
+    paintImageMode();
     const saved = savedPrompts();
-    const unlocked = inviteState().invited >= 2;
-    list.replaceChildren();
-    PROMPTS.filter((item) => {
-      if (item.special && !unlocked) return false;
-      if (promptCat === "all") return true;
-      return item.cat === promptCat;
-    }).forEach((item) => {
-      const card = document.createElement("article");
-      card.className = "card prompt-card";
-      const meta = document.createElement("div"); meta.className = "prompt-meta";
-      const pill = document.createElement("span"); pill.className = "prompt-pill"; pill.textContent = item.special ? "ویژه" : (PROMPT_CATS[item.cat] || "");
-      meta.append(pill);
-      const h = document.createElement("h3"); h.textContent = item.title;
-      const p = document.createElement("p"); p.className = "muted"; p.textContent = item.preview;
-      const actions = document.createElement("div"); actions.className = "prompt-actions";
-      const copyBtn = document.createElement("button"); copyBtn.type = "button"; copyBtn.className = "btn ghost"; copyBtn.dataset.act = "copy-prompt"; copyBtn.dataset.id = item.id; copyBtn.textContent = "کپی";
-      const saveBtn = document.createElement("button"); saveBtn.type = "button"; saveBtn.className = "btn ghost"; saveBtn.dataset.act = "save-prompt"; saveBtn.dataset.id = item.id; saveBtn.textContent = saved.indexOf(item.id) >= 0 ? "ذخیره شد" : "ذخیره";
-      const testBtn = document.createElement("button"); testBtn.type = "button"; testBtn.className = "btn mint"; testBtn.dataset.act = "test-prompt"; testBtn.dataset.id = item.id; testBtn.textContent = "تست مستقیم";
-      actions.append(copyBtn, saveBtn, testBtn);
-      card.append(meta, h, p, actions);
-      list.append(card);
+    const q = exploreQuery();
+    const savedBtn = $("explore-saved-btn");
+    if (savedBtn) savedBtn.classList.toggle("on", exploreSavedOnly);
+    document.querySelectorAll("#explore-chips button").forEach((b) => b.classList.toggle("on", b.dataset.cat === exploreCat));
+    const items = EXPLORE.filter((item) => {
+      if (exploreSavedOnly && saved.indexOf(item.id) < 0) return false;
+      if (exploreCat !== "all" && item.cat !== exploreCat) return false;
+      if (!q) return true;
+      return (item.title + " " + item.prompt + " " + (EXPLORE_CATS[item.cat] || "")).toLowerCase().indexOf(q) >= 0;
     });
-    paintIcons(list);
+    grid.replaceChildren();
+    items.forEach((item) => {
+      const tile = document.createElement("article");
+      tile.className = "explore-tile";
+      tile.dataset.id = item.id;
+      const hit = document.createElement("button");
+      hit.type = "button";
+      hit.className = "explore-hit";
+      hit.dataset.act = "copy-explore";
+      hit.dataset.id = item.id;
+      hit.setAttribute("aria-label", "کپی پرامپت " + item.title);
+      const img = document.createElement("img");
+      img.src = "./assets/explore/" + item.file;
+      img.alt = item.title;
+      img.width = 720;
+      img.height = 960;
+      img.decoding = "async";
+      const label = document.createElement("span");
+      label.className = "explore-label";
+      label.textContent = item.title;
+      hit.append(img, label);
+      const tools = document.createElement("div");
+      tools.className = "explore-tools";
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.dataset.act = "save-explore";
+      saveBtn.dataset.id = item.id;
+      saveBtn.setAttribute("aria-label", saved.indexOf(item.id) >= 0 ? "برداشتن از ذخیره" : "ذخیره پرامپت");
+      saveBtn.innerHTML = '<span class="ico" data-ico="bookmark"></span>';
+      const previewBtn = document.createElement("button");
+      previewBtn.type = "button";
+      previewBtn.dataset.act = "preview-explore";
+      previewBtn.dataset.id = item.id;
+      previewBtn.setAttribute("aria-label", "دیدن متن پرامپت");
+      previewBtn.innerHTML = '<span class="ico" data-ico="help"></span>';
+      tools.append(saveBtn, previewBtn);
+      tile.append(hit, tools);
+      grid.append(tile);
+    });
+    const empty = $("explore-empty");
+    if (empty) empty.hidden = items.length > 0;
+    paintIcons(grid);
   }
-  function promptById(id) { return PROMPTS.find((item) => item.id === id); }
-  function openPrompts() {
-    ensureApp();
-    promptOpen = true;
-    openPanel("chat");
-    renderPrompts();
-    const lib = $("prompt-lib");
-    if (lib) lib.scrollIntoView({ block: "nearest" });
+  function pulseTile(id) {
+    const tile = document.querySelector('.explore-tile[data-id="' + id + '"]');
+    if (!tile) return;
+    tile.classList.remove("copied");
+    void tile.offsetWidth;
+    tile.classList.add("copied");
+    setTimeout(() => tile.classList.remove("copied"), 480);
   }
-  function testPrompt(id) {
-    const item = promptById(id);
+  function copyExplore(id) {
+    const item = exploreById(id);
     if (!item) return;
-    promptOpen = false;
-    ensureApp();
-    if (item.cat === "image") {
-      openPanel("image");
-      const input = $("image-prompt");
-      if (input) { input.value = item.text; input.focus(); }
-      return;
-    }
-    if (item.cat === "code") {
-      openPanel("code");
-      const input = $("code-prompt");
-      if (input) { input.value = item.text; input.focus(); }
-      return;
-    }
-    openPanel("chat");
-    const input = $("message");
-    if (input) { input.value = item.text; input.focus(); }
+    copyText(item.prompt, "پرامپت کپی شد ✓");
+    pulseTile(id);
+  }
+  function openExploreSheet(id) {
+    const item = exploreById(id);
+    if (!item) return;
+    exploreSheetId = id;
+    $("explore-sheet-title").textContent = item.title;
+    $("explore-sheet-img").src = "./assets/explore/" + item.file;
+    $("explore-sheet-img").alt = item.title;
+    $("explore-sheet-cat").textContent = EXPLORE_CATS[item.cat] || "";
+    $("explore-sheet-text").textContent = item.prompt;
+    const toastEl = $("toast");
+    if (toastEl) toastEl.classList.remove("show");
+    $("explore-sheet").hidden = false;
+    $("explore-scrim").hidden = false;
+    document.body.classList.add("overlay-open");
+    paintIcons($("explore-sheet"));
+  }
+  function closeExploreSheet() {
+    const sheet = $("explore-sheet");
+    const scrim = $("explore-scrim");
+    if (sheet) sheet.hidden = true;
+    if (scrim) scrim.hidden = true;
+    document.body.classList.remove("overlay-open");
+  }
+  function toggleExploreSave(id) {
+    const list = savedPrompts();
+    const i = list.indexOf(id);
+    if (i >= 0) list.splice(i, 1); else list.push(id);
+    writeJson("roham_prompt_saves", list);
+    renderExplore();
+    toast(i >= 0 ? "از ذخیره‌ها برداشته شد." : "پرامپت ذخیره شد.");
   }
 
   function paintIcons(root) {
@@ -1861,12 +1953,12 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
     if (name === "quiz") renderQuiz(false);
     if (name === "courses") { renderCourseBoard(); paintGrowth(); }
     if (name === "home") paintGrowth();
-    if (name === "chat") renderPrompts();
+    if (name === "image") renderExplore();
     if (name === "pay") paintPay();
   }
   function closeOverlays() {
     hideTour();
-    ["land-sheet", "land-scrim", "ver-sheet", "ver-scrim", "pwa-sheet", "pwa-scrim"].forEach((id) => { const el = $(id); if (el) el.hidden = true; });
+    ["land-sheet", "land-scrim", "ver-sheet", "ver-scrim", "pwa-sheet", "pwa-scrim", "explore-sheet", "explore-scrim"].forEach((id) => { const el = $(id); if (el) el.hidden = true; });
     document.body.classList.remove("overlay-open");
     closeCountries();
   }
@@ -3054,29 +3146,30 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
       if (navigator.share) navigator.share(payload).catch(() => copyText(link, "لینک دعوت کپی شد."));
       else copyText(link, "لینک دعوت کپی شد.");
     }
-    else if (act === "open-prompts") openPrompts();
-    else if (act === "toggle-prompts") { promptOpen = !promptOpen; renderPrompts(); }
-    else if (act === "prompt-filter") { promptCat = node.dataset.cat || "all"; renderPrompts(); }
-    else if (act === "copy-prompt") {
-      const item = promptById(node.dataset.id);
+    else if (act === "image-mode") { imageMode = node.dataset.mode === "studio" ? "studio" : "explore"; paintImageMode(); if (imageMode === "explore") renderExplore(); }
+    else if (act === "explore-filter") { exploreCat = node.dataset.cat || "all"; renderExplore(); }
+    else if (act === "explore-saved") { exploreSavedOnly = !exploreSavedOnly; renderExplore(); }
+    else if (act === "copy-explore") copyExplore(node.dataset.id);
+    else if (act === "save-explore") toggleExploreSave(node.dataset.id);
+    else if (act === "preview-explore") openExploreSheet(node.dataset.id);
+    else if (act === "close-explore-sheet") closeExploreSheet();
+    else if (act === "copy-explore-sheet") {
+      const item = exploreById(exploreSheetId);
       if (!item) return;
-      copyText(item.text, "پرامپت کپی شد.");
-      flashButton(node, "کپی شد");
+      copyText(item.prompt, "پرامپت کپی شد ✓");
     }
-    else if (act === "save-prompt") {
-      const id = node.dataset.id;
-      const list = savedPrompts();
-      const i = list.indexOf(id);
-      if (i >= 0) list.splice(i, 1); else list.push(id);
-      writeJson("roham_prompt_saves", list);
-      renderPrompts();
-      toast(i >= 0 ? "از ذخیره‌ها برداشته شد." : "پرامپت ذخیره شد.");
+    else if (act === "studio-explore-sheet") {
+      const item = exploreById(exploreSheetId);
+      closeExploreSheet();
+      imageMode = "studio";
+      openPanel("image");
+      if (item && $("image-prompt")) { $("image-prompt").value = item.prompt; $("image-prompt").focus(); }
     }
-    else if (act === "test-prompt") testPrompt(node.dataset.id);
     else if (act === "open-special-lesson") {
       if (inviteState().invited < 2) { toast("درس ویژه بعد از دو دعوت باز می‌شود."); return; }
-      promptCat = "study";
-      openPrompts();
+      openPanel("chat");
+      const input = $("message");
+      if (input) { input.value = SPECIAL_LESSON; input.focus(); }
     }
     else if (act === "chip") sendChat(node.dataset.text);
     else if (act === "clear-chat") { chatToken++; $("log").replaceChildren(); addMsg("گفت‌وگو پاک شد.", "bot"); }
@@ -3154,6 +3247,8 @@ html[data-theme="light"] .dots{background-image:radial-gradient(rgba(29,29,31,.1
   if (signupForm) signupForm.addEventListener("submit", (e) => { e.preventDefault(); submitSignup(); });
   $("chat-form").addEventListener("submit", (e) => { e.preventDefault(); sendChat(); });
   $("image-form").addEventListener("submit", (e) => { e.preventDefault(); makeImage($("image-prompt").value); });
+  const exploreQ = $("explore-q");
+  if (exploreQ) exploreQ.addEventListener("input", () => renderExplore());
   $("code-form").addEventListener("submit", (e) => { e.preventDefault(); codeAnswer($("code-prompt").value.trim()); });
   $("profile-form").addEventListener("submit", (e) => {
     e.preventDefault();

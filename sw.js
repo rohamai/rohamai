@@ -1,4 +1,4 @@
-const CACHE = "roham-ai-v1";
+const CACHE = "roham-ai-v2";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -6,7 +6,19 @@ const PRECACHE = [
   "./icon-192.png",
   "./icon-512.png",
   "./icon-512-maskable.png",
-  "./apple-touch-icon.png"
+  "./apple-touch-icon.png",
+  "./assets/explore/portrait-cafe.jpg",
+  "./assets/explore/product-perfume.jpg",
+  "./assets/explore/product-sneakers.jpg",
+  "./assets/explore/3d-bookshop.jpg",
+  "./assets/explore/3d-chai.jpg",
+  "./assets/explore/poster-coffee.jpg",
+  "./assets/explore/cyber-alley.jpg",
+  "./assets/explore/anime-samurai.jpg",
+  "./assets/explore/anime-hacker.jpg",
+  "./assets/explore/3d-mailbox.jpg",
+  "./assets/explore/poster-bottle.jpg",
+  "./assets/explore/product-mug.jpg"
 ];
 
 self.addEventListener("install", (event) => {
