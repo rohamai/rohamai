@@ -1,4 +1,4 @@
-const CACHE = "roham-ai-v5";
+const CACHE = "roham-ai-v7";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -8,6 +8,10 @@ const PRECACHE = [
   "./icon-512.png",
   "./icon-512-maskable.png",
   "./apple-touch-icon.png",
+  "./assets/fonts/Estedad-FD-wght.woff2",
+  "./assets/fonts/Estedad-wght.woff2",
+  "./assets/fonts/Mikhak-FD-wght.woff2",
+  "./assets/fonts/Mikhak-wght.woff2",
   "./assets/explore/portrait-cafe.jpg",
   "./assets/explore/product-perfume.jpg",
   "./assets/explore/product-sneakers.jpg",
@@ -24,8 +28,12 @@ const PRECACHE = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => cache.addAll(PRECACHE))
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {

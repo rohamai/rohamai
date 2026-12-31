@@ -1,6 +1,6 @@
 # رهام AI
 
-Static Persian site for GitHub Pages: `index.html`, `assets/demo.mp4` (shared lesson sample), and `assets/product-tour.mp4` (landing walkthrough). Styles, script, and Vazirmatn live in `index.html`. The landing hero plays that product tour. Sign-in uses a still of the same page. Vazirmatn is the free stand-in for Dana / IRANYekan (SIL Open Font License, `Vazirmatn-OFL.txt`).
+Static Persian site for GitHub Pages: `index.html`, `assets/demo.mp4` (shared lesson sample), and `assets/product-tour.mp4` (landing walkthrough). Styles and script live in `index.html`. Headings use Mikhak and body/UI text uses Estedad; both OFL-1.1 variable WOFF2 files are bundled in `assets/fonts/` for offline PWA use. The landing hero plays that product tour. Sign-in uses a still of the same page.
 
 `manifest.webmanifest`, `sw.js`, and the `ر` icons make the site installable. Paths are relative so GitHub Pages can serve them from `/rohamai/`. Explore prompt photos live in `assets/explore/` and are cached with the app shell.
 
