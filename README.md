@@ -4,6 +4,8 @@ Static Persian site for GitHub Pages: `index.html`, `assets/demo.mp4` (shared le
 
 Sections change with the URL hash (`#home`, `#chat`, `#image`, `#code`, `#assistant`, `#blogs`, `#plans`, `#admin`). That does not reload the page, so the aura and dot-field background keep running.
 
+On a phone, a floating pill dock sits above the bottom edge for خانه، دوره‌ها، گفتگو، تصویر، and پروفایل. Laptop navigation stays in the header and the side column.
+
 ## Preview
 
 Open the commit on htmlpreview (no merge):
