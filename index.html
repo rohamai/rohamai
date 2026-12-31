@@ -83,8 +83,11 @@ body.calm .aura{opacity:.35}
 .mark{width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-items:center;background:var(--cta);color:#fff;font-weight:800;font-size:.95rem;box-shadow:0 0 0 1px color-mix(in srgb,var(--cyan) 32%,transparent),0 8px 18px color-mix(in srgb,var(--violet) 26%,transparent)}
 .brand b{color:var(--text);font-weight:800}
 .land-nav{display:flex;align-items:center;gap:4px}
-.land-nav a{color:var(--muted);font-size:15px;font-weight:600;background:transparent;border:0;min-height:40px;padding:0 14px;border-radius:var(--r-pill);display:inline-flex;align-items:center;cursor:pointer}
+.land-nav a{color:var(--muted);font-size:15px;font-weight:600;background:transparent;border:0;min-height:40px;padding:0 14px;border-radius:var(--r-pill);display:inline-flex;align-items:center;cursor:pointer;white-space:nowrap}
 .land-nav a:hover{background:color-mix(in srgb,var(--violet) 12%,var(--soft));color:var(--text)}
+.land-actions{display:flex;align-items:center;gap:8px;flex:none}
+.theme-icon{width:44px;height:44px;flex:none;border-radius:var(--r-pill);border:1px solid color-mix(in srgb,var(--violet) 22%,var(--line));background:var(--soft);color:var(--text);display:grid;place-items:center}
+.theme-icon:hover{border-color:color-mix(in srgb,var(--cyan) 36%,var(--line-strong));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
 .actions{display:flex;align-items:center;gap:8px}
 .header-cta{min-height:44px;padding:0 18px;max-width:none}
 .icon-btn{width:48px;height:48px;border-radius:var(--r-pill);border:0;background:transparent;color:var(--text);display:grid;place-items:center}
@@ -437,6 +440,7 @@ html[data-theme="dark"] .tabbar .dock-dot,html[data-theme="dark"] .tabbar .dock-
   .land-header,.land-inner{height:68px}
   .land-inner{flex-wrap:nowrap;gap:8px;padding:0}
   .land-nav,.header-login,.theme-icon,.brand small,.cta-long{display:none}
+  .header-menu{display:grid}
   .cta-short{display:inline}
   .header-cta{min-height:42px;padding:0 14px}
   .brand,.actions .btn.mint,.theme-toggle{white-space:nowrap;flex:none}
@@ -516,11 +520,18 @@ html[data-theme="dark"] .tabbar .dock-dot,html[data-theme="dark"] .tabbar .dock-
 .icon-btn.ring{border:1px solid var(--line-strong)}
 @media(max-width:900px){
   .land-nav,.header-login,.theme-icon{display:none}
+  .header-menu{display:grid}
   .land-inner{flex-wrap:nowrap}
   .hero{text-align:center}
   .lede{margin-inline:auto}
 }
 @media(min-width:901px){
+  .land-inner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px}
+  .land-inner .brand{justify-self:start}
+  .land-nav{justify-self:center}
+  .land-actions{justify-self:end}
+  .header-spacer{display:none}
+  .header-menu{display:none}
   .cta-short{display:none}
   .cta-long{display:inline}
   .hero{grid-template-columns:1.05fr .95fr;padding-top:28px}
@@ -717,9 +728,20 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
 <header class="land-header">
   <div class="wrap land-inner">
     <a class="brand" href="#top" data-act="go-landing"><span class="mark">ر</span><span>رهام</span></a>
-    <button type="button" class="btn mint header-cta" data-act="watch-first"><span class="cta-short">درس اول</span><span class="cta-long">درس اول را رایگان ببین</span></button>
+    <nav id="land-nav" class="land-nav" aria-label="معرفی">
+      <a href="#top" data-scroll="top">خانه</a>
+      <a href="#features" data-scroll="features">دوره‌ها</a>
+      <a href="#steps" data-scroll="steps">۳ قدم</a>
+      <a href="#pricing" data-scroll="pricing">قیمت‌ها</a>
+      <a href="#faq" data-scroll="faq">پرسش‌ها</a>
+      <a href="#notes" data-scroll="notes">وبلاگ</a>
+    </nav>
     <div class="header-spacer"></div>
-    <button type="button" class="header-menu" data-act="toggle-land-nav" aria-label="منو"><span class="ico" data-ico="menu"></span></button>
+    <div class="land-actions">
+      <button type="button" class="theme-icon" data-act="theme-flip" aria-label="پوسته"><span class="ico" data-ico="sun" data-theme-ico="1"></span></button>
+      <button type="button" class="btn mint header-cta" data-act="watch-first"><span class="cta-short">درس اول</span><span class="cta-long">درس اول را رایگان ببین</span></button>
+    </div>
+    <button type="button" class="header-menu" data-act="toggle-land-nav" aria-label="منو" aria-expanded="false" aria-controls="land-sheet"><span class="ico" data-ico="menu"></span></button>
   </div>
 </header>
 <div id="land-scrim" class="land-scrim" hidden data-act="close-sheet"></div>
@@ -2290,6 +2312,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     hideTour();
     ["land-sheet", "land-scrim", "ver-sheet", "ver-scrim", "pwa-sheet", "pwa-scrim", "explore-sheet", "explore-scrim"].forEach((id) => { const el = $(id); if (el) el.hidden = true; });
     document.body.classList.remove("overlay-open");
+    const menuBtn = document.querySelector(".header-menu"); if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
     closeCountries();
   }
   function enterApp(startTour) {
@@ -3398,12 +3421,13 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       document.body.classList.toggle("calm");
       if ($("set-calm")) $("set-calm").checked = document.body.classList.contains("calm");
     }
-    else if (act === "close-sheet") { $("land-sheet").hidden = true; $("land-scrim").hidden = true; document.body.classList.remove("overlay-open"); }
+    else if (act === "close-sheet") { $("land-sheet").hidden = true; $("land-scrim").hidden = true; document.body.classList.remove("overlay-open"); const menuBtn = document.querySelector(".header-menu"); if (menuBtn) menuBtn.setAttribute("aria-expanded", "false"); }
     else if (act === "toggle-land-nav") {
       const open = $("land-sheet").hidden;
       $("land-sheet").hidden = !open; $("land-scrim").hidden = !open;
       document.body.classList.toggle("overlay-open", open);
       document.querySelector(".land-header").classList.remove("hide");
+      node.setAttribute("aria-expanded", open ? "true" : "false");
     }
     else if (act === "toggle-side") { if (window.innerWidth < 901) $("side").classList.toggle("open"); }
     else if (act === "toggle-country") { const p = $("country-panel"); if (!p) return; p.hidden = !p.hidden; if (!p.hidden) fillCountries("country-list", "country-search", 1); }
@@ -3554,7 +3578,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const countryPanel2 = $("country-panel-2");
     if (countryPanel2 && !event.target.closest("#country2")) countryPanel2.hidden = true;
     const scroll = event.target.closest("[data-scroll]");
-    if (scroll) { event.preventDefault(); const nav = $("land-nav"); if (nav) nav.classList.remove("open"); $("land-sheet").hidden = true; $("land-scrim").hidden = true; document.body.classList.remove("overlay-open"); scrollToSection(scroll.getAttribute("data-scroll")); return; }
+    if (scroll) { event.preventDefault(); const nav = $("land-nav"); if (nav) nav.classList.remove("open"); $("land-sheet").hidden = true; $("land-scrim").hidden = true; document.body.classList.remove("overlay-open"); const menuBtn = document.querySelector(".header-menu"); if (menuBtn) menuBtn.setAttribute("aria-expanded", "false"); scrollToSection(scroll.getAttribute("data-scroll")); return; }
     const act = event.target.closest("[data-act]");
     if (act) {
       if (act.getAttribute("data-act") !== "do-login") event.preventDefault();
@@ -3617,7 +3641,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   $("user-search").addEventListener("input", renderAdmin);
   $("set-calm").addEventListener("change", () => document.body.classList.toggle("calm", $("set-calm").checked));
   $("set-tips").addEventListener("change", () => { try { localStorage.setItem("roham_tips", $("set-tips").checked ? "1" : "0"); } catch (e) {} toast($("set-tips").checked ? "نکته‌ها روشن شد." : "نکته‌ها خاموش شد."); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeCountries(); const nav = $("land-nav"); if (nav) nav.classList.remove("open"); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeCountries(); const nav = $("land-nav"); if (nav) nav.classList.remove("open"); if ($("land-sheet") && !$("land-sheet").hidden) { $("land-sheet").hidden = true; $("land-scrim").hidden = true; document.body.classList.remove("overlay-open"); const menuBtn = document.querySelector(".header-menu"); if (menuBtn) menuBtn.setAttribute("aria-expanded", "false"); } } });
   document.addEventListener("focusin", (e) => {
     const el = e.target;
     if (!el || window.innerWidth > 980) return;
@@ -3655,7 +3679,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     nums.forEach((n, i) => n.classList.toggle("on", head >= i * 100 / (nums.length - 1)));
   }
   let lastY = 0;
-  window.addEventListener("resize", () => { if (!$("tour").hidden) placeTour(); drawSnake(); });
+  window.addEventListener("resize", () => { if (!$("tour").hidden) placeTour(); drawSnake(); if (window.innerWidth >= 901 && $("land-sheet") && !$("land-sheet").hidden) { $("land-sheet").hidden = true; $("land-scrim").hidden = true; document.body.classList.remove("overlay-open"); const menuBtn = document.querySelector(".header-menu"); if (menuBtn) menuBtn.setAttribute("aria-expanded", "false"); } });
   window.addEventListener("scroll", () => {
     const header = document.querySelector(".land-header");
     const y = window.scrollY || 0;
