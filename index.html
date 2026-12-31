@@ -114,8 +114,8 @@ html[data-theme="light"] .hero h1 em{background:linear-gradient(135deg,var(--acc
 .hero-stage{position:relative;min-height:0;display:grid;place-items:center}
 .hero-slot{width:min(480px,100%);aspect-ratio:5/5.35;border-radius:var(--r-xl);position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .mascot-card{
-  --mascot-pearl:#F4F7FB;--mascot-silver:#D5DEEA;--mascot-shade:#8FA0B6;--mascot-deep:#5C6C84;
-  --mascot-face:#0D1025;--mascot-eye:#22D3EE;--mascot-eye-core:#E8FBFF;--mascot-glow:#2563EB;--mascot-glow-2:#22D3EE;
+  --mascot-pearl:#2A3148;--mascot-silver:#1A2033;--mascot-shade:#0B0E1A;--mascot-deep:#070815;
+  --mascot-face:#070815;--mascot-eye:#22D3EE;--mascot-eye-core:#E8FBFF;--mascot-glow:#2563EB;--mascot-glow-2:#22D3EE;
   --mascot-cobalt:#2563EB;--mascot-glass:rgba(13,16,37,.52);--mascot-glass-line:rgba(34,211,238,.32);
   --mascot-floor:rgba(7,8,21,.58);--mascot-pill:rgba(13,16,37,.64);--mascot-bubble:#F7F8FF;--mascot-bubble-text:#070815;
   --mascot-ink:#F4F6FF;--mascot-soft:#B7C0D8;
@@ -129,8 +129,8 @@ html[data-theme="light"] .hero h1 em{background:linear-gradient(135deg,var(--acc
   color:var(--mascot-ink);
 }
 html[data-theme="light"] .mascot-card{
-  --mascot-pearl:#FFFFFF;--mascot-silver:#E7EEF6;--mascot-shade:#B7C4D6;--mascot-deep:#8A9BB0;
-  --mascot-face:#0D1025;--mascot-eye:#2563EB;--mascot-eye-core:#F4FBFF;--mascot-glow:#2563EB;--mascot-glow-2:#7C3AED;
+  --mascot-pearl:#3A425C;--mascot-silver:#232A40;--mascot-shade:#12182A;--mascot-deep:#0B0E1A;
+  --mascot-face:#0B0E1A;--mascot-eye:#2563EB;--mascot-eye-core:#F4FBFF;--mascot-glow:#2563EB;--mascot-glow-2:#7C3AED;
   --mascot-cobalt:#2563EB;--mascot-glass:rgba(255,255,255,.7);--mascot-glass-line:rgba(124,58,237,.22);
   --mascot-floor:rgba(13,16,37,.16);--mascot-pill:rgba(255,255,255,.84);--mascot-bubble:#0D1025;--mascot-bubble-text:#F7F8FF;
   --mascot-ink:#070815;--mascot-soft:#4A5168;
@@ -198,10 +198,10 @@ html[data-theme="light"] .mascot-grid{opacity:.38}
 .mascot-chip.on i{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
 .mascot-chip.on,.mascot-chip:hover,.mascot-chip:focus-visible{border-color:var(--mascot-glow-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--violet) 22%,transparent),0 12px 24px rgba(0,0,0,.16)}
 .mascot-stage{position:absolute;inset:48px 18px 92px;z-index:2;display:grid;place-items:center;transform:translate3d(calc(var(--px,0) * 4px),calc(var(--py,0) * 3px),0);will-change:transform}
-.mascot-hit{appearance:none;border:0;background:transparent;padding:0;width:min(100%,240px);height:100%;max-height:300px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;border-radius:28px}
+.mascot-hit{appearance:none;border:0;background:transparent;padding:0;width:min(100%,286px);height:100%;max-height:340px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;border-radius:28px}
 .mascot-hit:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .mascot-svg{width:100%;height:100%;overflow:visible;display:block}
-.mascot-float,.mascot-tilt,.mascot-head,.mascot-crest,.mascot-arm,.mascot-eye,.mascot-pupil,.mascot-lid,.mascot-smile{transform-box:fill-box;transform-origin:center}
+.mascot-float,.mascot-tilt,.mascot-head,.mascot-crest,.mascot-arm,.mascot-eye,.mascot-pupil,.mascot-lid,.mascot-gyro{transform-box:fill-box;transform-origin:center}
 .mascot-float{animation:mascot-float 4.4s ease-in-out infinite;will-change:transform}
 .mascot-tilt{transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotate(var(--tilt,0deg));will-change:transform}
 .mascot-head{transform:translate3d(var(--hx,0px),var(--hy,0px),0) rotate(var(--htilt,0deg));will-change:transform}
@@ -212,10 +212,14 @@ html[data-theme="light"] .mascot-grid{opacity:.38}
 .mascot-lid{transform:scaleY(var(--blink,0));transform-origin:center top}
 .mascot-card.is-happy .mascot-eye-open{opacity:0}
 .mascot-card.is-happy .mascot-eye-happy{opacity:1}
-.mascot-card.is-happy .mascot-smile{transform:scaleX(1.12) translateY(1px)}
-.mascot-card.is-happy .mascot-eye-glow{opacity:.9}
+.mascot-card.is-happy .mascot-eye-glow{opacity:.95}
 .mascot-eye-happy{opacity:0}
 .mascot-eye-glow{opacity:.42;transition:opacity .2s var(--ease);pointer-events:none}
+.mascot-gyro{animation:mascot-gyro 7.5s linear infinite;transform-origin:160px 246px}
+.mascot-card.mode-chat{--mascot-eye:#22D3EE;--mascot-glow-2:#22D3EE}
+.mascot-card.mode-image{--mascot-eye:#C4B5FD;--mascot-glow-2:#A78BFA}
+.mascot-card.mode-code{--mascot-eye:#93C5FD;--mascot-glow-2:#60A5FA}
+.mascot-lid{fill:#0B0E1A}
 .mascot-card.is-bounce .mascot-float{animation:mascot-bounce .7s var(--ease)}
 .mascot-card.is-wave .mascot-arm-r{animation:mascot-wave .7s var(--ease)}
 .mascot-floor{transform-box:fill-box;transform-origin:center;animation:mascot-floor 4.4s ease-in-out infinite}
@@ -233,6 +237,7 @@ html[data-theme="light"] .mascot-grid{opacity:.38}
 @keyframes mascot-orbit{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.55}50%{transform:translate(-50%,-50%) scale(1.06);opacity:.95}}
 @keyframes mascot-mote{0%,100%{transform:translate3d(0,0,0);opacity:.25}50%{transform:translate3d(8px,-14px,0);opacity:.9}}
 @keyframes mascot-chip-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-6px,0)}}
+@keyframes mascot-gyro{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .auth-brand{display:flex;flex-direction:column;align-items:center;gap:10px}
 .auth-still{width:min(100%,320px);aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card);display:block}
 .chip{display:none}
@@ -547,7 +552,7 @@ html[data-theme="dark"] .tabbar .dock-dot,html[data-theme="dark"] .tabbar .dock-
   .mascot-chip-slot.s2{top:50px;inset-inline-end:8px}
   .mascot-chip-slot.s3{bottom:78px;left:50%;right:auto;inset-inline:auto;transform:translate3d(calc(-50% + var(--px,0) * 10px),calc(var(--py,0) * 8px),0)}
   .mascot-stage{inset:86px 8px 108px}
-  .mascot-hit{width:min(100%,230px);max-height:250px}
+  .mascot-hit{width:min(100%,250px);max-height:280px}
   .mascot-orbits i:nth-child(1){width:132px;height:132px}
   .mascot-orbits i:nth-child(2){width:178px;height:178px}
   .mascot-orbits i:nth-child(3){width:226px;height:226px}
@@ -798,7 +803,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   .explore-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 }
 @media(prefers-reduced-motion:reduce){
-  .aura,.hero-slot,.track,.reveal,.panel.on,.auth-card,.tabbar .tab-pill,.mascot-float,.mascot-crest,.mascot-floor,.mascot-aurora,.mascot-orbits i,.mascot-motes i,.mascot-chip,.mascot-card.is-bounce .mascot-float,.mascot-card.is-wave .mascot-arm-r,.shell,.side,.side-toggle,.side-toggle .ico{animation:none!important;transition:none!important}
+  .aura,.hero-slot,.track,.reveal,.panel.on,.auth-card,.tabbar .tab-pill,.mascot-float,.mascot-crest,.mascot-floor,.mascot-aurora,.mascot-orbits i,.mascot-motes i,.mascot-chip,.mascot-gyro,.mascot-card.is-bounce .mascot-float,.mascot-card.is-wave .mascot-arm-r,.shell,.side,.side-toggle,.side-toggle .ico{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
   .mascot-tilt,.mascot-head,.mascot-pupil,.mascot-bg,.mascot-orbits,.mascot-stage,.mascot-chip-slot,.mascot-preview{transform:none!important}
   .mascot-chip-slot.s3{left:50%!important;transform:translateX(-50%)!important}
@@ -866,39 +871,32 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
           <button type="button" class="mascot-hit" id="mascot-hit" aria-label="با ربات رهام سلام کن">
             <svg class="mascot-svg" viewBox="0 0 320 360" role="img" aria-hidden="true">
               <defs>
-                <radialGradient id="mHead3d" cx="36%" cy="26%" r="74%">
-                  <stop offset="0" stop-color="#FFFFFF"/>
-                  <stop offset=".38" stop-color="var(--mascot-pearl)"/>
-                  <stop offset=".74" stop-color="var(--mascot-silver)"/>
-                  <stop offset="1" stop-color="var(--mascot-shade)"/>
-                </radialGradient>
-                <radialGradient id="mBody3d" cx="38%" cy="24%" r="78%">
-                  <stop offset="0" stop-color="#FFFFFF"/>
-                  <stop offset=".4" stop-color="var(--mascot-pearl)"/>
-                  <stop offset=".78" stop-color="var(--mascot-silver)"/>
-                  <stop offset="1" stop-color="var(--mascot-shade)"/>
-                </radialGradient>
-                <linearGradient id="mPearlSide" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="var(--mascot-silver)"/>
-                  <stop offset="1" stop-color="var(--mascot-deep)"/>
-                </linearGradient>
-                <linearGradient id="mFacetL" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="var(--mascot-deep)" stop-opacity=".38"/>
-                  <stop offset="1" stop-color="var(--mascot-deep)" stop-opacity="0"/>
-                </linearGradient>
-                <linearGradient id="mFacetR" x1="1" y1="0" x2="0" y2="0">
-                  <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
-                  <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-                </linearGradient>
-                <radialGradient id="mSpec" cx="32%" cy="20%" r="52%">
-                  <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
-                  <stop offset=".42" stop-color="#fff" stop-opacity=".18"/>
-                  <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-                </radialGradient>
-                <radialGradient id="mSocket" cx="50%" cy="38%" r="62%">
-                  <stop offset="0" stop-color="#1A1D3A"/>
+                <linearGradient id="mShell" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#3A435C"/>
+                  <stop offset=".38" stop-color="#1A2033"/>
+                  <stop offset=".72" stop-color="#101522"/>
                   <stop offset="1" stop-color="#070815"/>
-                </radialGradient>
+                </linearGradient>
+                <linearGradient id="mEdge" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#8EA0C4" stop-opacity=".55"/>
+                  <stop offset=".45" stop-color="#3A4664" stop-opacity=".2"/>
+                  <stop offset="1" stop-color="#070815" stop-opacity=".9"/>
+                </linearGradient>
+                <linearGradient id="mVisor" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#1B2438"/>
+                  <stop offset=".45" stop-color="#0B1020"/>
+                  <stop offset="1" stop-color="#070815"/>
+                </linearGradient>
+                <linearGradient id="mGlass" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/>
+                  <stop offset=".35" stop-color="#FFFFFF" stop-opacity=".06"/>
+                  <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="mFin" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#4B5878"/>
+                  <stop offset=".5" stop-color="#1C2438"/>
+                  <stop offset="1" stop-color="#0B0E1A"/>
+                </linearGradient>
                 <linearGradient id="mPrismL" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0" stop-color="#A5F3FC"/>
                   <stop offset="1" stop-color="#2563EB"/>
@@ -912,85 +910,77 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
                   <stop offset="1" stop-color="#22D3EE"/>
                 </linearGradient>
                 <radialGradient id="mGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0" stop-color="#22D3EE" stop-opacity=".62"/>
+                  <stop offset="0" stop-color="var(--mascot-glow-2)" stop-opacity=".7"/>
                   <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
                 </radialGradient>
                 <filter id="mSoft" x="-30%" y="-30%" width="160%" height="160%">
-                  <feGaussianBlur stdDeviation="4"/>
+                  <feGaussianBlur stdDeviation="3.4"/>
                 </filter>
+                <clipPath id="mVisorClip">
+                  <path d="M112 92c8-22 24-34 48-34s40 12 48 34c6 16 6 40 0 56-8 20-24 32-48 32s-40-12-48-32c-6-16-6-40 0-56z"/>
+                </clipPath>
               </defs>
-              <ellipse class="mascot-floor" cx="160" cy="332" rx="62" ry="11" fill="var(--mascot-floor)"/>
-              <ellipse cx="160" cy="326" rx="36" ry="7" fill="url(#mGlow)"/>
+              <ellipse class="mascot-floor" cx="160" cy="334" rx="58" ry="10" fill="var(--mascot-floor)"/>
+              <ellipse cx="160" cy="328" rx="34" ry="6" fill="url(#mGlow)"/>
               <g class="mascot-float">
                 <g class="mascot-tilt" id="mascot-tilt">
-                  <ellipse cx="160" cy="292" rx="58" ry="10" fill="#070815" opacity=".16" filter="url(#mSoft)"/>
                   <g class="mascot-arm mascot-arm-l">
-                    <rect x="86" y="214" width="26" height="56" rx="13" fill="url(#mPearlSide)"/>
-                    <rect x="89" y="216" width="21" height="50" rx="10.5" fill="url(#mBody3d)"/>
-                    <ellipse cx="97" cy="228" rx="5.5" ry="9" fill="#fff" opacity=".28"/>
+                    <path d="M92 198c-18 8-28 28-24 50 2 10 12 16 20 12 10-6 14-24 12-40z" fill="url(#mFin)"/>
+                    <path d="M96 206c-10 8-14 22-12 36" fill="none" stroke="#8EA0C4" stroke-opacity=".35" stroke-width="1.4"/>
+                    <rect x="86" y="246" width="10" height="3" rx="1.5" fill="var(--mascot-glow-2)" opacity=".7"/>
                   </g>
                   <g class="mascot-arm mascot-arm-r">
-                    <rect x="208" y="214" width="26" height="56" rx="13" fill="url(#mPearlSide)"/>
-                    <rect x="210" y="216" width="21" height="50" rx="10.5" fill="url(#mBody3d)"/>
-                    <ellipse cx="223" cy="228" rx="5.5" ry="9" fill="#fff" opacity=".22"/>
+                    <path d="M228 198c18 8 28 28 24 50-2 10-12 16-20 12-10-6-14-24-12-40z" fill="url(#mFin)"/>
+                    <path d="M224 206c10 8 14 22 12 36" fill="none" stroke="#8EA0C4" stroke-opacity=".28" stroke-width="1.4"/>
+                    <rect x="224" y="246" width="10" height="3" rx="1.5" fill="var(--mascot-glow-2)" opacity=".7"/>
                   </g>
-                  <g>
-                    <path d="M112 206c0-10 10-18 22-18h52c12 0 22 8 22 18v52c0 22-16 38-48 38s-48-16-48-38z" fill="url(#mPearlSide)"/>
-                    <path d="M116 202c0-9 9-16 20-16h48c11 0 20 7 20 16v52c0 20-14 34-44 34s-44-14-44-34z" fill="url(#mBody3d)"/>
-                    <path d="M116 214c0 18 0 40 0 40 8 0 10-28 10-40z" fill="url(#mFacetL)"/>
-                    <path d="M204 214c0 18 0 40 0 40-8 0-10-28-10-40z" fill="url(#mFacetR)"/>
-                    <ellipse cx="146" cy="214" rx="28" ry="12" fill="url(#mSpec)"/>
-                    <g transform="translate(160 246)">
-                      <polygon points="0,-15 12,0 0,15 -12,0" fill="url(#mPrismL)"/>
-                      <polygon points="0,-15 12,0 0,4" fill="url(#mPrismT)"/>
-                      <polygon points="0,-15 0,4 -12,0" fill="#A5F3FC"/>
-                      <polygon points="0,4 12,0 0,15" fill="url(#mPrismR)"/>
-                      <polygon points="0,4 -12,0 0,15" fill="#7C3AED"/>
-                      <polygon points="0,-8 5,0 0,3 -5,0" fill="#fff" opacity=".5"/>
-                    </g>
+                  <path d="M112 198c8-18 24-28 48-28s40 10 48 28l6 58c2 24-18 46-54 46s-56-22-54-46z" fill="url(#mEdge)"/>
+                  <path d="M118 200c7-15 21-24 42-24s35 9 42 24l5 54c2 20-15 38-47 38s-49-18-47-38z" fill="url(#mShell)"/>
+                  <path d="M128 206c18-8 46-8 64 0" fill="none" stroke="#C9D6F2" stroke-opacity=".22" stroke-width="1.6"/>
+                  <path d="M126 214c-2 28 2 52 10 64" fill="none" stroke="#070815" stroke-opacity=".35" stroke-width="8"/>
+                  <g class="mascot-gyro">
+                    <ellipse cx="160" cy="246" rx="34" ry="12" fill="none" stroke="var(--mascot-glow-2)" stroke-opacity=".55" stroke-width="1.4"/>
+                    <ellipse cx="160" cy="246" rx="22" ry="28" fill="none" stroke="#7C3AED" stroke-opacity=".4" stroke-width="1.2"/>
                   </g>
-                  <rect x="146" y="186" width="28" height="16" rx="8" fill="#1A1D3A"/>
-                  <rect x="150" y="188" width="20" height="8" rx="4" fill="#22D3EE" opacity=".55"/>
+                  <ellipse cx="160" cy="246" rx="18" ry="18" fill="url(#mGlow)"/>
+                  <g transform="translate(160 246)">
+                    <polygon points="0,-16 13,0 0,16 -13,0" fill="url(#mPrismL)"/>
+                    <polygon points="0,-16 13,0 0,4" fill="url(#mPrismT)"/>
+                    <polygon points="0,-16 0,4 -13,0" fill="#A5F3FC"/>
+                    <polygon points="0,4 13,0 0,16" fill="url(#mPrismR)"/>
+                    <polygon points="0,4 -13,0 0,16" fill="#7C3AED"/>
+                    <polygon points="0,-8 5,0 0,3 -5,0" fill="#fff" opacity=".55"/>
+                  </g>
+                  <rect x="148" y="176" width="24" height="14" rx="4" fill="#0B0E1A"/>
+                  <rect x="152" y="180" width="16" height="4" rx="2" fill="var(--mascot-glow-2)" opacity=".7"/>
                   <g class="mascot-head" id="mascot-head">
-                    <ellipse cx="160" cy="196" rx="52" ry="9" fill="#070815" opacity=".18" filter="url(#mSoft)"/>
-                    <path d="M96 96c0-30 24-50 64-50s64 20 64 50v52c0 30-24 50-64 50s-64-20-64-50z" fill="url(#mPearlSide)"/>
-                    <path d="M102 92c0-27 22-46 58-46s58 19 58 46v50c0 27-22 46-58 46s-58-19-58-46z" fill="url(#mHead3d)"/>
-                    <path d="M102 104c0 22 0 40 0 40 10 0 12-26 12-40z" fill="url(#mFacetL)"/>
-                    <path d="M218 104c0 22 0 40 0 40-10 0-12-26-12-40z" fill="url(#mFacetR)"/>
-                    <ellipse cx="138" cy="80" rx="26" ry="12" fill="url(#mSpec)"/>
-                    <path d="M122 88c14-12 62-12 76 0" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2.4" stroke-linecap="round"/>
-                    <ellipse class="mascot-eye-glow" cx="132" cy="124" rx="20" ry="22" fill="url(#mGlow)"/>
-                    <ellipse class="mascot-eye-glow" cx="188" cy="124" rx="20" ry="22" fill="url(#mGlow)"/>
-                    <g class="mascot-eye mascot-eye-open">
-                      <ellipse cx="132" cy="124" rx="18" ry="22" fill="url(#mSocket)"/>
-                      <ellipse cx="188" cy="124" rx="18" ry="22" fill="url(#mSocket)"/>
-                      <ellipse cx="132" cy="124" rx="18" ry="22" fill="none" stroke="#22D3EE" stroke-opacity=".32" stroke-width="1.4"/>
-                      <ellipse cx="188" cy="124" rx="18" ry="22" fill="none" stroke="#22D3EE" stroke-opacity=".32" stroke-width="1.4"/>
+                    <path d="M108 70c14-24 30-34 52-34s38 10 52 34c10 18 12 46 4 68-10 26-28 40-56 40s-46-14-56-40c-8-22-6-50 4-68z" fill="url(#mEdge)"/>
+                    <path d="M114 74c12-20 26-28 46-28s34 8 46 28c9 16 10 42 3 62-9 22-25 34-49 34s-40-12-49-34c-7-20-6-46 3-62z" fill="url(#mShell)"/>
+                    <path d="M128 58c14-8 50-8 64 0" fill="none" stroke="#D7E3FF" stroke-opacity=".32" stroke-width="2"/>
+                    <path d="M112 92c8-22 24-34 48-34s40 12 48 34c6 16 6 40 0 56-8 20-24 32-48 32s-40-12-48-32c-6-16-6-40 0-56z" fill="url(#mVisor)"/>
+                    <path d="M118 96c10-16 24-24 42-24 10 0 18 3 26 8" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M112 92c8-22 24-34 48-34s40 12 48 34c6 16 6 40 0 56-8 20-24 32-48 32s-40-12-48-32c-6-16-6-40 0-56z" fill="url(#mGlass)"/>
+                    <ellipse class="mascot-eye-glow" cx="136" cy="118" rx="22" ry="10" fill="url(#mGlow)"/>
+                    <ellipse class="mascot-eye-glow" cx="184" cy="118" rx="22" ry="10" fill="url(#mGlow)"/>
+                    <g class="mascot-eye mascot-eye-open" clip-path="url(#mVisorClip)">
                       <g class="mascot-pupil">
-                        <ellipse cx="132" cy="126" rx="8.5" ry="11" fill="var(--mascot-eye)"/>
-                        <ellipse cx="188" cy="126" rx="8.5" ry="11" fill="var(--mascot-eye)"/>
-                        <ellipse cx="129" cy="121" rx="3" ry="4" fill="var(--mascot-eye-core)"/>
-                        <ellipse cx="185" cy="121" rx="3" ry="4" fill="var(--mascot-eye-core)"/>
+                        <rect x="118" y="112" width="34" height="10" rx="5" transform="rotate(-8 135 117)" fill="var(--mascot-eye)"/>
+                        <rect x="168" y="112" width="34" height="10" rx="5" transform="rotate(8 185 117)" fill="var(--mascot-eye)"/>
+                        <rect x="124" y="114" width="12" height="4" rx="2" transform="rotate(-8 130 116)" fill="var(--mascot-eye-core)" opacity=".9"/>
+                        <rect x="184" y="114" width="12" height="4" rx="2" transform="rotate(8 190 116)" fill="var(--mascot-eye-core)" opacity=".9"/>
                       </g>
-                      <ellipse class="mascot-lid" cx="132" cy="124" rx="18" ry="22" fill="var(--mascot-silver)"/>
-                      <ellipse class="mascot-lid" cx="188" cy="124" rx="18" ry="22" fill="var(--mascot-silver)"/>
+                      <rect class="mascot-lid" x="114" y="104" width="42" height="28" rx="8" fill="#0B0E1A"/>
+                      <rect class="mascot-lid" x="164" y="104" width="42" height="28" rx="8" fill="#0B0E1A"/>
                     </g>
                     <g class="mascot-eye mascot-eye-happy">
-                      <path d="M118 128c7-14 21-14 28 0" fill="none" stroke="var(--mascot-eye)" stroke-width="5.2" stroke-linecap="round"/>
-                      <path d="M174 128c7-14 21-14 28 0" fill="none" stroke="var(--mascot-eye)" stroke-width="5.2" stroke-linecap="round"/>
+                      <rect x="120" y="114" width="32" height="8" rx="4" transform="rotate(-16 136 118)" fill="var(--mascot-eye)"/>
+                      <rect x="168" y="114" width="32" height="8" rx="4" transform="rotate(16 184 118)" fill="var(--mascot-eye)"/>
                     </g>
-                    <path class="mascot-smile" d="M146 156c8 8 20 8 28 0" fill="none" stroke="#7E90A8" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M112 92c8-22 24-34 48-34s40 12 48 34c6 16 6 40 0 56-8 20-24 32-48 32s-40-12-48-32c-6-16-6-40 0-56z" fill="none" stroke="#8EA0C4" stroke-opacity=".35" stroke-width="1.4"/>
                   </g>
                   <g class="mascot-crest" id="mascot-crest">
-                    <ellipse cx="160" cy="54" rx="24" ry="11" fill="url(#mGlow)"/>
-                    <g transform="translate(160 38)">
-                      <polygon points="0,-22 17,0 0,22 -17,0" fill="url(#mPrismL)"/>
-                      <polygon points="0,-22 17,0 0,5" fill="url(#mPrismT)"/>
-                      <polygon points="0,-22 0,5 -17,0" fill="#CFFAFE"/>
-                      <polygon points="0,5 17,0 0,22" fill="url(#mPrismR)"/>
-                      <polygon points="0,5 -17,0 0,22" fill="#6D28D9"/>
-                      <polygon points="0,-13 7,0 0,4 -7,0" fill="#fff" opacity=".55"/>
-                    </g>
+                    <rect x="154" y="28" width="12" height="18" rx="3" fill="#1A2033"/>
+                    <rect x="157" y="24" width="6" height="10" rx="2" fill="var(--mascot-glow-2)"/>
                   </g>
                 </g>
               </g>
@@ -1064,8 +1054,8 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     <h2 class="display">دو پلن برای ادامه</h2>
     <p class="muted plan-note">درس اول هر دوره رایگان است. برای درس‌های بعدی یکی از این دو پلن را انتخاب کن.</p>
     <div class="plan-grid">
-      <article class="card pad plan-card"><h3>یک دوره</h3><div class="price"><span class="price-now" data-base="249000" data-suffix="">۲۴۹٬۰۰۰ تومان</span></div><ul class="features"><li>دسترسی دائمی به همان یک دوره</li><li>درس‌های بعدی همان دوره</li><li>انتخاب کربن، نئون یا تیتانیوم هنگام خرید</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="یک دوره">خرید</button></article>
-      <article class="card pad plan-card"><h3>دانش‌آموزی</h3><div class="price"><span class="price-now" data-base="199000" data-lead="" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span></div><ul class="features"><li>هر سه دوره با هم</li><li>گفتگو و تصویر بدون سقف جدا</li><li>ماهانه، ۳ ماهه یا سالانه</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="دانش‌آموزی">خرید</button></article>
+      <article class="card pad plan-card"><h3>کوبالت</h3><div class="price"><span class="price-now" data-base="249000" data-suffix="">۲۴۹٬۰۰۰ تومان</span></div><ul class="features"><li>دسترسی دائمی به یک دوره دلخواه از کربن، نئون یا تیتانیوم</li><li>درس‌های بعدی همان دوره</li><li>انتخاب دوره هنگام خرید</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="کوبالت">خرید</button></article>
+      <article class="card pad plan-card"><h3>پلاتینیوم</h3><div class="price"><span class="price-now" data-base="199000" data-lead="" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span></div><ul class="features"><li>دسترسی کامل به هر سه دوره کربن، نئون و تیتانیوم</li><li>گفتگو و تصویر بدون سقف جدا</li><li>ماهانه، ۳ ماهه یا سالانه</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="پلاتینیوم">خرید</button></article>
     </div>
     <div class="compare" id="plan-chart">
       <h3 class="compare-head">نمودار تفاوت پلن‌ها</h3>
@@ -1076,8 +1066,8 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
             <tr>
               <th scope="col">مورد</th>
               <th scope="col">رایگان</th>
-              <th scope="col">یک دوره</th>
-              <th scope="col">دانش‌آموزی</th>
+              <th scope="col">کوبالت</th>
+              <th scope="col">پلاتینیوم</th>
             </tr>
           </thead>
           <tbody>
@@ -1090,7 +1080,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
             <tr>
               <th scope="row">درس‌های بعدی</th>
               <td><span class="no" aria-label="ندارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></td>
-              <td><span class="yes" aria-label="دارد، همان یک دوره"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="cell-note">همان یک دوره</span></span></td>
+              <td><span class="yes" aria-label="دارد، همان دورهٔ کوبالت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="cell-note">همان دورهٔ کوبالت</span></span></td>
               <td><span class="yes" aria-label="دارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="cell-note">هر سه دوره</span></span></td>
             </tr>
             <tr>
@@ -1144,7 +1134,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   <section class="section"><div class="wrap reveal">
     <div class="card closing">
       <h2>هوش مصنوعی را از درس اول تا ساختن با دستیار، همین‌جا یاد بگیر.</h2>
-      <p class="muted">درس اول هر دوره باز است. بقیه با یک دوره یا پلن دانش‌آموزی، بعد از کد فعال‌سازی.</p>
+      <p class="muted">درس اول هر دوره باز است. بقیه با پلن کوبالت یا پلاتینیوم، بعد از کد فعال‌سازی.</p>
       <div class="cta-row" style="justify-content:center"><button type="button" class="btn mint pill" data-act="watch-first">هدیه‌ی ما به شما</button></div>
     </div>
   </div></section>
@@ -1322,12 +1312,11 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
         </div>
         <div class="explore-chips" id="explore-chips" role="tablist" aria-label="دستهٔ پرامپت تصویر">
           <button type="button" class="on" data-act="explore-filter" data-cat="all">همه</button>
-          <button type="button" data-act="explore-filter" data-cat="portrait">پرتره</button>
-          <button type="button" data-act="explore-filter" data-cat="product">محصول</button>
-          <button type="button" data-act="explore-filter" data-cat="3d">سه‌بعدی</button>
-          <button type="button" data-act="explore-filter" data-cat="cyber">سایبرپانک</button>
-          <button type="button" data-act="explore-filter" data-cat="anime">انیمه</button>
-          <button type="button" data-act="explore-filter" data-cat="poster">پوستر</button>
+          <button type="button" data-act="explore-filter" data-cat="beauty">عطر و آرایشی</button>
+          <button type="button" data-act="explore-filter" data-cat="gadget">گجت و ساعت</button>
+          <button type="button" data-act="explore-filter" data-cat="fashion">مد و کفش</button>
+          <button type="button" data-act="explore-filter" data-cat="drink">نوشیدنی و خوراکی</button>
+          <button type="button" data-act="explore-filter" data-cat="luxury">لوکس و استودیویی</button>
         </div>
         <div class="explore-grid" id="explore-grid"></div>
         <p class="explore-empty" id="explore-empty" hidden>پرامپتی با این جستجو پیدا نشد.</p>
@@ -1360,7 +1349,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       <form id="offer-form-app" class="card pad offer-box" action="#courses" novalidate onsubmit="return false">
         <div>
           <h3>کد تخفیف</h3>
-          <p class="muted">کد مدیر را بنویس. تخفیف کامل همان‌جا پلن دانش‌آموزی می‌شود. تخفیف جزئی قیمت را کم می‌کند و پرداخت همچنان کارت‌به‌کارت است.</p>
+          <p class="muted">کد مدیر را بنویس. تخفیف کامل همان‌جا پلن پلاتینیوم می‌شود. تخفیف جزئی قیمت را کم می‌کند و پرداخت همچنان کارت‌به‌کارت است.</p>
         </div>
         <div class="offer-row">
           <label class="field"><span>کد</span><input id="offer-code-app" dir="ltr" autocomplete="off" placeholder="RH…"></label>
@@ -1369,9 +1358,9 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
         <p id="offer-error-app" class="err" role="alert"></p>
         <p id="offer-status-app" class="muted"></p>
         <div id="offer-prices-app" class="offer-prices">
-          <p><span>یک دوره</span><span class="price-now" data-base="249000">۲۴۹٬۰۰۰ تومان</span></p>
-          <p><span>دانش‌آموزی، ماه</span><span class="price-now" data-base="199000" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span></p>
-          <p><span>دانش‌آموزی، سال</span><span class="price-now" data-base="1290000" data-suffix=" در سال">۱٬۲۹۰٬۰۰۰ تومان در سال</span></p>
+          <p><span>کوبالت</span><span class="price-now" data-base="249000">۲۴۹٬۰۰۰ تومان</span></p>
+          <p><span>پلاتینیوم، ماه</span><span class="price-now" data-base="199000" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span></p>
+          <p><span>پلاتینیوم، سال</span><span class="price-now" data-base="1290000" data-suffix=" در سال">۱٬۲۹۰٬۰۰۰ تومان در سال</span></p>
         </div>
       </form>
       </div>
@@ -1548,10 +1537,10 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     <button type="button" class="icon-btn ring" data-act="close-checkout" aria-label="بستن"><span class="ico" data-ico="close"></span></button>
   </div>
   <div id="checkout-form" class="checkout-scroll">
-    <h2 id="checkout-plan-name">پلن دانش‌آموزی</h2>
+    <h2 id="checkout-plan-name">پلن پلاتینیوم</h2>
     <ul class="checkout-highlights" id="checkout-highlights"></ul>
     <div class="checkout-block" id="checkout-settings">
-      <h3>تنظیمات پلن</h3>
+      <h3 id="checkout-settings-title">مدت زمان</h3>
       <div class="checkout-picks" id="checkout-picks"></div>
     </div>
     <div class="checkout-block">
@@ -1608,7 +1597,10 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       "بخش «هفتهٔ اول» از صفحهٔ معرفی برداشته شد.",
       "متن‌های ریز بالای تیترهای صفحه برداشته شد.",
       "راهنمای خودکار بعد از ورود برداشته شد.",
-      "سه دوره حالا کربن، نئون و تیتانیوم نام دارند."
+      "سه دوره حالا کربن، نئون و تیتانیوم نام دارند.",
+      "اکسپلور تصویر حالا فقط پرامپت‌های عکاسی از محصول را نشان می‌دهد.",
+      "مسکات صفحهٔ معرفی به یک همراه تیره و دقیق‌تر تبدیل شد.",
+      "پلن‌های پرداختی حالا کوبالت و پلاتینیوم نام دارند."
     ] },
     { version: "2.5.0", notes: [
       "بخش قیمت فقط دو پلن پرداختی را کنار هم نشان می‌دهد و کارت رایگان از این بخش برداشته شد.",
@@ -1633,7 +1625,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       "راهنمای بعد از ورود دیگر پوستهٔ روشن و تیره را عوض نمی‌کند."
     ] },
     { version: "2.0.0", notes: [
-      "مدیر می‌تواند کد تخفیف بسازد. کد ۱۰۰٪ پلن دانش‌آموزی می‌شود و کد جزئی فقط قیمت را کم می‌کند.",
+      "مدیر می‌تواند کد تخفیف بسازد. کد ۱۰۰٪ پلن پلاتینیوم می‌شود و کد جزئی فقط قیمت را کم می‌کند.",
       "خروج از حساب، مهمان و کاربر را به صفحهٔ معرفی برمی‌گرداند."
     ] },
     { version: "1.9.0", notes: [
@@ -1683,15 +1675,15 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     ["پرسش دقیق، نه پرسش کلی","«هوش مصنوعی را توضیح بده» یک موضوع است، نه یک پرسش. پرسش دقیق مرز دارد.\n\nبهتر است بپرسی مدل در این تکلیف خاص چه کار می‌کند و چه کار نمی‌کند. مثلاً: «فرق خلاصه و بازنویسی را با یک بند از کتاب درسی نشان بده.» نمونه باعث می‌شود جواب قابل مقایسه باشد.\n\nاگر جواب اول سطحی بود، همان را اصلاح کن. بگو کدام بخش کم است و چه مثالی باید اضافه شود. این دنباله از پرسیدن دوباره از صفر بهتر است.\n\nدر دورهٔ کربن، درس پرسش دقیق همین عادت را تمرین می‌کند: مرز، نمونه، و اصلاح."],
     ["سوژه، نور، سبک","تصویر خوب از سه جمله ساخته می‌شود. سوژه را نام ببر، نور را بگو، سبک را انتخاب کن.\n\n«یک شهر» مبهم است. «خیابان عصر با نور نارنجی و سایه‌های بلند، سبک عکس واقع‌گرا» قابل ساختن است. اگر چیزی نباید در تصویر باشد، آن را هم بنویس.\n\nاصلاح یعنی یک متغیر را عوض کنی. اگر نور غلط است، فقط نور را عوض کن و سوژه را تکرار کن. عوض کردن همه‌چیز با هم، علت تغییر را گم می‌کند.\n\nاین متن کنار دورهٔ نئون خوانده می‌شود. درس اول همان توصیف سوژه است و رایگان باز می‌شود."],
     ["خروجی دستیار را باور نکن، بررسی کن","دستیار می‌تواند کد یا متنی بدهد که روان است و غلط. بررسی کار توست.\n\nبرای متن، یک ادعای مشخص را با منبع خودت مقایسه کن. برای کد، همان قطعه را اجرا کن و پیام خطا را بخوان، نه اینکه فقط ظاهر کد را بپذیری.\n\nاگر خروجی را در پروژه می‌گذاری، بگو پروژه چیست: پوستر، صفحهٔ ساده، یا جواب یک تمرین. بدون زمینه، دستیار یک نمونهٔ عمومی می‌سازد.\n\nدورهٔ تیتانیوم یک درس جدا برای همین بررسی دارد. تا آن درس باز شود، حداقل خروجی را یک بار خودت اجرا کن."],
-    ["سقف رایگان برای تمرین است","پلن رایگان سقف زمانی ندارد. سقف استفاده دارد: ده گفتگو و دو تصویر در هر ماه، به‌علاوهٔ درس اول هر دوره.\n\nاین سقف برای تمرین یک مهارت است، نه برای تولید انبوه. اگر به درس‌های بعدی یک دوره نیاز داری، همان دوره را جدا می‌گیری. اگر هر سه دوره را می‌خواهی، پلن دانش‌آموزی است.\n\nپرداخت با کارت‌به‌کارت است. شماره کارت رسمی در سایت نوشته نشده. بعد از واریز، کد فعال‌سازی را در همان درخواست وارد می‌کنی.\n\nقبل از خرید، درس اول را ببین تا بدانی لحن دوره به کارت می‌آید یا نه."],
+    ["سقف رایگان برای تمرین است","پلن رایگان سقف زمانی ندارد. سقف استفاده دارد: ده گفتگو و دو تصویر در هر ماه، به‌علاوهٔ درس اول هر دوره.\n\nاین سقف برای تمرین یک مهارت است، نه برای تولید انبوه. اگر به درس‌های بعدی یک دوره نیاز داری، همان دوره را جدا می‌گیری. اگر هر سه دوره را می‌خواهی، پلن پلاتینیوم است.\n\nپرداخت با کارت‌به‌کارت است. شماره کارت رسمی در سایت نوشته نشده. بعد از واریز، کد فعال‌سازی را در همان درخواست وارد می‌کنی.\n\nقبل از خرید، درس اول را ببین تا بدانی لحن دوره به کارت می‌آید یا نه."],
     ["یک صفحهٔ کوچک را با دستیار بساز","صفحهٔ کوچک یعنی یک عنوان، یک پاراگراف، و یک دکمه. بیشتر از این برای تمرین اول لازم نیست.\n\nاز دستیار بخواه همان سه بخش را با HTML ساده بنویسد و هر بخش را در یک جمله توضیح دهد. بعد خودت فایل را باز کن. اگر دکمه کار نکرد، متن خطا را برگردان، نه اینکه بگویی «درستش کن».\n\nوقتی صفحه باز شد، یک چیز را عوض کن: متن دکمه یا رنگ پس‌زمینه. این تغییر کوچک نشان می‌دهد کد را فهمیده‌ای.\n\nدرس «ساختن یک صفحهٔ کوچک» در دورهٔ تیتانیوم همین مسیر را قدم‌به‌قدم می‌گوید."]
   ];
   const PHOTOS = ["assets/blog/prompt.webp","assets/blog/question.webp","assets/blog/image.webp","assets/blog/check.webp","assets/blog/quota.webp","assets/blog/page.webp"];
   const FAQ = [
-    ["درس اول واقعاً رایگان است؟","بله. درس اول هر سه دوره باز است، حتی برای مهمان. بقیهٔ درس‌ها با خرید همان دوره یا پلن دانش‌آموزی باز می‌شود."],
+    ["درس اول واقعاً رایگان است؟","بله. درس اول هر سه دوره باز است، حتی برای مهمان. بقیهٔ درس‌ها با پلن کوبالت یا پلاتینیوم باز می‌شود."],
     ["سقف پلن رایگان چیست؟","بدون محدودیت زمانی. در هر ماه ۱۰ گفتگو و ۲ تصویر، به‌علاوهٔ درس اول هر دوره."],
-    ["یک دوره یعنی چه؟","۲۴۹٬۰۰۰ تومان، یک بار. دسترسی دائمی به همان یک دوره‌ای که انتخاب می‌کنی."],
-    ["پلن دانش‌آموزی چه فرقی دارد؟","۱۹۹٬۰۰۰ تومان در ماه، ۵۰۷٬۴۵۰ تومان برای ۳ ماه، یا ۱٬۲۹۰٬۰۰۰ تومان در سال. هر سه دوره را باز می‌کند."],
+    ["پلن کوبالت یعنی چه؟","۲۴۹٬۰۰۰ تومان، یک بار. دسترسی دائمی به یک دوره دلخواه از کربن، نئون یا تیتانیوم."],
+    ["پلن پلاتینیوم چه فرقی دارد؟","۱۹۹٬۰۰۰ تومان در ماه، ۵۰۷٬۴۵۰ تومان برای ۳ ماه، یا ۱٬۲۹۰٬۰۰۰ تومان در سال. دسترسی کامل به هر سه دوره کربن، نئون و تیتانیوم، به‌علاوهٔ گفتگو و تصویر بدون سقف جدا."],
     ["پرداخت چطور انجام می‌شود؟","از دکمهٔ خرید، تنظیمات پلن و کد تخفیف را انتخاب می‌کنی. فعال‌سازی در همین مرورگر نمایشی است و کارت بانکی واقعی کسر نمی‌شود."],
     ["ثبت‌نام با شماره هم ممکن است؟","بله. ایمیل یا شماره را خودت انتخاب می‌کنی. پیامک جداگانه‌ای از این صفحه فرستاده نمی‌شود."]
   ];
@@ -1719,8 +1711,14 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   const TITLES = {home:"خانه",courses:"دوره‌ها",chat:"گفتگو",image:"اکسپلور پرامپت",code:"کدنویسی",blog:"وبلاگ",profile:"پروفایل",settings:"تنظیمات",admin:"مدیریت",pay:"پرداخت",quiz:"آزمون"};
   const $ = (id) => document.getElementById(id);
   const fa = new Intl.NumberFormat("fa-IR");
+  function canonPlan(plan) {
+    const value = String(plan || "");
+    if (value === "یک دوره" || value === "کوبالت") return "کوبالت";
+    if (value === "دانش‌آموزی" || value === "پلاتینیوم") return "پلاتینیوم";
+    return value || "رایگان";
+  }
   let users = [], session = null, dial = "+98", dial2 = "+98", channel = "phone", signupMode = "email", busy = false, chatToken = 0, pendingPlan = "", pendingCourse = "", pendingBilling = "", pendingCheckout = null, activePanel = "home";
-  let checkout = { plan: "دانش‌آموزی", courseId: "chat", billing: "month", promo: null, done: false, needAuth: false };
+  let checkout = { plan: "پلاتینیوم", courseId: "chat", billing: "month", promo: null, done: false, needAuth: false };
 
   function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
   function sha256Pure(bytes) {
@@ -1818,7 +1816,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     ["offer-status-app"].forEach((id) => {
       const el = $(id); if (!el) return;
       if (!session || session.role === "guest") { el.textContent = ""; return; }
-      if (session.plan === "دانش‌آموزی" && session.offer && Number(session.offer.percent) === 100) el.textContent = "این حساب با کد کامل روی پلن دانش‌آموزی است.";
+      if (session.plan === "پلاتینیوم" && session.offer && Number(session.offer.percent) === 100) el.textContent = "این حساب با کد کامل روی پلن پلاتینیوم است.";
       else if (pct) el.textContent = "تخفیف " + fa.format(pct) + "٪ روی قیمت‌ها نشسته. مانده را هنوز با کارت‌به‌کارت و کد فعال‌سازی می‌پردازی.";
       else el.textContent = "";
     });
@@ -1837,14 +1835,14 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const offer = { percent: parsed.percent, nonce: parsed.nonce };
     rememberNonce("roham_used_offers", parsed.nonce);
     if (parsed.percent === 100) {
-      user.plan = "دانش‌آموزی";
+      user.plan = "پلاتینیوم";
       user.billing = "discount";
       user.ownedCourses = COURSES.map((c) => c.id);
       user.pending = null;
       user.offer = offer;
       if (!persist()) { if (err) err.textContent = "ذخیره نشد."; return; }
       session.plan = user.plan; session.billing = user.billing; session.ownedCourses = user.ownedCourses; session.pending = null; session.offer = offer;
-      saveSession(); paintWho(); paintPrices(); toast("کد کامل پذیرفته شد. پلن دانش‌آموزی فعال است.");
+      saveSession(); paintWho(); paintPrices(); toast("کد کامل پذیرفته شد. پلن پلاتینیوم فعال است.");
       if (!$("app").hidden) openPanel("courses");
       return;
     }
@@ -1908,7 +1906,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       if (email.toLowerCase() === ADMIN_EMAIL) continue;
       let passwordHash = typeof item.passwordHash === "string" ? item.passwordHash : "";
       if (typeof item.password === "string" && item.password) passwordHash = await sha256Hex(item.password);
-      next.push({ id: String(item.id || uid()), name: String(item.name || "بدون نام"), email, phone: canonPhone(item.phone || ""), plan: String(item.plan || "رایگان"), billing: String(item.billing || ""), ownedCourses: Array.isArray(item.ownedCourses) ? item.ownedCourses.map(String) : [], pending: item.pending && typeof item.pending === "object" ? item.pending : null, createdAt: String(item.createdAt || ""), passwordHash, avatar: safeAvatar(item.avatar), offer: cleanOffer(item.offer) });
+      next.push({ id: String(item.id || uid()), name: String(item.name || "بدون نام"), email, phone: canonPhone(item.phone || ""), plan: canonPlan(item.plan), billing: String(item.billing || ""), ownedCourses: Array.isArray(item.ownedCourses) ? item.ownedCourses.map(String) : [], pending: item.pending && typeof item.pending === "object" ? Object.assign({}, item.pending, { plan: canonPlan(item.pending.plan) }) : null, createdAt: String(item.createdAt || ""), passwordHash, avatar: safeAvatar(item.avatar), offer: cleanOffer(item.offer) });
     }
     let latest = [];
     try { latest = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { latest = []; }
@@ -1922,7 +1920,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
         if (!id && email && next.some((u) => u.email.toLowerCase() === email.toLowerCase())) return;
         const phone = canonPhone(item.phone || "");
         if (!id && phone && next.some((u) => phoneKey(u.phone) === phoneKey(phone))) return;
-        next.push({ id: id || uid(), name: String(item.name || "بدون نام"), email, phone, plan: String(item.plan || "رایگان"), billing: String(item.billing || ""), ownedCourses: Array.isArray(item.ownedCourses) ? item.ownedCourses.map(String) : [], pending: item.pending && typeof item.pending === "object" ? item.pending : null, createdAt: String(item.createdAt || ""), passwordHash: typeof item.passwordHash === "string" ? item.passwordHash : "", avatar: safeAvatar(item.avatar), offer: cleanOffer(item.offer) });
+        next.push({ id: id || uid(), name: String(item.name || "بدون نام"), email, phone, plan: canonPlan(item.plan), billing: String(item.billing || ""), ownedCourses: Array.isArray(item.ownedCourses) ? item.ownedCourses.map(String) : [], pending: item.pending && typeof item.pending === "object" ? Object.assign({}, item.pending, { plan: canonPlan(item.pending.plan) }) : null, createdAt: String(item.createdAt || ""), passwordHash: typeof item.passwordHash === "string" ? item.passwordHash : "", avatar: safeAvatar(item.avatar), offer: cleanOffer(item.offer) });
       });
     }
     users = next; persist();
@@ -2017,20 +2015,20 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   };
 
   const EXPLORE = [
-    { id:"portrait-cafe", cat:"portrait", title:"پرتره کافه‌ی بارانی", file:"portrait-cafe.jpg", prompt:"A young woman reading a book by a rain-streaked window in a cosy cafe, warm lamp light, soft reflections on the glass, realistic photo, 85mm lens, shallow depth of field, vertical 4:5." },
-    { id:"product-perfume", cat:"product", title:"عطر روی سنگ خیس", file:"product-perfume.jpg", prompt:"A glass perfume bottle on a wet black stone, water drops on the glass, single rim light from behind, dark studio background, premium product photo, square 1:1." },
-    { id:"product-sneakers", cat:"product", title:"کتونی معلق در هوا", file:"product-sneakers.jpg", prompt:"A pair of white sneakers floating in mid-air against a pastel blue background, soft shadow below, clean studio lighting, product photo, square 1:1." },
-    { id:"3d-bookshop", cat:"3d", title:"کتابفروشی مینیاتوری سه‌بعدی", file:"3d-bookshop.jpg", prompt:"3D render of a tiny cosy bookshop inside a glass jar, warm lights, miniature books and a sleeping cat, soft studio lighting, isometric view, square 1:1." },
-    { id:"3d-chai", cat:"3d", title:"فنجان چای خمیری سه‌بعدی", file:"3d-chai.jpg", prompt:"Cute 3D clay-style character of a smiling chai cup with little arms, pastel background, soft shadows, playful look, square 1:1." },
-    { id:"poster-coffee", cat:"poster", title:"پوستر افتتاحیه کافی‌شاپ", file:"poster-coffee.jpg", prompt:"Minimal poster for a coffee shop opening with a steaming cup illustration and the text \"Grand Opening\" at the top and \"Sunday 10 AM\" below, warm brown and cream colours, vertical 2:3." },
-    { id:"cyber-alley", cat:"cyber", title:"کوچه‌ی سایبرپانک بارانی", file:"cyber-alley.jpg", prompt:"Rain-soaked cyberpunk alleyway at night, neon signs in Japanese and English reflecting in every puddle, pink and cyan and orange washing the wet concrete, steam rising from grates, a lone figure in a trench coat, overhead cables strung with lanterns, low angle perspective, cinematic neon noir, high detail." },
-    { id:"anime-samurai", cat:"anime", title:"سامورایی سایبرپانک انیمه", file:"anime-samurai.jpg", prompt:"Cyberpunk samurai with neon-lit katana, traditional armor with chrome and circuit-board details, standing on rooftop overlooking neon megacity, dramatic backlight from giant holographic billboard, anime style, 2:3." },
-    { id:"anime-hacker", cat:"anime", title:"هکر نئونی توکیو", file:"anime-hacker.jpg", prompt:"Cyberpunk anime portrait, female hacker with neon pink hair and glowing cybernetic eye, leather jacket with chrome details, neon-lit Tokyo alley at night, rain reflecting purple and pink signs, Akira-inspired, 2:3." },
-    { id:"3d-mailbox", cat:"3d", title:"آیکون سه‌بعدی صندوق پست", file:"3d-mailbox.jpg", prompt:"3D icon of a mailbox with an envelope sticking out, made of smooth matte clay. Rounded edges, soft pastel blue and yellow. Centered, isometric view, soft studio light, plain white background. One object only, no text." },
-    { id:"poster-bottle", cat:"poster", title:"پوستر بطری نوشیدنی", file:"poster-bottle.jpg", prompt:"A 4:5 vertical commercial poster for a sparkling water brand. One frosted glass bottle stands in the center on wet dark slate, with fresh lime slices at its base. Plain deep green background, soft light from the upper left, realistic water drops and reflections." },
-    { id:"product-mug", cat:"product", title:"ماگ سرامیکی مینیمال", file:"product-mug.jpg", prompt:"A product photo for an online store. A matte sage-green ceramic travel mug with a cork lid stands on a pale stone block. Soft light from the upper left, one clean shadow to the right, warm off-white background." }
+    { id:"perfume-volcanic", cat:"beauty", title:"عطر روی سنگ آتشفشانی", file:"perfume-volcanic.webp", prompt:"Commercial product photography of a luxury faceted glass perfume bottle standing on wet black volcanic rock, fine water droplets on the glass and stone, softbox key light from the left, crisp rim light from behind, dark studio background, 85mm lens, f/2.8, shallow depth of field, 8k commercial ad style, vertical 3:4, no text, no logo." },
+    { id:"serum-travertine", cat:"beauty", title:"سرم روی تراورتن آفتاب‌خورده", file:"serum-travertine.webp", prompt:"Commercial beauty product photography of a frosted glass skincare serum bottle with a brushed metal collar, standing on sunlit travertine stone, warm daylight, soft natural shadow, clean luxury ad style, 85mm lens, f/2.8, vertical 3:4, no text, no logo." },
+    { id:"watch-rim", cat:"gadget", title:"ساعت هوشمند با نور لبه", file:"watch-rim.webp", prompt:"Commercial product photography of a matte-black smartwatch resting on dark stone, crisp rim lighting along the case and strap, subtle reflection, premium gadget ad, 85mm macro, f/2.8, dark studio, vertical 3:4, no text, no logo." },
+    { id:"headphones-podium", cat:"gadget", title:"هدفون روی سکوی تیره", file:"headphones-podium.webp", prompt:"Commercial product photography of matte wireless over-ear headphones on a dark obsidian podium, cyan and violet rim light, clean studio product ad, sharp materials, vertical 3:4, no text, no logo." },
+    { id:"sneaker-splash", cat:"fashion", title:"کتونی معلق با پاشش آب", file:"sneaker-splash.webp", prompt:"Commercial fashion product photography of a single white and blush sneaker floating mid-air with a dynamic water splash, clean studio lighting, soft contact shadow, sharp fabric and sole detail, vertical 3:4, no text, no logo." },
+    { id:"sunglasses-sand", cat:"fashion", title:"عینک آفتابی روی شن صحرا", file:"sunglasses-sand.webp", prompt:"Commercial product photography of tortoiseshell sunglasses resting on warm desert sand, hard sunlight, crisp shadow, fashion accessory ad, 85mm lens, vertical 3:4, no text, no logo." },
+    { id:"iced-coffee", cat:"drink", title:"قهوه سرد با قطره شبنم", file:"iced-coffee.webp", prompt:"Commercial drink photography of an iced specialty coffee in a clear glass, heavy condensation droplets, ice cubes, dark stone table, soft side light, food and beverage ad, vertical 3:4, no text, no logo." },
+    { id:"chocolate-bar", cat:"drink", title:"شکلات دست‌ساز روی سنگ تیره", file:"chocolate-bar.webp", prompt:"Commercial food photography of an artisanal dark chocolate bar broken to show texture, cocoa dust, dark slate surface, warm rim light, gourmet product ad, vertical 3:4, no text, no logo." },
+    { id:"glass-bottle-neon", cat:"drink", title:"بطری شیشه‌ای روی اکریلیک نئون", file:"glass-bottle-neon.webp", prompt:"Commercial product photography of a sleek clear glass beverage bottle on neon acrylic, cyan and magenta edge light, condensation droplets, studio drink ad, vertical 3:4, no text, no logo." },
+    { id:"gold-ring", cat:"luxury", title:"انگشتر طلای مینیمال ماکرو", file:"gold-ring.webp", prompt:"Commercial macro product photography of a gold minimalist ring on black velvet, sparkling stone highlights, 85mm macro lens, luxury jewelry ad, vertical 3:4, no text, no logo." },
+    { id:"luxury-flacon", cat:"luxury", title:"فلاکن کریستال روی ابسیدین", file:"luxury-flacon.webp", prompt:"Commercial product photography of a luxury crystal perfume flacon on a black obsidian podium, softbox key light and rim light, dark studio, high-end beauty ad, vertical 3:4, no text, no logo." },
+    { id:"watch-travertine", cat:"luxury", title:"ساعت استیل روی تراورتن", file:"watch-travertine.webp", prompt:"Commercial product photography of a steel wristwatch beside a matte luxury watch box on travertine stone, soft studio light, premium still life, vertical 3:4, no text, no logo." }
   ];
-  const EXPLORE_CATS = { portrait:"پرتره", product:"محصول", "3d":"سه‌بعدی", cyber:"سایبرپانک", anime:"انیمه", poster:"پوستر" };
+  const EXPLORE_CATS = { beauty:"عطر و آرایشی", gadget:"گجت و ساعت", fashion:"مد و کفش", drink:"نوشیدنی و خوراکی", luxury:"لوکس و استودیویی" };
   const SPECIAL_LESSON = "این مسئله را در سه پرسش پشت‌سرهم پیش ببر. پرسش اول فقط تعریف را روشن کند. پرسش دوم یک مثال نقض بخواهد. پرسش سوم از من بخواهد جواب خودم را با منبع مقایسه کنم. جواب کامل را یکجا نده؛ هر مرحله را جدا نگه دار.";
   const INVITE_BASE = "https://rohamai.github.io/rohamai/";
   let deferredInstall = null;
@@ -2575,7 +2573,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     });
   }
   function enterUser(user) {
-    session = { id: user.id, role: "user", name: user.name, email: user.email, phone: user.phone, plan: user.plan || "رایگان", billing: user.billing || "", ownedCourses: user.ownedCourses || [], pending: user.pending || null, avatar: safeAvatar(user.avatar), offer: cleanOffer(user.offer) };
+    session = { id: user.id, role: "user", name: user.name, email: user.email, phone: user.phone, plan: canonPlan(user.plan), billing: user.billing || "", ownedCourses: user.ownedCourses || [], pending: user.pending || null, avatar: safeAvatar(user.avatar), offer: cleanOffer(user.offer) };
     if (pendingCheckout) {
       saveSession(); enterApp(); resumeCheckoutAfterAuth();
       return;
@@ -2866,7 +2864,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   }
   function takeQuota(kind) {
     if (session && session.role === "admin") return true;
-    if (session && session.plan === "دانش‌آموزی") return true;
+    if (session && session.plan === "پلاتینیوم") return true;
     const state = usageState();
     const cap = kind === "images" ? 2 : 10;
     if ((state.row[kind] || 0) >= cap) {
@@ -2942,7 +2940,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   }
   function courseOpen(course) {
     if (!session || session.role === "guest") return false;
-    if (session.role === "admin" || session.plan === "دانش‌آموزی") return true;
+    if (session.role === "admin" || session.plan === "پلاتینیوم") return true;
     return (session.ownedCourses || []).indexOf(course.id) >= 0;
   }
   function markProgress(lessonId, done) {
@@ -2991,13 +2989,13 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const profile = $("profile-level"); if (profile) profile.textContent = text;
   }
   function quotaOpen(kind) {
-    if (session && (session.role === "admin" || session.plan === "دانش‌آموزی")) return true;
+    if (session && (session.role === "admin" || session.plan === "پلاتینیوم")) return true;
     const cap = kind === "images" ? 2 : 10;
     return (usageState().row[kind] || 0) < cap;
   }
   function upgradeCopy(kind) {
-    if (kind === "images") return "سقف تصویر این ماه پر شده: ۲ تصویر. در پلن رایگان و یک دوره همین سقف است. پلن دانش‌آموزی سقف جدا ندارد.";
-    return "سقف گفتگوی این ماه پر شده: ۱۰ گفتگو. در پلن رایگان و یک دوره همین سقف است. پلن دانش‌آموزی سقف جدا ندارد.";
+    if (kind === "images") return "سقف تصویر این ماه پر شده: ۲ تصویر. در پلن رایگان و کوبالت همین سقف است. پلن پلاتینیوم سقف جدا ندارد.";
+    return "سقف گفتگوی این ماه پر شده: ۱۰ گفتگو. در پلن رایگان و کوبالت همین سقف است. پلن پلاتینیوم سقف جدا ندارد.";
   }
   let challengeKind = "explain";
   let challengeLeft = 60;
@@ -3182,7 +3180,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const plan = session ? (session.plan || "رایگان") : "رایگان";
     if (planEl) planEl.textContent = "پلن " + plan;
     if (quotaEl) {
-      if (session && (session.role === "admin" || session.plan === "دانش‌آموزی")) quotaEl.textContent = "گفتگو و تصویر این ماه سقف جدا ندارد.";
+      if (session && (session.role === "admin" || session.plan === "پلاتینیوم")) quotaEl.textContent = "گفتگو و تصویر این ماه سقف جدا ندارد.";
       else {
         const u = usageState();
         const chats = Math.max(0, 10 - (u.row.chats || 0));
@@ -3237,8 +3235,8 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     if (lesson.free) return true;
     if (!session || session.role === "guest") return false;
     if (session.role === "admin") return true;
-    if (session.plan === "دانش‌آموزی") return true;
-    return (session.ownedCourses || []).indexOf(findLesson(lesson.id).course.id) >= 0 && session.plan === "یک دوره";
+    if (session.plan === "پلاتینیوم") return true;
+    return (session.ownedCourses || []).indexOf(findLesson(lesson.id).course.id) >= 0 && session.plan === "کوبالت";
   }
   function renderCourseBoard() {
     const board = $("course-board"); const detail = $("course-detail");
@@ -3318,8 +3316,8 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       const prac = $("lesson-practice"); if (prac) prac.hidden = true;
       const pbox = $("practice-box"); if (pbox) pbox.hidden = true;
       lock.replaceChildren();
-      const p = document.createElement("p"); p.textContent = "این درس با خرید همین دوره، یا با پلن دانش‌آموزی، بعد از کد فعال‌سازی باز می‌شود.";
-      const buy = document.createElement("button"); buy.type = "button"; buy.className = "btn mint"; buy.dataset.act = "open-checkout"; buy.dataset.plan = "یک دوره"; buy.dataset.course = found.course.id; buy.textContent = "خرید";
+      const p = document.createElement("p"); p.textContent = "این درس با خرید همین دوره، یا با پلن پلاتینیوم، بعد از کد فعال‌سازی باز می‌شود.";
+      const buy = document.createElement("button"); buy.type = "button"; buy.className = "btn mint"; buy.dataset.act = "open-checkout"; buy.dataset.plan = "کوبالت"; buy.dataset.course = found.course.id; buy.textContent = "خرید";
       lock.append(p, buy);
     }
   }
@@ -3348,7 +3346,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     return { id: "month", label: "ماهانه", months: 1, save: 0, price: 199000 };
   }
   function checkoutQuote() {
-    const isCourse = checkout.plan === "یک دوره";
+    const isCourse = checkout.plan === "کوبالت";
     const duration = isCourse ? { id: "lifetime", label: "دائمی", months: 0, save: 0, price: 249000 } : studentDuration(checkout.billing);
     const base = isCourse ? 249000 : duration.months * 199000;
     const periodOff = Math.max(0, base - duration.price);
@@ -3382,20 +3380,22 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const title = $("checkout-title");
     if (title) title.textContent = checkout.done ? "فعال‌سازی انجام شد" : "خرید پلن";
     const name = $("checkout-plan-name");
-    if (name) name.textContent = checkout.plan === "یک دوره" ? "پلن یک دوره" : "پلن دانش‌آموزی";
+    if (name) name.textContent = checkout.plan === "کوبالت" ? "پلن کوبالت" : "پلن پلاتینیوم";
+    const settingsTitle = $("checkout-settings-title");
+    if (settingsTitle) settingsTitle.textContent = checkout.plan === "کوبالت" ? "انتخاب دوره" : "مدت زمان";
     const highlights = $("checkout-highlights");
     if (highlights) {
       highlights.replaceChildren();
-      const items = checkout.plan === "یک دوره"
+      const items = checkout.plan === "کوبالت"
         ? ["دسترسی دائمی", "درس‌های بعدی همان دوره", "یک بار پرداخت"]
-        : ["هر سه دوره", "بدون سقف جدا", q.duration.label];
+        : ["کربن، نئون و تیتانیوم", "بدون سقف جدا", q.duration.label];
       items.forEach((text) => { const li = document.createElement("li"); li.textContent = text; highlights.append(li); });
     }
     const picks = $("checkout-picks");
     if (picks) {
       picks.replaceChildren();
-      picks.classList.toggle("billing", checkout.plan !== "یک دوره");
-      if (checkout.plan === "یک دوره") {
+      picks.classList.toggle("billing", checkout.plan !== "کوبالت");
+      if (checkout.plan === "کوبالت") {
         COURSES.forEach((course) => {
           const b = document.createElement("button");
           b.type = "button"; b.className = "checkout-pick" + (checkout.courseId === course.id ? " on" : "");
@@ -3437,14 +3437,14 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const doneText = $("checkout-done-text");
     if (doneText && checkout.done) {
       const course = findCourse(checkout.courseId);
-      doneText.textContent = checkout.plan === "یک دوره"
-        ? ("پلن یک دوره برای «" + (course ? course.title : "دوره") + "» در این مرورگر فعال شد. کارت بانکی کسر نشد.")
-        : ("پلن دانش‌آموزی " + q.duration.label + " در این مرورگر فعال شد. کارت بانکی کسر نشد.");
+      doneText.textContent = checkout.plan === "کوبالت"
+        ? ("پلن کوبالت برای «" + (course ? course.title : "دوره") + "» در این مرورگر فعال شد. کارت بانکی کسر نشد.")
+        : ("پلن پلاتینیوم " + q.duration.label + " در این مرورگر فعال شد. کارت بانکی کسر نشد.");
     }
   }
   function openCheckout(plan, courseId, billing) {
     checkout = {
-      plan: plan === "یک دوره" ? "یک دوره" : "دانش‌آموزی",
+      plan: plan === "کوبالت" ? "کوبالت" : "پلاتینیوم",
       courseId: courseId || "chat",
       billing: billing === "year" || billing === "quarter" ? billing : "month",
       promo: null,
@@ -3524,16 +3524,16 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       user.offer = { percent: checkout.promo.percent, nonce: checkout.promo.nonce };
     }
     if (checkout.promo && checkout.promo.percent === 100) {
-      user.plan = "دانش‌آموزی";
+      user.plan = "پلاتینیوم";
       user.billing = "discount";
       user.ownedCourses = COURSES.map((c) => c.id);
-    } else if (checkout.plan === "دانش‌آموزی") {
-      user.plan = "دانش‌آموزی";
+    } else if (checkout.plan === "پلاتینیوم") {
+      user.plan = "پلاتینیوم";
       user.billing = checkout.billing;
       user.ownedCourses = COURSES.map((c) => c.id);
     } else {
-      if (user.plan !== "دانش‌آموزی") user.plan = "یک دوره";
-      user.billing = user.plan === "دانش‌آموزی" ? user.billing : "lifetime";
+      if (user.plan !== "پلاتینیوم") user.plan = "کوبالت";
+      user.billing = user.plan === "پلاتینیوم" ? user.billing : "lifetime";
       user.ownedCourses = Array.isArray(user.ownedCourses) ? user.ownedCourses.slice() : [];
       if (checkout.courseId && user.ownedCourses.indexOf(checkout.courseId) < 0) user.ownedCourses.push(checkout.courseId);
     }
@@ -3605,8 +3605,8 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     user.plan = item.plan || user.plan;
     user.billing = item.billing || "";
     user.ownedCourses = Array.isArray(user.ownedCourses) ? user.ownedCourses.slice() : [];
-    if (user.plan === "دانش‌آموزی") user.ownedCourses = COURSES.map((c) => c.id);
-    if (user.plan === "یک دوره" && item.courseId && user.ownedCourses.indexOf(item.courseId) < 0) user.ownedCourses.push(item.courseId);
+    if (user.plan === "پلاتینیوم") user.ownedCourses = COURSES.map((c) => c.id);
+    if (user.plan === "کوبالت" && item.courseId && user.ownedCourses.indexOf(item.courseId) < 0) user.ownedCourses.push(item.courseId);
     user.pending = null;
     item.used = true;
     writeCodes(list);
@@ -3729,7 +3729,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       const list = readCodes();
       const code = "RH" + Math.random().toString(36).slice(2, 8).toUpperCase();
       const user = users.find((u) => u.id === node.dataset.id);
-      const spec = (user && user.pending) || { plan: "دانش‌آموزی", courseId: "", billing: "month" };
+      const spec = (user && user.pending) || { plan: "پلاتینیوم", courseId: "", billing: "month" };
       list.push({ code: code, plan: spec.plan, courseId: spec.courseId || "", billing: spec.billing || "", used: false });
       writeCodes(list);
       toast("کد: " + code);
@@ -4021,9 +4021,9 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const lines = ["سلام! آماده یادگیری؟", "بزن روی شروع ثبت‌نام!", "اولین درس رایگانه!"];
     const prompts = {
-      chat: "گفت‌وگو: «این درس را خیلی ساده برایم توضیح بده.»",
-      image: "تصویر: «یک فنجان قهوه روی میز چوبی، نور صبح.»",
-      code: "کد: «این خطا را به فارسی و قدم‌به‌قدم بگو.»"
+      chat: "کربن: «این درس را خیلی ساده برایم توضیح بده.»",
+      image: "نئون: «عطر لوکس روی سنگ آتشفشانی خیس، نور لبه.»",
+      code: "تیتانیوم: «این خطا را به فارسی و قدم‌به‌قدم بگو.»"
     };
     let line = 0;
     let bubbleTimer = 0;
@@ -4171,6 +4171,8 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       chip.addEventListener("click", () => {
         chips.forEach((c) => c.classList.toggle("on", c === chip));
         lookChip = chip;
+        card.classList.remove("mode-chat", "mode-image", "mode-code");
+        if (chip.dataset.chip) card.classList.add("mode-" + chip.dataset.chip);
         if (preview) preview.textContent = prompts[chip.dataset.chip] || preview.textContent;
         react(true);
       });
@@ -4372,7 +4374,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   loadUsers().then(() => {
     try {
       const raw = JSON.parse(sessionStorage.getItem(SESSION) || "null");
-      if (raw && raw.role) session = raw;
+      if (raw && raw.role) { session = raw; if (session.plan) session.plan = canonPlan(session.plan); }
     } catch (e) {}
     paintWho();
     if (session) enterApp();
