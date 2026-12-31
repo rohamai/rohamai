@@ -276,6 +276,65 @@ h2.display{font-size:clamp(1.8rem,4vw,3rem);line-height:1.35;margin:0 0 12px}
 .card:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 70% at 50% 0%,var(--card-glow),transparent 58%)}
 .card:hover{transform:translateY(-2px)}
 #pricing .card{border-radius:var(--r-price)}
+.plan-grid{display:grid;gap:16px;align-items:stretch}
+.plan-card{display:flex;flex-direction:column;min-height:100%;height:100%}
+.plan-card h3{margin:0 0 4px}
+.plan-card .price{margin:10px 0 14px}
+.plan-card .features{flex:1;margin-bottom:18px}
+.plan-card .btn{margin-top:auto}
+.plan-note{margin:0 0 18px;max-width:36rem}
+@media(min-width:761px){.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+.checkout-scrim{position:fixed;inset:0;z-index:1100;background:rgba(7,8,21,.64)}
+html[data-theme="light"] .checkout-scrim{background:rgba(7,8,21,.42)}
+.checkout-modal{position:fixed;z-index:1101;inset-inline:12px;top:50%;transform:translateY(-50%);width:min(560px,calc(100% - 24px));margin-inline:auto;max-height:min(92dvh,840px);overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 88%,var(--violet) 12%),var(--card));border:1px solid color-mix(in srgb,var(--violet) 28%,var(--line));border-radius:var(--r-xl);padding:6px 16px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 28px 56px rgba(0,0,0,.34),0 0 0 1px color-mix(in srgb,var(--cyan) 16%,transparent)}
+.checkout-scroll{overflow:auto;min-height:0;display:grid;gap:10px;overscroll-behavior:contain;padding:4px 0 6px}
+.checkout-foot{display:grid;gap:8px;flex:none}
+#pricing{scroll-margin-top:88px}
+html[data-theme="light"] .checkout-modal{background:linear-gradient(180deg,#FFFFFF,color-mix(in srgb,#FFFFFF 92%,var(--violet) 8%));box-shadow:0 24px 48px rgba(18,16,40,.16)}
+.checkout-modal .sheet-head{padding:0;min-height:44px}
+.checkout-modal h2,.checkout-modal h3{font-family:var(--font-display);margin:0}
+.checkout-modal h2{font-size:1.35rem}
+.checkout-kicker{color:var(--cyan);font-weight:700;margin:0}
+html[data-theme="light"] .checkout-kicker{color:var(--violet)}
+.checkout-highlights{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.checkout-highlights li{min-height:28px;padding:2px 10px;border-radius:var(--r-pill);background:var(--soft);color:var(--secondary);font-size:.82rem;font-weight:700}
+.checkout-block{display:grid;gap:8px}
+.checkout-block h3{font-size:1.02rem}
+.checkout-picks{display:grid;gap:6px}
+.checkout-pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;min-height:46px;padding:8px 12px;border-radius:var(--r-md);border:1px solid var(--line-strong);background:var(--soft);color:var(--text);text-align:start;font-weight:700}
+.checkout-pick small{display:block;color:var(--secondary);font-weight:600;font-size:.8rem}
+.checkout-pick.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus);background:color-mix(in srgb,var(--accent) 12%,var(--soft))}
+.checkout-badge{display:inline-flex;align-items:center;min-height:26px;padding:0 8px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--cyan) 18%,var(--soft));color:var(--cyan);font-size:.75rem;font-weight:800;white-space:nowrap}
+html[data-theme="light"] .checkout-badge{color:var(--violet);background:color-mix(in srgb,var(--violet) 12%,var(--soft))}
+.checkout-code-row{display:grid;gap:8px}
+.checkout-code-row input{direction:ltr;text-align:start;font-family:"Estedad Latin",Tahoma,sans-serif}
+.checkout-applied{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:var(--r-md);background:color-mix(in srgb,var(--ok) 14%,var(--soft));color:var(--text);font-weight:700}
+.checkout-hint{margin:0;color:var(--secondary);font-size:.88rem}
+.checkout-ok{margin:0;color:var(--ok);font-weight:700}
+.checkout-sum{display:grid;gap:6px;padding:10px 12px;border-radius:var(--r-md);background:var(--soft);border:1px solid var(--line)}
+.checkout-sum p{display:flex;justify-content:space-between;gap:12px;margin:0;align-items:baseline}
+.checkout-sum p span:last-child{font-weight:800;white-space:nowrap}
+.checkout-sum .due{padding-top:8px;border-top:1px solid var(--line);font-size:1.05rem}
+.checkout-sum .due span:last-child{color:var(--accent);font-size:1.15rem}
+.checkout-auth{display:grid;gap:10px;padding:12px 14px;border-radius:var(--r-md);background:var(--soft);border:1px solid var(--line)}
+.checkout-done{display:grid;gap:10px;padding:16px;border-radius:var(--r-lg);background:color-mix(in srgb,var(--ok) 12%,var(--soft));border:1px solid color-mix(in srgb,var(--ok) 28%,var(--line))}
+.checkout-done h3{margin:0}
+body.overlay-open{overflow:hidden}
+@media(min-width:761px){
+  .checkout-code-row{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+  .checkout-code-row .btn{min-width:120px}
+  .checkout-picks.billing{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .checkout-picks.billing .checkout-pick{grid-template-columns:1fr;justify-items:start;min-height:78px}
+}
+@media(max-width:760px){
+  .checkout-modal{top:auto;bottom:0;transform:none;inset-inline:0;width:100%;max-height:min(96dvh,844px);border-radius:var(--r-xl) var(--r-xl) 0 0;padding:6px 14px max(12px,env(safe-area-inset-bottom));gap:8px}
+  .checkout-code-row .btn,.checkout-modal .btn.full{width:100%;min-height:48px}
+  .checkout-pick{min-height:42px;padding:6px 12px}
+  .checkout-hint{font-size:.8rem}
+  .checkout-modal h2{font-size:1.2rem}
+  .checkout-highlights{display:none}
+  .checkout-sum{padding:8px 10px}
+}
 .mini button{border-radius:var(--r-lg)}
 .pad{padding:22px}.muted{color:var(--secondary)}
 .problem{padding:22px;min-height:180px}
@@ -1024,11 +1083,11 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
 
   <section class="section" id="pricing"><div class="wrap reveal">
     <p class="kicker">قیمت</p>
-    <h2 class="display">همان سه انتخاب</h2>
-    <div class="grid-3">
-      <article class="card pad"><h3>رایگان</h3><div class="price">۰ تومان</div><ul class="features"><li>درس اول هر دوره</li><li>۱۰ گفتگو و ۲ تصویر در ماه</li><li>بدون محدودیت زمانی</li></ul><button class="btn ghost full" type="button" data-act="watch-first">درس اول را رایگان ببین</button></article>
-      <article class="card pad"><h3>یک دوره</h3><div class="price"><span class="price-now" data-base="249000" data-suffix="">۲۴۹٬۰۰۰ تومان</span></div><ul class="features"><li>دسترسی دائمی به همان یک دوره</li><li>درس‌های بعدی همان دوره</li><li>فعال‌سازی با کد، بعد از کارت‌به‌کارت</li></ul><button class="btn ghost full" type="button" data-act="request-plan" data-plan="یک دوره" data-course="chat" data-billing="lifetime">دورهٔ گفتگو</button><button class="btn ghost full" type="button" data-act="request-plan" data-plan="یک دوره" data-course="image" data-billing="lifetime">دورهٔ تصویر</button><button class="btn ghost full" type="button" data-act="request-plan" data-plan="یک دوره" data-course="code" data-billing="lifetime">دورهٔ کد</button></article>
-      <article class="card pad"><h3>دانش‌آموزی</h3><div class="price"><span class="price-now" data-base="199000" data-lead="" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span><span class="price-now" data-base="1290000" data-lead="یا " data-suffix=" در سال">یا ۱٬۲۹۰٬۰۰۰ تومان در سال</span></div><ul class="features"><li>یا ۱٬۲۹۰٬۰۰۰ تومان در سال</li><li>هر سه دوره</li><li>فعال‌سازی با کد، بعد از کارت‌به‌کارت</li></ul><button class="btn mint full" type="button" data-act="request-plan" data-plan="دانش‌آموزی" data-billing="month">درخواست ماهانه</button>      <button class="btn ghost full" type="button" data-act="request-plan" data-plan="دانش‌آموزی" data-billing="year">درخواست سالانه</button></article>
+    <h2 class="display">دو پلن برای ادامه</h2>
+    <p class="muted plan-note">درس اول هر دوره رایگان است. برای درس‌های بعدی یکی از این دو پلن را انتخاب کن.</p>
+    <div class="plan-grid">
+      <article class="card pad plan-card"><h3>یک دوره</h3><div class="price"><span class="price-now" data-base="249000" data-suffix="">۲۴۹٬۰۰۰ تومان</span></div><ul class="features"><li>دسترسی دائمی به همان یک دوره</li><li>درس‌های بعدی همان دوره</li><li>انتخاب گفتگو، تصویر یا کد هنگام خرید</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="یک دوره">خرید</button></article>
+      <article class="card pad plan-card"><h3>دانش‌آموزی</h3><div class="price"><span class="price-now" data-base="199000" data-lead="" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span></div><ul class="features"><li>هر سه دوره با هم</li><li>گفتگو و تصویر بدون سقف جدا</li><li>ماهانه، ۳ ماهه یا سالانه</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="دانش‌آموزی">خرید</button></article>
     </div>
     <div class="compare" id="plan-chart">
       <h3 class="compare-head">نمودار تفاوت پلن‌ها</h3>
@@ -1078,7 +1137,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
               <th scope="row">مدت دسترسی</th>
               <td><span class="yes">بدون محدودیت</span></td>
               <td><span class="yes">دائمی</span></td>
-              <td><span class="yes">ماه یا سال</span></td>
+              <td><span class="yes">ماه، ۳ ماه یا سال</span></td>
             </tr>
             <tr>
               <th scope="row">قیمت</th>
@@ -1528,6 +1587,56 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   <button type="button" class="btn ghost full" data-act="studio-explore-sheet">باز کردن در ساخت تصویر</button>
 </div>
 <div class="side-tip" id="side-tip" hidden></div>
+<div id="checkout-scrim" class="checkout-scrim" hidden data-act="close-checkout"></div>
+<div id="checkout-modal" class="checkout-modal" hidden role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+  <div class="sheet-head">
+    <strong id="checkout-title">خرید پلن</strong>
+    <button type="button" class="icon-btn ring" data-act="close-checkout" aria-label="بستن"><span class="ico" data-ico="close"></span></button>
+  </div>
+  <div id="checkout-form" class="checkout-scroll">
+    <h2 id="checkout-plan-name">پلن دانش‌آموزی</h2>
+    <ul class="checkout-highlights" id="checkout-highlights"></ul>
+    <div class="checkout-block" id="checkout-settings">
+      <h3>تنظیمات پلن</h3>
+      <div class="checkout-picks" id="checkout-picks"></div>
+    </div>
+    <div class="checkout-block">
+      <h3>کد تخفیف</h3>
+      <p class="checkout-hint">کد را بنویس تا قیمت همان لحظه به‌روز شود. نمونه: ROHAM20 یا STUDENT10</p>
+      <div class="checkout-code-row" id="checkout-code-row">
+        <label class="field"><span>کد</span><input id="checkout-code" dir="ltr" autocomplete="off" placeholder="ROHAM20"></label>
+        <button type="button" class="btn ghost" data-act="apply-checkout-code">اعمال</button>
+      </div>
+      <div class="checkout-applied" id="checkout-applied" hidden>
+        <span id="checkout-applied-text"></span>
+        <button type="button" class="btn ghost" data-act="clear-checkout-code">حذف کد</button>
+      </div>
+      <p id="checkout-code-ok" class="checkout-ok" hidden></p>
+      <p id="checkout-code-error" class="err" role="alert"></p>
+    </div>
+    <div class="checkout-sum" id="checkout-sum">
+      <p><span>مبلغ پایه</span><span id="checkout-base">۰ تومان</span></p>
+      <p id="checkout-period-row"><span>تخفیف دوره</span><span id="checkout-period">۰ تومان</span></p>
+      <p id="checkout-code-row-sum"><span>کد تخفیف</span><span id="checkout-code-off">۰ تومان</span></p>
+      <p class="due"><span>مبلغ نهایی قابل پرداخت</span><span id="checkout-due">۰ تومان</span></p>
+    </div>
+    <p class="checkout-hint">فعال‌سازی نمایشی است و کارت بانکی واقعی کسر نمی‌شود.</p>
+  </div>
+  <div class="checkout-foot" id="checkout-foot">
+    <div class="checkout-auth" id="checkout-auth" hidden>
+      <p>برای فعال‌سازی پلن وارد شو یا ثبت‌نام کن. انتخاب‌هایت همین‌جا می‌ماند.</p>
+      <button type="button" class="btn mint full" data-act="checkout-signup">ثبت‌نام و ادامه</button>
+      <button type="button" class="btn ghost full" data-act="checkout-signin">ورود و ادامه</button>
+    </div>
+    <button type="button" class="btn mint full" id="checkout-confirm" data-act="confirm-checkout">تأیید و فعال‌سازی</button>
+  </div>
+  <div id="checkout-done" class="checkout-done" hidden>
+    <h3>پلن فعال شد</h3>
+    <p id="checkout-done-text"></p>
+    <button type="button" class="btn mint full" data-act="checkout-go-courses">رفتن به دوره‌ها</button>
+    <button type="button" class="btn ghost full" data-act="close-checkout">بستن</button>
+  </div>
+</div>
 <div id="toast" class="toast" role="status"></div>
 <div id="update-banner" class="update-banner" hidden role="status">
   <span>آپدیت جدید آماده است</span>
@@ -1536,8 +1645,12 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
 </div>
 <script>
 (function () {
-  const VERSION = "2.4.0";
+  const VERSION = "2.5.0";
   const CHANGELOG = [
+    { version: "2.5.0", notes: [
+      "بخش قیمت فقط دو پلن پرداختی را کنار هم نشان می‌دهد و کارت رایگان از این بخش برداشته شد.",
+      "هر پلن یک دکمهٔ خرید دارد. تنظیمات دوره و کد تخفیف داخل پنجرهٔ خرید باز می‌شود."
+    ] },
     { version: "2.4.0", notes: [
       "اکسپلور پرامپت تصویر با شبکهٔ سه‌ستونه از آیکن تصویر باز می‌شود.",
       "با یک ضربه روی هر عکس، پرامپت انگلیسی همان تصویر کپی می‌شود.",
@@ -1616,8 +1729,8 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     ["درس اول واقعاً رایگان است؟","بله. درس اول هر سه دوره باز است، حتی برای مهمان. بقیهٔ درس‌ها با خرید همان دوره یا پلن دانش‌آموزی باز می‌شود."],
     ["سقف پلن رایگان چیست؟","بدون محدودیت زمانی. در هر ماه ۱۰ گفتگو و ۲ تصویر، به‌علاوهٔ درس اول هر دوره."],
     ["یک دوره یعنی چه؟","۲۴۹٬۰۰۰ تومان، یک بار. دسترسی دائمی به همان یک دوره‌ای که انتخاب می‌کنی."],
-    ["پلن دانش‌آموزی چه فرقی دارد؟","۱۹۹٬۰۰۰ تومان در ماه یا ۱٬۲۹۰٬۰۰۰ تومان در سال. هر سه دوره را باز می‌کند."],
-    ["پرداخت چطور انجام می‌شود؟","کارت‌به‌کارت. شماره کارت رسمی در این صفحه نیست. بعد از واریز، کد فعال‌سازی را در درخواستت وارد می‌کنی."],
+    ["پلن دانش‌آموزی چه فرقی دارد؟","۱۹۹٬۰۰۰ تومان در ماه، ۵۰۷٬۴۵۰ تومان برای ۳ ماه، یا ۱٬۲۹۰٬۰۰۰ تومان در سال. هر سه دوره را باز می‌کند."],
+    ["پرداخت چطور انجام می‌شود؟","از دکمهٔ خرید، تنظیمات پلن و کد تخفیف را انتخاب می‌کنی. فعال‌سازی در همین مرورگر نمایشی است و کارت بانکی واقعی کسر نمی‌شود."],
     ["ثبت‌نام با شماره هم ممکن است؟","بله. ایمیل یا شماره را خودت انتخاب می‌کنی. پیامک جداگانه‌ای از این صفحه فرستاده نمی‌شود."]
   ];
   const COURSES = [
@@ -1644,7 +1757,8 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   const TITLES = {home:"خانه",courses:"دوره‌ها",chat:"گفتگو",image:"اکسپلور پرامپت",code:"کدنویسی",blog:"وبلاگ",profile:"پروفایل",settings:"تنظیمات",admin:"مدیریت",pay:"پرداخت",quiz:"آزمون"};
   const $ = (id) => document.getElementById(id);
   const fa = new Intl.NumberFormat("fa-IR");
-  let users = [], session = null, dial = "+98", dial2 = "+98", channel = "phone", signupMode = "email", busy = false, chatToken = 0, pendingPlan = "", pendingCourse = "", pendingBilling = "", tourIndex = 0, activePanel = "home";
+  let users = [], session = null, dial = "+98", dial2 = "+98", channel = "phone", signupMode = "email", busy = false, chatToken = 0, pendingPlan = "", pendingCourse = "", pendingBilling = "", pendingCheckout = null, tourIndex = 0, activePanel = "home";
+  let checkout = { plan: "دانش‌آموزی", courseId: "chat", billing: "month", promo: null, done: false, needAuth: false };
 
   function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
   function sha256Pure(bytes) {
@@ -2351,7 +2465,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   }
   function closeOverlays() {
     hideTour();
-    ["land-sheet", "land-scrim", "ver-sheet", "ver-scrim", "pwa-sheet", "pwa-scrim", "explore-sheet", "explore-scrim"].forEach((id) => { const el = $(id); if (el) el.hidden = true; });
+    ["land-sheet", "land-scrim", "ver-sheet", "ver-scrim", "pwa-sheet", "pwa-scrim", "explore-sheet", "explore-scrim", "checkout-modal", "checkout-scrim"].forEach((id) => { const el = $(id); if (el) el.hidden = true; });
     document.body.classList.remove("overlay-open");
     const menuBtn = document.querySelector(".header-menu"); if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
     closeCountries();
@@ -2422,6 +2536,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
           if (!same(hash, ADMIN_HASH) && !same(hashRaw, ADMIN_HASH)) { if (err) err.textContent = "رمز عبور نادرست است."; return; }
           const saved = readAdminProfile();
           session = { role: "admin", name: saved.name || "مدیر رهام", email: ADMIN_EMAIL, phone: saved.phone || "", plan: "نامحدود", avatar: safeAvatar(saved.avatar) };
+          pendingCheckout = null;
           saveSession(); enterApp(true); toast("وارد شدی."); return;
         }
         const user = byEmail(id.email);
@@ -2505,6 +2620,10 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   }
   function enterUser(user) {
     session = { id: user.id, role: "user", name: user.name, email: user.email, phone: user.phone, plan: user.plan || "رایگان", billing: user.billing || "", ownedCourses: user.ownedCourses || [], pending: user.pending || null, avatar: safeAvatar(user.avatar), offer: cleanOffer(user.offer) };
+    if (pendingCheckout) {
+      saveSession(); hideTour(); enterApp(false); resumeCheckoutAfterAuth();
+      return;
+    }
     if (pendingPlan) {
       user.pending = { plan: pendingPlan, courseId: pendingCourse || "", billing: pendingBilling || "", at: new Date().toISOString() };
       persist();
@@ -2578,7 +2697,9 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       if (guestProg && !localStorage.getItem("roham_progress_" + user.id)) localStorage.setItem("roham_progress_" + user.id, guestProg);
     } catch (e) {}
     session = { id: user.id, role: "user", name, email, phone, plan: user.plan, billing: "", ownedCourses: [], pending: user.pending };
-    saveSession(); enterApp(true); toast("حساب ساخته شد.");
+    saveSession();
+    if (pendingCheckout) { enterApp(false); resumeCheckoutAfterAuth(); }
+    else { enterApp(true); toast("حساب ساخته شد."); }
     } catch (e) {
       if (err) err.textContent = "ثبت‌نام انجام نشد. یک بار دیگر تلاش کن.";
     } finally {
@@ -3239,7 +3360,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       const pbox = $("practice-box"); if (pbox) pbox.hidden = true;
       lock.replaceChildren();
       const p = document.createElement("p"); p.textContent = "این درس با خرید همین دوره، یا با پلن دانش‌آموزی، بعد از کد فعال‌سازی باز می‌شود.";
-      const buy = document.createElement("button"); buy.type = "button"; buy.className = "btn mint"; buy.dataset.act = "request-plan"; buy.dataset.plan = "یک دوره"; buy.dataset.course = found.course.id; buy.dataset.billing = "lifetime"; buy.textContent = "درخواست همین دوره";
+      const buy = document.createElement("button"); buy.type = "button"; buy.className = "btn mint"; buy.dataset.act = "open-checkout"; buy.dataset.plan = "یک دوره"; buy.dataset.course = found.course.id; buy.textContent = "خرید";
       lock.append(p, buy);
     }
   }
@@ -3254,11 +3375,251 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const pending = session && session.pending;
     if (!pending) { box.textContent = "درخواستی ثبت نشده."; return; }
     const course = findCourse(pending.courseId);
-    const when = pending.billing === "year" ? "سالانه" : (pending.billing === "month" ? "ماهانه" : "دائمی");
-    const base = pending.billing === "year" ? 1290000 : (pending.billing === "month" ? 199000 : 249000);
+    const when = pending.billing === "year" ? "سالانه" : (pending.billing === "quarter" ? "۳ ماهه" : (pending.billing === "month" ? "ماهانه" : "دائمی"));
+    const base = pending.billing === "year" ? 1290000 : (pending.billing === "quarter" ? 507450 : (pending.billing === "month" ? 199000 : 249000));
     const pct = offerPercent();
     const due = pct ? Math.round(base * (100 - pct) / 100) : base;
     box.textContent = "درخواست: " + pending.plan + (course ? " · " + course.title : "") + " · " + when + " · مبلغ " + fa.format(due) + " تومان. هنوز با کارت‌به‌کارت و کد فعال‌سازی تمام نشده.";
+  }
+  const BUILTIN_PROMOS = { ROHAM20: 20, STUDENT10: 10 };
+  function moneyFa(n) { return fa.format(n) + " تومان"; }
+  function studentDuration(billing) {
+    if (billing === "quarter") return { id: "quarter", label: "۳ ماهه", months: 3, save: 15, price: 507450 };
+    if (billing === "year") return { id: "year", label: "سالانه", months: 12, save: 46, price: 1290000 };
+    return { id: "month", label: "ماهانه", months: 1, save: 0, price: 199000 };
+  }
+  function checkoutQuote() {
+    const isCourse = checkout.plan === "یک دوره";
+    const duration = isCourse ? { id: "lifetime", label: "دائمی", months: 0, save: 0, price: 249000 } : studentDuration(checkout.billing);
+    const base = isCourse ? 249000 : duration.months * 199000;
+    const periodOff = Math.max(0, base - duration.price);
+    const sessionPct = offerPercent();
+    const promoPct = checkout.promo ? Number(checkout.promo.percent) || 0 : 0;
+    const pct = Math.max(sessionPct, promoPct >= 100 ? 100 : promoPct);
+    const codeOff = pct ? Math.round(duration.price * Math.min(pct, 100) / 100) : 0;
+    const due = Math.max(0, duration.price - codeOff);
+    return { isCourse: isCourse, duration: duration, base: base, periodOff: periodOff, pct: pct, codeOff: codeOff, due: due };
+  }
+  function lookupPromo(raw) {
+    const code = String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
+    if (!code) return { empty: true };
+    if (BUILTIN_PROMOS[code]) return { code: code, percent: BUILTIN_PROMOS[code], kind: "builtin" };
+    const parsed = parseOfferCode(code);
+    if (parsed.error) return { error: parsed.error === "این کد پیدا نشد." ? "این کد معتبر نیست." : parsed.error };
+    return { code: code, percent: parsed.percent, kind: "admin", nonce: parsed.nonce };
+  }
+  function checkoutOpen() {
+    const modal = $("checkout-modal");
+    return !!(modal && !modal.hidden);
+  }
+  function paintCheckout() {
+    const q = checkoutQuote();
+    const form = $("checkout-form");
+    const foot = $("checkout-foot");
+    const done = $("checkout-done");
+    if (form) form.hidden = !!checkout.done;
+    if (foot) foot.hidden = !!checkout.done;
+    if (done) done.hidden = !checkout.done;
+    const title = $("checkout-title");
+    if (title) title.textContent = checkout.done ? "فعال‌سازی انجام شد" : "خرید پلن";
+    const name = $("checkout-plan-name");
+    if (name) name.textContent = checkout.plan === "یک دوره" ? "پلن یک دوره" : "پلن دانش‌آموزی";
+    const highlights = $("checkout-highlights");
+    if (highlights) {
+      highlights.replaceChildren();
+      const items = checkout.plan === "یک دوره"
+        ? ["دسترسی دائمی", "درس‌های بعدی همان دوره", "یک بار پرداخت"]
+        : ["هر سه دوره", "بدون سقف جدا", q.duration.label];
+      items.forEach((text) => { const li = document.createElement("li"); li.textContent = text; highlights.append(li); });
+    }
+    const picks = $("checkout-picks");
+    if (picks) {
+      picks.replaceChildren();
+      picks.classList.toggle("billing", checkout.plan !== "یک دوره");
+      if (checkout.plan === "یک دوره") {
+        COURSES.forEach((course) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "checkout-pick" + (checkout.courseId === course.id ? " on" : "");
+          b.dataset.act = "checkout-course"; b.dataset.course = course.id;
+          const copy = document.createElement("span");
+          const strong = document.createElement("strong"); strong.textContent = course.title;
+          const small = document.createElement("small"); small.textContent = "دسترسی دائمی به همین دوره";
+          copy.append(strong, small); b.append(copy);
+          picks.append(b);
+        });
+      } else {
+        [["month", "ماهانه", "۱۹۹٬۰۰۰ تومان", ""], ["quarter", "۳ ماهه", moneyFa(507450), "۱۵٪ صرفه‌جویی"], ["year", "سالانه", moneyFa(1290000), "۴۶٪ صرفه‌جویی"]].forEach((row) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "checkout-pick" + (checkout.billing === row[0] ? " on" : "");
+          b.dataset.act = "checkout-billing"; b.dataset.billing = row[0];
+          const copy = document.createElement("span");
+          const strong = document.createElement("strong"); strong.textContent = row[1];
+          const small = document.createElement("small"); small.textContent = row[2];
+          copy.append(strong, small); b.append(copy);
+          if (row[3]) { const badge = document.createElement("span"); badge.className = "checkout-badge"; badge.textContent = row[3]; b.append(badge); }
+          picks.append(b);
+        });
+      }
+    }
+    const applied = $("checkout-applied");
+    const codeRow = $("checkout-code-row");
+    if (applied) applied.hidden = !checkout.promo;
+    if (codeRow) codeRow.hidden = !!checkout.promo;
+    const appliedText = $("checkout-applied-text");
+    if (appliedText && checkout.promo) appliedText.textContent = checkout.promo.code + " · " + fa.format(checkout.promo.percent) + "٪";
+    const baseEl = $("checkout-base"); if (baseEl) baseEl.textContent = moneyFa(q.base);
+    const periodRow = $("checkout-period-row"); if (periodRow) periodRow.hidden = q.periodOff <= 0;
+    const periodEl = $("checkout-period"); if (periodEl) periodEl.textContent = "− " + moneyFa(q.periodOff);
+    const codeSum = $("checkout-code-row-sum"); if (codeSum) codeSum.hidden = q.codeOff <= 0;
+    const codeOff = $("checkout-code-off"); if (codeOff) codeOff.textContent = "− " + moneyFa(q.codeOff);
+    const dueEl = $("checkout-due"); if (dueEl) dueEl.textContent = moneyFa(q.due);
+    const auth = $("checkout-auth"); if (auth) auth.hidden = !checkout.needAuth || checkout.done;
+    const confirm = $("checkout-confirm"); if (confirm) confirm.hidden = !!checkout.needAuth || checkout.done;
+    const doneText = $("checkout-done-text");
+    if (doneText && checkout.done) {
+      const course = findCourse(checkout.courseId);
+      doneText.textContent = checkout.plan === "یک دوره"
+        ? ("پلن یک دوره برای «" + (course ? course.title : "دوره") + "» در این مرورگر فعال شد. کارت بانکی کسر نشد.")
+        : ("پلن دانش‌آموزی " + q.duration.label + " در این مرورگر فعال شد. کارت بانکی کسر نشد.");
+    }
+  }
+  function openCheckout(plan, courseId, billing) {
+    checkout = {
+      plan: plan === "یک دوره" ? "یک دوره" : "دانش‌آموزی",
+      courseId: courseId || "chat",
+      billing: billing === "year" || billing === "quarter" ? billing : "month",
+      promo: null,
+      done: false,
+      needAuth: false
+    };
+    if (session && session.role === "admin") { toast("این حساب به درس‌ها دسترسی دارد."); return; }
+    const modal = $("checkout-modal");
+    const scrim = $("checkout-scrim");
+    if (!modal || !scrim) return;
+    const input = $("checkout-code"); if (input) input.value = "";
+    const err = $("checkout-code-error"); if (err) err.textContent = "";
+    const ok = $("checkout-code-ok"); if (ok) { ok.hidden = true; ok.textContent = ""; }
+    paintCheckout();
+    modal.hidden = false; scrim.hidden = false;
+    document.body.classList.add("overlay-open");
+    paintIcons(modal);
+    const closeBtn = modal.querySelector("[data-act='close-checkout']");
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeCheckout() {
+    const modal = $("checkout-modal");
+    const scrim = $("checkout-scrim");
+    if (modal) modal.hidden = true;
+    if (scrim) scrim.hidden = true;
+    document.body.classList.remove("overlay-open");
+  }
+  function applyCheckoutCode(raw, announce) {
+    const err = $("checkout-code-error");
+    const ok = $("checkout-code-ok");
+    if (err) err.textContent = "";
+    if (ok) { ok.hidden = true; ok.textContent = ""; }
+    const found = lookupPromo(raw);
+    if (found.empty) {
+      if (announce && err) err.textContent = "کد را بنویس.";
+      return;
+    }
+    if (found.error) {
+      if (err) err.textContent = found.error;
+      return;
+    }
+    checkout.promo = found;
+    checkout.needAuth = false;
+    paintCheckout();
+    if (ok) { ok.hidden = false; ok.textContent = "کد " + found.code + " اعمال شد. " + fa.format(found.percent) + "٪ تخفیف."; }
+    if (announce) toast("کد تخفیف اعمال شد.");
+  }
+  function clearCheckoutCode() {
+    checkout.promo = null;
+    const input = $("checkout-code"); if (input) input.value = "";
+    const err = $("checkout-code-error"); if (err) err.textContent = "";
+    const ok = $("checkout-code-ok"); if (ok) { ok.hidden = true; ok.textContent = ""; }
+    paintCheckout();
+  }
+  function liveCheckoutCode() {
+    const input = $("checkout-code");
+    if (!input || checkout.promo) return;
+    const raw = input.value || "";
+    const err = $("checkout-code-error");
+    const ok = $("checkout-code-ok");
+    if (!raw.trim()) { if (err) err.textContent = ""; if (ok) ok.hidden = true; return; }
+    const found = lookupPromo(raw);
+    if (found.error) {
+      if (raw.trim().length >= 6 && err) err.textContent = found.error;
+      else if (err) err.textContent = "";
+      if (ok) ok.hidden = true;
+      return;
+    }
+    applyCheckoutCode(raw, false);
+  }
+  function activateCheckout() {
+    const user = currentUser();
+    if (!user) { checkout.needAuth = true; paintCheckout(); return; }
+    const q = checkoutQuote();
+    if (checkout.promo && checkout.promo.kind === "admin" && checkout.promo.nonce) {
+      rememberNonce("roham_used_offers", checkout.promo.nonce);
+      user.offer = { percent: checkout.promo.percent, nonce: checkout.promo.nonce };
+    }
+    if (checkout.promo && checkout.promo.percent === 100) {
+      user.plan = "دانش‌آموزی";
+      user.billing = "discount";
+      user.ownedCourses = COURSES.map((c) => c.id);
+    } else if (checkout.plan === "دانش‌آموزی") {
+      user.plan = "دانش‌آموزی";
+      user.billing = checkout.billing;
+      user.ownedCourses = COURSES.map((c) => c.id);
+    } else {
+      if (user.plan !== "دانش‌آموزی") user.plan = "یک دوره";
+      user.billing = user.plan === "دانش‌آموزی" ? user.billing : "lifetime";
+      user.ownedCourses = Array.isArray(user.ownedCourses) ? user.ownedCourses.slice() : [];
+      if (checkout.courseId && user.ownedCourses.indexOf(checkout.courseId) < 0) user.ownedCourses.push(checkout.courseId);
+    }
+    user.pending = null;
+    if (!persist()) { toast("ذخیره نشد."); return; }
+    session.plan = user.plan; session.billing = user.billing; session.ownedCourses = user.ownedCourses; session.pending = null; session.offer = cleanOffer(user.offer);
+    saveSession(); paintWho(); paintPrices();
+    checkout.done = true;
+    checkout.needAuth = false;
+    pendingCheckout = null;
+    paintCheckout();
+    toast("پلن فعال شد.");
+  }
+  function confirmCheckout() {
+    if (session && session.role === "admin") { toast("این حساب به درس‌ها دسترسی دارد."); return; }
+    if (!session || session.role === "guest") { checkout.needAuth = true; paintCheckout(); return; }
+    activateCheckout();
+  }
+  function leaveCheckoutForAuth(screen) {
+    pendingCheckout = { plan: checkout.plan, courseId: checkout.courseId, billing: checkout.billing, promo: checkout.promo };
+    closeCheckout();
+    showScreen(screen === "signin" ? "signin" : "signup");
+    toast(screen === "signin" ? "وارد شو تا خرید ادامه پیدا کند." : "ثبت‌نام کن تا خرید ادامه پیدا کند.");
+  }
+  function resumeCheckoutAfterAuth() {
+    if (!pendingCheckout) return false;
+    checkout = {
+      plan: pendingCheckout.plan,
+      courseId: pendingCheckout.courseId || "chat",
+      billing: pendingCheckout.billing || "month",
+      promo: pendingCheckout.promo || null,
+      done: false,
+      needAuth: false
+    };
+    pendingCheckout = null;
+    if (session && session.role === "user") activateCheckout();
+    const modal = $("checkout-modal");
+    const scrim = $("checkout-scrim");
+    if (modal && scrim) {
+      paintCheckout();
+      modal.hidden = false; scrim.hidden = false;
+      document.body.classList.add("overlay-open");
+      paintIcons(modal);
+    }
+    return true;
   }
   function requestPlan(plan, courseId, billing) {
     const spec = { plan: plan, courseId: courseId || "", billing: billing || "", at: new Date().toISOString() };
@@ -3445,7 +3806,17 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       toast("این درس در پیشرفت ثبت شد.");
     }
     else if (act === "courses-back") renderCourseBoard();
-    else if (act === "request-plan") requestPlan(node.dataset.plan, node.dataset.course || "", node.dataset.billing || "");
+    else if (act === "request-plan") openCheckout(node.dataset.plan, node.dataset.course || "", node.dataset.billing || "");
+    else if (act === "open-checkout") openCheckout(node.dataset.plan, node.dataset.course || "", node.dataset.billing || "");
+    else if (act === "close-checkout") closeCheckout();
+    else if (act === "checkout-billing") { checkout.billing = node.dataset.billing || "month"; checkout.needAuth = false; paintCheckout(); }
+    else if (act === "checkout-course") { checkout.courseId = node.dataset.course || "chat"; checkout.needAuth = false; paintCheckout(); }
+    else if (act === "apply-checkout-code") applyCheckoutCode(($("checkout-code") && $("checkout-code").value) || "", true);
+    else if (act === "clear-checkout-code") clearCheckoutCode();
+    else if (act === "confirm-checkout") confirmCheckout();
+    else if (act === "checkout-signup") leaveCheckoutForAuth("signup");
+    else if (act === "checkout-signin") leaveCheckoutForAuth("signin");
+    else if (act === "checkout-go-courses") { closeCheckout(); if ($("app").hidden) enterApp(false); openPanel("courses"); }
     else if (act === "su-email") setSignupMode("email");
     else if (act === "su-phone") setSignupMode("phone");
     else if (act === "issue-code") {
@@ -3683,7 +4054,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   $("user-search").addEventListener("input", renderAdmin);
   $("set-calm").addEventListener("change", () => document.body.classList.toggle("calm", $("set-calm").checked));
   $("set-tips").addEventListener("change", () => { try { localStorage.setItem("roham_tips", $("set-tips").checked ? "1" : "0"); } catch (e) {} toast($("set-tips").checked ? "نکته‌ها روشن شد." : "نکته‌ها خاموش شد."); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeCountries(); const nav = $("land-nav"); if (nav) nav.classList.remove("open"); if ($("land-sheet") && !$("land-sheet").hidden) { $("land-sheet").hidden = true; $("land-scrim").hidden = true; document.body.classList.remove("overlay-open"); const menuBtn = document.querySelector(".header-menu"); if (menuBtn) menuBtn.setAttribute("aria-expanded", "false"); } } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeCountries(); const nav = $("land-nav"); if (nav) nav.classList.remove("open"); if ($("checkout-modal") && !$("checkout-modal").hidden) closeCheckout(); if ($("land-sheet") && !$("land-sheet").hidden) { $("land-sheet").hidden = true; $("land-scrim").hidden = true; document.body.classList.remove("overlay-open"); const menuBtn = document.querySelector(".header-menu"); if (menuBtn) menuBtn.setAttribute("aria-expanded", "false"); } } });
   document.addEventListener("focusin", (e) => {
     const el = e.target;
     if (!el || window.innerWidth > 980) return;
@@ -4026,6 +4397,11 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   });
   const offerApp = $("offer-form-app");
   if (offerApp) offerApp.addEventListener("submit", (e) => { e.preventDefault(); applyOffer($("offer-code-app").value, "offer-error-app"); });
+  const checkoutCode = $("checkout-code");
+  if (checkoutCode) {
+    checkoutCode.addEventListener("input", liveCheckoutCode);
+    checkoutCode.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyCheckoutCode(checkoutCode.value, true); } });
+  }
   const payForm = $("pay-code-form");
   if (payForm) payForm.addEventListener("submit", (e) => { e.preventDefault(); redeemCode($("act-code").value); });
   loadPrefs();
