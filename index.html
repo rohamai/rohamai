@@ -103,7 +103,10 @@ body.calm .aura{opacity:.35}
 .btn.ghost:hover{border-color:var(--accent);background:var(--soft)}
 .btn.full{width:100%}.btn.pill{border-radius:var(--r-pill);min-height:52px;max-width:400px}
 .btn:disabled{opacity:.55;cursor:progress;transform:none}
-.hero{display:grid;gap:36px;align-items:center;padding:48px 0 24px}
+.hero{display:grid;gap:28px;align-items:center;padding:28px 0 16px}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0;width:100%}
+.hero-paths{display:none}
+.hero-path{width:100%;font:inherit;cursor:pointer}
 .hero h1{font-size:clamp(2.35rem,4.2vw,3.35rem);line-height:1.28;font-weight:800;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
 .quiet{min-height:48px;border:0;background:transparent;color:var(--muted);font-weight:700;padding:0 8px}
 .quiet:hover{color:var(--text)}
@@ -254,7 +257,7 @@ html[data-theme="light"] .mascot-grid{opacity:.38}
 .pain{padding:22px;min-height:150px}
 .pain h3{margin:0 0 10px}
 .solve{color:var(--accent);font-weight:700}
-.closing{padding:42px;text-align:center;border-radius:var(--r-xl);position:relative}
+.closing{padding:32px 28px;text-align:center;border-radius:var(--r-xl);position:relative}
 .closing:before{background:radial-gradient(50% 80% at 50% 0%,var(--glow),transparent 70%)}
 .snake{position:relative;width:min(100%,560px);margin:28px auto 0;direction:ltr}
 .snake-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -276,7 +279,7 @@ html[data-theme="light"] .mascot-grid{opacity:.38}
 .sheet-row .ico{color:var(--muted)}
 .sheet-login{margin-top:12px;max-width:none;width:100%;min-height:52px}
 .closing h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:8px}
-.section{padding:80px 0;scroll-margin-top:80px}
+.section{padding:40px 0;scroll-margin-top:80px}
 .reveal,.reveal-item{opacity:1;transform:none}
 html.js .reveal,html.js .reveal-item{opacity:0;transform:translate3d(0,18px,0);transition:opacity .7s var(--ease),transform .7s var(--ease);will-change:opacity,transform}
 html.js .reveal.in,html.js .reveal-item.in{opacity:1;transform:none}
@@ -360,6 +363,8 @@ body.overlay-open{overflow:hidden}
 .num{width:48px;height:48px;border-radius:var(--r-sm);display:grid;place-items:center;background:var(--soft);color:var(--accent);font-weight:800;font-size:1.05rem}
 .stations{display:grid;gap:12px}
 .station{padding:18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.station > div{min-width:0;flex:1}
+.station b,.station .ico{flex:none}
 .station:hover{transform:translateY(-3px)}
 .marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .track{display:flex;gap:12px;width:max-content;animation:slide 42s linear infinite}
@@ -375,8 +380,12 @@ body.overlay-open{overflow:hidden}
 .faq p{color:var(--secondary);margin:0 0 16px}
 .price{font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 12px}
 .features{list-style:none;padding:0;margin:0 0 16px;color:var(--secondary);line-height:2}
-.foot{border-top:1px solid var(--line);padding:36px 0 28px}
-.foot-grid{display:grid;gap:18px}
+.foot{border-top:1px solid var(--line);padding:28px 0 24px}
+.foot-grid{display:grid;gap:22px;align-items:start}
+.foot-grid > div:first-child,.foot-links > div{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.foot-grid > div:first-child p{max-width:38ch}
+.foot-links{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.foot-grid br{display:none}
 .foot a,.foot button.link{color:var(--secondary);background:none;border:0;padding:0;text-align:start}
 .foot a:hover,.foot button.link:hover{color:var(--accent)}
 .auth{min-height:100vh;display:grid;place-items:center;padding:32px 16px;position:relative;z-index:120}
@@ -466,7 +475,7 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .profile-card{display:grid;gap:16px;border-color:color-mix(in srgb,var(--violet) 24%,var(--line))}
 #course-board .card{border-color:color-mix(in srgb,var(--violet) 22%,var(--line))}
 #course-board .card:hover{border-color:color-mix(in srgb,var(--cyan) 28%,var(--line-strong))}
-.profile-layout{max-width:720px}
+.profile-layout{max-width:none;width:100%}
 .phone-more{display:grid;gap:0;padding:8px 8px 12px}
 .half-box{border:1px solid var(--line);border-inline-start:3px solid var(--warn);border-radius:var(--r-md);padding:10px 12px;display:grid;gap:4px;background:var(--soft)}
 .half-flag{margin:0;color:var(--warn);font-weight:800}
@@ -478,14 +487,14 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .watch-list li,.week-list li{color:var(--secondary)}
 #notes .wrap > .muted{max-width:40rem}
 #land-blogs{margin-top:22px}
-#land-blogs article{display:flex;flex-direction:column;gap:0;min-height:210px;padding:0;overflow:hidden}
-#land-blogs .blog-cover{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--soft);border-bottom:1px solid color-mix(in srgb,var(--violet) 22%,var(--line))}
-#land-blogs .blog-cover img{width:100%;height:100%;object-fit:cover;display:block}
-#land-blogs .blog-cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 42%,color-mix(in srgb,#070815 55%,transparent)),linear-gradient(135deg,color-mix(in srgb,#2563EB 18%,transparent),transparent 46%,color-mix(in srgb,#7C3AED 16%,transparent))}
-#land-blogs .blog-body{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
-#land-blogs h3{margin:0}
-#land-blogs p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-#land-blogs .btn{margin-top:auto}
+#land-blogs article,.blogs article{display:flex;flex-direction:column;gap:0;min-height:210px;padding:0;overflow:hidden;height:100%}
+#land-blogs .blog-cover,.blogs .blog-cover{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--soft);border-bottom:1px solid color-mix(in srgb,var(--violet) 22%,var(--line))}
+#land-blogs .blog-cover img,.blogs .blog-cover img{width:100%;height:100%;object-fit:cover;display:block}
+#land-blogs .blog-cover:after,.blogs .blog-cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 42%,color-mix(in srgb,#070815 55%,transparent)),linear-gradient(135deg,color-mix(in srgb,#2563EB 18%,transparent),transparent 46%,color-mix(in srgb,#7C3AED 16%,transparent))}
+#land-blogs .blog-body,.blogs .blog-body{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
+#land-blogs h3,.blogs h3{margin:0}
+#land-blogs p,.blogs p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#land-blogs .btn,.blogs .btn{margin-top:auto}
 #land-reader .card-photo,#reader .card-photo{border-radius:var(--r-md);border:1px solid color-mix(in srgb,var(--violet) 22%,var(--line));box-shadow:0 10px 24px color-mix(in srgb,var(--violet) 16%,transparent)}
 .log{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow:auto;padding:8px 0}
 .msg{max-width:min(84%,520px);padding:12px 14px;border-radius:var(--r-lg);line-height:1.8}
@@ -515,7 +524,8 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .update-banner[hidden]{display:none!important}
 .update-banner .btn{min-height:36px;padding:0 12px;font-size:.86rem;flex:none}
 .update-dismiss{width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.15rem;line-height:1;flex:none}
-.foot-note{text-align:center;margin-top:8px}
+.foot-note{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.foot-note p{margin:0}
 .ver{border:0;background:transparent;color:var(--muted);font-weight:600;min-height:44px;padding:0 8px}
 .ver:hover{color:var(--text)}
 .ver-sheet{position:fixed;z-index:1001;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));padding:8px 16px 16px;border-radius:var(--r-lg)}
@@ -549,41 +559,42 @@ html[data-theme="dark"] .tabbar .dock-dot,html[data-theme="dark"] .tabbar .dock-
   .actions{margin-inline-start:auto;gap:8px}
   .actions .btn.mint{min-height:44px;padding:0 14px}
   .theme-toggle button{min-height:44px;padding:0 12px}
-  .hero{display:flex;flex-direction:column;gap:0;padding:28px 0 8px}
-  .hero{text-align:center;padding:40px 0 12px;gap:28px}
+  .hero{display:flex;flex-direction:column;text-align:center;padding:14px 0 4px;gap:10px}
   .hero h1{font-size:clamp(2.35rem,10.5vw,3rem);line-height:1.28;font-weight:800}
   .lede{margin-inline:auto}
   .lede{font-size:17px}
-  .hero .cta-row{flex-direction:column;align-items:stretch;gap:10px}
+  .hero .cta-row{flex-direction:column;align-items:stretch;gap:8px}
   .hero .cta-row .btn.mint{width:100%;min-height:52px;background:var(--cta)}
   .hero .cta-row .hero-gift{width:100%;min-height:52px}
-  .hero-stage{order:2;min-height:0;margin-top:28px;width:100%}
-  .hero-slot{width:100%;aspect-ratio:4/5.15;height:auto;max-height:none;border-radius:var(--r-xl)}
-  .mascot-kicker{top:10px;font-size:.74rem;min-height:30px;padding:0 11px}
-  .mascot-chip{min-height:32px;max-width:min(44vw,148px);padding:5px 9px;font-size:.64rem}
-  .mascot-chip-slot.s1{top:50px;inset-inline-start:8px}
-  .mascot-chip-slot.s2{top:50px;inset-inline-end:8px}
-  .mascot-chip-slot.s3{bottom:78px;left:50%;right:auto;inset-inline:auto;transform:translate3d(calc(-50% + var(--px,0) * 10px),calc(var(--py,0) * 8px),0)}
-  .mascot-stage{inset:86px 8px 108px}
-  .mascot-hit{width:min(100%,280px);max-height:300px}
-  .mascot-float{width:min(100%,270px)}
+  .hero-stage{order:2;min-height:0;margin-top:4px;width:100%}
+  .hero-slot{width:100%;height:min(220px, calc(100dvh - 624px));max-height:220px;aspect-ratio:auto;border-radius:var(--r-xl)}
+  .mascot-kicker{top:8px;font-size:.74rem;min-height:28px;padding:0 11px}
+  .mascot-chip{min-height:30px;max-width:min(44vw,148px);padding:4px 9px;font-size:.64rem}
+  .mascot-chip-slot.s1{top:42px;inset-inline-start:8px}
+  .mascot-chip-slot.s2{top:42px;inset-inline-end:8px}
+  .mascot-chip-slot.s3{bottom:54px;left:50%;right:auto;inset-inline:auto;transform:translate3d(calc(-50% + var(--px,0) * 10px),calc(var(--py,0) * 8px),0)}
+  .mascot-stage{inset:40px 8px 56px}
+  .mascot-hit{width:min(100%,188px);max-height:132px}
+  .mascot-float{width:min(100%,176px)}
   .mascot-orbits i:nth-child(1){width:132px;height:132px}
   .mascot-orbits i:nth-child(2){width:178px;height:178px}
   .mascot-orbits i:nth-child(3){width:226px;height:226px}
   .mascot-bubble{bottom:86px;font-size:.8rem}
-  .mascot-preview{left:8px;right:8px;bottom:8px;min-height:64px;padding:8px 10px}
+  .mascot-preview{left:8px;right:8px;bottom:8px;min-height:44px;padding:5px 10px}
   .mascot-preview p{font-size:.74rem}
   .chip{display:none}
   .panel[data-panel="profile"] .card{border-radius:var(--r-lg)}
   #profile-form .btn,#guest-prompt .btn,.phone-more .btn{width:100%;min-height:52px}
-  .section{padding:56px 0}
+  .section{padding:28px 0}
   h2.display{font-size:1.6rem}
   .grid-3,.grid-2,.grid-4,.stations,.blogs,.steps{grid-template-columns:1fr}
   .step{grid-template-columns:56px 1fr}
   .closing{padding:24px 18px}
   .closing .cta-row{flex-direction:column;align-items:stretch}
   .closing .cta-row .btn{width:100%;min-height:52px}
-  .foot button.link{display:flex;min-height:44px;align-items:center}
+  .foot button.link{display:flex;min-height:40px;align-items:center}
+  .station{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .kind-row button{padding-inline:8px}
   .auth{padding:20px 16px 40px;align-items:start}
   .auth-card{padding:20px 16px 16px}
   .auth-still{width:min(100%,220px)}
@@ -592,7 +603,7 @@ html[data-theme="dark"] .tabbar .dock-dot,html[data-theme="dark"] .tabbar .dock-
   .shell{display:block}
   .side{display:none}
   .app-top .menu{display:none}
-  .app-main{display:flex;flex-direction:column;min-height:calc(100dvh - 64px);padding:8px 16px 96px}
+  .app-main{display:flex;flex-direction:column;min-height:100dvh;padding:8px 16px 96px}
   .panel[data-panel="home"] .mini{margin-bottom:8px}
   body:not(.in-auth) .tabbar{display:flex;align-items:center;justify-content:space-evenly;position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:16px;right:16px;max-width:420px;margin:0 auto;height:64px;border-radius:9999px;z-index:999;padding:0 8px;background:rgba(255,255,255,.86);border:1px solid rgba(15,23,42,.08);box-shadow:0 10px 30px rgba(0,0,0,.14);backdrop-filter:blur(22px) saturate(1.45);-webkit-backdrop-filter:blur(22px) saturate(1.45)}
   html[data-theme="dark"] body:not(.in-auth) .tabbar,html:not([data-theme="light"]) body:not(.in-auth) .tabbar{background:rgba(13,16,37,.88);border-color:color-mix(in srgb,var(--violet) 24%,transparent)}
@@ -604,6 +615,9 @@ html[data-theme="dark"] .tabbar .dock-dot,html[data-theme="dark"] .tabbar .dock-
   body:not(.in-auth) .update-banner{bottom:calc(90px + env(safe-area-inset-bottom))}
   .panel[data-panel="chat"]:not([hidden]),.panel[data-panel="image"]:not([hidden]){flex:1;display:flex;flex-direction:column;min-height:0}
   .panel[data-panel="chat"] .card,.panel[data-panel="image"] form.card{flex:1;display:flex;flex-direction:column;min-height:0}
+  #studio-view:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0}
+  #image-form{flex:1;min-height:0}
+  #image-shot{flex:1;min-height:160px}
   .log{flex:1;min-height:0;max-height:none}
   .composer{margin-top:auto;flex-direction:column;background:var(--bg);padding-top:8px}
   .composer .btn,.image-form .btn,#image-form .btn{width:100%;min-height:52px}
@@ -611,7 +625,7 @@ html[data-theme="dark"] .tabbar .dock-dot,html[data-theme="dark"] .tabbar .dock-
   .shot img,.shot video{width:100%;height:100%;object-fit:cover}
 }
 @media(min-width:761px){
-  .grid-3{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
   .grid-2{grid-template-columns:1.1fr .9fr}
   .stations{grid-template-columns:1fr 1fr}
   .blogs{grid-template-columns:1fr 1fr}
@@ -627,6 +641,8 @@ html[data-theme="dark"] .tabbar .dock-dot,html[data-theme="dark"] .tabbar .dock-
   .land-inner{flex-wrap:nowrap}
   .hero{text-align:center}
   .lede{margin-inline:auto}
+  .hero-copy{align-items:stretch;text-align:center}
+  .hero-copy .cta-row{width:100%}
 }
 @media(min-width:901px){
   .land-inner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px}
@@ -637,18 +653,28 @@ html[data-theme="dark"] .tabbar .dock-dot,html[data-theme="dark"] .tabbar .dock-
   .header-menu{display:none}
   .cta-short{display:none}
   .cta-long{display:inline}
-  .hero{grid-template-columns:1.05fr .95fr;padding-top:28px}
+  .hero{grid-template-columns:1.05fr .95fr;padding-top:28px;align-items:stretch}
+  .hero-copy{justify-content:center;gap:18px;padding:8px 0}
+  .hero-copy .lede{margin:0}
+  .hero-copy .cta-row{margin-top:4px}
+  .hero-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin-top:6px}
+  .hero-path{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:78px;padding:12px 12px 10px;border-radius:var(--r-md);border:1px solid var(--line);background:color-mix(in srgb,var(--card) 82%,transparent);color:inherit;text-align:start}
+  .hero-path b{font-size:.92rem}
+  .hero-path span{color:var(--secondary);font-size:.78rem;font-weight:700;line-height:1.45}
+  .hero-path:hover{border-color:color-mix(in srgb,var(--cyan) 42%,var(--line-strong));background:var(--soft)}
   body.in-app .side{display:flex !important;position:sticky;top:0;height:100vh;transform:none !important;visibility:visible !important}
   body.in-app .app-top .menu{display:none !important}
   .grid-3{grid-template-columns:repeat(3,1fr)}
   .grid-4{grid-template-columns:repeat(4,1fr)}
   .steps{grid-template-columns:repeat(3,1fr)}
   .step{grid-template-columns:1fr;text-align:start}
-  .foot-grid{grid-template-columns:1.3fr .7fr .8fr}
-  .profile-layout{grid-template-columns:minmax(0,1.45fr) minmax(240px,.7fr);max-width:960px}
-  #guest-prompt{grid-column:1 / -1;max-width:640px}
-  .grid-3.mini{grid-template-columns:1fr 1fr}
-  .home-hooks{grid-template-columns:1.35fr .85fr;align-items:start}
+  .foot-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px}
+  .foot-links{display:contents}
+  .foot-grid > div:first-child p{max-width:42ch}
+  .profile-layout{grid-template-columns:minmax(0,1.2fr) minmax(280px,.9fr);max-width:none}
+  #guest-prompt{grid-column:1 / -1;max-width:none}
+  .grid-3.mini{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .home-hooks{grid-template-columns:1.35fr .85fr;align-items:stretch}
 }
 html[data-theme="light"]{
   --bg:#F6F7FC;--text:#070815;--secondary:#4A5168;--muted:#4A5168;
@@ -698,6 +724,10 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
 .challenge h2,.quiz-card h2{margin:0;font-size:1.45rem}
 .kind-row,.idea-actions{display:flex;flex-wrap:wrap;gap:8px}
 .kind-row button,.idea-actions .btn{min-height:44px}
+@media(max-width:760px){
+  .kind-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kind-row button{width:100%;padding-inline:6px;font-size:.82rem;white-space:nowrap}
+}
 .kind-row button.on{background:var(--accent);color:#fff;border-color:transparent}
 .clock{font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent)}
 .share-card{display:grid;gap:10px;padding:18px;border-radius:var(--r-lg);background:var(--bg);border:1px solid var(--line)}
@@ -720,10 +750,10 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
 .compare .no{color:var(--muted);display:inline-grid;place-items:center}
 .compare svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .compare .cell-note{display:block;font-size:.82rem;font-weight:700;color:var(--secondary)}
-.land-band{padding:8px 0 12px}
+.land-band{padding:4px 0 8px}
 .land-band + .land-band,.land-band + .section,.section + .land-band{border-top:1px solid var(--line)}
-.land-band .section{padding:36px 0}
-.land-band .section:first-child{padding-top:48px}
+.land-band .section{padding:28px 0}
+.land-band .section:first-child{padding-top:32px}
 .snake-row{margin-bottom:clamp(56px,8vh,88px)}
 .game-show{display:grid;gap:14px}
 .game-levels{display:grid;gap:8px}
@@ -770,8 +800,9 @@ html[dir="rtl"] .xp-meter span{transform-origin:right center}
 html[data-theme="light"] .prompt-cat{color:var(--violet)}
 html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
 @media(min-width:761px){
-  .game-show{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}
+  .game-show{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:stretch}
   .badge-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .profile-game .badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .text-prompt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .home-rest{display:grid;gap:14px}
@@ -782,8 +813,8 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
 .offer-prices p span:first-child{color:var(--secondary);font-size:.85rem;font-weight:700}
 #course-board{display:grid;gap:14px}
 @media(max-width:760px){
-  .land-band .section{padding:24px 0}
-  .land-band .section:first-child{padding-top:32px}
+  .land-band .section{padding:20px 0}
+  .land-band .section:first-child{padding-top:24px}
   .offer-row .btn{width:100%;min-height:52px}
 }
 @media(min-width:761px){
@@ -819,7 +850,7 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
 .explore-chips::-webkit-scrollbar{display:none}
 .explore-chips button{flex:none;border-radius:var(--r-pill);border:1px solid var(--line-strong);background:var(--soft);color:var(--text);min-height:36px;padding:0 12px;font-weight:700}
 .explore-chips button.on{background:var(--accent);color:#fff;border-color:transparent}
-.explore-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.explore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:2px}
 .explore-tile{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
 .explore-hit{position:absolute;inset:0;border:0;padding:0;background:transparent;color:#fff;cursor:pointer}
 .explore-hit img{width:100%;height:100%;object-fit:cover;display:block}
@@ -852,17 +883,222 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
   .panel[data-panel="image"] .explore-chips,
   .panel[data-panel="image"] #studio-view{padding-inline:16px}
   .panel[data-panel="image"] .explore-chips{padding-inline:16px}
+  .panel[data-panel="image"] #text-prompts-view{padding-inline:16px}
   .invite-callout{flex-direction:column;align-items:stretch}
   .invite-callout .btn{width:100%}
   .grow-actions .btn{flex:1 1 140px}
 }
 @media(min-width:761px){
-  .explore-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .explore-grid{grid-template-columns:repeat(auto-fit,minmax(max(168px,22%),1fr));gap:4px}
   .explore-tile{border-radius:8px}
 }
 @media(min-width:901px){
-  .profile-layout{grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);max-width:1040px}
-  .explore-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .profile-layout{grid-template-columns:minmax(0,1.2fr) minmax(280px,.9fr);max-width:none}
+  .explore-grid{grid-template-columns:repeat(auto-fit,minmax(max(180px,22%),1fr));gap:6px}
+}
+.grid-3,.grid-2,.grid-4,.stations,.plan-grid,.text-prompt-grid,#course-board,#land-blogs,.blogs,.steps,.home-hooks,.home-mid,.game-show,.quiz-layout,.settings-layout{align-items:stretch}
+.grid-3 > .card,.grid-3 > article,#land-blogs > article,.blogs > article,#course-board > .card,.plan-card,.text-prompt,.step,.station,.mini > button{height:100%}
+.grid-3 > .card,.grid-3 > article,#course-board > .card,.plan-card,.text-prompt,.step{display:flex;flex-direction:column}
+.grid-3 > .card > .btn,.grid-3 > article > .btn,#course-board > .card > .btn,.plan-card .btn,.text-prompt .btn,#land-blogs .btn,.blogs .btn{margin-top:auto}
+#course-board > .card{display:flex;flex-direction:column}
+#course-board > .card > .btn{align-self:stretch;margin-top:auto}
+.text-prompt-body{display:flex;flex-direction:column;gap:8px;flex:1;padding:12px 14px 14px}
+.text-prompt-body .btn{margin-top:auto;align-self:stretch}
+.steps{margin-top:18px}
+.step{align-items:start}
+.step h3{margin:0 0 6px;font-size:1.05rem}
+.step p{margin:0}
+.game-show > .card,.game-show > .reveal-item.card{display:flex;flex-direction:column;height:100%}
+.game-show .game-pills{margin-top:auto}
+.home-bento{display:grid;gap:14px}
+.home-mid{display:grid;gap:14px}
+.home-hooks,.home-mid{align-items:stretch}
+.quiz-card{display:flex;flex-direction:column;height:100%}
+.quiz-card .btn.mint{margin-top:auto;align-self:stretch}
+.hello{display:flex;flex-direction:column;align-items:flex-start;gap:8px;height:100%}
+.hello h2,.hello p{margin:0}
+.hello-courses{display:grid;gap:8px;width:100%;margin-top:4px}
+.hello-course{display:grid;gap:6px;width:100%;padding:10px 12px;border-radius:var(--r-md);background:var(--soft);border:1px solid var(--line);color:inherit;text-align:start}
+.hello-course b{font-size:.9rem}
+.hello-course span{color:var(--secondary);font-weight:700;font-size:.8rem}
+.hello-actions{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-top:auto}
+.hello-actions .btn{flex:1 1 140px}
+.game-board{height:100%}
+#dash-game{grid-template-rows:auto auto auto auto minmax(0,1fr)}
+#dash-missions{display:grid;grid-template-rows:repeat(3,minmax(48px,1fr));align-content:stretch;min-height:0}
+#dash-game .mission{align-items:center}
+.home-badges{display:flex;flex-direction:column;gap:12px}
+.home-badges h3{margin:0}
+#home-empty,#continue-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 16px}
+#home-empty[hidden],#continue-card[hidden]{display:none}
+.code-hints{margin-top:14px}
+#home-empty h3,#continue-card h3,#home-empty p,#continue-card p{margin:0}
+#home-empty .btn{margin:0}
+.dash-progress{display:grid;gap:12px}
+.dash-progress > h3{margin:0}
+.quiz-layout,.settings-layout{display:grid;gap:14px}
+.quiz-side,.settings-side{display:flex;flex-direction:column;gap:12px;height:100%}
+.quiz-side .btn,.settings-links{margin-top:auto}
+#quiz-box{display:flex;flex-direction:column;height:100%}
+#quiz-stage{display:flex;flex-direction:column;gap:12px;flex:1}
+#quiz-stage > .btn.mint{margin-top:auto;align-self:stretch}
+.quiz-more .card{display:flex;flex-direction:column;height:100%}
+.quiz-more .btn{margin-top:auto}
+.settings-links{display:grid;gap:8px}
+.profile-layout{max-width:none;width:100%;align-items:stretch}
+.profile-main,.profile-side{display:flex;flex-direction:column;gap:16px;min-width:0;height:100%}
+.profile-card{display:flex;flex-direction:column;align-content:start;height:100%}
+.profile-card .btn.full{margin-top:auto}
+.profile-game{flex:1;display:flex;flex-direction:column}
+.profile-game .badge-grid{flex:1;grid-template-columns:repeat(2,minmax(0,1fr));align-content:stretch}
+.profile-game .badge{height:100%;min-height:96px}
+.profile-fill{grid-column:1 / -1;display:flex;flex-direction:column;gap:12px}
+.profile-fill h3,.profile-fill p{margin:0}
+.profile-fill .btn{align-self:start}
+.profile-courses{display:grid;gap:10px;align-content:start}
+.profile-course{display:grid;gap:8px;width:100%;min-height:0;padding:14px;border-radius:var(--r-md);background:var(--soft);border:1px solid var(--line);color:inherit;text-align:start}
+.profile-course b{font-size:.95rem}
+.profile-course .course-sub{margin:0;color:var(--cyan)}
+.profile-course-meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.profile-course-meta span{color:var(--secondary);font-weight:700;font-size:.82rem}
+.profile-grow{grid-column:1 / -1;display:grid;gap:16px;align-items:stretch}
+.profile-grow .grow-card{display:flex;flex-direction:column;height:100%}
+.profile-grow .grow-card .btn,.profile-grow .grow-actions{margin-top:auto}
+.profile-layout > .phone-more{grid-column:1 / -1}
+#guest-prompt{max-width:none;height:auto}
+.profile-layout:has(#guest-prompt:not([hidden])) .profile-main{display:none}
+.profile-layout:has(#guest-prompt:not([hidden])) .profile-side{grid-column:1 / -1}
+.pay-plans{margin-top:14px}
+.quiz-topics{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;align-content:stretch}
+.quiz-topics li{display:flex;align-items:center;padding:10px 12px;border-radius:var(--r-md);background:var(--soft);border:1px solid var(--line);font-weight:700}
+.quiz-cover,.settings-extra{margin-top:14px}
+.game-earn{display:grid;gap:8px;margin:12px 0;flex:1}
+.game-earn p{margin:0;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border-radius:var(--r-md);background:var(--soft);border:1px solid var(--line)}
+.game-earn span{color:var(--secondary);font-weight:700;font-size:.86rem}
+.game-show > .card{display:flex;flex-direction:column}
+.lesson-layout,.pay-layout{display:grid;gap:14px;align-items:stretch}
+.lesson-main{display:grid;gap:10px;align-content:start}
+.lesson-follow{display:grid;gap:10px}
+#course-detail{display:grid;gap:14px}
+#course-detail[hidden]{display:none}
+.lesson-side,.pay-side,.quiz-side,.settings-side{height:100%}
+.lesson-side{display:flex;flex-direction:column;gap:10px}
+.lesson-side #syllabus{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
+.lesson-side #syllabus .btn{flex:1 1 auto;min-height:44px}
+.lesson-side-progress{margin:0}
+.lesson-tip{margin:0;margin-top:auto}
+.lesson-note{margin:0;padding:12px 14px;border-radius:var(--r-md);background:var(--soft);border:1px solid var(--line)}
+.lesson-note b{display:block;margin-bottom:4px}
+@media(min-width:901px){
+  .lesson-layout{align-items:stretch}
+  .lesson-side{position:sticky;top:16px;height:auto;align-self:stretch;min-height:100%}
+}
+@media(max-width:900px){
+  #course-detail{display:flex;flex-direction:column}
+  #course-detail[hidden]{display:none}
+  .lesson-layout{display:contents}
+  #course-detail > [data-act="courses-back"]{order:0}
+  .lesson-main{order:1}
+  .lesson-follow{order:2}
+  .lesson-side{order:3}
+}
+.lesson-side .btn,.lesson-main .btn,.lesson-follow > .btn{width:100%}
+.pay-steps{margin:0;padding:0;list-style:none;display:grid;gap:8px;flex:1;align-content:start}
+.pay-steps li{padding:10px 12px;border-radius:var(--r-md);background:var(--soft);border:1px solid var(--line);font-weight:700}
+.quiz-more{margin-top:14px}
+.quiz-more .card{display:flex;flex-direction:column;height:100%}
+.quiz-more .btn{margin-top:auto}
+#lesson-video{width:100%;border-radius:var(--r-lg);background:#070815}
+.pay-side{display:flex;flex-direction:column;gap:12px}
+.pay-side .btn{margin-top:auto}
+.settings-extra .card,.quiz-cover .card{display:flex;flex-direction:column;height:100%}
+.settings-extra .btn,.quiz-cover .btn{margin-top:auto}
+@media(max-width:900px){
+  .steps .step{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;text-align:start;gap:12px}
+  .steps .step h3,.steps .step p{text-align:start}
+}
+@media(min-width:901px){
+  .steps .step{display:flex;flex-direction:column;align-items:stretch;text-align:start}
+}
+.panel[data-panel="chat"] .card,.panel[data-panel="code"] form.card,.panel[data-panel="pay"] .card{width:100%}
+@media(min-width:761px){
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid-3.mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .step{grid-template-columns:1fr;text-align:start}
+  .game-show{align-items:stretch}
+  .text-prompt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .text-prompt-grid > .text-prompt:last-child:nth-child(odd){grid-column:1 / -1}
+  .quiz-layout,.settings-layout,.pay-layout{grid-template-columns:minmax(0,1.35fr) minmax(240px,.75fr)}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pay-plans,.quiz-more{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faq{columns:2;column-gap:28px}
+  .faq details{break-inside:avoid;display:inline-block;width:100%}
+  .dash-progress{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dash-progress > h3{grid-column:1 / -1}
+  .blogs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:901px){
+  .home-hooks{grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);align-items:stretch}
+  .home-mid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:14px;align-items:stretch}
+  .home-badges,#home-empty,#continue-card{grid-column:1 / -1}
+  .home-badges .badge-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid-3.mini{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .profile-layout{grid-template-columns:minmax(0,1.2fr) minmax(280px,.9fr);max-width:none}
+  #guest-prompt{grid-column:1 / -1;max-width:none}
+  .profile-courses{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .profile-grow{grid-template-columns:1fr 1fr}
+  .explore-grid{grid-template-columns:repeat(auto-fit,minmax(max(180px,22%),1fr));gap:6px}
+  .blogs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .text-prompt-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .text-prompt-grid > .text-prompt{grid-column:span 2}
+  .text-prompt-grid > .text-prompt:last-child:nth-child(odd){grid-column:span 2}
+  .text-prompt-grid:has(> :nth-child(2):last-child) > .text-prompt{grid-column:span 3}
+  .text-prompt-grid:has(> :only-child) > .text-prompt{grid-column:1 / -1}
+  .text-prompt-grid:has(> :nth-child(14):last-child) > :nth-child(n+13){grid-column:span 3}
+  .lesson-layout{grid-template-columns:minmax(0,1.35fr) minmax(240px,.75fr);align-items:stretch}
+  .lesson-side{position:sticky;top:16px;height:auto;align-self:stretch;min-height:100%}
+  .lesson-follow{grid-template-columns:minmax(0,1fr)}
+  .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body.in-app .app-main{min-height:100vh}
+  .panel[data-panel="chat"]:not([hidden]){min-height:calc(100dvh - 118px);display:flex;flex-direction:column}
+  .panel[data-panel="chat"] .card{flex:1;display:flex;flex-direction:column;min-height:0}
+  .panel[data-panel="chat"] .log{flex:1;max-height:none;min-height:220px}
+  .panel[data-panel="chat"] .composer{margin-top:auto}
+  .panel[data-panel="code"] textarea{min-height:140px}
+  #code-answer{min-height:132px}
+  .panel[data-panel="blog"]:not([hidden]){min-height:0}
+}
+@media(max-width:760px){
+  body:not(.in-auth) #landing,body.in-app .app-main{padding-bottom:132px}
+  .compare-scroll{overflow:visible}
+  .compare table{min-width:0}
+  .compare thead{display:none}
+  .compare table,.compare tbody{display:block;width:100%}
+  .compare tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+  .compare th,.compare td,.compare th:first-child,.compare td:first-child{text-align:center;padding:0;border:0;position:static;min-width:0;background:transparent}
+  .compare th{grid-column:1 / -1;text-align:start;font-size:.98rem;padding-bottom:2px}
+  .compare td{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 6px;border-radius:var(--r-md);background:var(--soft);border:1px solid var(--line)}
+  .compare td::before{font-weight:800;color:var(--secondary);font-size:.75rem}
+  .compare td:nth-child(2)::before{content:"رایگان"}
+  .compare td:nth-child(3)::before{content:"نئون"}
+  .compare td:nth-child(4)::before{content:"تیتانیوم"}
+  .compare .yes,.compare .no{justify-items:center}
+  .compare .cell-note{font-size:.72rem;line-height:1.35}
+  .wrap{width:min(1180px, calc(100% - 32px))}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-links{grid-template-columns:1fr 1fr}
+  .explore-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;padding-inline-end:0}
+  .explore-chips button{width:100%;flex:none}
+  .chips{flex-wrap:wrap;overflow-x:visible}
+  .home-bento,.home-hooks,.home-mid,.quiz-layout,.settings-layout,.pay-layout,.lesson-layout,.pay-plans{grid-template-columns:1fr}
+  #home-empty,#continue-card{grid-template-columns:1fr}
+  #home-empty .btn{width:100%}
+  .hello-actions{flex-direction:column}
+  .hello-actions .btn{width:100%;flex:none}
+  #quiz-stage > .btn{width:100%}
+  .dash-progress{grid-template-columns:1fr}
+  .explore-grid{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
 }
 @media(prefers-reduced-motion:reduce){
   .aura,.hero-slot,.track,.reveal,.reveal-item,.panel.on,.auth-card,.tabbar .tab-pill,.mascot-float,.mascot-glow,.mascot-tilt,.mascot-img,.mascot-crest,.mascot-floor,.mascot-aurora,.mascot-orbits i,.mascot-motes i,.mascot-chip,.mascot-gyro,.mascot-card.is-bounce .mascot-float,.mascot-card.is-wave .mascot-arm-r,.shell,.side,.side-toggle,.side-toggle .ico,.toast,.mission.on,.badge.on,.xp-meter span,.btn,.card,.text-prompt,.text-prompt-cover img{animation:none!important;transition:none!important}
@@ -909,12 +1145,17 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
 </nav>
 <main id="top">
   <div class="wrap hero">
-    <div>
+    <div class="hero-copy">
       <h1>فضای کار و آکادمی فارسی برای <em>ادمین‌ها و آنلاین‌شاپ‌ها</em>.</h1>
       <p class="lede">عکاسی استودیویی محصول، کپشن و سناریو ریلز، پاسخ سریع دایرکت و سیستم‌سازی فروش. درس اول هر مسیر رایگان است.</p>
       <div class="cta-row">
         <button type="button" class="btn mint pill" data-act="show-signup">شروع ثبت‌نام</button>
         <button type="button" class="hero-gift" data-act="watch-first">هدیه‌ی ما به شما</button>
+      </div>
+      <div class="hero-paths">
+        <button type="button" class="hero-path" data-act="open-course" data-course="chat"><b>کپشن و فروش</b><span>درس اول رایگان</span></button>
+        <button type="button" class="hero-path" data-act="open-course" data-course="image"><b>عکاسی محصول</b><span>عکس استودیویی</span></button>
+        <button type="button" class="hero-path" data-act="open-course" data-course="code"><b>سیستم فروش</b><span>صفحه و پیگیری</span></button>
       </div>
     </div>
     <div class="hero-stage">
@@ -959,15 +1200,11 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
   </div></section>
 
   <section class="section" id="steps"><div class="wrap">
-    <h2 class="display center">شروع در ۳ قدم</h2>
-    <div class="snake" id="snake">
-      <svg class="snake-svg" id="snake-svg" aria-hidden="true">
-        <path class="track" fill="none" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 8" pathLength="100"></path>
-        <path class="glow" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 112" pathLength="100"></path>
-      </svg>
-      <div class="snake-row to-right"><span class="snake-num">۱</span><p>درس اول مسیر فروش را رایگان ببین</p></div>
-      <div class="snake-row to-left"><span class="snake-num">۲</span><p>کپشن، دایرکت یا عکس محصول را تمرین کن</p></div>
-      <div class="snake-row to-right"><span class="snake-num">۳</span><p>مسیر را با پلن نئون یا تیتانیوم ادامه بده</p></div>
+    <h2 class="display">شروع در ۳ قدم</h2>
+    <div class="steps" id="steps-grid">
+      <article class="card pad step"><span class="num">۱</span><div><h3>درس اول مسیر فروش را رایگان ببین</h3><p class="muted">حتی مهمان هم درس اول هر مسیر را باز می‌کند.</p></div></article>
+      <article class="card pad step"><span class="num">۲</span><div><h3>کپشن، دایرکت یا عکس محصول را تمرین کن</h3><p class="muted">همان مهارت را در گفتگو یا پرامپت‌ها همان روز امتحان کن.</p></div></article>
+      <article class="card pad step"><span class="num">۳</span><div><h3>مسیر را با پلن نئون یا تیتانیوم ادامه بده</h3><p class="muted">درس‌های بعدی با یکی از دو پلن پرداختی باز می‌شود.</p></div></article>
     </div>
   </div></section>
   </div>
@@ -1005,6 +1242,11 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
       <div class="card pad reveal-item">
         <h3>پیشرفت روزانه</h3>
         <p class="muted">درس تمام‌شده، چالش آخر درس، کپی پرامپت فروشگاهی و مأموریت امروز امتیاز می‌دهد.</p>
+        <div class="game-earn">
+          <p><b>درس تمام‌شده</b><span>امتیاز مسیر</span></p>
+          <p><b>چالش آخر درس</b><span>تمرین همان روز</span></p>
+          <p><b>مأموریت امروز</b><span>استریک روزانه</span></p>
+        </div>
         <div class="game-pills">
           <span>🔥 استریک روزانه</span>
           <span>چالش سریع آخر درس</span>
@@ -1106,8 +1348,10 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
 </main>
 <footer class="foot"><div class="wrap foot-grid">
   <div><a class="brand" href="#top" data-act="go-landing" aria-label="رهام AI"><img class="brand-logo" src="./icon-192.png" width="38" height="38" alt="رهام AI"></a><p class="muted">فضای کار فارسی ادمین و آنلاین‌شاپ. حساب‌ها تا آمدن بک‌اند فقط در همین مرورگر می‌مانند.</p></div>
-  <div><h3>محصول</h3><button class="link" type="button" data-scroll="features">دوره‌ها</button><br><button class="link" type="button" data-scroll="steps">شروع در ۳ قدم</button><br><button class="link" type="button" data-scroll="after">پس از درس</button><br><button class="link" type="button" data-scroll="notes">وبلاگ</button><br><button class="link" type="button" data-scroll="pricing">قیمت‌ها</button></div>
-  <div><h3>شروع</h3><button class="link" type="button" data-act="show-signup">ثبت‌نام</button><br><button class="link" type="button" data-act="show-signin">ورود</button><br><button class="link" type="button" data-act="guest">ورود مهمان</button><br><button class="link" type="button" data-act="to-top">بازگشت به بالا</button></div>
+  <div class="foot-links">
+    <div><h3>محصول</h3><button class="link" type="button" data-scroll="features">دوره‌ها</button><button class="link" type="button" data-scroll="steps">شروع در ۳ قدم</button><button class="link" type="button" data-scroll="after">پس از درس</button><button class="link" type="button" data-scroll="notes">وبلاگ</button><button class="link" type="button" data-scroll="pricing">قیمت‌ها</button></div>
+    <div><h3>شروع</h3><button class="link" type="button" data-act="show-signup">ثبت‌نام</button><button class="link" type="button" data-act="show-signin">ورود</button><button class="link" type="button" data-act="guest">ورود مهمان</button><button class="link" type="button" data-act="to-top">بازگشت به بالا</button></div>
+  </div>
 </div><div class="wrap foot-note"><p class="muted">© ۲۰۲۶ رهام AI</p><button type="button" class="ver" id="site-version" data-act="open-changelog">نسخه</button></div></footer>
 </div>
 <div id="ver-scrim" class="land-scrim" hidden data-act="close-changelog"></div>
@@ -1205,6 +1449,7 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
       <button type="button" class="who" id="who-btn" data-act="open-panel" data-panel="profile" hidden><span class="ava" id="who-ava">ر</span><span id="who"></span></button>
     </header>
     <section class="panel on" data-panel="home">
+      <div class="home-bento">
       <div class="home-hooks">
         <article class="card pad challenge" id="challenge">
           <h2>همین حالا یک کار فروشگاهی بساز</h2>
@@ -1233,23 +1478,43 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
           <h2>آزمون فروش پیج</h2>
           <p class="muted">سؤال‌های کوتاه دربارهٔ کپشن، دایرکت، عکس محصول و پیگیری سفارش.</p>
           <p id="home-level" class="level-pill">تازه‌کار پیج</p>
+          <ul class="quiz-topics">
+            <li>کپشن فروش</li>
+            <li>پاسخ دایرکت</li>
+            <li>عکس محصول</li>
+            <li>پیگیری سفارش</li>
+          </ul>
           <button type="button" class="btn mint" data-act="open-panel" data-panel="quiz">شروع آزمون</button>
         </article>
       </div>
-      <div class="home-rest">
-      <div class="card hello" id="home-hello"><h2 id="greet">به رهام خوش آمدی</h2><p class="muted" id="dash-plan">پلن رایگان</p><p class="muted" id="dash-quota"></p><p id="dash-next">قدم بعد: درس اول مسیر فروش در دایرکت.</p><p class="streak-pill" id="dash-streak">🔥 ۰ روز پیاپی</p></div>
+      <div class="home-mid">
+      <div class="card hello" id="home-hello">
+        <h2 id="greet">به رهام خوش آمدی</h2>
+        <p class="muted" id="dash-plan">پلن رایگان</p>
+        <p class="muted" id="dash-quota"></p>
+        <p id="dash-next">قدم بعد: درس اول مسیر فروش در دایرکت.</p>
+        <p class="streak-pill" id="dash-streak">🔥 ۰ روز پیاپی</p>
+        <div class="hello-courses" id="hello-courses"></div>
+        <div class="hello-actions">
+          <button type="button" class="btn mint" data-act="watch-first">هدیه‌ی ما به شما</button>
+          <button type="button" class="btn ghost" data-act="open-panel" data-panel="courses">همهٔ دوره‌ها</button>
+        </div>
+      </div>
       <div class="card pad game-board" id="dash-game">
         <div class="game-head"><h3 id="dash-level-name">تازه‌کار پیج</h3><span class="xp-pill" id="dash-xp">۰ امتیاز</span></div>
         <p class="muted" id="dash-level-next">تا سطح بعد</p>
         <div class="xp-meter" aria-hidden="true"><span id="dash-xp-bar"></span></div>
         <h3>ماموریت‌های امروز</h3>
         <div class="mission-list" id="dash-missions"></div>
+      </div>
+      <article class="card pad home-badges" id="dash-badge-board">
         <h3>نشان‌های مهارت</h3>
         <div class="badge-grid" id="dash-badges"></div>
+      </article>
+      <div class="card pad" id="home-empty"><div><h3>هنوز درسی باز نشده</h3><p class="muted">درس اول هر سه مسیر رایگان است. از کپشن و فروش در دایرکت شروع کن، بعد همان را در گفتگو تمرین کن.</p></div><button type="button" class="btn mint" data-act="watch-first">هدیه‌ی ما به شما</button></div>
+      <button type="button" class="card pad continue" id="continue-card" data-act="continue-lesson" hidden><div><h3>ادامهٔ درس قبلی</h3><p class="muted" id="continue-title"></p></div><span>ادامه</span></button>
       </div>
-      <div class="card pad" id="home-empty"><h3>هنوز درسی باز نشده</h3><p class="muted">درس اول هر سه مسیر رایگان است. از کپشن و فروش در دایرکت شروع کن، بعد همان را در گفتگو تمرین کن.</p><button type="button" class="btn mint" data-act="watch-first">هدیه‌ی ما به شما</button></div>
-      <button type="button" class="card pad continue" id="continue-card" data-act="continue-lesson" hidden><h3>ادامهٔ درس قبلی</h3><p class="muted" id="continue-title"></p></button>
-      <div id="dash-progress" class="stack"></div>
+      <div id="dash-progress" class="stack dash-progress"></div>
       <div class="grid-3 mini">
         <button type="button" class="card" data-act="open-panel" data-panel="courses"><span class="tile"><span class="ico" data-ico="book"></span></span><h3>دوره‌ها</h3><p class="muted">درس اول هر دوره باز است.</p></button>
         <button type="button" class="card" data-act="open-panel" data-panel="chat"><span class="tile"><span class="ico" data-ico="chat"></span></span><h3>گفتگو</h3><p class="muted">کپشن یا جواب دایرکت بخواه.</p></button>
@@ -1323,6 +1588,11 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
         <button class="btn mint" type="submit">بساز</button>
         <div id="code-answer" class="msg bot">صفحه فروش، چک‌لیست سفارش یا متن سیستم پیج را این‌جا می‌چینم.</div>
       </form>
+      <div class="grid-3 code-hints">
+        <article class="card pad"><h3>صفحه فروش</h3><p class="muted">نام محصول، یک فایده، قیمت و دکمهٔ دایرکت را در چند خط بچین.</p></article>
+        <article class="card pad"><h3>پیگیری سفارش</h3><p class="muted">وضعیت، زمان ارسال و راه تماس را کوتاه برای مشتری بنویس.</p></article>
+        <article class="card pad"><h3>جدول پیج</h3><p class="muted">نام مشتری، محصول، پرداخت و روز ارسال را در یک جدول ساده نگه دار.</p></article>
+      </div>
     </section>
     <section class="panel" data-panel="courses" hidden>
       <div id="course-home" class="stack">
@@ -1352,6 +1622,8 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
       </div>
       <div id="course-detail" hidden>
         <button type="button" class="btn ghost" data-act="courses-back">همهٔ دوره‌ها</button>
+        <div class="lesson-layout">
+        <div class="lesson-main">
         <h2 id="course-title"></h2>
         <p class="course-sub" id="course-sub"></p>
         <p class="muted" id="course-blurb"></p>
@@ -1361,13 +1633,25 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
         <h3 id="lesson-title"></h3>
         <div id="lesson-about"></div>
         <button type="button" class="btn ghost" id="lesson-practice" data-act="practice-lesson" hidden>تمرین این درس</button>
+        </div>
+        <aside class="card pad lesson-side">
+          <h3>درس‌های این مسیر</h3>
+          <p class="muted lesson-side-progress" id="lesson-side-progress">۰ درس تمام‌شده</p>
+          <div class="meter" aria-hidden="true"><span id="lesson-side-bar"></span></div>
+          <div id="syllabus" class="stack"></div>
+          <p class="lesson-note"><b>قدم بعد از ویدیو</b><span class="muted">چالش آخر همین درس را جواب بده تا امتیاز مسیر جلو برود.</span></p>
+          <p class="muted lesson-tip">درس قفل با پلن نئون یا تیتانیوم باز می‌شود.</p>
+        </aside>
+        </div>
+        <div class="lesson-follow">
         <div id="practice-box" class="card pad stack practice" hidden></div>
         <div id="lesson-quiz" class="mini-quiz" hidden></div>
         <button type="button" class="btn ghost" id="lesson-done" data-act="finish-lesson" hidden>این درس تمام شد</button>
-        <div id="syllabus" class="stack"></div>
+        </div>
       </div>
     </section>
     <section class="panel" data-panel="pay" hidden>
+      <div class="pay-layout">
       <div class="card pad stack">
         <h2>کارت‌به‌کارت</h2>
         <p>شماره کارت رسمی اینجا منتشر نشده است. بعد از واریز، کد فعال‌سازی را وارد کن.</p>
@@ -1378,15 +1662,48 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
           <p id="code-error" class="err"></p>
         </form>
       </div>
+      <aside class="card pad pay-side">
+        <h3>بعد از پرداخت</h3>
+        <p class="muted">کد فعال‌سازی همان پلن نئون یا تیتانیوم را در همین مرورگر باز می‌کند.</p>
+        <ol class="pay-steps">
+          <li>۱. واریز کارت‌به‌کارت</li>
+          <li>۲. دریافت کد فعال‌سازی</li>
+          <li>۳. ثبت کد در همین صفحه</li>
+        </ol>
+        <button type="button" class="btn ghost" data-act="open-panel" data-panel="courses">رفتن به دوره‌ها</button>
+      </aside>
+      </div>
+      <div class="grid-2 pay-plans">
+        <article class="card pad plan-card"><h3>نئون</h3><p class="price">۲۴۹٬۰۰۰ تومان</p><p class="muted">دسترسی دائمی به یک مسیر دلخواه، بعد از کد فعال‌سازی.</p><button class="btn mint full" type="button" data-act="open-checkout" data-plan="نئون">خرید</button></article>
+        <article class="card pad plan-card"><h3>تیتانیوم</h3><p class="price">۱۹۹٬۰۰۰ تومان در ماه</p><p class="muted">هر سه مسیر، گفتگو و تصویر برای کار روزانهٔ پیج.</p><button class="btn mint full" type="button" data-act="open-checkout" data-plan="تیتانیوم">خرید</button></article>
+      </div>
     </section>
     <section class="panel" data-panel="blog" hidden>
       <article id="reader" class="card pad" hidden><img id="reader-photo" class="card-photo" alt="" hidden><h2 id="reader-title"></h2><p id="reader-body" class="muted"></p><button type="button" class="btn ghost" data-act="close-reader">بستن</button></article>
       <div id="blog-list" class="blogs"></div>
     </section>
     <section class="panel" data-panel="quiz" hidden>
+      <div class="quiz-layout">
       <div class="card pad stack" id="quiz-box">
         <h2>آزمون فروش پیج</h2>
         <div id="quiz-stage"></div>
+      </div>
+      <aside class="card pad quiz-side">
+        <h3>سطح فعلی</h3>
+        <p id="quiz-side-level" class="level-pill">تازه‌کار پیج</p>
+        <p class="muted">هر پاسخ درست امتیاز می‌دهد و سطح فروش پیج را جلو می‌برد.</p>
+        <button type="button" class="btn ghost" data-act="open-panel" data-panel="home">بازگشت به خانه</button>
+      </aside>
+      </div>
+      <div class="grid-4 quiz-cover">
+        <article class="card pad"><h3>کپشن فروش</h3><p class="muted">فایده، اعتماد و دعوت به دایرکت.</p></article>
+        <article class="card pad"><h3>پاسخ دایرکت</h3><p class="muted">قیمت، موجودی و قدم بعد.</p></article>
+        <article class="card pad"><h3>عکس محصول</h3><p class="muted">قاب استودیویی و استوری فروش.</p></article>
+        <article class="card pad"><h3>پیگیری سفارش</h3><p class="muted">مشتری مردد را تا ثبت سفارش همراهی کن.</p></article>
+      </div>
+      <div class="grid-2 quiz-more">
+        <article class="card pad"><h3>چطور نمره حساب می‌شود</h3><p class="muted">هر پاسخ درست امتیاز می‌دهد. سؤال‌ها از کپشن، دایرکت، عکس محصول و پیگیری سفارش می‌آیند و سطح فروش پیج را جلو می‌برند.</p><button type="button" class="btn ghost" data-act="quiz-begin">شروع آزمون</button></article>
+        <article class="card pad"><h3>بعد از آزمون</h3><p class="muted">امتیاز و سطح در خانه و پروفایل به‌روز می‌شود. بعد می‌توانی همان مهارت را در گفتگو تمرین کنی.</p><button type="button" class="btn ghost" data-act="open-panel" data-panel="home">بازگشت به خانه</button></article>
       </div>
     </section>
     <section class="panel" data-panel="profile" hidden>
@@ -1401,6 +1718,7 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
           </div>
           <button type="button" class="btn mint" data-act="show-signup">ساخت حساب</button>
         </div>
+        <div class="profile-main" id="profile-main">
         <form id="profile-form" class="card pad profile-card" novalidate onsubmit="return false">
           <div class="profile-id">
             <label class="avatar-pick">
@@ -1421,14 +1739,24 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
           <button class="btn mint full" type="submit">ذخیرهٔ تغییرات</button>
           <p id="profile-error" class="err" role="alert"></p>
         </form>
+        </div>
         <div class="profile-side">
-        <article class="card pad game-board" id="profile-game">
+        <article class="card pad game-board profile-game" id="profile-game">
           <div class="game-head"><h3 id="profile-level-name">تازه‌کار پیج</h3><span class="xp-pill" id="profile-xp">۰ امتیاز</span></div>
           <p class="muted" id="profile-level-next">تا سطح بعد</p>
           <div class="xp-meter" aria-hidden="true"><span id="profile-xp-bar"></span></div>
           <h3>نشان‌های مهارت</h3>
           <div class="badge-grid" id="profile-badges"></div>
         </article>
+        </div>
+        <article class="card pad profile-fill" id="profile-fill">
+          <h3>وضعیت یادگیری</h3>
+          <p class="muted" id="profile-fill-plan">پلن رایگان</p>
+          <p id="profile-fill-next">قدم بعد: درس اول مسیر فروش در دایرکت.</p>
+          <div class="profile-courses" id="profile-fill-courses"></div>
+          <button type="button" class="btn mint" data-act="watch-first">هدیه‌ی ما به شما</button>
+        </article>
+        <div class="profile-grow">
         <article class="card pad grow-card" id="pwa-card">
           <h3>نصب اپلیکیشن روی گوشی</h3>
           <p class="muted" id="pwa-copy">رهام را مثل یک برنامه روی صفحهٔ اصلی بگذار تا بدون نوار مرورگر باز شود.</p>
@@ -1448,6 +1776,7 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
             <button type="button" class="btn ghost" data-act="share-invite">فرستادن</button>
           </div>
         </article>
+        </div>
         <div class="card phone-more">
           <div class="row-between" style="padding:12px 10px"><span>پوسته</span><span class="theme-toggle" role="group" aria-label="پوسته"><button type="button" data-act="theme" data-theme="light">روشن</button><button type="button" data-act="theme" data-theme="dark">تیره</button></span></div>
           <button type="button" class="sheet-row" data-act="pwa-install" id="profile-install-row"><span class="ico" data-ico="download"></span><span>نصب اپلیکیشن</span></button>
@@ -1456,16 +1785,31 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
           <button type="button" class="sheet-row" id="profile-admin" data-act="open-panel" data-panel="admin" hidden><span class="ico" data-ico="users"></span><span>مدیریت یادگیری</span></button>
           <button type="button" class="sheet-row" data-act="logout"><span class="ico" data-ico="logout"></span><span>خروج از حساب</span></button>
         </div>
-        </div>
       </div>
     </section>
     <section class="panel" data-panel="settings" hidden>
+      <div class="settings-layout">
       <div class="card pad stack">
         <h2>تنظیمات</h2>
         <div class="row-between"><span>پوسته</span><span class="theme-toggle" role="group" aria-label="پوسته"><button type="button" data-act="theme" data-theme="light">روشن</button><button type="button" data-act="theme" data-theme="dark">تیره</button></span></div>
         <label class="check"><input id="set-calm" type="checkbox"><span>درخشش پس‌زمینه آرام‌تر شود</span></label>
         <label class="check"><input id="set-tips" type="checkbox"><span>نکته‌ها را نشان بده</span></label>
         <p class="muted">انتخاب پوسته در همین مرورگر می‌ماند.</p>
+      </div>
+      <aside class="card pad settings-side">
+        <h3>میانبرها</h3>
+        <p class="muted">از همین‌جا به پروفایل، پرداخت و صفحهٔ معرفی برگرد.</p>
+        <div class="settings-links">
+          <button type="button" class="btn ghost" data-act="open-panel" data-panel="profile">پروفایل</button>
+          <button type="button" class="btn ghost" data-act="open-panel" data-panel="pay">پرداخت و کد</button>
+          <button type="button" class="btn ghost" data-act="go-landing">صفحهٔ معرفی</button>
+        </div>
+      </aside>
+      </div>
+      <div class="grid-3 settings-extra">
+        <article class="card pad"><h3>پلن فعلی</h3><p class="muted" id="settings-plan">رایگان</p><button type="button" class="btn ghost" data-act="open-panel" data-panel="profile">دیدن پروفایل</button></article>
+        <article class="card pad"><h3>دوره‌ها</h3><p class="muted">درس اول هر مسیر برای مهمان هم باز است.</p><button type="button" class="btn ghost" data-act="open-panel" data-panel="courses">رفتن به دوره‌ها</button></article>
+        <article class="card pad"><h3>نسخه</h3><p class="muted" id="settings-version">۲٫۷٫۱</p><button type="button" class="btn ghost" data-act="open-changelog">تغییرات</button></article>
       </div>
     </section>
     <section class="panel" data-panel="admin" hidden>
@@ -1583,8 +1927,38 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
 </div>
 <script>
 (function () {
-  const VERSION = "2.7.0";
+  const VERSION = "2.7.5";
   const CHANGELOG = [
+    { version: "2.7.5", notes: [
+      "کارت شروع خانه با سه مسیر پر شد و مأموریت‌ها کنار آن نشست تا نیمهٔ خالی نماند.",
+      "نشان‌های مهارت در یک ردیف تمام‌عرض آمد و فوتر سه ستون را دو طرف صفحه پخش کرد.",
+      "صفحهٔ فروش بعد از فرم با سه کارت راهنما پر شد.",
+      "ردیف کوتاه پرامپت تصویر تمام عرض شد و چالش درس زیر متن و فهرست نشست.",
+      "ستون هیرو با سه مسیر پر شد و عنوان شروع در ۳ قدم با بقیهٔ تیترها هم‌تراز ماند.",
+      "گفتگوی موبایل تا بالای داک کشیده شد و کارت همراه از داک فاصله گرفت.",
+      "نشان‌های پروفایل دو ستونه شد و فیلتر پرامپت موبایل دیگر نصفه بریده نمی‌شود."
+    ] },
+    { version: "2.7.4", notes: [
+      "پروفایل به بنتو جمع شد: فرم و نشان‌ها هم‌ارتفاع، پیشرفت سه مسیر در یک ردیف، و نصب و دعوت کنار هم.",
+      "فوتر دو طرف صفحه را پر می‌کند و فهرست درس کنار ویدیو می‌ماند.",
+      "پرسش‌های باز دیگر سؤال کناری را وسط ردیف نمی‌برند و جدول پلن در موبایل سه ستون مرتب دارد."
+    ] },
+    { version: "2.7.3", notes: [
+      "کارت وضعیت یادگیری پروفایل با پیشرفت سه مسیر پر شد تا نیمهٔ خالی نماند.",
+      "ردیف آخر پرامپت‌های متنی دو کارت عریض شد و جدول مقایسه در موبایل هر سه پلن را نشان می‌دهد.",
+      "صفحهٔ آزمون، پرداخت و درس با کارت‌های هم‌ارتفاع جمع شد و فاصلهٔ فوتر موبایل کمتر شد."
+    ] },
+    { version: "2.7.2", notes: [
+      "کارت آزمون خانه، پیشرفت روزانه و صفحه‌های آزمون و تنظیمات پر شد تا نیمهٔ خالی نماند.",
+      "پرامپت‌های متنی در دسکتاپ سه ستون شدند و درس کنار فهرست همان مسیر نشست.",
+      "فرم پروفایل با ستون کناری هم‌ارتفاع شد و کارت همراه موبایل بالای نوار پایین جا گرفت."
+    ] },
+    { version: "2.7.1", notes: [
+      "فاصله‌ها و شبکه‌ها جمع‌وجورتر شد تا کارت‌ها ردیف را پر کنند و جای خالی نیمه‌صفحه نماند.",
+      "خانه به یک بنتو متوازن تبدیل شد: چالش و آزمون هم‌ارتفاع، پیشرفت دوره در سه ستون، و میانبرها در یک ردیف.",
+      "شروع در ۳ قدم حالا سه کارت هم‌تراز در عرض صفحه است.",
+      "دکمه‌های کارت دوره‌ها، پلن‌ها، پرامپت‌ها و وبلاگ روی یک خط پایین می‌ایستند."
+    ] },
     { version: "2.7.0", notes: [
       "رهام AI حالا فضای کار و آکادمی ادمین‌ها و آنلاین‌شاپ‌هاست.",
       "سه مسیر یادگیری: کپشن و فروش در دایرکت، عکاسی محصول، و سیستم‌سازی آنلاین‌شاپ.",
@@ -2523,6 +2897,7 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
     setText("profile-streak", streakText);
     setBar("profile-xp-bar");
     setText("home-level", level.cur.name);
+    setText("quiz-side-level", level.cur.name);
     const missions = $("dash-missions");
     if (missions) {
       missions.replaceChildren();
@@ -2595,6 +2970,7 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
       const pre = document.createElement("pre"); pre.textContent = item.text;
       const b = document.createElement("button"); b.type = "button"; b.className = "btn mint"; b.dataset.act = "copy-text-prompt"; b.dataset.id = item.id; b.textContent = "کپی پرامپت";
       body.append(h, pre, b); art.append(cover, body); grid.append(art);
+      art.style.height = "100%";
     });
   }
   function copyTextPrompt(id) {
@@ -2723,6 +3099,12 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
     if (name === "home") { paintGrowth(); paintGame(); }
     if (name === "image") { renderExplore(); renderTextPrompts(); }
     if (name === "pay") paintPay();
+    if (name === "settings") {
+      const plan = $("settings-plan");
+      if (plan) plan.textContent = (session && session.plan) ? session.plan : "رایگان";
+      const ver = $("settings-version");
+      if (ver) ver.textContent = faVersion(VERSION);
+    }
   }
   function closeOverlays() {
     const side = $("side"); if (side) side.classList.remove("open");
@@ -3023,11 +3405,11 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
     shot.append(img); toast("تصویر در حال ساخته‌شدن است.");
   }
   function renderBlogs() {
-    ["land-blogs"].forEach((id) => {
+    ["land-blogs", "blog-list"].forEach((id) => {
       const box = $(id); if (!box) return;
       box.replaceChildren();
       BLOGS.forEach((item, i) => {
-        const art = document.createElement("article"); art.className = "card reveal-item";
+        const art = document.createElement("article"); art.className = id === "land-blogs" ? "card reveal-item" : "card";
         const cover = document.createElement("div"); cover.className = "blog-cover";
         const img = document.createElement("img"); img.src = PHOTOS[i] || ""; img.alt = item[0]; img.width = 1280; img.height = 720;
         cover.append(img);
@@ -3145,9 +3527,12 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
     const form = $("profile-form");
     if (prompt) prompt.hidden = !guest;
     if (form) form.hidden = guest;
+    const main = $("profile-main"); if (main) main.hidden = guest;
     const letter = initials(session.name);
     const guestAva = $("guest-ava"); if (guestAva) guestAva.textContent = letter;
     paintAvatar($("profile-ava"), session.name, session.avatar);
+    const fillPlanGuest = $("profile-fill-plan"); if (fillPlanGuest) fillPlanGuest.textContent = "پلن " + (session.plan || "رایگان");
+    paintProfileCourses();
     if (guest) return;
     $("profile-name").value = session.name || "";
     const emailInput = $("profile-email");
@@ -3155,6 +3540,9 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
     emailInput.readOnly = session.role === "admin";
     $("profile-phone").value = session.phone || "";
     $("profile-meta").textContent = "پلن " + (session.plan || "رایگان");
+    const fillPlan = $("profile-fill-plan"); if (fillPlan) fillPlan.textContent = "پلن " + (session.plan || "رایگان");
+    const fillNext = $("profile-fill-next"); if (fillNext && $("dash-next")) fillNext.textContent = $("dash-next").textContent;
+    paintProfileCourses();
     paintLevel();
     const heading = $("profile-heading"); if (heading) heading.textContent = session.name || "حساب تو";
     $("profile-error").textContent = "";
@@ -3509,7 +3897,10 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
       if (!found) next.textContent = "قدم بعد: درس اول مسیر فروش در دایرکت.";
       else if (prog.done.indexOf(found.lesson.id) < 0) next.textContent = "قدم بعد: ادامهٔ «" + found.lesson.title + "».";
       else next.textContent = "قدم بعد: درس بعدی، یا تمرین همان مهارت در گفتگو.";
+      const fillNext = $("profile-fill-next"); if (fillNext) fillNext.textContent = next.textContent;
     }
+    paintProfileCourses();
+    paintHelloCourses();
     paintLevel();
     paintGame();
     if (!challengeTimer) rememberChallenge();
@@ -3529,6 +3920,52 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
       const fill = document.createElement("span"); fill.style.width = Math.round(done / course.lessons.length * 100) + "%";
       meter.append(fill);
       art.append(title, sub, meta, meter); box.append(art);
+    });
+  }
+  function paintHelloCourses() {
+    const box = $("hello-courses");
+    if (!box) return;
+    const prog = readProg();
+    box.replaceChildren();
+    COURSES.forEach((course) => {
+      const done = course.lessons.filter((lesson) => prog.done.indexOf(lesson.id) >= 0).length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hello-course";
+      btn.dataset.act = "open-course";
+      btn.dataset.course = course.id;
+      const title = document.createElement("b"); title.textContent = course.title;
+      const meta = document.createElement("span"); meta.textContent = fa.format(done) + " از " + fa.format(course.lessons.length) + " درس";
+      const meter = document.createElement("div"); meter.className = "meter"; meter.setAttribute("aria-hidden", "true");
+      const fill = document.createElement("span"); fill.style.width = Math.round(done / course.lessons.length * 100) + "%";
+      meter.append(fill);
+      btn.append(title, meta, meter);
+      box.append(btn);
+    });
+  }
+  function paintProfileCourses() {
+    const box = $("profile-fill-courses");
+    if (!box) return;
+    const prog = readProg();
+    box.replaceChildren();
+    COURSES.forEach((course) => {
+      const done = course.lessons.filter((lesson) => prog.done.indexOf(lesson.id) >= 0).length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "profile-course";
+      btn.dataset.act = "open-course";
+      btn.dataset.course = course.id;
+      const title = document.createElement("b"); title.textContent = course.title;
+      const sub = document.createElement("span"); sub.className = "course-sub"; sub.textContent = course.sub || "";
+      const meter = document.createElement("div"); meter.className = "meter"; meter.setAttribute("aria-hidden", "true");
+      const fill = document.createElement("span"); fill.style.width = Math.round(done / course.lessons.length * 100) + "%";
+      meter.append(fill);
+      const row = document.createElement("div"); row.className = "profile-course-meta";
+      const meta = document.createElement("span"); meta.textContent = fa.format(done) + " از " + fa.format(course.lessons.length) + " درس";
+      const go = document.createElement("span"); go.textContent = "درس‌ها";
+      row.append(meta, go);
+      btn.append(title, sub, meter, row);
+      box.append(btn);
     });
   }
   function findCourse(id) { return COURSES.find((c) => c.id === id) || null; }
@@ -3556,6 +3993,7 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
     const prog = readProg();
     COURSES.forEach((course) => {
       const art = document.createElement("article"); art.className = "card pad";
+      art.style.display = "flex"; art.style.flexDirection = "column"; art.style.height = "100%";
       const h = document.createElement("h3"); h.textContent = course.title;
       const sub = document.createElement("p"); sub.className = "course-sub"; sub.textContent = course.sub || "";
       const p = document.createElement("p"); p.className = "muted"; p.textContent = course.blurb;
@@ -3565,6 +4003,7 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
       const fill = document.createElement("span"); fill.style.width = Math.round(done / course.lessons.length * 100) + "%";
       meter.append(fill);
       const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.dataset.act = "open-course"; b.dataset.course = course.id; b.textContent = "درس‌ها";
+      b.style.marginTop = "auto";
       art.append(h, sub, p, meta, meter, b); board.append(art);
     });
   }
@@ -3580,6 +4019,11 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
     if ($("course-sub")) $("course-sub").textContent = course.sub || "";
     $("course-blurb").textContent = course.blurb;
     const list = $("syllabus"); list.replaceChildren();
+    const sideProg = $("lesson-side-progress");
+    const sideBar = $("lesson-side-bar");
+    const doneCount = course.lessons.filter((lesson) => readProg().done.indexOf(lesson.id) >= 0).length;
+    if (sideProg) sideProg.textContent = fa.format(doneCount) + " از " + fa.format(course.lessons.length) + " درس تمام‌شده";
+    if (sideBar) sideBar.style.width = Math.round(doneCount / course.lessons.length * 100) + "%";
     course.lessons.forEach((lesson) => {
       const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.dataset.act = "open-lesson"; b.dataset.lesson = lesson.id;
       b.textContent = lesson.title + (lesson.free ? " · رایگان" : (canWatch(lesson) ? "" : " · قفل"));
@@ -4566,19 +5010,31 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
   paintSideRail();
   bindSideTips();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawSnake); else drawSnake();
-  const io = ("IntersectionObserver" in window) ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("in"); }), { threshold: 0.16, rootMargin: "0px 0px -8% 0px" }) : null;
+  const io = ("IntersectionObserver" in window) ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting || en.intersectionRatio > 0) en.target.classList.add("in"); }), { threshold: [0, 0.01, 0.08], rootMargin: "280px 0px 280px 0px" }) : null;
+  function revealIfNear(el) {
+    const r = el.getBoundingClientRect();
+    const view = window.innerHeight || 0;
+    if (r.bottom >= -280 && r.top <= view + 280) el.classList.add("in");
+  }
+  function revealVisible() {
+    document.querySelectorAll(".reveal:not(.in), .reveal-item:not(.in)").forEach(revealIfNear);
+  }
   function watchReveal(root) {
     const nodes = (root || document).querySelectorAll(".reveal, .reveal-item");
     if (!io) { nodes.forEach((el) => el.classList.add("in")); return; }
-    nodes.forEach((el) => io.observe(el));
+    nodes.forEach((el) => { revealIfNear(el); io.observe(el); });
   }
   watchReveal();
+  window.addEventListener("scroll", revealVisible, { passive: true });
+  window.addEventListener("scrollend", revealVisible);
+  window.addEventListener("resize", revealVisible);
 
   initHeroMascot();
   try { renderBlogs(); renderFaq(); setSignupMode("email"); fillCountries("country-list-2", "country-search-2", 2); }
   catch (e) { try { renderBlogs(); } catch (err) {} }
   watchReveal($("land-blogs"));
-  setTimeout(() => document.querySelectorAll(".reveal, .reveal-item").forEach((el) => el.classList.add("in")), 1200);
+  setTimeout(revealVisible, 120);
+  setTimeout(() => document.querySelectorAll(".reveal, .reveal-item").forEach((el) => el.classList.add("in")), 700);
   function shrinkImage(file) {
     return new Promise((resolve, reject) => {
       const img = new Image();
