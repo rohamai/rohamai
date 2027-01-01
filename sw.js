@@ -1,4 +1,4 @@
-const CACHE = "roham-ai-v27";
+const CACHE = "roham-ai-v29";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -24,12 +24,6 @@ const PRECACHE = [
   "./assets/explore/gold-ring.webp",
   "./assets/explore/luxury-flacon.webp",
   "./assets/explore/watch-travertine.webp",
-  "./assets/blog/prompt.webp",
-  "./assets/blog/question.webp",
-  "./assets/blog/image.webp",
-  "./assets/blog/check.webp",
-  "./assets/blog/quota.webp",
-  "./assets/blog/page.webp",
   "./assets/hero-studio.webp",
   "./assets/prompts/caption.webp",
   "./assets/prompts/reels.webp",
