@@ -155,14 +155,14 @@ html[data-theme="light"] .hero-slot{background:#ffffff;border-color:#e2e8f0}
 .closing h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:8px}
 .section{padding:80px 0;scroll-margin-top:80px}
 .reveal,.reveal-item,.auth-box,.auth-card,.panel.on,.card{opacity:1;transform:none}
-html.js .reveal,html.js .reveal-item{opacity:0;transform:translate3d(0,7px,0);transition:opacity .38s ease-out,transform .38s ease-out}
+html.js .reveal,html.js .reveal-item{opacity:0;transform:translate3d(0,24px,0) scale(.98);transition:opacity .62s cubic-bezier(.16,1,.3,1),transform .62s cubic-bezier(.16,1,.3,1)}
 html.js .reveal.in,html.js .reveal-item.in{opacity:1;transform:none}
-html.js .reveal-item:nth-child(1){transition-delay:.02s}
-html.js .reveal-item:nth-child(2){transition-delay:.06s}
-html.js .reveal-item:nth-child(3){transition-delay:.1s}
-html.js .reveal-item:nth-child(4){transition-delay:.14s}
-html.js .reveal-item:nth-child(5){transition-delay:.18s}
-html.js .reveal-item:nth-child(6){transition-delay:.22s}
+html.js .reveal-item:nth-child(1){transition-delay:0ms}
+html.js .reveal-item:nth-child(2){transition-delay:70ms}
+html.js .reveal-item:nth-child(3){transition-delay:140ms}
+html.js .reveal-item:nth-child(4){transition-delay:210ms}
+html.js .reveal-item:nth-child(5){transition-delay:280ms}
+html.js .reveal-item:nth-child(6){transition-delay:350ms}
 h2.display{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.25;margin:0 0 12px;color:var(--heading)}
 .grid-4,.grid-3,.grid-2{display:grid;gap:14px;align-items:stretch}
 .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);transition:border-color .18s,background .18s;box-shadow:none}
@@ -354,7 +354,7 @@ input:focus,textarea:focus{border-color:var(--input-focus-line);background:var(-
 .half-box{border:1px solid var(--line);border-inline-start:3px solid var(--warn);border-radius:16px;padding:10px 12px;display:grid;gap:4px;background:var(--soft)}
 .half-flag{margin:0;color:var(--warn);font-weight:800}
 .meter{height:8px;border-radius:var(--r-pill);background:var(--line);overflow:hidden}
-.meter span{display:block;height:100%;background:var(--accent);border-radius:inherit}
+.meter span{display:block;height:100%;width:100%;background:var(--accent);border-radius:inherit;transform:scaleX(var(--fill,0));transform-origin:right center;transition:transform .7s cubic-bezier(.16,1,.3,1)}
 .learner{display:grid;gap:8px}
 .learner h3{margin:0}
 .watch-list,.week-list{margin:0;padding:0;list-style:none;display:grid;gap:4px}
@@ -948,7 +948,7 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
 .onboard-head h3{margin:0;font-size:1rem}
 .onboard-head span{font-weight:800;color:var(--link)}
 .onboard-meter{height:4px}
-.onboard-meter span{width:28%}
+.onboard-meter span{--fill:.28}
 .onboard-next{justify-self:start;display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border-radius:999px;background:var(--badge);color:var(--link);font-size:.82rem;font-weight:800}
 .prog-next,.course-next{margin:0;color:var(--link);font-weight:700;font-size:.86rem}
 #landing .land-band .section{padding:56px 0}
@@ -966,10 +966,107 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
 html[data-theme="light"] .demo-card,html[data-theme="light"] .onboard{background:#ffffff;border-color:rgba(15,23,42,.08)}
 html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgba(15,23,42,.12);color:#0f172a}
 @media(prefers-reduced-motion:reduce){.demo-skel i{animation:none}}
+/* Fluid motion system */
+:root{--spring:cubic-bezier(.16,1,.3,1);--mx:50%;--my:40%}
+.scroll-progress{position:fixed;top:0;inset-inline:0;z-index:1200;height:2px;pointer-events:none;background:transparent}
+.scroll-progress span{display:block;height:100%;width:100%;transform:scaleX(var(--read,0));transform-origin:right center;background:linear-gradient(90deg,#4da6ff,#7cc0ff);box-shadow:0 0 10px rgba(77,166,255,.7)}
+.sky-aura{position:absolute;inset:-18% -8% auto;height:72%;background:radial-gradient(ellipse at 50% 0%,rgba(0,82,168,.55),transparent 62%);transform:translate3d(0,0,0) scale(1);animation:aura-breathe 14s var(--spring) infinite alternate;will-change:transform,opacity}
+html[data-theme="light"] .sky-aura{background:radial-gradient(ellipse at 50% 0%,rgba(77,166,255,.28),transparent 62%)}
+@keyframes aura-breathe{from{transform:translate3d(-1.5%,0,0) scale(1);opacity:.72}to{transform:translate3d(2%,3%,0) scale(1.08);opacity:1}}
+.hero-rise{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  html.js .hero-rise{animation:hero-rise .72s var(--spring) both}
+  html.js .land-header.hero-rise{animation-delay:0ms}
+  html.js .hero h1.hero-rise{animation-name:hero-title;animation-delay:70ms}
+  html.js .hero .lede.hero-rise{animation-delay:140ms}
+  html.js .hero .cta-row.hero-rise{animation-delay:210ms}
+  html.js .hero .hero-caption.hero-rise{animation-delay:280ms}
+  html.js .hero-showcase.hero-rise{animation-delay:350ms}
+}
+@keyframes hero-rise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+@keyframes hero-title{from{opacity:0;transform:translate3d(0,18px,0);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+#landing .hero h1 em{color:#4da6ff;background:linear-gradient(105deg,#4da6ff 0%,#9fd0ff 42%,#4da6ff 78%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:accent-sheen 7.5s ease-in-out infinite}
+html[data-theme="light"] #landing .hero h1 em{color:#1d4ed8;background-image:linear-gradient(105deg,#1d4ed8 0%,#4da6ff 42%,#1d4ed8 78%)}
+@keyframes accent-sheen{0%,100%{background-position:100% 50%}50%{background-position:0% 50%}}
+#landing .land-inner{transition:transform .42s var(--spring),box-shadow .42s var(--spring),backdrop-filter .42s var(--spring),background .42s var(--spring),border-color .42s var(--spring)}
+#landing .land-header.is-scrolled .land-inner{transform:translate3d(0,0,0) scale(.985);background:rgba(5,7,10,.78);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);box-shadow:0 10px 28px rgba(0,0,0,.42),0 0 0 1px rgba(77,166,255,.12)}
+html[data-theme="light"] #landing .land-header.is-scrolled .land-inner{background:rgba(255,255,255,.9);box-shadow:0 10px 24px rgba(15,23,42,.1)}
+#landing .land-nav{position:relative}
+#landing .land-nav a{position:relative}
+#landing .land-nav a:after{content:"";position:absolute;inset-inline:12px;bottom:6px;height:2px;border-radius:99px;background:#4da6ff;transform:scaleX(0);transform-origin:center;transition:transform .28s var(--spring);opacity:.9}
+#landing .land-nav a:hover:after,#landing .land-nav a:focus-visible:after{transform:scaleX(1)}
+.glow-spot{position:relative;isolation:isolate}
+.glow-spot:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;opacity:0;transition:opacity .28s var(--spring);background:radial-gradient(420px circle at var(--mx) var(--my),rgba(77,166,255,.18),transparent 58%)}
+.glow-spot > *{position:relative;z-index:1}
+.glow-spot:hover:before,.glow-spot.is-hot:before{opacity:1}
+#landing .hero-slot{transform:translate3d(0,var(--parallax,0px),0);transition:box-shadow .35s var(--spring),border-color .35s var(--spring)}
+#landing .hero-slot.is-hot{border-color:rgba(77,166,255,.42);box-shadow:0 0 36px 10px rgba(0,64,128,.28)}
+.studio-preview{position:relative}
+.studio-skel{display:grid;gap:8px;margin-top:8px}
+.studio-skel i{display:block;height:10px;border-radius:999px;background:linear-gradient(90deg,rgba(77,166,255,.08),rgba(77,166,255,.28),rgba(77,166,255,.08));background-size:200% 100%;animation:demo-shimmer 700ms linear infinite}
+.studio-skel i:nth-child(2){width:82%}
+.studio-preview p.is-out{opacity:0;transform:translate3d(0,8px,0)}
+.studio-preview p.is-in{animation:studio-copy .22s var(--spring) both}
+@keyframes studio-copy{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
+.btn,.hero-gift,.header-cta{position:relative;overflow:hidden}
+.btn.mint:after,.header-cta:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.28) 48%,transparent 72%);transform:translate3d(-120%,0,0);pointer-events:none}
+.btn.mint:hover:after,.header-cta:hover:after{animation:btn-shine .7s var(--spring)}
+@keyframes btn-shine{to{transform:translate3d(120%,0,0)}}
+.btn:hover,.hero-gift:hover,.header-cta:hover{transform:translateY(-3px)}
+.btn:active,.hero-gift:active,.header-cta:active,.header-menu:active,.theme-icon:active{transform:scale(.96)}
+.card:hover,.text-prompt:hover,.station:hover,.mini button.card:hover,.demo-card:hover,.plan-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--link) 48%,var(--line));box-shadow:0 10px 28px rgba(0,64,128,.16)}
+#landing .land-sheet{transition:opacity 320ms var(--spring),transform 320ms var(--spring)}
+#landing .land-sheet.is-open{transition:opacity 380ms var(--spring),transform 380ms var(--spring)}
+#landing .land-sheet.is-open > *{animation:sheet-item .42s var(--spring) both}
+#landing .land-sheet.is-open > *:nth-child(1){animation-delay:20ms}
+#landing .land-sheet.is-open > *:nth-child(2){animation-delay:50ms}
+#landing .land-sheet.is-open > *:nth-child(3){animation-delay:80ms}
+#landing .land-sheet.is-open > *:nth-child(4){animation-delay:110ms}
+#landing .land-sheet.is-open > *:nth-child(5){animation-delay:140ms}
+#landing .land-sheet.is-open > *:nth-child(6){animation-delay:170ms}
+#landing .land-sheet.is-open > *:nth-child(7){animation-delay:200ms}
+#landing .land-sheet.is-open > *:nth-child(8){animation-delay:230ms}
+#landing .land-sheet.is-open > *:nth-child(9){animation-delay:260ms}
+#landing .land-sheet.is-open > *:nth-child(10){animation-delay:290ms}
+#landing .land-sheet.is-open > *:nth-child(11){animation-delay:320ms}
+@keyframes sheet-item{from{opacity:0;transform:translate3d(0,-10px,0)}to{opacity:1;transform:none}}
+#landing .menu-acc-body{overflow:hidden}
+#landing .menu-acc summary:after{transition:transform 320ms var(--spring)}
+.tabbar .tab-pill{transition:background .34s var(--spring),padding .34s var(--spring),transform .22s var(--spring),min-width .34s var(--spring)}
+.tabbar button.active .tab-pill{transform:scale(1.04)}
+.tabbar button:active .tab-pill{transform:scale(.96)}
+.panel.on{animation:panel-in .42s var(--spring) both}
+@keyframes panel-in{from{opacity:0;transform:translate3d(0,14px,0) scale(.985)}to{opacity:1;transform:none}}
+.demo-chips button{transition:transform .18s var(--spring),background .22s var(--spring),border-color .22s var(--spring),color .22s var(--spring)}
+.demo-chips button.on{transform:translateY(-1px)}
+.demo-result.is-fresh p,.demo-result.is-fresh .quiet-copy{animation:studio-copy .28s var(--spring) both}
+.demo-result.is-fresh .quiet-copy{animation-delay:80ms}
+.quiet-copy.is-copied{color:var(--ok)}
+.quiet-copy .copy-check{display:inline-grid;place-items:center;width:18px;height:18px;margin-inline-start:6px;border-radius:50%;background:var(--ok);color:#fff;transform:scale(0);transition:transform .28s var(--spring)}
+.quiet-copy.is-copied .copy-check{transform:scale(1)}
+.toast.show{animation:toast-pop .34s var(--spring) both}
+@keyframes toast-pop{from{opacity:0;transform:translate3d(-50%,14px,0) scale(.96)}to{opacity:1;transform:translate3d(-50%,0,0) scale(1)}}
+.explore-tile img{transition:transform .45s var(--spring)}
+.explore-tile:hover img{transform:scale(1.06)}
+.explore-tile.copied{animation:copy-pop .42s var(--spring)}
+@keyframes copy-pop{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+.proof-card{transition:transform .28s var(--spring),opacity .28s var(--spring)}
+.proof-card:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){
+  .sky-aura,#landing .hero h1 em,.hero-rise,.studio-skel i,.studio-preview p.is-in,.demo-result.is-fresh p,.demo-result.is-fresh .quiet-copy,.toast.show,.explore-tile.copied,#landing .land-sheet.is-open > *{animation:none!important}
+  .hero-rise,html.js .reveal,html.js .reveal-item,.studio-preview p{opacity:1!important;transform:none!important;filter:none!important}
+  #landing .hero h1 em{-webkit-text-fill-color:currentColor;background:none;color:#4da6ff}
+  .btn:hover,.hero-gift:hover,.header-cta:hover,.card:hover,.text-prompt:hover,.station:hover,.mini button.card:hover,.demo-card:hover,.plan-card:hover,.proof-card:hover,.explore-tile:hover img{transform:none}
+  .btn.mint:hover:after,.header-cta:hover:after{animation:none}
+  #landing .hero-slot{transform:none}
+  .glow-spot:before{display:none}
+}
 </style>
 </head>
 <body>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span></span></div>
 <div class="sky" id="sky" aria-hidden="true">
+<div class="sky-aura" aria-hidden="true"></div>
 <svg class="sky-motif" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
   <g fill="none" stroke="#70baff" stroke-width="1.2">
     <path d="M-40 210 C 180 120, 360 300, 560 210 S 980 90, 1480 230"/>
@@ -993,7 +1090,7 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
 </div>
 
 <div id="landing" class="screen">
-<header class="land-header">
+<header class="land-header hero-rise">
   <div class="wrap land-inner">
     <a class="brand" href="#top" data-act="go-landing" aria-label="رهام AI"><img class="brand-logo" src="./icon-192.png" width="38" height="38" alt="رهام AI"></a>
     <nav id="land-nav" class="land-nav" aria-label="معرفی">
@@ -1045,16 +1142,16 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
 </nav>
 <main id="top">
   <div class="wrap hero">
-    <h1>فضای کار و آکادمی فارسی برای <em>ادمین‌ها و آنلاین‌شاپ‌ها.</em></h1>
-    <p class="lede">عکاسی استودیویی محصول، کپشن و سناریو ریلز، پاسخ سریع دایرکت و سیستم‌سازی فروش. درس اول هر مسیر رایگان است.</p>
-    <div class="cta-row">
+    <h1 class="hero-rise">فضای کار و آکادمی فارسی برای <em>ادمین‌ها و آنلاین‌شاپ‌ها.</em></h1>
+    <p class="lede hero-rise">عکاسی استودیویی محصول، کپشن و سناریو ریلز، پاسخ سریع دایرکت و سیستم‌سازی فروش. درس اول هر مسیر رایگان است.</p>
+    <div class="cta-row hero-rise">
       <button type="button" class="btn mint pill" data-act="show-signup">شروع ثبت‌نام</button>
       <button type="button" class="hero-gift" data-act="watch-first">هدیه‌ی ما به شما</button>
     </div>
-    <p class="hero-caption">شروع با درس اول رایگان</p>
+    <p class="hero-caption hero-rise">شروع با درس اول رایگان</p>
   </div>
-  <div class="hero-showcase">
-    <div class="hero-slot" id="hero-slot">
+  <div class="hero-showcase hero-rise">
+    <div class="hero-slot glow-spot" id="hero-slot">
       <div class="studio-top">
         <div class="studio-dots" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="studio-switch slide-track" id="studio-switch" role="tablist" aria-label="مسیر فروش">
@@ -1072,6 +1169,7 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
           <div class="studio-preview" id="studio-preview">
             <small id="studio-preview-label">خروجی فضای کار</small>
             <p id="studio-preview-text">نور لبه روی شیشه، پس‌زمینه تیره، آمادهٔ استوری فروش.</p>
+            <div class="studio-skel" id="studio-skel" hidden aria-hidden="true"><i></i><i></i></div>
           </div>
         </div>
       </div>
@@ -1079,8 +1177,8 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
   </div>
 
   <section class="section demo-try" id="try-demo">
-    <div class="wrap">
-      <div class="demo-card">
+    <div class="wrap reveal">
+      <div class="demo-card glow-spot reveal-item">
         <h2 class="display">همین الان امتحانش کن — بدون ثبت‌نام</h2>
         <p class="muted">فروشگاه و هدف را انتخاب کن و یک خروجی کوتاه بگیر.</p>
         <div class="demo-block">
@@ -1108,7 +1206,7 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
         <div class="demo-skel" id="demo-skel" hidden aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="demo-result" id="demo-result" hidden>
           <p id="demo-result-text"></p>
-          <button type="button" class="quiet-copy" data-act="demo-copy">کپی</button>
+          <button type="button" class="quiet-copy" data-act="demo-copy">کپی<span class="copy-check" aria-hidden="true">✓</span></button>
         </div>
         <p class="demo-nudge" id="demo-nudge" hidden>درس اول رایگانه — <button type="button" data-act="show-signup">شروع ثبت‌نام</button></p>
       </div>
@@ -1125,16 +1223,16 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
     </div>
   </div></section>
 
-  <section class="section" id="steps"><div class="wrap">
+  <section class="section" id="steps"><div class="wrap reveal">
     <h2 class="display center">شروع در ۳ قدم</h2>
     <div class="snake" id="snake">
       <svg class="snake-svg" id="snake-svg" aria-hidden="true">
         <path class="track" fill="none" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 8" pathLength="100"></path>
         <path class="glow" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 112" pathLength="100"></path>
       </svg>
-      <div class="snake-row to-right"><span class="snake-num">۱</span><p>درس اول مسیر فروش را رایگان ببین</p></div>
-      <div class="snake-row to-left"><span class="snake-num">۲</span><p>کپشن، دایرکت یا عکس محصول را تمرین کن</p></div>
-      <div class="snake-row to-right"><span class="snake-num">۳</span><p>مسیر را با پلن نئون یا تیتانیوم ادامه بده</p></div>
+      <div class="snake-row to-right reveal-item"><span class="snake-num">۱</span><p>درس اول مسیر فروش را رایگان ببین</p></div>
+      <div class="snake-row to-left reveal-item"><span class="snake-num">۲</span><p>کپشن، دایرکت یا عکس محصول را تمرین کن</p></div>
+      <div class="snake-row to-right reveal-item"><span class="snake-num">۳</span><p>مسیر را با پلن نئون یا تیتانیوم ادامه بده</p></div>
     </div>
   </div></section>
   </div>
@@ -1184,7 +1282,7 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
 
   <!-- replace with real testimonials -->
   <section class="section proof-strip" id="proof-strip">
-    <div class="wrap">
+    <div class="wrap reveal">
       <p class="muted proof-kicker">نمونه‌ی نظر — هنوز واقعی نیست</p>
       <div class="proof-grid" id="proof-grid"></div>
     </div>
@@ -1194,8 +1292,8 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
     <h2 class="display">دو پلن برای ادامه</h2>
     <p class="muted plan-note">درس اول هر مسیر رایگان است. برای درس‌های بعدی یکی از این دو پلن را انتخاب کن.</p>
     <div class="plan-grid">
-      <article class="card pad plan-card"><h3>نئون</h3><div class="price"><span class="price-now" data-base="249000" data-suffix="">۲۴۹٬۰۰۰ تومان</span></div><ul class="features"><li>دسترسی دائمی به یک مسیر دلخواه: کپشن و فروش در دایرکت، عکاسی محصول، یا سیستم‌سازی آنلاین‌شاپ</li><li>درس‌های بعدی همان مسیر</li><li>انتخاب مسیر هنگام خرید</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="نئون">خرید</button></article>
-      <article class="card pad plan-card"><h3>تیتانیوم</h3><div class="price"><span class="price-now" data-base="199000" data-lead="" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span></div><ul class="features"><li>دسترسی کامل به هر سه مسیر کپشن و ریلز، عکاسی محصول و سیستم‌سازی آنلاین‌شاپ</li><li>گفتگو و تصویر بدون سقف جدا برای کار روزانهٔ پیج</li><li>ماهانه، ۳ ماهه یا سالانه</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="تیتانیوم">خرید</button></article>
+      <article class="card pad plan-card reveal-item glow-spot"><h3>نئون</h3><div class="price"><span class="price-now" data-base="249000" data-suffix="">۲۴۹٬۰۰۰ تومان</span></div><ul class="features"><li>دسترسی دائمی به یک مسیر دلخواه: کپشن و فروش در دایرکت، عکاسی محصول، یا سیستم‌سازی آنلاین‌شاپ</li><li>درس‌های بعدی همان مسیر</li><li>انتخاب مسیر هنگام خرید</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="نئون">خرید</button></article>
+      <article class="card pad plan-card reveal-item glow-spot"><h3>تیتانیوم</h3><div class="price"><span class="price-now" data-base="199000" data-lead="" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span></div><ul class="features"><li>دسترسی کامل به هر سه مسیر کپشن و ریلز، عکاسی محصول و سیستم‌سازی آنلاین‌شاپ</li><li>گفتگو و تصویر بدون سقف جدا برای کار روزانهٔ پیج</li><li>ماهانه، ۳ ماهه یا سالانه</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="تیتانیوم">خرید</button></article>
     </div>
     <div class="compare" id="plan-chart">
       <h3 class="compare-head">نمودار تفاوت پلن‌ها</h3>
@@ -1264,7 +1362,7 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
     <h2 class="display">قبل از شروع</h2>
     <div class="faq" id="faq-list"></div>
   </div></section>
-  <section class="section" id="notes"><div class="wrap">
+  <section class="section" id="notes"><div class="wrap reveal">
     <h2 class="display">یادداشت‌های فروش</h2>
     <p class="muted">شش یادداشت برای ادمین پیج و آنلاین‌شاپ. پایین همین صفحه می‌خوانی‌شان.</p>
     <article id="land-reader" class="card pad" hidden><img id="land-reader-photo" class="card-photo" alt="" hidden><h2 id="land-reader-title"></h2><p id="land-reader-body" class="muted"></p><button type="button" class="btn ghost" data-act="close-land-reader">بستن</button></article>
@@ -1637,7 +1735,7 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
           <div class="invite-progress">
             <p id="invite-progress-label">۰ از ۲ دوست دعوت شده</p>
             <p class="muted" id="invite-progress-goal">باز شدن درس ویژه</p>
-            <div class="meter" aria-hidden="true"><span id="invite-progress-bar" style="width:0%"></span></div>
+            <div class="meter" aria-hidden="true"><span id="invite-progress-bar" style="--fill:0"></span></div>
           </div>
           <div class="grow-actions">
             <button type="button" class="btn mint" data-act="copy-invite">کپی لینک دعوت</button>
@@ -1779,8 +1877,12 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
 </div>
 <script>
 (function () {
-  const VERSION = "2.8.4";
+  const VERSION = "2.8.5";
   const CHANGELOG = [
+    { version: "2.8.5", notes: [
+      "حرکت صفحه نرم‌تر شد: ورود تیتر، درخشش آبی، و ظاهر شدن کارت‌ها هنگام اسکرول.",
+      "دکمه‌ها، تب‌های پیش‌نمایش، دمو، منوی گوشی و نوار پایین با بازخورد فنری پاسخ می‌دهند."
+    ] },
     { version: "2.8.4", notes: [
       "قبل از ثبت‌نام می‌شود یک خروجی نمونه ساخت و سه بار رایگان امتحان کرد.",
       "فرم ثبت‌نام کوتاه‌تر شد و نوار پیشرفت شروع کار از همان اول کمی پر است."
@@ -2433,7 +2535,7 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
     if ($("invite-link")) $("invite-link").textContent = link;
     if ($("invite-progress-label")) $("invite-progress-label").textContent = label;
     if ($("invite-progress-goal")) $("invite-progress-goal").textContent = state.invited >= 2 ? "درس ویژه باز شد" : "باز شدن درس ویژه";
-    if ($("invite-progress-bar")) $("invite-progress-bar").style.width = pct;
+    if ($("invite-progress-bar")) setMeter($("invite-progress-bar"), parseFloat(pct) || 0);
     if ($("home-invite-copy")) $("home-invite-copy").textContent = label + " → باز شدن درس ویژه";
     const unlocked = state.invited >= 2;
     if ($("special-lesson-title")) $("special-lesson-title").textContent = unlocked ? "درس ویژه باز شد" : "با دعوت دو دوست باز می‌شود";
@@ -2490,7 +2592,7 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
     grid.replaceChildren();
     items.forEach((item) => {
       const tile = document.createElement("article");
-      tile.className = "explore-tile";
+      tile.className = "explore-tile reveal-item";
       tile.dataset.id = item.id;
       const hit = document.createElement("button");
       hit.type = "button";
@@ -2529,6 +2631,7 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
     const empty = $("explore-empty");
     if (empty) empty.hidden = items.length > 0;
     paintIcons(grid);
+    watchReveal(grid);
   }
   function pulseTile(id) {
     const tile = document.querySelector('.explore-tile[data-id="' + id + '"]');
@@ -2982,6 +3085,7 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
     if (name === "courses") { renderCourseBoard(); paintGrowth(); }
     if (name === "home") { paintGrowth(); paintGame(); }
     if (name === "image") { renderExplore(); renderTextPrompts(); }
+    animatePanelMeters(document.querySelector('.panel[data-panel="' + name + '"]'));
     if (name === "pay") paintPay();
   }
   function setLandMenu(open) {
@@ -3400,7 +3504,7 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
         const doneN = course.lessons.filter((l) => prog.done.indexOf(l.id) >= 0).length;
         const line = document.createElement("p"); line.textContent = course.title + " · " + fa.format(doneN) + " از " + fa.format(course.lessons.length) + " درس تمام‌شده";
         const meter = document.createElement("div"); meter.className = "meter";
-        const fill = document.createElement("span"); fill.style.width = Math.round(doneN / course.lessons.length * 100) + "%";
+        const fill = document.createElement("span"); setMeter(fill, Math.round(doneN / course.lessons.length * 100));
         meter.append(fill); card.append(line, meter);
       });
       const ids = Array.from(new Set(Object.keys(prog.watches).concat(prog.done)));
@@ -3837,7 +3941,7 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
       const meter = document.createElement("div"); meter.className = "meter";
       const fill = document.createElement("span");
       const pct = Math.max(12, Math.round(done / course.lessons.length * 100));
-      fill.style.width = pct + "%";
+      setMeter(fill, 0); requestAnimationFrame(() => setMeter(fill, pct));
       meter.append(fill);
       const nextStep = document.createElement("p"); nextStep.className = "prog-next";
       nextStep.textContent = done ? "قدم بعد: درس بعدی همین مسیر" : "قدم بعد: درس اول رایگان همین مسیر";
@@ -3876,7 +3980,7 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
       const meta = document.createElement("p"); meta.textContent = fa.format(done) + " از " + fa.format(course.lessons.length) + " درس تمام‌شده";
       const meter = document.createElement("div"); meter.className = "meter";
       const fill = document.createElement("span");
-      fill.style.width = Math.max(12, Math.round(done / course.lessons.length * 100)) + "%";
+      setMeter(fill, 0); requestAnimationFrame(() => setMeter(fill, Math.max(12, Math.round(done / course.lessons.length * 100))));
       meter.append(fill);
       const nextStep = document.createElement("p"); nextStep.className = "course-next";
       nextStep.textContent = done ? "قدم بعد: ادامهٔ همین مسیر" : "قدم بعد: درس اول رایگان";
@@ -4686,11 +4790,91 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
           b.classList.toggle("on", on);
           b.setAttribute("aria-pressed", on ? "true" : "false");
         });
-        preview.textContent = captions[btn.dataset.studio] || preview.textContent;
+        swapStudioPreview(preview, captions[btn.dataset.studio] || preview.textContent);
         paintSlide(track);
       });
     });
     paintSlide(track);
+  }
+  function swapStudioPreview(preview, text) {
+    const skel = $("studio-skel");
+    if (!preview) return;
+    if (reduceMotion()) {
+      preview.textContent = text;
+      if (skel) skel.hidden = true;
+      preview.hidden = false;
+      return;
+    }
+    preview.classList.remove("is-in");
+    preview.classList.add("is-out");
+    preview.hidden = true;
+    if (skel) skel.hidden = false;
+    clearTimeout(swapStudioPreview.t);
+    swapStudioPreview.t = setTimeout(() => {
+      preview.textContent = text;
+      if (skel) skel.hidden = true;
+      preview.hidden = false;
+      preview.classList.remove("is-out");
+      preview.classList.add("is-in");
+    }, 220);
+  }
+  function morphMenuAcc(det, open) {
+    const body = det.querySelector(".menu-acc-body");
+    if (!body) { det.open = open; return; }
+    if (reduceMotion()) { det.open = open; body.style.height = open ? "auto" : "0px"; return; }
+    if (open) {
+      det.open = true;
+      const end = body.scrollHeight;
+      body.style.height = "0px";
+      body.animate([{ height: "0px" }, { height: end + "px" }], { duration: 280, easing: "cubic-bezier(.16,1,.3,1)" }).onfinish = () => { body.style.height = "auto"; };
+    } else {
+      const start = body.scrollHeight;
+      body.style.height = start + "px";
+      body.animate([{ height: start + "px" }, { height: "0px" }], { duration: 240, easing: "cubic-bezier(.16,1,.3,1)" }).onfinish = () => { det.open = false; body.style.height = "0px"; };
+    }
+  }
+  function initMotion() {
+    const header = document.querySelector("#landing .land-header");
+    const progress = $("scroll-progress");
+    const showcase = document.querySelector("#landing .hero-slot");
+    document.querySelectorAll("#landing .card, #landing .plan-card, #app .card, .demo-card").forEach((el) => el.classList.add("glow-spot"));
+    document.querySelectorAll("#landing .menu-acc").forEach((det) => {
+      const body = det.querySelector(".menu-acc-body");
+      if (body && !det.open) body.style.height = "0px";
+      const sum = det.querySelector("summary");
+      if (!sum) return;
+      sum.addEventListener("click", (event) => {
+        event.preventDefault();
+        morphMenuAcc(det, !det.open);
+      });
+    });
+    const paintScroll = () => {
+      const y = window.scrollY || 0;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (progress) progress.style.setProperty("--read", String(Math.max(0, Math.min(1, y / max))));
+      if (header) header.classList.toggle("is-scrolled", y > 10);
+      if (showcase && !reduceMotion() && !$("landing").hidden) {
+        const shift = Math.max(-18, Math.min(18, y * 0.06));
+        showcase.style.setProperty("--parallax", shift.toFixed(2) + "px");
+      }
+      revealVisible();
+    };
+    window.addEventListener("scroll", paintScroll, { passive: true });
+    window.addEventListener("resize", paintScroll);
+    paintScroll();
+    if (!reduceMotion() && window.matchMedia("(pointer:fine)").matches) {
+      let hot = null;
+      document.addEventListener("pointermove", (event) => {
+        const node = event.target && event.target.closest ? event.target.closest(".glow-spot") : null;
+        if (hot && hot !== node) hot.classList.remove("is-hot");
+        hot = node;
+        if (!node) return;
+        const r = node.getBoundingClientRect();
+        node.style.setProperty("--mx", ((event.clientX - r.left) / Math.max(r.width, 1) * 100).toFixed(2) + "%");
+        node.style.setProperty("--my", ((event.clientY - r.top) / Math.max(r.height, 1) * 100).toFixed(2) + "%");
+        node.classList.add("is-hot");
+      }, { passive: true });
+    }
   }
   function sideRailOn() { return document.documentElement.dataset.side === "rail"; }
   function hideSideTip() { const tip = $("side-tip"); if (tip) tip.hidden = true; }
@@ -4747,11 +4931,39 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
   paintSideRail();
   bindSideTips();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawSnake); else drawSnake();
-  const io = ("IntersectionObserver" in window) ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("in"); }), { threshold: 0.16, rootMargin: "0px 0px -8% 0px" }) : null;
+  const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function setMeter(el, pct) {
+    if (!el) return;
+    const n = Math.max(0, Math.min(100, Number(pct) || 0));
+    el.style.width = "100%";
+    el.style.setProperty("--fill", String(n / 100));
+  }
+  function animatePanelMeters(root) {
+    if (!root) return;
+    root.querySelectorAll(".meter span, .xp-meter span").forEach((el) => {
+      const fill = el.style.getPropertyValue("--fill") || el.style.getPropertyValue("--xp");
+      if (!fill) return;
+      el.style.setProperty(el.classList.contains("xp-meter") || el.id.indexOf("xp") >= 0 ? "--xp" : "--fill", "0");
+      requestAnimationFrame(() => el.style.setProperty(el.id.indexOf("xp") >= 0 ? "--xp" : "--fill", fill));
+    });
+  }
+  function revealNode(el) {
+    if (!el) return;
+    el.classList.add("in");
+    if (io) io.unobserve(el);
+  }
+  function revealVisible() {
+    document.querySelectorAll(".reveal:not(.in), .reveal-item:not(.in)").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight * 0.96) revealNode(el);
+    });
+  }
+  const io = ("IntersectionObserver" in window) ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) revealNode(en.target); }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }) : null;
   function watchReveal(root) {
     const nodes = (root || document).querySelectorAll(".reveal, .reveal-item");
-    if (!io) { nodes.forEach((el) => el.classList.add("in")); return; }
-    nodes.forEach((el) => io.observe(el));
+    if (!io || reduceMotion()) { nodes.forEach((el) => el.classList.add("in")); return; }
+    nodes.forEach((el) => { if (!el.classList.contains("in")) io.observe(el); });
+    revealVisible();
   }
   watchReveal();
 
@@ -4850,7 +5062,7 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
       const text = demoTemplate(demoShop, demoGoal, product);
       if ($("demo-result-text")) $("demo-result-text").textContent = text;
       if (skel) skel.hidden = true;
-      if (result) result.hidden = false;
+      if (result) { result.hidden = false; result.classList.remove("is-fresh"); void result.offsetWidth; result.classList.add("is-fresh"); }
       try {
         localStorage.setItem(DEMO_KEY, String(demoTries() + 1));
         localStorage.setItem(DEMO_DONE_KEY, "1");
@@ -4865,7 +5077,11 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
   function copyDemoResult() {
     const text = ($("demo-result-text") && $("demo-result-text").textContent) || "";
     if (!text) return;
-    const done = () => toast("کپی شد.");
+    const btn = document.querySelector('[data-act="demo-copy"]');
+    const done = () => {
+      toast("کپی شد.");
+      if (btn) { btn.classList.add("is-copied"); btn.childNodes[0].textContent = "کپی شد"; setTimeout(() => { btn.classList.remove("is-copied"); if (btn.childNodes[0]) btn.childNodes[0].textContent = "کپی"; }, 1400); }
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
     else fallbackCopy(text, done);
   }
@@ -4875,7 +5091,7 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
     grid.replaceChildren();
     PROOF_CARDS.forEach((item) => {
       const art = document.createElement("article");
-      art.className = "proof-card";
+      art.className = "proof-card reveal-item";
       art.innerHTML = "<header><b></b><span class=\"sample-badge\">نمونه</span></header><small></small><p></p>";
       art.querySelector("b").textContent = item.handle;
       art.querySelector("small").textContent = item.shop;
@@ -4900,7 +5116,7 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
     const pct = Math.max(28, Math.round(doneCount / steps.length * 100));
     const next = steps.find((s) => !s.done);
     nextEl.textContent = next ? next.label : "همه قدم‌ها انجام شد";
-    if (bar) bar.style.width = pct + "%";
+    if (bar) { setMeter(bar, 0); requestAnimationFrame(() => setMeter(bar, pct)); }
     if (pctEl) pctEl.textContent = fa.format(pct) + "٪";
   }
   function initConversionProto() {
@@ -4915,7 +5131,10 @@ html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgb
   try { renderBlogs(); renderFaq(); setSignupMode("email"); fillCountries("country-list-2", "country-search-2", 2); paintSlides(); }
   catch (e) { try { renderBlogs(); } catch (err) {} }
   watchReveal($("land-blogs"));
-  setTimeout(() => document.querySelectorAll(".reveal, .reveal-item").forEach((el) => el.classList.add("in")), 1200);
+  watchReveal($("proof-grid"));
+  initMotion();
+  setTimeout(revealVisible, 900);
+  setTimeout(() => document.querySelectorAll(".reveal, .reveal-item").forEach((el) => revealNode(el)), 8000);
   function shrinkImage(file) {
     return new Promise((resolve, reject) => {
       const img = new Image();
