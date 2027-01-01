@@ -756,12 +756,19 @@ html[dir="rtl"] .xp-meter span{transform-origin:right center}
 .mini-quiz .quiz-choices .btn{justify-content:flex-start;text-align:start;white-space:normal;height:auto;min-height:48px;padding:10px 14px}
 .mini-quiz .good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--soft))}
 .mini-quiz .bad{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,var(--soft))}
-.text-prompt-grid{display:grid;gap:10px}
-.text-prompt{display:grid;gap:8px;padding:14px;border-radius:var(--r-lg);background:var(--card);border:1px solid var(--line)}
+.text-prompt-grid{display:grid;gap:12px}
+.text-prompt{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;border-radius:var(--r-lg);background:var(--card);border:1px solid var(--line);transition:transform .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease)}
+.text-prompt:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--cyan) 42%,var(--violet));box-shadow:0 16px 32px color-mix(in srgb,var(--violet) 18%,transparent)}
+.text-prompt-cover{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#070815;border-radius:var(--r-lg) var(--r-lg) 0 0}
+.text-prompt-cover img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .4s var(--ease);will-change:transform}
+.text-prompt:hover .text-prompt-cover img{transform:scale(1.06)}
+.text-prompt-cover .prompt-cat{position:absolute;inset-inline-start:10px;bottom:10px;z-index:1;background:color-mix(in srgb,#070815 72%,transparent);border:1px solid color-mix(in srgb,var(--cyan) 36%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#E8FBFF}
+.text-prompt-body{display:grid;gap:8px;padding:12px 14px 14px}
 .text-prompt h3{margin:0;font-size:1.02rem}
 .text-prompt pre{margin:0;white-space:pre-wrap;font:inherit;color:var(--secondary);line-height:1.7}
 .prompt-cat{display:inline-flex;width:max-content;min-height:26px;padding:0 10px;border-radius:var(--r-pill);background:var(--soft);color:var(--cyan);font-size:.78rem;font-weight:800}
 html[data-theme="light"] .prompt-cat{color:var(--violet)}
+html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
 @media(min-width:761px){
   .game-show{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}
   .badge-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -858,9 +865,9 @@ html[data-theme="light"] .prompt-cat{color:var(--violet)}
   .explore-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 }
 @media(prefers-reduced-motion:reduce){
-  .aura,.hero-slot,.track,.reveal,.reveal-item,.panel.on,.auth-card,.tabbar .tab-pill,.mascot-float,.mascot-glow,.mascot-tilt,.mascot-img,.mascot-crest,.mascot-floor,.mascot-aurora,.mascot-orbits i,.mascot-motes i,.mascot-chip,.mascot-gyro,.mascot-card.is-bounce .mascot-float,.mascot-card.is-wave .mascot-arm-r,.shell,.side,.side-toggle,.side-toggle .ico,.toast,.mission.on,.badge.on,.xp-meter span,.btn,.card{animation:none!important;transition:none!important}
+  .aura,.hero-slot,.track,.reveal,.reveal-item,.panel.on,.auth-card,.tabbar .tab-pill,.mascot-float,.mascot-glow,.mascot-tilt,.mascot-img,.mascot-crest,.mascot-floor,.mascot-aurora,.mascot-orbits i,.mascot-motes i,.mascot-chip,.mascot-gyro,.mascot-card.is-bounce .mascot-float,.mascot-card.is-wave .mascot-arm-r,.shell,.side,.side-toggle,.side-toggle .ico,.toast,.mission.on,.badge.on,.xp-meter span,.btn,.card,.text-prompt,.text-prompt-cover img{animation:none!important;transition:none!important}
   .reveal,.reveal-item,html.js .reveal,html.js .reveal-item{opacity:1;transform:none}
-  .mascot-tilt,.mascot-head,.mascot-pupil,.mascot-bg,.mascot-orbits,.mascot-stage,.mascot-chip-slot,.mascot-preview,.mascot-img{transform:none!important}
+  .mascot-tilt,.mascot-head,.mascot-pupil,.mascot-bg,.mascot-orbits,.mascot-stage,.mascot-chip-slot,.mascot-preview,.mascot-img,.text-prompt,.text-prompt-cover img{transform:none!important}
   .mascot-chip-slot.s3{left:50%!important;transform:translateX(-50%)!important}
 }
 </style>
@@ -1585,7 +1592,8 @@ html[data-theme="light"] .prompt-cat{color:var(--violet)}
       "امتیاز، سطح، استریک روزانه، مأموریت امروز، چالش آخر درس و نشان مهارت اضافه شد.",
       "بخش «درس چطور پیش می‌رود» از صفحهٔ معرفی برداشته شد.",
       "مسکات صفحهٔ معرفی با همراه سه‌بعدی شناور عوض شد.",
-      "ورود بخش‌ها، کارت‌ها، نوار امتیاز و نشان‌ها با حرکت نرم همراه شد."
+      "ورود بخش‌ها، کارت‌ها، نوار امتیاز و نشان‌ها با حرکت نرم همراه شد.",
+      "هر کارت پرامپت متنی یک جلد تصویری ۱۶:۹ از همان دسته دارد."
     ] },
     { version: "2.6.0", notes: [
       "لوگوی سایت فقط آیکن برنامه است و نوشتهٔ کنار آن برداشته شد.",
@@ -2028,6 +2036,7 @@ html[data-theme="light"] .prompt-cat{color:var(--violet)}
   ];
   const EXPLORE_CATS = { beauty:"عطر و آرایشی", gadget:"گجت و ساعت", fashion:"مد و کفش", drink:"نوشیدنی و خوراکی", luxury:"لوکس و استودیویی" };
   const TEXT_PROMPT_CATS = { caption:"کپشن و فروش", reels:"سناریو ریلز", dm:"پاسخ دایرکت", calendar:"تقویم محتوایی", sale:"کمپین تخفیف" };
+  const TEXT_PROMPT_COVERS = { caption:"caption.webp", reels:"reels.webp", dm:"dm.webp", calendar:"calendar.webp", sale:"sale.webp" };
   const TEXT_PROMPTS = [
     { id:"cap-benefit", cat:"caption", title:"کپشن فایده‌محور", text:"برای [نام محصول] یک کپشن فروش فارسی بنویس. مخاطب: [مخاطب]. فایدهٔ اصلی را در خط اول بگو، یک دلیل اعتماد اضافه کن، و در پایان دعوت به دایرکت بگذار. لحن صمیمی و کوتاه باشد." },
     { id:"cap-launch", cat:"caption", title:"کپشن معرفی محصول جدید", text:"محصول جدید [نام محصول] را معرفی کن. سه ویژگی قابل دیدن بنویس، قیمت را اگر لازم است بگو، و از مخاطب بخواه برای موجودی دایرکت بدهد. از اغراق پرهیز کن." },
@@ -2574,11 +2583,18 @@ html[data-theme="light"] .prompt-cat{color:var(--violet)}
     grid.replaceChildren();
     TEXT_PROMPTS.filter((item) => textPromptCat === "all" || item.cat === textPromptCat).forEach((item) => {
       const art = document.createElement("article"); art.className = "text-prompt";
+      const cover = document.createElement("div"); cover.className = "text-prompt-cover";
+      const img = document.createElement("img");
+      img.src = "./assets/prompts/" + (TEXT_PROMPT_COVERS[item.cat] || "caption.webp");
+      img.alt = TEXT_PROMPT_CATS[item.cat] || item.title;
+      img.width = 1280; img.height = 720; img.decoding = "async";
       const cat = document.createElement("span"); cat.className = "prompt-cat"; cat.textContent = TEXT_PROMPT_CATS[item.cat] || "";
+      cover.append(img, cat);
+      const body = document.createElement("div"); body.className = "text-prompt-body";
       const h = document.createElement("h3"); h.textContent = item.title;
       const pre = document.createElement("pre"); pre.textContent = item.text;
       const b = document.createElement("button"); b.type = "button"; b.className = "btn mint"; b.dataset.act = "copy-text-prompt"; b.dataset.id = item.id; b.textContent = "کپی پرامپت";
-      art.append(cat, h, pre, b); grid.append(art);
+      body.append(h, pre, b); art.append(cover, body); grid.append(art);
     });
   }
   function copyTextPrompt(id) {

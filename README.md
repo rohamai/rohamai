@@ -4,7 +4,7 @@ Static Persian site for GitHub Pages: `index.html`, `assets/demo.mp4` (shared le
 
 Roham AI is the Persian workspace and academy for online shops and page admins: captions, Reels, DMs, product photography, and shop systems. Progress, XP, streaks, daily missions, and badges stay in `localStorage`.
 
-`manifest.webmanifest`, `sw.js`, and the prism icons make the site installable. Paths are relative so GitHub Pages can serve them from `/rohamai/`. Product-photo prompt images live in `assets/explore/` and blog covers live in `assets/blog/`; both are cached with the app shell.
+`manifest.webmanifest`, `sw.js`, and the prism icons make the site installable. Paths are relative so GitHub Pages can serve them from `/rohamai/`. Product-photo prompt images live in `assets/explore/`, text-prompt category covers live in `assets/prompts/`, and blog covers live in `assets/blog/`; all are cached with the app shell.
 
 Sections change with the URL hash (`#home`, `#chat`, `#image`, `#code`, `#assistant`, `#blogs`, `#plans`, `#admin`). That does not reload the page, so the aura and dot-field background keep running.
 
