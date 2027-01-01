@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="رهام AI — فضای کار و آکادمی فارسی برای ادمین‌ها و آنلاین‌شاپ‌ها. کپشن، ریلز، دایرکت، عکاسی محصول و سیستم‌سازی فروش.">
-<meta name="theme-color" content="#050914">
+<meta name="theme-color" content="#05070a">
 <script>
 document.documentElement.classList.add("js");
 (function () {
@@ -31,32 +31,33 @@ document.documentElement.classList.add("js");
 @font-face{font-family:Mikhak;src:url("assets/fonts/Mikhak-FD-wght.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Mikhak Latin";src:url("assets/fonts/Mikhak-wght.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 :root{
-  --bg:#050914;--text:#f5f8ff;--secondary:#a4b1c9;--muted:#a4b1c9;
-  --abyss:#050914;--navy:#0c1424;--cobalt:#156cf4;--cobalt-2:#287dff;
-  --accent:#156cf4;--accent-2:#70baff;--azure:#70baff;--ice:#70baff;--ice-2:#70baff;
-  --violet:#70baff;--cyan:#70baff;
-  --ink:#ffffff;--iris:#156cf4;--soft:#060d19;--card:#0c1424;--player:#050914;
-  --line:#25334c;--line-strong:#30405a;--danger:#ffa6a6;--ok:#22c55e;--warn:#e8c27a;--veil:rgba(5,9,20,.72);
-  --cta:#156cf4;--cta-hover:#287dff;--cta-press:#0b56cd;--cta-ok:#09755d;
-  --track:#060d19;--pill:#1b2b44;--input:#080f1c;--input-focus:#0b1422;--input-focus-line:#899ab3;
-  --badge:#112b51;--badge-ico:#65baff;--link:#70baff;
-  --glow:transparent;--card-glow:transparent;--focus:color-mix(in srgb,#70baff 28%,transparent);
-  --header:64px;--side:284px;--radius:16px;--r-sm:12px;--r-md:16px;--r-lg:24px;--r-xl:26px;--r-pill:999px;--r-mark:18px;--r-price:26px;
-  --ease:cubic-bezier(.2,.85,.25,1);--ease-h:cubic-bezier(.2,.8,.2,1);--font:Estedad,Tahoma,sans-serif;--font-display:Mikhak,Estedad,Tahoma,sans-serif;
+  --bg:#05070a;--text:#cdd8ea;--heading:#f3f6fc;--secondary:#9fb0c9;--muted:#9fb0c9;
+  --abyss:#05070a;--navy:#0b0f18;--cobalt:#3b82f6;--cobalt-2:#4da6ff;
+  --accent:#3b82f6;--accent-2:#4da6ff;--azure:#4da6ff;--ice:#4da6ff;--ice-2:#4da6ff;
+  --violet:#4da6ff;--cyan:#4da6ff;
+  --ink:#f3f6fc;--iris:#3b82f6;--soft:#111827;--card:#0b0f18;--elevated:#111827;--player:#05070a;
+  --line:rgba(148,163,184,.18);--line-strong:rgba(148,163,184,.32);--danger:#ffa6a6;--ok:#22c55e;--warn:#e8c27a;--veil:rgba(5,7,10,.72);
+  --cta:#3b82f6;--cta-hover:#4da6ff;--cta-press:#2563eb;--cta-ok:#09755d;
+  --track:#111827;--pill:#1b2436;--input:#0b0f18;--input-focus:#111827;--input-focus-line:#9fb0c9;
+  --badge:#132033;--badge-ico:#4da6ff;--link:#4da6ff;
+  --glow:transparent;--card-glow:transparent;--focus:color-mix(in srgb,#4da6ff 32%,transparent);
+  --header:64px;--side:284px;--radius:16px;--r-sm:12px;--r-md:16px;--r-lg:20px;--r-xl:16px;--r-pill:999px;--r-mark:16px;--r-price:16px;
+  --ease:cubic-bezier(.2,.8,.2,1);--ease-h:cubic-bezier(.2,.8,.2,1);--press:120ms ease-out;--ui:200ms cubic-bezier(.2,.8,.2,1);--enter:260ms cubic-bezier(.2,.8,.2,1);--exit:200ms cubic-bezier(.2,.8,.2,1);
+  --font:Estedad,Tahoma,sans-serif;--font-display:Mikhak,Estedad,Tahoma,sans-serif;
 }
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0;padding:0;overflow-x:clip}html{color-scheme:dark;scroll-behavior:smooth}
-body{min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}img{max-width:100%;display:block}
 .ico{display:inline-grid;place-items:center;width:24px;height:24px;flex:none;color:inherit}
 .ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tile,.auth-mark{width:58px;height:58px;border-radius:18px;background:var(--badge);color:var(--badge-ico);display:grid;place-items:center;margin:0 0 14px}
 .tile .ico,.tile .ico svg,.auth-mark .ico,.auth-mark .ico svg{width:28px;height:28px}
 h1,h2,h3,p{margin-top:0}a{color:var(--link);text-decoration:none}
-h1,h2,h3,.brand,.display,.hero h1,.auth-card h1,.app-top h1{font-family:var(--font-display);line-height:1.45}
+h1,h2,h3,.brand,.display,.hero h1,.auth-card h1,.app-top h1{font-family:var(--font-display);line-height:1.25;color:var(--heading)}
 .ltr,[dir="ltr"],.invite-link,.share-card pre,.offer-box input,.phone-row input{font-family:"Estedad Latin",Tahoma,sans-serif}
-::selection{background:var(--pill);color:var(--text)}:focus-visible{outline:2px solid #adbed8;outline-offset:3px}
-.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#0e2043,transparent 62%),#050914}
+::selection{background:var(--pill);color:var(--heading)}:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#0e2043,transparent 62%),#05070a}
 .sky:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 70%,#075fff1f,transparent 33%),radial-gradient(ellipse at 90% 30%,#056bff18,transparent 36%)}
 .sky-motif{position:absolute;inset:0;width:100%;height:100%;opacity:.18}
 html[data-theme="light"] .sky-motif{opacity:.14}
@@ -106,7 +107,7 @@ html[data-theme="light"] .sky-motif{opacity:.14}
 .hero-gift:hover{border-color:var(--line-strong);background:var(--pill)}
 .hero-gift:active{transform:scale(.98)}
 .hero h1 em{font-style:normal;color:var(--link)}
-.lede{color:var(--secondary);font-size:1.08rem;max-width:38rem;line-height:1.7}
+.lede{color:var(--secondary);font-size:1.08rem;max-width:60ch;line-height:1.75}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .hero-stage{position:relative;min-height:0;display:grid;place-items:center}
 .hero-slot{width:min(520px,100%);border-radius:26px;overflow:hidden;background:#0c1424;border:1px solid #25334c;display:flex;flex-direction:column}
@@ -162,7 +163,7 @@ html.js .reveal-item:nth-child(3){transition-delay:.1s}
 html.js .reveal-item:nth-child(4){transition-delay:.14s}
 html.js .reveal-item:nth-child(5){transition-delay:.18s}
 html.js .reveal-item:nth-child(6){transition-delay:.22s}
-h2.display{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.45;margin:0 0 12px}
+h2.display{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.25;margin:0 0 12px;color:var(--heading)}
 .grid-4,.grid-3,.grid-2{display:grid;gap:14px;align-items:stretch}
 .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);transition:border-color .18s,background .18s;box-shadow:none}
 .card:before{display:none}
@@ -271,7 +272,7 @@ button,.btn{touch-action:manipulation}
 .field{display:grid;gap:6px}.field span{color:var(--secondary);font-size:.92rem}
 input,textarea{width:100%;min-height:48px;border-radius:13px;border:1px solid var(--line-strong);background:var(--input);color:var(--text);padding:12px 14px;outline:none;transition:border-color .2s,background .2s}
 textarea{min-height:110px;resize:vertical}
-input::placeholder,textarea::placeholder{color:#72829b}
+input::placeholder,textarea::placeholder{color:var(--secondary)}
 input:focus,textarea:focus{border-color:var(--input-focus-line);background:var(--input-focus);box-shadow:none}
 .phone-row{direction:ltr;display:grid;grid-template-columns:126px 1fr;gap:8px}
 .country{position:relative}
@@ -388,7 +389,7 @@ input:focus,textarea:focus{border-color:var(--input-focus-line);background:var(-
 .admin-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .admin-tools input{flex:1 1 220px}
 .count{min-height:48px;display:inline-flex;align-items:center;padding:0 12px;border-radius:16px;border:1px solid var(--line);font-weight:800}
-.toast{position:fixed;z-index:1003;left:50%;bottom:16px;transform:translate3d(-50%,12px,0);opacity:0;pointer-events:none;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:12px 18px;font-weight:800;transition:opacity .28s ease-out,transform .28s ease-out}
+.toast{position:fixed;z-index:1003;left:50%;bottom:16px;transform:translate3d(-50%,8px,0);opacity:0;pointer-events:none;background:var(--elevated);color:var(--heading);border:1px solid var(--line);border-radius:16px;padding:12px 18px;font-weight:800;transition:opacity 80ms ease-out,transform 80ms ease-out}
 .toast.show{opacity:1;transform:translate3d(-50%,0,0)}
 .update-banner{position:fixed;z-index:1000;right:20px;bottom:20px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 32px);padding:6px 14px 6px 6px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;font-family:var(--font);font-size:.92rem;font-weight:700;white-space:nowrap}
 .update-banner[hidden]{display:none!important}
@@ -509,23 +510,23 @@ input:focus,textarea:focus{border-color:var(--input-focus-line);background:var(-
   .home-hooks{grid-template-columns:1.35fr .85fr;align-items:stretch}
 }
 html[data-theme="light"]{
-  --bg:#f8f9fb;--text:#101522;--secondary:#606978;--muted:#606978;
-  --abyss:#050914;--navy:#0c1424;--cobalt:#2454d6;--cobalt-2:#1d4ed8;
-  --accent:#2454d6;--accent-2:#2454d6;--azure:#2454d6;--ice:#2454d6;--ice-2:#2454d6;
-  --violet:#2454d6;--cyan:#2454d6;
-  --ink:#ffffff;--iris:#2454d6;--soft:#f2f4f7;--card:#ffffff;--player:#050914;
-  --line:#e2e8f0;--line-strong:#cfd8e6;--danger:#d70015;--ok:#0a7a51;--warn:#8f6000;--veil:rgba(16,21,34,.4);
-  --cta:#2454d6;--cta-hover:#1d4ed8;--cta-press:#1e40af;--cta-ok:#09755d;
-  --track:#eef2f7;--pill:#ffffff;--input:#ffffff;--input-focus:#ffffff;--input-focus-line:#899ab3;
-  --badge:#e8eefc;--badge-ico:#2454d6;--link:#2454d6;
+  --bg:#f8fafc;--text:#334155;--heading:#0f172a;--secondary:#475569;--muted:#475569;
+  --abyss:#05070a;--navy:#0b0f18;--cobalt:#2563eb;--cobalt-2:#1d4ed8;
+  --accent:#2563eb;--accent-2:#1d4ed8;--azure:#1d4ed8;--ice:#1d4ed8;--ice-2:#1d4ed8;
+  --violet:#1d4ed8;--cyan:#1d4ed8;
+  --ink:#ffffff;--iris:#2563eb;--soft:#f1f5f9;--card:#ffffff;--elevated:#ffffff;--player:#05070a;
+  --line:rgba(15,23,42,.08);--line-strong:rgba(15,23,42,.16);--danger:#d70015;--ok:#0a7a51;--warn:#8f6000;--veil:rgba(15,23,42,.4);
+  --cta:#2563eb;--cta-hover:#1d4ed8;--cta-press:#1e40af;--cta-ok:#09755d;
+  --track:#eef2f7;--pill:#ffffff;--input:#ffffff;--input-focus:#ffffff;--input-focus-line:#475569;
+  --badge:#e8eefc;--badge-ico:#1d4ed8;--link:#1d4ed8;
   --glow:transparent;--card-glow:transparent;
   color-scheme:light;
 }
-html[data-theme="light"] .sky{background:radial-gradient(ellipse at 50% 42%,#e8eefc,transparent 62%),#f8f9fb}
+html[data-theme="light"] .sky{background:radial-gradient(ellipse at 50% 42%,#e8eefc,transparent 62%),#f8fafc}
 html[data-theme="light"] .sky:before{background:radial-gradient(ellipse at 15% 70%,#2454d614,transparent 33%),radial-gradient(ellipse at 90% 30%,#2454d610,transparent 36%)}
 html[data-theme="light"] .card,html[data-theme="light"] .auth-box,html[data-theme="light"] .checkout-modal,html[data-theme="light"] .land-sheet,html[data-theme="light"] .explore-sheet,html[data-theme="light"] .pwa-sheet{background:#ffffff;border-color:#e2e8f0}
-html[data-theme="light"] .btn.ghost,html[data-theme="light"] .hero-gift{background:#ffffff;color:#101522}
-html[data-theme="light"] input,html[data-theme="light"] textarea,html[data-theme="light"] .country-btn{background:#ffffff;border-color:#cfd8e6;color:#101522}
+html[data-theme="light"] .btn.ghost,html[data-theme="light"] .hero-gift{background:#ffffff;color:#0f172a}
+html[data-theme="light"] input,html[data-theme="light"] textarea,html[data-theme="light"] .country-btn{background:#ffffff;border-color:rgba(15,23,42,.16);color:#0f172a}
 html[data-theme="light"] input:focus,html[data-theme="light"] textarea:focus{background:#ffffff;border-color:#899ab3}
 html[data-theme="light"] .slide-pill{box-shadow:0 0 0 1px #e2e8f0}
 html[data-theme="light"] body:not(.in-auth) .tabbar{background:#ffffff;border-color:#e2e8f0}
@@ -575,7 +576,7 @@ html[data-theme="light"] body:not(.in-auth) .tabbar{background:#ffffff;border-co
 .compare svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .compare .cell-note{display:block;font-size:.82rem;font-weight:700;color:var(--secondary)}
 .land-band{padding:8px 0 12px}
-.land-band + .land-band,.land-band + .section,.section + .land-band{border-top:1px solid var(--line)}
+.land-band + .land-band,.land-band + .section,.section + .land-band{border-top:0}
 .land-band .section{padding:36px 0}
 .land-band .section:first-child{padding-top:48px}
 .snake-row{margin-bottom:clamp(56px,8vh,88px)}
@@ -734,41 +735,39 @@ body:has(#landing:not([hidden])) .sky-motif{opacity:.08}
 #landing .header-cta{min-height:36px;padding:0 14px;border-radius:10px;background:#f5f6fa;color:#05070a;font-size:.86rem}
 #landing .header-cta:hover{background:#ffffff}
 #landing .brand-logo{width:32px;height:32px;border-radius:10px}
-#landing .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:36px 0 18px}
-#landing .hero h1{font-size:clamp(52px,4.4vw,56px);line-height:1.25;max-width:18em;margin:0;color:#f5f8ff}
+#landing .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:56px 0 28px}
+#landing .hero h1{font-size:clamp(52px,4.4vw,56px);line-height:1.25;max-width:18em;margin:0;color:#f3f6fc}
 #landing .hero h1 em{color:#4da6ff}
-#landing .lede{color:#94a0b8;max-width:620px;margin:0 auto;font-size:1.05rem}
+#landing .lede{color:#9fb0c9;max-width:60ch;margin:0 auto;font-size:1.05rem;line-height:1.75}
 #landing .hero .cta-row{justify-content:center;margin-top:8px}
 #landing .hero .btn.mint{background:#f5f6fa;color:#05070a;border-radius:10px;min-height:46px;padding:0 20px}
 #landing .hero .btn.mint:hover{background:#ffffff}
 #landing .hero .btn.mint:active{background:#e7eaf2}
 #landing .hero-gift{border-radius:10px;background:transparent;border:1px solid rgba(51,60,77,.8);color:#f5f8ff;min-height:46px}
-#landing .hero-showcase{width:min(1152px,calc(100% - 32px));margin:8px auto 12px}
-#landing .hero-slot{width:100%;border-radius:16px;background:#0b0e14;border:1px solid #333c4d;box-shadow:0 0 28px 12px rgba(0,64,128,.22);overflow:hidden}
+#landing .hero-showcase{width:min(1080px,calc(100% - 48px));margin:28px auto 64px}
+#landing .hero-slot{width:100%;border-radius:16px;background:#0b0f18;border:1px solid rgba(148,163,184,.18);box-shadow:0 0 28px 12px rgba(0,64,128,.22);overflow:hidden}
 #landing .studio-top{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid rgba(51,60,77,.55)}
 #landing .studio-dots{display:flex;gap:6px;flex:none}
 #landing .studio-dots i{width:8px;height:8px;border-radius:50%;background:#333c4d;display:block}
 #landing .studio-switch{flex:1;margin:0;background:#060d19}
-#landing .studio-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;padding:14px}
-#landing .studio-photo{aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1px solid rgba(51,60,77,.55)}
-#landing .studio-side{display:grid;gap:10px;align-content:start}
-#landing .studio-kpis{display:flex;flex-wrap:wrap;gap:8px}
-#landing .studio-kpis span,#landing .studio-chip{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border-radius:10px;background:#060d19;border:1px solid rgba(51,60,77,.7);color:#f5f8ff;font-size:.78rem;font-weight:700}
-#landing .studio-preview{background:#060d19;border-color:rgba(51,60,77,.7)}
+#landing .studio-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:20px;padding:20px}
+#landing .studio-photo{aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:0}
+#landing .studio-side{display:flex;align-items:stretch;min-height:0}
+#landing .studio-preview{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;margin:0;padding:28px 24px;border-radius:14px;background:transparent;border:0}
 #landing .studio-preview small{color:#4da6ff}
-#landing .card,#landing .text-prompt,#landing .faq details,#landing .compare-scroll,#landing .game-level{background:#0b0e14;border:1px solid rgba(48,58,80,.35);border-radius:16px}
+#landing .card,#landing .text-prompt,#landing .faq details,#landing .compare-scroll,#landing .game-level{background:#0b0f18;border:1px solid rgba(148,163,184,.18);border-radius:16px}
 #landing .card:hover,#landing .station:hover{border-color:rgba(77,166,255,.45);box-shadow:0 0 0 1px rgba(77,166,255,.12)}
 #landing .section{scroll-margin-top:96px}
 #landing .land-scrim{background:rgba(5,7,10,.46);backdrop-filter:blur(2px)}
-#landing .land-sheet{top:82px;inset-inline:16px;max-height:min(78dvh,680px);overflow:auto;padding:8px;border-radius:16px;background:rgba(11,14,20,.94);border:1px solid rgba(51,60,77,.65);box-shadow:0 16px 32px rgba(0,0,0,.75);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);display:grid;gap:2px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity 300ms cubic-bezier(.4,0,.2,1),transform 300ms cubic-bezier(.4,0,.2,1)}
-#landing .land-sheet.is-open{opacity:1;transform:none;pointer-events:auto}
+#landing .land-sheet{top:82px;inset-inline:16px;max-height:min(78dvh,680px);overflow:auto;padding:8px;border-radius:16px;background:rgba(17,24,39,.94);border:1px solid rgba(148,163,184,.18);box-shadow:0 16px 32px rgba(0,0,0,.75);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);display:grid;gap:2px;opacity:0;transform:translate3d(0,-8px,0);pointer-events:none;transition:opacity 200ms cubic-bezier(.2,.8,.2,1),transform 200ms cubic-bezier(.2,.8,.2,1)}
+#landing .land-sheet.is-open{opacity:1;transform:none;pointer-events:auto;transition:opacity 260ms cubic-bezier(.2,.8,.2,1),transform 260ms cubic-bezier(.2,.8,.2,1)}
 #landing .menu-acc{border:0;border-radius:12px;background:transparent}
 #landing .menu-acc summary{list-style:none;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 10px;font-weight:700;cursor:pointer}
 #landing .menu-acc summary::-webkit-details-marker{display:none}
-#landing .menu-acc summary:after{content:"";width:8px;height:8px;border-inline-end:2px solid #94a0b8;border-bottom:2px solid #94a0b8;transform:rotate(45deg);transition:transform 300ms cubic-bezier(.4,0,.2,1)}
+#landing .menu-acc summary:after{content:"";width:8px;height:8px;border-inline-end:2px solid #9fb0c9;border-bottom:2px solid #9fb0c9;transform:rotate(45deg);transition:transform 200ms cubic-bezier(.2,.8,.2,1)}
 #landing .menu-acc[open] summary:after{transform:rotate(225deg)}
 #landing .menu-acc-body{display:grid;gap:2px;margin:0 10px 8px;padding-inline-start:12px;border-inline-start:1px solid rgba(51,60,77,.8)}
-#landing .menu-acc-body button,#landing .land-sheet .sheet-row{min-height:38px;border:0;border-bottom:0;border-radius:10px;background:transparent;color:#f5f8ff;text-align:start;padding:0 10px;font-weight:600}
+#landing .menu-acc-body button,#landing .land-sheet .sheet-row{min-height:44px;border:0;border-bottom:0;border-radius:10px;background:transparent;color:#f3f6fc;text-align:start;padding:0 10px;font-weight:600}
 #landing .menu-acc-body button:hover,#landing .land-sheet .sheet-row:hover{background:rgba(77,166,255,.08)}
 #landing .menu-divider{height:1px;background:rgba(51,60,77,.7);margin:6px 4px}
 #landing .menu-cta{display:grid;gap:8px;margin-top:6px}
@@ -778,21 +777,22 @@ body:has(#landing:not([hidden])) .sky-motif{opacity:.08}
 #landing .header-menu[aria-expanded="true"] .ico-menu{display:none}
 #landing .header-menu[aria-expanded="true"] .ico-close{display:grid}
 #landing .header-menu[aria-expanded="true"]{color:#4da6ff;border-color:rgba(77,166,255,.55)}
-html[data-theme="light"] body:has(#landing:not([hidden])){background:#f7f9fc}
-html[data-theme="light"] body:has(#landing:not([hidden])) .sky{background:radial-gradient(80% 50% at 50% -20%,#d6e6ff,transparent),#f7f9fc}
-html[data-theme="light"] #landing .land-inner{background:rgba(255,255,255,.72);border-color:rgba(180,190,206,.8);box-shadow:0 8px 20px rgba(16,21,34,.08)}
-html[data-theme="light"] #landing .hero h1{color:#101522}
-html[data-theme="light"] #landing .lede{color:#5c677a}
-html[data-theme="light"] #landing .hero-slot,html[data-theme="light"] #landing .card,html[data-theme="light"] #landing .faq details{background:#ffffff;border-color:#e2e8f0;box-shadow:none}
-html[data-theme="light"] #landing .land-sheet{background:rgba(255,255,255,.94);border-color:#d5deea;color:#101522}
-html[data-theme="light"] #landing .menu-acc-body button,html[data-theme="light"] #landing .land-sheet .sheet-row{color:#101522}
-html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #landing .menu-cta .btn.mint{background:#101522;color:#f5f6fa}
+html[data-theme="light"] body:has(#landing:not([hidden])){background:#f8fafc}
+html[data-theme="light"] body:has(#landing:not([hidden])) .sky{background:radial-gradient(80% 50% at 50% -20%,#d6e6ff,transparent),#f8fafc}
+html[data-theme="light"] #landing .land-inner{background:rgba(255,255,255,.78);border-color:rgba(15,23,42,.08);box-shadow:0 8px 20px rgba(15,23,42,.06)}
+html[data-theme="light"] #landing .hero h1{color:#0f172a}
+html[data-theme="light"] #landing .lede{color:#475569}
+html[data-theme="light"] #landing .hero-slot,html[data-theme="light"] #landing .card,html[data-theme="light"] #landing .faq details,html[data-theme="light"] #landing .compare-scroll,html[data-theme="light"] #landing .game-level,html[data-theme="light"] #landing .text-prompt{background:#ffffff;border-color:rgba(15,23,42,.08);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+html[data-theme="light"] #landing .land-sheet{background:rgba(255,255,255,.96);border-color:rgba(15,23,42,.08);color:#0f172a}
+html[data-theme="light"] #landing .menu-acc-body button,html[data-theme="light"] #landing .land-sheet .sheet-row{color:#0f172a}
+html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #landing .menu-cta .btn.mint{background:#0f172a;color:#f5f6fa}
 @media(max-width:900px){
   #landing .land-header{top:16px;padding:0 16px}
   #landing .land-inner{height:58px}
   #landing .land-nav,.land-actions .theme-icon,#landing .header-cta{display:none}
   #landing .header-menu{display:grid}
-  #landing .hero{padding:22px 0 14px;gap:12px}
+  #landing .hero{padding:36px 0 20px;gap:16px}
+  #landing .hero-showcase{width:min(100% - 32px,1080px);margin:24px auto 40px}
   #landing .hero .cta-row{width:min(100%,320px)}
   #landing .hero .cta-row .btn.mint,#landing .hero .cta-row .hero-gift{width:100%}
   #landing .hero h1{font-size:clamp(36px,9vw,40px);max-width:14em}
@@ -810,6 +810,162 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
 @media(prefers-reduced-motion:reduce){
   #landing .land-sheet,#landing .menu-acc summary:after{transition:none}
 }
+/* Scientific HCI / UI polish */
+h1,h2,h3,.display,.hero h1,.auth-card h1,.app-top h1,.closing h2{color:var(--heading)}
+p,li,.muted,.lede,.features,.faq p,.text-prompt pre{line-height:1.75}
+.muted,.features,.faq p,.lede,.course-sub + .muted{max-width:60ch}
+.section .wrap > .muted,.plan-note,#notes .wrap > .muted{max-width:60ch}
+.btn,.hero-gift,.header-menu,.theme-icon,.icon-btn,.side-toggle,.chips button,.tabbar .tab-pill,.explore-chips button,.kind-row button,.checkout-pick,.land-nav a,.sheet-row,.menu-acc summary,.faq summary,.who,.explore-save-toggle{
+  transition:transform var(--press),background var(--ui),border-color var(--ui),color var(--ui),box-shadow var(--ui),opacity var(--ui)
+}
+.btn:active,.hero-gift:active,.header-menu:active,.theme-icon:active,.icon-btn:active,.side-toggle:active,.chips button:active,.tabbar button:active .tab-pill,.explore-chips button:active,.kind-row button:active,.checkout-pick:active,.land-nav a:active,.sheet-row:active,.menu-acc summary:active,.who:active,.explore-save-toggle:active{
+  transform:scale(.97)
+}
+.btn:disabled:active{transform:none}
+.card,.text-prompt,.plan-card,.station,.game-level,.badge,.mini button.card{
+  transition:transform var(--ui),border-color var(--ui),box-shadow var(--ui),background var(--ui)
+}
+.card:hover,.text-prompt:hover,.station:hover,.mini button.card:hover{
+  transform:translateY(-2px);border-color:color-mix(in srgb,var(--link) 42%,var(--line))
+}
+.auth-card:hover,.phone-more:hover,.continue:hover{transform:none}
+.slide-pill{transition:transform var(--ui),width var(--ui),opacity var(--ui)}
+.side-tip{transition:opacity var(--ui),transform var(--ui)}
+.checkout-scrim,.land-scrim,.pwa-scrim{transition:opacity var(--exit)}
+.checkout-modal:not([hidden]){animation:modal-in var(--enter) both}
+.checkout-modal.is-leaving{animation:modal-out var(--exit) both}
+.checkout-scrim.is-leaving{opacity:0}
+@keyframes modal-in{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,-50%,0)}}
+@keyframes modal-out{from{opacity:1;transform:translate3d(0,-50%,0)}to{opacity:0;transform:translate3d(0,-42%,0)}}
+@media(max-width:760px){
+  @keyframes modal-in{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+  @keyframes modal-out{from{opacity:1;transform:none}to{opacity:0;transform:translate3d(0,12px,0)}}
+}
+.explore-sheet:not([hidden]),.pwa-sheet:not([hidden]),.ver-sheet:not([hidden]){animation:sheet-in var(--enter) both}
+@keyframes sheet-in{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+.grid-3,.grid-2,.grid-4,.plan-grid,.stations,.blogs,.text-prompt-grid,#course-board,.game-show,.home-hooks,.mini{align-items:stretch}
+.grid-3 > *,.plan-grid > *,.stations > *,.blogs > *,.text-prompt-grid > *,#course-board > *,.mini > *{height:100%}
+#landing .hero{gap:16px;padding:36px 0 16px}
+@media(max-width:900px){#landing .hero{padding:32px 0 16px;gap:14px}}
+#landing .hero h1{letter-spacing:-.03em}
+#landing .hero .btn.mint,#landing .hero .hero-gift,#landing .header-cta{min-height:48px}
+#landing .hero .btn.mint{background:#f5f6fa;color:#05070a}
+#landing .hero-gift{background:transparent;color:#f3f6fc;border:1px solid rgba(148,163,184,.28)}
+#landing .studio-grid{align-items:stretch;gap:20px;padding:16px}
+#landing .studio-photo{height:100%;min-height:0;max-height:176px;aspect-ratio:auto}
+#landing .studio-photo img{height:100%;object-fit:cover}
+#landing .studio-side{display:flex;flex-direction:column;gap:0;min-height:0;justify-content:center}
+#landing .studio-preview{padding:32px 28px;border-radius:14px;background:transparent;border:0}
+#landing .studio-preview small{display:block;color:#4da6ff;font-family:var(--font-display);font-size:.78rem;font-weight:800;margin-bottom:8px}
+#landing .studio-preview p{margin:0;color:#cdd8ea;font-size:1.02rem;line-height:1.75;font-weight:600}
+#landing .studio-switch{background:#111827}
+#landing .land-nav a{min-height:40px}
+#landing .menu-acc summary{min-height:44px}
+#landing .section{padding:96px 0}
+#landing h2.display{margin-bottom:16px}
+#landing .card.pad,#landing .plan-card{padding:22px}
+#landing .faq{gap:12px}
+#landing .faq details{padding:0 16px}
+html[data-theme="light"] .card,html[data-theme="light"] .auth-box,html[data-theme="light"] .checkout-modal,html[data-theme="light"] .explore-sheet,html[data-theme="light"] .pwa-sheet,html[data-theme="light"] .text-prompt{
+  background:#ffffff;border-color:rgba(15,23,42,.08);box-shadow:0 1px 2px rgba(15,23,42,.04)
+}
+html[data-theme="light"] body:not(.in-auth) .tabbar{background:#ffffff;border-color:rgba(15,23,42,.08);box-shadow:0 8px 24px rgba(15,23,42,.08)}
+html[data-theme="light"] #landing .studio-top{border-bottom-color:rgba(15,23,42,.08)}
+html[data-theme="light"] #landing .studio-photo{border-color:transparent}
+html[data-theme="light"] #landing .studio-switch{
+  background:#f8fafc;border-color:rgba(15,23,42,.08);color:#0f172a
+}
+html[data-theme="light"] #landing .studio-preview{background:transparent;border:0}
+html[data-theme="light"] #landing .studio-preview p{color:#334155}
+html[data-theme="light"] #landing .studio-preview small{color:#1d4ed8}
+html[data-theme="light"] #landing .hero-gift{color:#0f172a;border-color:rgba(15,23,42,.16);background:#ffffff}
+html[data-theme="light"] #landing .hero .btn.mint{background:#0f172a;color:#f5f6fa}
+html[data-theme="light"] #landing .header-cta{background:#ffffff;color:#0f172a;border:1px solid rgba(15,23,42,.16)}
+html[data-theme="light"] #landing .theme-icon,html[data-theme="light"] #landing .header-menu{background:#ffffff;border-color:rgba(15,23,42,.08);color:#0f172a}
+html[data-theme="light"] .compare thead th{background:#f1f5f9;color:#0f172a}
+html[data-theme="light"] .compare td,html[data-theme="light"] .compare th{color:#334155}
+html[data-theme="light"] .side,html[data-theme="light"] .app-main{background:transparent}
+html[data-theme="light"] .btn.mint{color:#ffffff}
+.side-toggle{width:44px;height:44px}
+.explore-chips button{min-height:44px}
+.studio-switch button,.auth-mode button,.su-mode button,.image-switch button{min-height:44px}
+@media(max-width:900px){
+  #landing .header-menu,#landing .theme-icon{width:44px;height:44px}
+  #landing .land-inner{height:58px}
+  #landing .hero .cta-row .btn.mint,#landing .hero .cta-row .hero-gift{min-height:48px}
+  #landing .studio-grid{grid-template-columns:1fr;gap:16px;padding:16px}
+  #landing .studio-photo{aspect-ratio:4/3;min-height:0;height:auto;max-height:none}
+  #landing .studio-side{min-height:0}
+  #landing .studio-photo img{height:100%}
+  #landing .studio-preview{padding:8px 4px 4px}
+  #landing .hero{padding:40px 0 24px}
+  .onboard-next{min-height:44px}
+  .tabbar button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .card:hover,.text-prompt:hover,.station:hover,.mini button.card:hover,.btn:active,.hero-gift:active{transform:none}
+  .checkout-modal:not([hidden]),.checkout-modal.is-leaving,.explore-sheet:not([hidden]),.pwa-sheet:not([hidden]),.ver-sheet:not([hidden]){animation:none}
+}
+.hero-caption{margin:4px 0 0;color:var(--secondary);font-size:.86rem;font-weight:600}
+.demo-try{padding:88px 0}
+.demo-card{display:grid;gap:18px;max-width:760px;margin:0 auto;padding:36px 32px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.demo-card h2{margin:0;text-align:center}
+.demo-card > .muted{margin:0 auto;text-align:center;max-width:42ch}
+.demo-block{display:grid;gap:10px}
+.demo-label{color:var(--secondary);font-size:.86rem;font-weight:700}
+.demo-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.demo-chips button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--heading);font-weight:700;transition:transform 120ms ease-out,background 200ms cubic-bezier(.2,.8,.2,1),border-color 200ms cubic-bezier(.2,.8,.2,1)}
+.demo-chips button:active{transform:scale(.97)}
+.demo-chips button.on{background:var(--accent);color:#fff;border-color:transparent}
+.demo-compose{display:flex;align-items:stretch;gap:10px}
+.demo-compose input{flex:1;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--heading)}
+.demo-compose .btn{flex:none;min-width:96px;min-height:48px}
+.demo-tries{margin:0;text-align:center;font-size:.86rem}
+.demo-skel{display:grid;gap:8px}
+.demo-skel i{display:block;height:12px;border-radius:999px;background:linear-gradient(90deg,var(--soft),var(--pill),var(--soft));background-size:200% 100%;animation:demo-shimmer 600ms linear infinite}
+.demo-skel i:nth-child(2){width:86%}
+.demo-skel i:nth-child(3){width:64%}
+@keyframes demo-shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+.demo-result{display:grid;gap:12px;padding:4px 0 0}
+.demo-result p{margin:0;color:var(--heading);line-height:1.75;white-space:pre-wrap}
+.demo-result .quiet-copy{justify-self:start;min-width:44px;min-height:44px;padding:0 8px;border:0;background:transparent;color:var(--link);font-weight:700}
+.demo-nudge{margin:0;text-align:center;color:var(--secondary);font-weight:700}
+.demo-nudge button{min-height:44px;padding:0 4px;border:0;background:transparent;color:var(--link);font-weight:800}
+.proof-strip{padding:96px 0}
+.proof-kicker{margin:0 0 28px;text-align:center}
+.proof-grid{display:grid;gap:28px}
+.proof-card{display:grid;gap:8px;padding:0;background:transparent;border:0;min-height:0}
+.proof-card header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.proof-card b{color:var(--heading);font-weight:700}
+.proof-card .sample-badge{display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--secondary);font-size:.7rem;font-weight:800}
+.proof-card p{margin:0;color:var(--text);line-height:1.75}
+.proof-card small{color:var(--secondary);font-weight:700}
+.signup-more{display:grid;gap:12px}
+.signup-more-btn{justify-self:start;min-height:44px}
+.signup-note{margin:0;font-size:.86rem}
+.onboard{display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.onboard-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.onboard-head h3{margin:0;font-size:1rem}
+.onboard-head span{font-weight:800;color:var(--link)}
+.onboard-meter{height:4px}
+.onboard-meter span{width:28%}
+.onboard-next{justify-self:start;display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border-radius:999px;background:var(--badge);color:var(--link);font-size:.82rem;font-weight:800}
+.prog-next,.course-next{margin:0;color:var(--link);font-weight:700;font-size:.86rem}
+#landing .land-band .section{padding:56px 0}
+#landing .land-band .section:first-child{padding-top:72px}
+@media(min-width:761px){.proof-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
+@media(max-width:760px){
+  .demo-try{padding:72px 0}
+  .demo-card{padding:28px 18px;gap:16px}
+  .demo-compose{flex-direction:column}
+  .demo-compose .btn{width:100%;min-height:48px}
+  .demo-chips button{flex:1 1 calc(50% - 8px)}
+  .proof-strip{padding:72px 0}
+  #landing .section{padding:72px 0}
+}
+html[data-theme="light"] .demo-card,html[data-theme="light"] .onboard{background:#ffffff;border-color:rgba(15,23,42,.08)}
+html[data-theme="light"] .demo-compose input{background:#ffffff;border-color:rgba(15,23,42,.12);color:#0f172a}
+@media(prefers-reduced-motion:reduce){.demo-skel i{animation:none}}
 </style>
 </head>
 <body>
@@ -895,6 +1051,7 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
       <button type="button" class="btn mint pill" data-act="show-signup">شروع ثبت‌نام</button>
       <button type="button" class="hero-gift" data-act="watch-first">هدیه‌ی ما به شما</button>
     </div>
+    <p class="hero-caption">شروع با درس اول رایگان</p>
   </div>
   <div class="hero-showcase">
     <div class="hero-slot" id="hero-slot">
@@ -912,19 +1069,51 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
           <img src="./assets/hero-studio.webp" width="1152" height="864" alt="عکاسی استودیویی سرم و عطر روی سنگ بازالت" decoding="async">
         </div>
         <div class="studio-side">
-          <div class="studio-kpis">
-            <span id="studio-kpi">پیش‌نمایش زنده</span>
-            <span>۰ امتیاز</span>
-            <span class="studio-chip" id="studio-chip">عکاسی محصول</span>
-          </div>
           <div class="studio-preview" id="studio-preview">
             <small id="studio-preview-label">خروجی فضای کار</small>
-            <p id="studio-preview-text">عطر لوکس روی سنگ آتشفشانی خیس، نور لبه، پس‌زمینه تیره، بدون متن.</p>
+            <p id="studio-preview-text">نور لبه روی شیشه، پس‌زمینه تیره، آمادهٔ استوری فروش.</p>
           </div>
         </div>
       </div>
     </div>
   </div>
+
+  <section class="section demo-try" id="try-demo">
+    <div class="wrap">
+      <div class="demo-card">
+        <h2 class="display">همین الان امتحانش کن — بدون ثبت‌نام</h2>
+        <p class="muted">فروشگاه و هدف را انتخاب کن و یک خروجی کوتاه بگیر.</p>
+        <div class="demo-block">
+          <div class="demo-chips" id="demo-shops" role="group" aria-label="نوع فروشگاه">
+            <button type="button" class="on" data-act="demo-shop" data-shop="پوشاک">پوشاک</button>
+            <button type="button" data-act="demo-shop" data-shop="آرایشی">آرایشی</button>
+            <button type="button" data-act="demo-shop" data-shop="کافه/غذا">کافه/غذا</button>
+            <button type="button" data-act="demo-shop" data-shop="زیورآلات">زیورآلات</button>
+            <button type="button" data-act="demo-shop" data-shop="دیجیتال">دیجیتال</button>
+          </div>
+        </div>
+        <div class="demo-block">
+          <div class="demo-chips" id="demo-goals" role="group" aria-label="هدف خروجی">
+            <button type="button" class="on" data-act="demo-goal" data-goal="caption">کپشن اینستاگرام</button>
+            <button type="button" data-act="demo-goal" data-goal="reels">ایده ریلز</button>
+            <button type="button" data-act="demo-goal" data-goal="dm">پاسخ دایرکت</button>
+            <button type="button" data-act="demo-goal" data-goal="photo">پرامپت عکاسی محصول</button>
+          </div>
+        </div>
+        <div class="demo-compose">
+          <input id="demo-product" value="مانتو لینن کرم" autocomplete="off" aria-label="نام محصول">
+          <button type="button" class="btn mint" id="demo-build" data-act="demo-build">بساز</button>
+        </div>
+        <p class="muted demo-tries" id="demo-tries">۳ تلاش رایگان مانده</p>
+        <div class="demo-skel" id="demo-skel" hidden aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="demo-result" id="demo-result" hidden>
+          <p id="demo-result-text"></p>
+          <button type="button" class="quiet-copy" data-act="demo-copy">کپی</button>
+        </div>
+        <p class="demo-nudge" id="demo-nudge" hidden>درس اول رایگانه — <button type="button" data-act="show-signup">شروع ثبت‌نام</button></p>
+      </div>
+    </div>
+  </section>
 
   <div class="land-band">
   <section class="section" id="features"><div class="wrap reveal">
@@ -992,6 +1181,14 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
     </div>
   </div></section>
   </div>
+
+  <!-- replace with real testimonials -->
+  <section class="section proof-strip" id="proof-strip">
+    <div class="wrap">
+      <p class="muted proof-kicker">نمونه‌ی نظر — هنوز واقعی نیست</p>
+      <div class="proof-grid" id="proof-grid"></div>
+    </div>
+  </section>
 
   <section class="section" id="pricing"><div class="wrap reveal">
     <h2 class="display">دو پلن برای ادامه</h2>
@@ -1125,15 +1322,18 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
       <a class="brand" href="#top" data-act="go-landing" aria-label="رهام AI"><img class="brand-logo" src="./icon-192.png" width="38" height="38" alt="رهام AI"></a>
     </div>
     <h1>حسابت را بساز</h1>
-    <div class="su-mode" id="su-mode" role="tablist" aria-label="ایمیل یا شماره">
-      <span class="slide-pill" aria-hidden="true"></span>
-      <button type="button" class="on" id="su-tab-email" data-act="su-email">ایمیل</button>
-      <button type="button" id="su-tab-phone" data-act="su-phone">شماره</button>
-    </div>
     <form id="signup-form" class="stack" action="#signup" novalidate onsubmit="return false">
-      <label class="field"><span>نام</span><input id="su-name" autocomplete="name" placeholder="مثلاً سارا"></label>
-      <label class="field" id="su-email-field"><span>ایمیل</span><input id="su-email" class="ltr" type="text" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
-      <div class="field" id="su-phone-wrap" hidden><span>شمارهٔ موبایل</span>
+      <label class="field"><span>نام کامل</span><input id="su-name" autocomplete="name" placeholder="مثلاً سارا محمدی"></label>
+      <label class="field"><span>ایمیل یا موبایل</span><input id="su-id" class="ltr" type="text" inputmode="text" autocomplete="username" placeholder="you@example.com یا 0912..."></label>
+      <input id="su-email" type="hidden">
+      <input id="su-phone" type="hidden">
+      <div class="su-mode" id="su-mode" hidden role="tablist" aria-label="ایمیل یا شماره">
+        <span class="slide-pill" aria-hidden="true"></span>
+        <button type="button" class="on" id="su-tab-email" data-act="su-email">ایمیل</button>
+        <button type="button" id="su-tab-phone" data-act="su-phone">شماره</button>
+      </div>
+      <div id="su-email-field" hidden></div>
+      <div class="field" id="su-phone-wrap" hidden>
         <div class="phone-row">
           <div class="country" id="country2">
             <button type="button" class="country-btn" data-act="toggle-country2" aria-expanded="false"><span id="country-label-2">🇮🇷 +98</span><span>▾</span></button>
@@ -1142,15 +1342,18 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
               <ul class="country-list" id="country-list-2"></ul>
             </div>
           </div>
-          <input id="su-phone" class="ltr" inputmode="tel" placeholder="912 123 4567">
         </div>
       </div>
       <label class="field"><span>رمز عبور</span><span class="pass"><input id="su-pass" type="password" autocomplete="new-password"><button type="button" class="eye" data-act="toggle-pass" data-target="su-pass" aria-label="نمایش رمز"><span class="ico" data-ico="eye"></span></button></span></label>
-      <ul class="rules" id="rules"><li data-rule="len">حداقل ۸ نویسه</li><li data-rule="letter">حداقل یک حرف</li><li data-rule="digit">حداقل یک رقم</li><li data-rule="phone">شبیه شماره نباشد</li></ul>
-      <label class="field"><span>تکرار رمز عبور</span><input id="su-pass2" type="password" autocomplete="new-password"></label>
-      <label class="check"><input id="su-terms" type="checkbox"> <span>قوانین استفاده از نسخهٔ نمایشی رهام را خوانده‌ام.</span></label>
-      <button type="button" class="linkish" data-act="show-terms">خواندن قوانین</button>
-      <div id="terms-box" class="terms" hidden><p>حساب فقط در همین مرورگر می‌ماند. پرداخت با کارت‌به‌کارت است و بعد از آن یک کد فعال‌سازی وارد می‌کنی. شماره کارت رسمی در این صفحه منتشر نشده است.</p><button type="button" class="btn ghost" data-act="hide-terms">بستن قوانین</button></div>
+      <button type="button" class="linkish signup-more-btn" data-act="toggle-signup-more" aria-expanded="false" aria-controls="signup-more">اطلاعات بیشتر (اختیاری)</button>
+      <div id="signup-more" class="signup-more" hidden>
+        <ul class="rules" id="rules"><li data-rule="len">حداقل ۸ نویسه</li><li data-rule="letter">حداقل یک حرف</li><li data-rule="digit">حداقل یک رقم</li><li data-rule="phone">شبیه شماره نباشد</li></ul>
+        <label class="field"><span>تکرار رمز عبور</span><input id="su-pass2" type="password" autocomplete="new-password"></label>
+        <label class="check"><input id="su-terms" type="checkbox"> <span>قوانین استفاده از نسخهٔ نمایشی رهام را خوانده‌ام.</span></label>
+        <button type="button" class="linkish" data-act="show-terms">خواندن قوانین</button>
+        <div id="terms-box" class="terms" hidden><p>حساب فقط در همین مرورگر می‌ماند. پرداخت با کارت‌به‌کارت است و بعد از آن یک کد فعال‌سازی وارد می‌کنی. شماره کارت رسمی در این صفحه منتشر نشده است.</p><button type="button" class="btn ghost" data-act="hide-terms">بستن قوانین</button></div>
+      </div>
+      <p class="muted signup-note">با ساخت حساب، قوانین نسخهٔ نمایشی را می‌پذیری.</p>
       <button class="btn mint full" type="button" id="signup-submit" data-act="do-signup">ادامه و ساخت حساب</button>
       <p class="muted" style="text-align:center">قبلاً ثبت‌نام کرده‌ای؟ <button type="button" class="linkish" data-act="show-signin">وارد شو</button></p>
       <p id="signup-error" class="err" role="alert"></p>
@@ -1224,6 +1427,11 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
         </article>
       </div>
       <div class="home-rest">
+      <div class="onboard" id="onboard-card">
+        <div class="onboard-head"><h3>شروع کار با رهام</h3><span id="onboard-pct">۲۵٪</span></div>
+        <div class="meter onboard-meter" aria-hidden="true"><span id="onboard-bar"></span></div>
+        <span class="onboard-next" id="onboard-next">درس اول رایگان را باز کن</span>
+      </div>
       <div class="card hello" id="home-hello"><h2 id="greet">به رهام خوش آمدی</h2><p class="muted" id="dash-plan">پلن رایگان</p><p class="muted" id="dash-quota"></p><p id="dash-next">قدم بعد: درس اول مسیر فروش در دایرکت.</p><p class="streak-pill" id="dash-streak">🔥 ۰ روز پیاپی</p></div>
       <div class="card pad game-board" id="dash-game">
         <div class="game-head"><h3 id="dash-level-name">تازه‌کار پیج</h3><span class="xp-pill" id="dash-xp">۰ امتیاز</span></div>
@@ -1571,8 +1779,16 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
 </div>
 <script>
 (function () {
-  const VERSION = "2.8.2";
+  const VERSION = "2.8.4";
   const CHANGELOG = [
+    { version: "2.8.4", notes: [
+      "قبل از ثبت‌نام می‌شود یک خروجی نمونه ساخت و سه بار رایگان امتحان کرد.",
+      "فرم ثبت‌نام کوتاه‌تر شد و نوار پیشرفت شروع کار از همان اول کمی پر است."
+    ] },
+    { version: "2.8.3", notes: [
+      "خوانایی متن در پوستهٔ تیره و روشن بالاتر رفت و تیترها با فاصلهٔ خطی متعادل‌تر دیده می‌شوند.",
+      "پیش‌نمایش فضای کار دو ستون هم‌تراز دارد و دکمه‌ها با بازخورد کوتاه لمسی پاسخ می‌دهند."
+    ] },
     { version: "2.8.2", notes: [
       "صفحهٔ معرفی با نوار شناور شیشه‌ای، تیتر وسط‌چین و قاب پیش‌نمایش فضای کار بازطراحی شد.",
       "منوی گوشی از بالا و به‌صورت شیشه‌ای باز می‌شود و مسیرها داخل آن جمع می‌شوند."
@@ -1971,7 +2187,7 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
     const theme = chosenTheme();
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector("meta[name='theme-color']");
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f8f9fb" : "#050914");
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f8fafc" : "#05070a");
     document.querySelectorAll("[data-act='theme']").forEach((b) => b.classList.toggle("on", b.dataset.theme === theme));
     document.querySelectorAll("[data-theme-ico]").forEach((el) => { el.dataset.ico = theme === "light" ? "moon" : "sun"; delete el.dataset.drawn; });
     paintIcons();
@@ -2953,7 +3169,7 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
   }
   function ruleState() {
     const pass = $("su-pass").value || "";
-    const phone = ($("su-phone").value || "").replace(/\D/g, "");
+    const phone = (($("su-phone") && $("su-phone").value) || ($("su-id") && $("su-id").value) || "").replace(/\D/g, "");
     return { len: pass.length >= 8, letter: /[A-Za-zآ-ی]/.test(pass), digit: /\d/.test(pass), phone: pass.length > 0 && pass.replace(/\D/g,"") !== phone };
   }
   function paintRules() {
@@ -2963,15 +3179,21 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
   }
   function setSignupMode(mode) {
     signupMode = mode === "phone" ? "phone" : "email";
-    $("su-tab-email").classList.toggle("on", signupMode === "email");
-    $("su-tab-phone").classList.toggle("on", signupMode === "phone");
-    $("su-tab-email").classList.remove("mint");
-    $("su-tab-phone").classList.remove("mint");
-    paintSlide($("su-mode"));
-    $("su-email-field").hidden = signupMode !== "email";
-    $("su-phone-wrap").hidden = signupMode !== "phone";
-    if ($("su-email")) $("su-email").disabled = signupMode !== "email";
-    if ($("su-phone")) $("su-phone").disabled = signupMode !== "phone";
+    if ($("su-tab-email")) $("su-tab-email").classList.toggle("on", signupMode === "email");
+    if ($("su-tab-phone")) $("su-tab-phone").classList.toggle("on", signupMode === "phone");
+    if ($("su-tab-email")) $("su-tab-email").classList.remove("mint");
+    if ($("su-tab-phone")) $("su-tab-phone").classList.remove("mint");
+    if ($("su-mode")) paintSlide($("su-mode"));
+    if ($("su-email-field")) $("su-email-field").hidden = true;
+    if ($("su-phone-wrap")) $("su-phone-wrap").hidden = true;
+  }
+  function syncSignupId() {
+    const raw = (($("su-id") && $("su-id").value) || "").trim();
+    const emailLike = raw.indexOf("@") >= 0;
+    signupMode = emailLike ? "email" : "phone";
+    if ($("su-email")) $("su-email").value = emailLike ? raw : "";
+    if ($("su-phone")) $("su-phone").value = emailLike ? "" : raw;
+    return raw;
   }
   let signupTask = null;
   function submitSignup() {
@@ -2986,10 +3208,12 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
     try {
     await usersReady;
     const name = $("su-name").value.trim();
-    const email = signupMode === "email" ? $("su-email").value.trim() : "";
-    const phone = signupMode === "phone" ? canonPhone($("su-phone").value, dial2) : "";
+    const rawId = syncSignupId();
+    const email = signupMode === "email" ? rawId : "";
+    const phone = signupMode === "phone" ? canonPhone(rawId, dial2 || "+98") : "";
     const pass = ($("su-pass").value || "").trim();
-    const pass2 = ($("su-pass2").value || "").trim();
+    const moreOpen = $("signup-more") && !$("signup-more").hidden;
+    const pass2 = moreOpen ? (($("su-pass2") && $("su-pass2").value) || "").trim() : pass;
     const err = $("signup-error"); err.textContent = "";
     if (email.toLowerCase() === ADMIN_EMAIL) {
       if ($("login-id")) $("login-id").value = email;
@@ -3000,11 +3224,12 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
     }
     const rules = paintRules();
     if (!name) { err.textContent = "نام را بنویس."; return; }
+    if (!rawId) { err.textContent = "ایمیل یا موبایل را بنویس."; return; }
     if (signupMode === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "ایمیل معتبر نیست."; return; }
     if (signupMode === "phone" && !phone) { err.textContent = "شماره را وارد کن."; return; }
     if (!rules.len || !rules.letter || !rules.digit || !rules.phone) { err.textContent = "رمز هنوز شرط‌ها را رد نکرده است."; return; }
     if (pass !== pass2) { err.textContent = "تکرار رمز یکسان نیست."; return; }
-    if (!$("su-terms").checked) { err.textContent = "اول قوانین را بپذیر."; return; }
+    if (moreOpen && $("su-terms") && !$("su-terms").checked) { err.textContent = "اول قوانین را بپذیر."; return; }
     if (email && byEmail(email)) { err.textContent = "این ایمیل قبلاً ثبت شده است."; return; }
     if (phone && byPhone(phone)) { err.textContent = "این شماره قبلاً ثبت شده است."; return; }
     const user = { id: uid(), name, email, phone, plan: "رایگان", billing: "", ownedCourses: [], pending: pendingPlan ? { plan: pendingPlan, courseId: pendingCourse || "", billing: pendingBilling || "", at: new Date().toISOString() } : null, createdAt: new Date().toISOString(), passwordHash: await sha256Hex(pass), avatar: "" };
@@ -3595,6 +3820,7 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
     }
     paintLevel();
     paintGame();
+    paintOnboard();
     if (!challengeTimer) rememberChallenge();
     const box = $("dash-progress");
     if (!box) return;
@@ -3609,9 +3835,13 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
       const meta = document.createElement("p"); meta.className = "muted";
       meta.textContent = (courseOpen(course) ? "دوره باز است" : "فقط درس اول باز است") + (started ? " · شروع شده" : " · هنوز شروع نشده") + " · " + fa.format(done) + " از " + fa.format(course.lessons.length);
       const meter = document.createElement("div"); meter.className = "meter";
-      const fill = document.createElement("span"); fill.style.width = Math.round(done / course.lessons.length * 100) + "%";
+      const fill = document.createElement("span");
+      const pct = Math.max(12, Math.round(done / course.lessons.length * 100));
+      fill.style.width = pct + "%";
       meter.append(fill);
-      art.append(title, sub, meta, meter); box.append(art);
+      const nextStep = document.createElement("p"); nextStep.className = "prog-next";
+      nextStep.textContent = done ? "قدم بعد: درس بعدی همین مسیر" : "قدم بعد: درس اول رایگان همین مسیر";
+      art.append(title, sub, meta, meter, nextStep); box.append(art);
     });
   }
   function findCourse(id) { return COURSES.find((c) => c.id === id) || null; }
@@ -3645,10 +3875,13 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
       const done = course.lessons.filter((lesson) => prog.done.indexOf(lesson.id) >= 0).length;
       const meta = document.createElement("p"); meta.textContent = fa.format(done) + " از " + fa.format(course.lessons.length) + " درس تمام‌شده";
       const meter = document.createElement("div"); meter.className = "meter";
-      const fill = document.createElement("span"); fill.style.width = Math.round(done / course.lessons.length * 100) + "%";
+      const fill = document.createElement("span");
+      fill.style.width = Math.max(12, Math.round(done / course.lessons.length * 100)) + "%";
       meter.append(fill);
+      const nextStep = document.createElement("p"); nextStep.className = "course-next";
+      nextStep.textContent = done ? "قدم بعد: ادامهٔ همین مسیر" : "قدم بعد: درس اول رایگان";
       const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.dataset.act = "open-course"; b.dataset.course = course.id; b.textContent = "درس‌ها";
-      art.append(h, sub, p, meta, meter, b); board.append(art);
+      art.append(h, sub, p, meta, meter, nextStep, b); board.append(art);
     });
   }
   let currentLessonId = "";
@@ -3860,6 +4093,8 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
     const ok = $("checkout-code-ok"); if (ok) { ok.hidden = true; ok.textContent = ""; }
     paintCheckout();
     modal.hidden = false; scrim.hidden = false;
+    modal.classList.remove("is-leaving");
+    scrim.classList.remove("is-leaving");
     document.body.classList.add("overlay-open");
     paintIcons(modal);
     const closeBtn = modal.querySelector("[data-act='close-checkout']");
@@ -3868,9 +4103,22 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
   function closeCheckout() {
     const modal = $("checkout-modal");
     const scrim = $("checkout-scrim");
-    if (modal) modal.hidden = true;
-    if (scrim) scrim.hidden = true;
-    document.body.classList.remove("overlay-open");
+    if (!modal || modal.hidden) {
+      if (scrim) scrim.hidden = true;
+      document.body.classList.remove("overlay-open");
+      return;
+    }
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    modal.classList.add("is-leaving");
+    if (scrim) scrim.classList.add("is-leaving");
+    const finish = () => {
+      modal.hidden = true;
+      modal.classList.remove("is-leaving");
+      if (scrim) { scrim.hidden = true; scrim.classList.remove("is-leaving"); }
+      document.body.classList.remove("overlay-open");
+    };
+    if (reduce) finish();
+    else setTimeout(finish, 200);
   }
   function applyCheckoutCode(raw, announce) {
     const err = $("checkout-code-error");
@@ -4128,6 +4376,18 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
     else if (act === "checkout-go-courses") { closeCheckout(); if ($("app").hidden) enterApp(); openPanel("courses"); }
     else if (act === "su-email") setSignupMode("email");
     else if (act === "su-phone") setSignupMode("phone");
+    else if (act === "toggle-signup-more") {
+      const box = $("signup-more");
+      const btn = node;
+      if (box) {
+        box.hidden = !box.hidden;
+        btn.setAttribute("aria-expanded", box.hidden ? "false" : "true");
+      }
+    }
+    else if (act === "demo-shop") setDemoShop(node);
+    else if (act === "demo-goal") setDemoGoal(node);
+    else if (act === "demo-build") buildDemo();
+    else if (act === "demo-copy") copyDemoResult();
     else if (act === "issue-code") {
       const list = readCodes();
       const code = "RH" + Math.random().toString(36).slice(2, 8).toUpperCase();
@@ -4350,7 +4610,8 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
     saveSession(); paintWho(); paintProfile(); toast("پروفایل ذخیره شد.");
   });
   $("su-pass").addEventListener("input", paintRules);
-  $("su-phone").addEventListener("input", paintRules);
+  if ($("su-phone")) $("su-phone").addEventListener("input", paintRules);
+  if ($("su-id")) $("su-id").addEventListener("input", () => { syncSignupId(); paintRules(); });
   const countrySearch = $("country-search");
   if (countrySearch) countrySearch.addEventListener("input", () => fillCountries("country-list", "country-search", 1));
   const countrySearch2 = $("country-search-2");
@@ -4413,12 +4674,11 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
     const track = $("studio-switch");
     const preview = $("studio-preview-text");
     if (!track || !preview) return;
-    const prompts = {
-      image: "عطر لوکس روی سنگ آتشفشانی خیس، نور لبه، پس‌زمینه تیره، بدون متن.",
-      chat: "کرم آبرسان بعد از دو ساعت برق نمی‌اندازد. یک فایده، یک دلیل اعتماد، و دعوت به دایرکت.",
-      code: "قیمت، موجودی و ارسال را کوتاه بگو و قدم بعد را برای ثبت سفارش روشن کن."
+    const captions = {
+      image: "نور لبه روی شیشه، پس‌زمینه تیره، آمادهٔ استوری فروش.",
+      chat: "یک فایده، یک دلیل اعتماد، دعوت کوتاه به دایرکت.",
+      code: "قیمت و ارسال روشن، قدم بعد برای ثبت سفارش."
     };
-    const chips = { image: "عکاسی محصول", chat: "کپشن و ریلز", code: "سیستم فروش" };
     track.querySelectorAll("button").forEach((btn) => {
       btn.addEventListener("click", () => {
         track.querySelectorAll("button").forEach((b) => {
@@ -4426,8 +4686,7 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
           b.classList.toggle("on", on);
           b.setAttribute("aria-pressed", on ? "true" : "false");
         });
-        preview.textContent = prompts[btn.dataset.studio] || preview.textContent;
-        if ($("studio-chip")) $("studio-chip").textContent = chips[btn.dataset.studio] || $("studio-chip").textContent;
+        preview.textContent = captions[btn.dataset.studio] || preview.textContent;
         paintSlide(track);
       });
     });
@@ -4496,7 +4755,163 @@ html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #land
   }
   watchReveal();
 
+  const DEMO_LIMIT = 3;
+  const DEMO_KEY = "roham_demo_tries";
+  const DEMO_DONE_KEY = "roham_demo_done";
+  const PROOF_CARDS = [
+    { handle: "@page_name", shop: "پوشاک", result: "نمونه: کپشن کوتاه برای یک مانتو، با دعوت به دایرکت." },
+    { handle: "@page_name", shop: "آرایشی", result: "نمونه: ایدهٔ ریلز ۱۵ ثانیه‌ای برای معرفی یک سرم." },
+    { handle: "@page_name", shop: "کافه/غذا", result: "نمونه: پاسخ دایرکت برای سؤال قیمت و ساعت ارسال." }
+  ];
+  const DEMO_COPY = {
+    "پوشاک": {
+      caption: (p) => p + " امروز روی تن نشست، سبک و مرتب.\nاگر سایز یا رنگ دیگری می‌خواهی، در دایرکت بپرس.",
+      reels: (p) => "ایده ریلز: ۳ ثانیه قلاب با نمای نزدیک " + p + "، بعد چرخش روی تن، آخر دعوت به دایرکت برای موجودی.",
+      dm: (p) => "سلام، " + p + " موجود است. سایز و رنگ را بگو تا قیمت و زمان ارسال را دقیق بفرستم.",
+      photo: (p) => "عکاسی محصول از " + p + " روی سطح خنثی، نور نرم پنجره، پس‌زمینه خلوت، بدون متن و لوگو."
+    },
+    "آرایشی": {
+      caption: (p) => p + " برای روتین صبحگاهی؛ بافت سبک، بدون حس سنگینی.\nاگر پوستت حساس است، قبل از خرید در دایرکت بپرس.",
+      reels: (p) => "ایده ریلز: قطرهٔ " + p + " روی دست، پخش آرام، یک فایده در متن روی تصویر، دعوت به دایرکت.",
+      dm: (p) => "سلام، " + p + " برای استفادهٔ روزانه است. نوع پوست را بگو تا روش مصرف کوتاه را بفرستم.",
+      photo: (p) => "عکاسی محصول از " + p + " روی سنگ روشن، نور لبه، بازتاب ملایم شیشه، پس‌زمینه تیره، بدون متن."
+    },
+    "کافه/غذا": {
+      caption: (p) => p + " تازه آماده شده؛ گرم، مرتب، مناسب همین امروز.\nبرای سفارش یا ارسال، در دایرکت پیام بده.",
+      reels: (p) => "ایده ریلز: بخار " + p + " در ۳ ثانیه اول، بعد نمای میز، آخر ساعت کاری و دعوت به سفارش.",
+      dm: (p) => "سلام، " + p + " امروز موجود است. ارسال یا حضوری را بگو تا زمان آماده‌سازی را اعلام کنم.",
+      photo: (p) => "عکاسی غذا از " + p + " از زاویه ۴۵ درجه، نور طبیعی کنار پنجره، ظرف ساده، بدون متن روی تصویر."
+    },
+    "زیورآلات": {
+      caption: (p) => p + " با جزئیات ظریف و درخشش آرام.\nاگر اندازه یا هدیه مدنظرت است، در دایرکت بپرس.",
+      reels: (p) => "ایده ریلز: برق " + p + " در نور، نمای نزدیک قفل، بعد روی دست، دعوت به دایرکت برای موجودی.",
+      dm: (p) => "سلام، " + p + " موجود است. اندازه و رنگ فلز را بگو تا قیمت نهایی را بفرستم.",
+      photo: (p) => "عکاسی محصول از " + p + " روی مخمل تیره، نور نقطه‌ای نرم، پس‌زمینه خلوت، بدون متن و لوگو."
+    },
+    "دیجیتال": {
+      caption: (p) => p + " برای کار روزانه؛ ساده، سریع، بدون شلوغی اضافه.\nاگر مدل یا گارانتی مهم است، در دایرکت بپرس.",
+      reels: (p) => "ایده ریلز: باز کردن جعبهٔ " + p + "، یک قابلیت اصلی، بعد دعوت به دایرکت برای موجودی.",
+      dm: (p) => "سلام، " + p + " موجود است. مدل و رنگ را بگو تا قیمت و زمان ارسال را بفرستم.",
+      photo: (p) => "عکاسی محصول از " + p + " روی میز تیره، نور کنترل‌شده، بازتاب کم، پس‌زمینه خلوت، بدون متن."
+    }
+  };
+  let demoShop = "پوشاک";
+  let demoGoal = "caption";
+  function demoTries() {
+    try { return Math.max(0, Number(localStorage.getItem(DEMO_KEY) || "0") || 0); } catch (e) { return 0; }
+  }
+  function demoDone() {
+    try { return localStorage.getItem(DEMO_DONE_KEY) === "1" || demoTries() > 0; } catch (e) { return demoTries() > 0; }
+  }
+  function paintDemoTries() {
+    const left = Math.max(0, DEMO_LIMIT - demoTries());
+    const el = $("demo-tries");
+    if (el) el.textContent = left ? fa.format(left) + " تلاش رایگان مانده" : "سه تلاش رایگان تمام شد. برای ادامه ثبت‌نام کن.";
+    const btn = $("demo-build");
+    if (btn) btn.disabled = left <= 0;
+  }
+  function setDemoShop(node) {
+    demoShop = node.dataset.shop || "پوشاک";
+    document.querySelectorAll("#demo-shops button").forEach((b) => b.classList.toggle("on", b === node));
+    const input = $("demo-product");
+    if (input && (!input.value.trim() || input.dataset.auto === "1")) {
+      const samples = { "پوشاک": "مانتو لینن کرم", "آرایشی": "سرم آبرسان", "کافه/غذا": "لاته کارامل", "زیورآلات": "انگشتر نقره", "دیجیتال": "هدفون بی‌سیم" };
+      input.value = samples[demoShop] || "محصول فروشگاه";
+      input.dataset.auto = "1";
+    }
+  }
+  function setDemoGoal(node) {
+    demoGoal = node.dataset.goal || "caption";
+    document.querySelectorAll("#demo-goals button").forEach((b) => b.classList.toggle("on", b === node));
+  }
+  function demoTemplate(shop, goal, product) {
+    const pack = DEMO_COPY[shop] || DEMO_COPY["پوشاک"];
+    const fn = pack[goal] || pack.caption;
+    return fn(product);
+  }
+  function buildDemo() {
+    const left = DEMO_LIMIT - demoTries();
+    const nudge = $("demo-nudge");
+    if (left <= 0) {
+      if (nudge) { nudge.hidden = false; nudge.innerHTML = 'سه تلاش رایگان تمام شد — <button type="button" data-act="show-signup">شروع ثبت‌نام</button>'; }
+      toast("برای ادامه ثبت‌نام کن.");
+      return;
+    }
+    const product = (($("demo-product") && $("demo-product").value) || "").trim() || "محصول فروشگاه";
+    const skel = $("demo-skel");
+    const result = $("demo-result");
+    const btn = $("demo-build");
+    if (btn) btn.disabled = true;
+    if (result) result.hidden = true;
+    if (skel) skel.hidden = false;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = reduce ? 0 : 600;
+    setTimeout(() => {
+      const text = demoTemplate(demoShop, demoGoal, product);
+      if ($("demo-result-text")) $("demo-result-text").textContent = text;
+      if (skel) skel.hidden = true;
+      if (result) result.hidden = false;
+      try {
+        localStorage.setItem(DEMO_KEY, String(demoTries() + 1));
+        localStorage.setItem(DEMO_DONE_KEY, "1");
+      } catch (e) {}
+      paintDemoTries();
+      if (nudge) {
+        nudge.hidden = false;
+        nudge.innerHTML = (demoTries() >= DEMO_LIMIT ? "سه تلاش رایگان تمام شد — " : "درس اول رایگانه — ") + '<button type="button" data-act="show-signup">شروع ثبت‌نام</button>';
+      }
+    }, wait);
+  }
+  function copyDemoResult() {
+    const text = ($("demo-result-text") && $("demo-result-text").textContent) || "";
+    if (!text) return;
+    const done = () => toast("کپی شد.");
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    else fallbackCopy(text, done);
+  }
+  function paintProof() {
+    const grid = $("proof-grid");
+    if (!grid) return;
+    grid.replaceChildren();
+    PROOF_CARDS.forEach((item) => {
+      const art = document.createElement("article");
+      art.className = "proof-card";
+      art.innerHTML = "<header><b></b><span class=\"sample-badge\">نمونه</span></header><small></small><p></p>";
+      art.querySelector("b").textContent = item.handle;
+      art.querySelector("small").textContent = item.shop;
+      art.querySelector("p").textContent = item.result;
+      grid.append(art);
+    });
+  }
+  function paintOnboard() {
+    const nextEl = $("onboard-next");
+    const bar = $("onboard-bar");
+    const pctEl = $("onboard-pct");
+    if (!nextEl) return;
+    const prog = readProg();
+    const steps = [
+      { done: true, label: "حساب ساخته شد ✓" },
+      { done: demoDone(), label: demoDone() ? "اولین خروجی ساخته شد ✓" : "اولین خروجی را بساز" },
+      { done: (prog.done || []).length > 0, label: (prog.done || []).length > 0 ? "درس اول دیده شد ✓" : "درس اول رایگان را باز کن" },
+      { done: false, label: "یک تمرین در گفتگو انجام بده" }
+    ];
+    if (session && session.role === "guest") steps[0].label = "ورود انجام شد ✓";
+    const doneCount = steps.filter((s) => s.done).length;
+    const pct = Math.max(28, Math.round(doneCount / steps.length * 100));
+    const next = steps.find((s) => !s.done);
+    nextEl.textContent = next ? next.label : "همه قدم‌ها انجام شد";
+    if (bar) bar.style.width = pct + "%";
+    if (pctEl) pctEl.textContent = fa.format(pct) + "٪";
+  }
+  function initConversionProto() {
+    paintProof();
+    paintDemoTries();
+    const input = $("demo-product");
+    if (input) input.dataset.auto = "1";
+    if (input) input.addEventListener("input", () => { input.dataset.auto = "0"; });
+  }
   initHeroStudio();
+  initConversionProto();
   try { renderBlogs(); renderFaq(); setSignupMode("email"); fillCountries("country-list-2", "country-search-2", 2); paintSlides(); }
   catch (e) { try { renderBlogs(); } catch (err) {} }
   watchReveal($("land-blogs"));
