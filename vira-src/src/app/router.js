@@ -6,6 +6,9 @@ import * as product from '../views/product.js';
 import { enhanceLanding } from '../views/landing.js';
 import { showFlow } from '../views/flow.js';
 import { showCatalog, showOwnerAdmin, showPublicCatalog } from '../views/catalog.js';
+import { showGrowth } from '../views/growth.js';
+import { showOnboarding } from '../views/screens.js';
+import { needsOnboarding } from '../lib/growth.js';
 
 let shell;
 
@@ -41,17 +44,25 @@ export async function render() {
   const anchor = anchorEl && site.contains(anchorEl) ? anchorEl : null;
   const ctx = { shell, mount, params, path };
   const signedIn = state.role === 'user' || state.role === 'admin';
-  if (path === '/' && signedIn) {
+  const landChrome = (on) => {
+    document.body.classList.toggle('on-land', on);
+    document.querySelector('#rail')?.toggleAttribute('hidden', !on);
+    document.querySelector('#mobile-bar')?.toggleAttribute('hidden', !on);
+    document.querySelector('#dock')?.toggleAttribute('hidden', !on);
+  };
+  if (path === '/' || path === '/لندینگ' || path === '/معرفی' || path === '/app') {
+    if (!state.session) await enterGuest();
     await loadShopContext();
+    site.hidden = true;
+    landChrome(false);
     return product.showDash(ctx);
   }
-  if (path === '/' || path === '/لندینگ' || path === '/معرفی' || (anchor && !path.startsWith('/app'))) {
-    shell.hide();
-    gate.hidden = true;
-    site.hidden = false;
-    document.title = 'ویرا — ادمین هوشمند پیج اینستاگرام';
-    if (anchor) anchor.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    return;
+  if (anchor && !path.startsWith('/app')) {
+    if (!state.session) await enterGuest();
+    await loadShopContext();
+    site.hidden = true;
+    landChrome(false);
+    return product.showDash(ctx);
   }
   if (path === '/مهمان') {
     await enterGuest();
@@ -60,12 +71,14 @@ export async function render() {
   }
   if (path === '/ورود' || path === '/ثبت‌نام') {
     site.hidden = true;
+    landChrome(false);
     return screens.showAuth(ctx, path === '/ثبت‌نام' ? 'signup' : 'login');
   }
   if (path === '/قوانین' || path === '/حریم-خصوصی' || path === '/لغو-و-بازپرداخت') {
     shell.hide();
     site.hidden = true;
     gate.hidden = false;
+    landChrome(false);
     const map = {
       '/قوانین': ['قوانین استفاده', 'این متن جای‌نگهدار است و باید پیش از اتکا، توسط متخصص حقوقی نوشته یا بازبینی شود. ویرا پیش‌نویس می‌سازد و پیام را ارسال نمی‌کند. دادهٔ این نسخه در همین مرورگر می‌ماند.'],
       '/حریم-خصوصی': ['حریم خصوصی', 'این متن جای‌نگهدار است. تا اتصال سرور، حافظهٔ پیج، گفتگوها و لیدها فقط در همین دستگاه ذخیره می‌شوند. کلید هوش مصنوعی داخل فایل پشتیبان نیست.'],
@@ -95,21 +108,16 @@ export async function render() {
   const catalogKind = path === '/دوره-ها' || path.startsWith('/دوره-ها/') ? 'courses' : (path === '/وبلاگ' || path.startsWith('/وبلاگ/') ? 'blog' : '');
   if (catalogKind) {
     const piece = decodeURIComponent(path.split('/')[2] || '');
-    if (state.session) {
-      await loadShopContext();
-      return showCatalog(ctx, catalogKind, piece);
-    }
-    shell.hide();
-    return showPublicCatalog(catalogKind, piece);
+    if (!state.session) await enterGuest();
+    await loadShopContext();
+    landChrome(false);
+    return showCatalog(ctx, catalogKind, piece);
   }
   if (!state.session) await enterGuest();
   await loadShopContext();
-  if (path === '/') return product.showDash(ctx);
-  if (path === '/app/onboarding') {
-    location.hash = '#/app';
-    return;
-  }
-  if (path === '/app') return product.showDash(ctx);
+  landChrome(false);
+  if (path === '/app/onboarding') return showOnboarding(ctx);
+  if (path === '/app/path') return showGrowth(ctx);
   if (path === '/app/studio') return product.showStudio(ctx, params);
   if (path === '/app/flow') return showFlow(ctx);
   if (path === '/app/analyze') return product.showAudit(ctx);

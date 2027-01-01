@@ -23,7 +23,7 @@ export function key(name) {
 export function readTheme() {
   const saved = localStorage.getItem(key('theme'));
   if (saved === 'light' || saved === 'dark') return saved;
-  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'light';
 }
 
 export function readPalette() {
@@ -39,7 +39,7 @@ export function applyPalette(name) {
   localStorage.setItem(key('palette'), palette);
   const dark = document.documentElement.getAttribute('data-theme') === 'dark';
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', dark ? '#080D18' : '#FBF7F0');
+  if (meta) meta.setAttribute('content', dark ? '#0B0A10' : '#F7F8FA');
 }
 
 export function applyTheme(theme) {
