@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="رهام AI — گفت‌وگو، تصویر و کدنویسی.">
+<meta name="description" content="رهام AI — فضای کار و آکادمی فارسی برای ادمین‌ها و آنلاین‌شاپ‌ها. کپشن، ریلز، دایرکت، عکاسی محصول و سیستم‌سازی فروش.">
 <meta name="theme-color" content="#070815">
 <script>
+document.documentElement.classList.add("js");
 (function () {
   var theme = "";
   try { theme = (JSON.parse(localStorage.getItem("roham_prefs") || "{}").theme) || ""; } catch (e) {}
@@ -94,7 +95,9 @@ body.calm .aura{opacity:.35}
 .icon-btn{width:48px;height:48px;border-radius:var(--r-pill);border:0;background:transparent;color:var(--text);display:grid;place-items:center}
 .icon-btn:hover{color:var(--text);border-color:var(--accent);transform:translateY(-1px)}
 .btn{min-height:48px;padding:0 18px;border-radius:var(--r-pill);border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;transition:transform .12s var(--ease),background .12s,border-color .12s,box-shadow .12s}
-.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.99)}
+.btn{will-change:transform}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px color-mix(in srgb,var(--violet) 26%,transparent),0 0 0 1px color-mix(in srgb,var(--cyan) 34%,transparent)}.btn:active{transform:translateY(0) scale(.99)}
+.btn.ghost:hover{border-color:color-mix(in srgb,var(--cyan) 46%,var(--violet));box-shadow:0 10px 22px color-mix(in srgb,var(--accent) 16%,transparent),0 0 0 1px color-mix(in srgb,var(--cyan) 28%,transparent)}
 .btn.mint{background:var(--cta);color:#fff;box-shadow:0 10px 22px color-mix(in srgb,var(--violet) 28%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 18%,transparent)}.btn.mint:hover{background:var(--cta-hover)}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line-strong)}
 .btn.ghost:hover{border-color:var(--accent);background:var(--soft)}
@@ -120,26 +123,26 @@ html[data-theme="light"] .hero h1 em{background:linear-gradient(135deg,var(--acc
   --mascot-floor:rgba(7,8,21,.58);--mascot-pill:rgba(13,16,37,.64);--mascot-bubble:#F7F8FF;--mascot-bubble-text:#070815;
   --mascot-ink:#F4F6FF;--mascot-soft:#B7C0D8;
   background:
-    radial-gradient(70% 58% at 22% 24%, rgba(37,99,235,.34), transparent 62%),
-    radial-gradient(64% 52% at 82% 18%, rgba(124,58,237,.24), transparent 60%),
-    radial-gradient(80% 70% at 50% 78%, rgba(34,211,238,.16), transparent 64%),
-    linear-gradient(180deg,#0D1025 0%,#070815 100%);
+    radial-gradient(70% 58% at 22% 24%, rgba(37,99,235,.28), transparent 62%),
+    radial-gradient(64% 52% at 82% 18%, rgba(124,58,237,.2), transparent 60%),
+    radial-gradient(80% 70% at 50% 78%, rgba(34,211,238,.14), transparent 64%),
+    #070815;
   border-color:color-mix(in srgb,var(--violet) 28%,var(--line));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 22px 48px rgba(0,0,0,.28);
   color:var(--mascot-ink);
 }
 html[data-theme="light"] .mascot-card{
   --mascot-pearl:#3A425C;--mascot-silver:#232A40;--mascot-shade:#12182A;--mascot-deep:#0B0E1A;
-  --mascot-face:#0B0E1A;--mascot-eye:#2563EB;--mascot-eye-core:#F4FBFF;--mascot-glow:#2563EB;--mascot-glow-2:#7C3AED;
-  --mascot-cobalt:#2563EB;--mascot-glass:rgba(255,255,255,.7);--mascot-glass-line:rgba(124,58,237,.22);
-  --mascot-floor:rgba(13,16,37,.16);--mascot-pill:rgba(255,255,255,.84);--mascot-bubble:#0D1025;--mascot-bubble-text:#F7F8FF;
-  --mascot-ink:#070815;--mascot-soft:#4A5168;
+  --mascot-face:#0B0E1A;--mascot-eye:#22D3EE;--mascot-eye-core:#F4FBFF;--mascot-glow:#2563EB;--mascot-glow-2:#22D3EE;
+  --mascot-cobalt:#2563EB;--mascot-glass:rgba(13,16,37,.58);--mascot-glass-line:rgba(34,211,238,.28);
+  --mascot-floor:rgba(7,8,21,.58);--mascot-pill:rgba(13,16,37,.72);--mascot-bubble:#F7F8FF;--mascot-bubble-text:#070815;
+  --mascot-ink:#F4F6FF;--mascot-soft:#B7C0D8;
   background:
-    radial-gradient(70% 58% at 22% 22%, rgba(37,99,235,.16), transparent 62%),
-    radial-gradient(64% 52% at 82% 16%, rgba(124,58,237,.14), transparent 60%),
+    radial-gradient(70% 58% at 22% 22%, rgba(37,99,235,.26), transparent 62%),
+    radial-gradient(64% 52% at 82% 16%, rgba(124,58,237,.18), transparent 60%),
     radial-gradient(80% 70% at 50% 80%, rgba(34,211,238,.12), transparent 64%),
-    linear-gradient(180deg,#F8F7FF 0%,#EEF0FA 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 18px 40px rgba(18,16,40,.1);
+    #070815;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px rgba(18,16,40,.16);
 }
 .mascot-bg,.mascot-aurora,.mascot-grid,.mascot-orbits,.mascot-motes{position:absolute;inset:0;pointer-events:none}
 .mascot-bg{z-index:0;transform:translate3d(calc(var(--px,0) * 7px),calc(var(--py,0) * 5px),0);will-change:transform}
@@ -198,12 +201,12 @@ html[data-theme="light"] .mascot-grid{opacity:.38}
 .mascot-chip.on i{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
 .mascot-chip.on,.mascot-chip:hover,.mascot-chip:focus-visible{border-color:var(--mascot-glow-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--violet) 22%,transparent),0 12px 24px rgba(0,0,0,.16)}
 .mascot-stage{position:absolute;inset:48px 18px 92px;z-index:2;display:grid;place-items:center;transform:translate3d(calc(var(--px,0) * 4px),calc(var(--py,0) * 3px),0);will-change:transform}
-.mascot-hit{appearance:none;border:0;background:transparent;padding:0;width:min(100%,286px);height:100%;max-height:340px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;border-radius:28px}
+.mascot-hit{appearance:none;border:0;background:transparent;padding:0;width:min(100%,340px);height:100%;max-height:360px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;border-radius:28px}
 .mascot-hit:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.mascot-svg{width:100%;height:100%;overflow:visible;display:block}
-.mascot-float,.mascot-tilt,.mascot-head,.mascot-crest,.mascot-arm,.mascot-eye,.mascot-pupil,.mascot-lid,.mascot-gyro{transform-box:fill-box;transform-origin:center}
-.mascot-float{animation:mascot-float 4.4s ease-in-out infinite;will-change:transform}
-.mascot-tilt{transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotate(var(--tilt,0deg));will-change:transform}
+.mascot-float{position:relative;display:grid;place-items:center;width:min(100%,320px);animation:mascot-float 4.6s ease-in-out infinite;will-change:transform}
+.mascot-glow{position:absolute;inset:12% 8% 6%;border-radius:50%;background:radial-gradient(circle, rgba(34,211,238,.34), rgba(37,99,235,.18) 42%, transparent 72%);filter:blur(10px);animation:mascot-glow 5.4s ease-in-out infinite;pointer-events:none;will-change:opacity,transform}
+.mascot-tilt{display:grid;place-items:center;width:100%;transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotate(var(--tilt,0deg));transform-origin:center;will-change:transform}
+.mascot-img{position:relative;z-index:1;width:100%;height:auto;display:block;background:transparent;border:0;box-shadow:none;-webkit-mask-image:radial-gradient(circle at 50% 48%, #000 62%, transparent 86%);mask-image:radial-gradient(circle at 50% 48%, #000 62%, transparent 86%);filter:drop-shadow(0 18px 28px rgba(7,8,21,.45)) drop-shadow(0 0 22px rgba(34,211,238,.28));animation:mascot-breathe 5.2s ease-in-out infinite;will-change:transform}
 .mascot-head{transform:translate3d(var(--hx,0px),var(--hy,0px),0) rotate(var(--htilt,0deg));will-change:transform}
 .mascot-crest{animation:mascot-crest 3.6s ease-in-out infinite;transform-origin:50% 80%}
 .mascot-arm-l{transform-origin:80% 20%}
@@ -221,6 +224,7 @@ html[data-theme="light"] .mascot-grid{opacity:.38}
 .mascot-card.mode-code{--mascot-eye:#93C5FD;--mascot-glow-2:#60A5FA}
 .mascot-lid{fill:#0B0E1A}
 .mascot-card.is-bounce .mascot-float{animation:mascot-bounce .7s var(--ease)}
+.mascot-card.is-happy .mascot-glow{opacity:1;transform:scale(1.08)}
 .mascot-card.is-wave .mascot-arm-r{animation:mascot-wave .7s var(--ease)}
 .mascot-floor{transform-box:fill-box;transform-origin:center;animation:mascot-floor 4.4s ease-in-out infinite}
 .mascot-bubble{left:50%;bottom:78px;z-index:4;transform:translate3d(-50%,8px,0);max-width:min(86%,260px);padding:9px 14px;border-radius:16px 16px 16px 6px;background:var(--mascot-bubble);color:var(--mascot-bubble-text);font-family:var(--font);font-size:.86rem;font-weight:700;line-height:1.55;box-shadow:0 10px 24px rgba(0,0,0,.16);opacity:0;pointer-events:none;transition:opacity .22s var(--ease),transform .22s var(--ease)}
@@ -228,7 +232,9 @@ html[data-theme="light"] .mascot-grid{opacity:.38}
 .mascot-preview{left:12px;right:12px;bottom:12px;min-height:62px;padding:10px 12px;border-radius:18px;background:var(--mascot-glass);border:1px solid var(--mascot-glass-line);backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);box-shadow:0 10px 24px rgba(0,0,0,.12);transform:translate3d(calc(var(--px,0) * 5px),calc(var(--py,0) * 3px),0)}
 .mascot-preview small{display:block;color:var(--mascot-glow-2);font-family:var(--font-display);font-size:.72rem;font-weight:800;margin-bottom:2px}
 .mascot-preview p{margin:0;color:var(--mascot-ink);font-family:var(--font);font-size:.8rem;line-height:1.55;font-weight:600}
-@keyframes mascot-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-9px,0)}}
+@keyframes mascot-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}
+@keyframes mascot-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes mascot-glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.08)}}
 @keyframes mascot-floor{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.86);opacity:.55}}
 @keyframes mascot-crest{0%,100%{transform:translate3d(0,0,0) rotate(-4deg)}50%{transform:translate3d(0,-3px,0) rotate(5deg)}}
 @keyframes mascot-bounce{0%{transform:translate3d(0,0,0) scale(1)}35%{transform:translate3d(0,-16px,0) scale(1.04)}70%{transform:translate3d(0,2px,0) scale(.98)}100%{transform:translate3d(0,0,0) scale(1)}}
@@ -248,9 +254,6 @@ html[data-theme="light"] .mascot-grid{opacity:.38}
 .pain{padding:22px;min-height:150px}
 .pain h3{margin:0 0 10px}
 .solve{color:var(--accent);font-weight:700}
-.path{position:relative;display:grid;gap:28px;margin-top:28px}
-.path i{width:40px;height:40px;border-radius:var(--r-pill);display:grid;place-items:center;background:var(--soft);color:var(--accent);border:1px solid var(--line);font-weight:800;font-style:normal;flex:none}
-.path article{display:flex;gap:14px;align-items:center}
 .closing{padding:42px;text-align:center;border-radius:var(--r-xl);position:relative}
 .closing:before{background:radial-gradient(50% 80% at 50% 0%,var(--glow),transparent 70%)}
 .snake{position:relative;width:min(100%,560px);margin:28px auto 0;direction:ltr}
@@ -274,13 +277,20 @@ html[data-theme="light"] .mascot-grid{opacity:.38}
 .sheet-login{margin-top:12px;max-width:none;width:100%;min-height:52px}
 .closing h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:8px}
 .section{padding:80px 0;scroll-margin-top:80px}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+.reveal,.reveal-item{opacity:1;transform:none}
+html.js .reveal,html.js .reveal-item{opacity:0;transform:translate3d(0,18px,0);transition:opacity .7s var(--ease),transform .7s var(--ease);will-change:opacity,transform}
+html.js .reveal.in,html.js .reveal-item.in{opacity:1;transform:none}
+html.js .reveal-item:nth-child(1){transition-delay:.04s}
+html.js .reveal-item:nth-child(2){transition-delay:.1s}
+html.js .reveal-item:nth-child(3){transition-delay:.16s}
+html.js .reveal-item:nth-child(4){transition-delay:.22s}
+html.js .reveal-item:nth-child(5){transition-delay:.28s}
+html.js .reveal-item:nth-child(6){transition-delay:.34s}
 h2.display{font-size:clamp(1.8rem,4vw,3rem);line-height:1.35;margin:0 0 12px}
 .grid-4,.grid-3,.grid-2{display:grid;gap:14px}
-.card{position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 90%,var(--violet) 10%),var(--card));border:1px solid color-mix(in srgb,var(--violet) 20%,var(--line));border-radius:var(--r-lg);transition:transform .22s var(--ease);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--cyan) 10%,transparent)}
+.card{position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 90%,var(--violet) 10%),var(--card));border:1px solid color-mix(in srgb,var(--violet) 20%,var(--line));border-radius:var(--r-lg);transition:transform .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--cyan) 10%,transparent);will-change:transform}
 .card:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 70% at 50% 0%,var(--card-glow),transparent 58%)}
-.card:hover{transform:translateY(-2px)}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--cyan) 42%,var(--violet));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--cyan) 18%,transparent),0 16px 32px color-mix(in srgb,var(--violet) 18%,transparent),0 0 0 1px color-mix(in srgb,var(--cyan) 22%,transparent)}
 #pricing .card{border-radius:var(--r-price)}
 .plan-grid{display:grid;gap:16px;align-items:stretch}
 .plan-card{display:flex;flex-direction:column;min-height:100%;height:100%}
@@ -496,8 +506,11 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .admin-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .admin-tools input{flex:1 1 220px}
 .count{min-height:48px;display:inline-flex;align-items:center;padding:0 12px;border-radius:var(--r-sm);border:1px solid var(--line-strong);font-weight:800}
-.toast{position:fixed;z-index:1003;left:50%;bottom:16px;transform:translateX(-50%) translateY(10px);opacity:0;pointer-events:none;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:12px 18px;font-weight:800;box-shadow:0 12px 28px rgba(15,23,42,.16);transition:.2s}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast{position:fixed;z-index:1003;left:50%;bottom:16px;transform:translate3d(-50%,12px,0) scale(.96);opacity:0;pointer-events:none;background:var(--card);color:var(--text);border:1px solid color-mix(in srgb,var(--cyan) 28%,var(--line));border-radius:999px;padding:12px 18px;font-weight:800;box-shadow:0 12px 28px rgba(15,23,42,.16),0 0 0 1px color-mix(in srgb,var(--violet) 18%,transparent);transition:opacity .28s var(--ease),transform .28s var(--ease);will-change:opacity,transform}
+.toast.show{opacity:1;transform:translate3d(-50%,0,0) scale(1);animation:toast-pop .36s var(--ease)}
+@keyframes toast-pop{0%{opacity:0;transform:translate3d(-50%,14px,0) scale(.94)}70%{opacity:1;transform:translate3d(-50%,-2px,0) scale(1.03)}100%{opacity:1;transform:translate3d(-50%,0,0) scale(1)}}
+@keyframes mission-pop{0%{transform:scale(.98)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+@keyframes badge-pop{0%{transform:translate3d(0,6px,0) scale(.96);opacity:.4}100%{transform:none;opacity:1}}
 .update-banner{position:fixed;z-index:1000;right:20px;bottom:20px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 32px);padding:6px 14px 6px 6px;background:color-mix(in srgb,var(--card) 88%,var(--navy));color:var(--text);border:1px solid color-mix(in srgb,var(--violet) 28%,var(--line));border-radius:999px;font-family:var(--font);font-size:.92rem;font-weight:700;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.22),inset 0 1px 0 color-mix(in srgb,var(--cyan) 16%,transparent)}
 .update-banner[hidden]{display:none!important}
 .update-banner .btn{min-height:36px;padding:0 12px;font-size:.86rem;flex:none}
@@ -552,7 +565,8 @@ html[data-theme="dark"] .tabbar .dock-dot,html[data-theme="dark"] .tabbar .dock-
   .mascot-chip-slot.s2{top:50px;inset-inline-end:8px}
   .mascot-chip-slot.s3{bottom:78px;left:50%;right:auto;inset-inline:auto;transform:translate3d(calc(-50% + var(--px,0) * 10px),calc(var(--py,0) * 8px),0)}
   .mascot-stage{inset:86px 8px 108px}
-  .mascot-hit{width:min(100%,250px);max-height:280px}
+  .mascot-hit{width:min(100%,280px);max-height:300px}
+  .mascot-float{width:min(100%,270px)}
   .mascot-orbits i:nth-child(1){width:132px;height:132px}
   .mascot-orbits i:nth-child(2){width:178px;height:178px}
   .mascot-orbits i:nth-child(3){width:226px;height:226px}
@@ -710,8 +724,56 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
 .land-band + .land-band,.land-band + .section,.section + .land-band{border-top:1px solid var(--line)}
 .land-band .section{padding:36px 0}
 .land-band .section:first-child{padding-top:48px}
-.land-band .path{gap:16px;margin-top:18px}
 .snake-row{margin-bottom:clamp(56px,8vh,88px)}
+.game-show{display:grid;gap:14px}
+.game-levels{display:grid;gap:8px}
+.game-level{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:var(--r-md);background:var(--soft);border:1px solid var(--line)}
+.game-level b{font-family:var(--font-display)}
+.game-level span{color:var(--secondary);font-weight:700;font-size:.86rem}
+.game-pills{display:flex;flex-wrap:wrap;gap:8px}
+.game-pills span{min-height:32px;padding:4px 12px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--accent) 14%,var(--soft));border:1px solid color-mix(in srgb,var(--cyan) 22%,var(--line));font-weight:700;font-size:.86rem}
+.game-board{display:grid;gap:12px}
+.game-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.game-head h2,.game-head h3{margin:0}
+.streak-pill,.xp-pill{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:var(--r-pill);background:var(--soft);border:1px solid var(--line);font-weight:800}
+.xp-meter{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.xp-meter span{display:block;height:100%;width:100%;background:var(--cta);transform:scaleX(var(--xp,0));transform-origin:right center;transition:transform .55s var(--ease);will-change:transform}
+html[dir="rtl"] .xp-meter span{transform-origin:right center}
+.mission-list,.badge-grid{display:grid;gap:8px}
+.mission{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:var(--r-md);background:var(--soft);border:1px solid var(--line)}
+.mission.on{border-color:color-mix(in srgb,var(--ok) 40%,var(--line));background:color-mix(in srgb,var(--ok) 12%,var(--soft));animation:mission-pop .42s var(--ease)}
+.mission i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;flex:none;font-style:normal;font-size:.75rem;font-weight:800}
+.mission.on i{background:var(--ok);color:#070815;border-color:transparent}
+.badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.badge{padding:12px;border-radius:var(--r-md);background:var(--soft);border:1px solid var(--line);min-height:88px}
+.badge.on{border-color:color-mix(in srgb,var(--cyan) 36%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent);animation:badge-pop .46s var(--ease)}
+.badge b{display:block;margin-bottom:4px}
+.badge p{margin:0;color:var(--secondary);font-size:.84rem}
+.badge.lock{opacity:.62}
+.mini-quiz{display:grid;gap:10px;padding:14px;border-radius:var(--r-lg);background:var(--soft);border:1px solid var(--line)}
+.mini-quiz h3{margin:0}
+.mini-quiz .quiz-choices{display:grid;gap:8px}
+.mini-quiz .quiz-choices .btn{justify-content:flex-start;text-align:start;white-space:normal;height:auto;min-height:48px;padding:10px 14px}
+.mini-quiz .good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--soft))}
+.mini-quiz .bad{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,var(--soft))}
+.text-prompt-grid{display:grid;gap:12px}
+.text-prompt{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;border-radius:var(--r-lg);background:var(--card);border:1px solid var(--line);transition:transform .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease)}
+.text-prompt:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--cyan) 42%,var(--violet));box-shadow:0 16px 32px color-mix(in srgb,var(--violet) 18%,transparent)}
+.text-prompt-cover{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#070815;border-radius:var(--r-lg) var(--r-lg) 0 0}
+.text-prompt-cover img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .4s var(--ease);will-change:transform}
+.text-prompt:hover .text-prompt-cover img{transform:scale(1.06)}
+.text-prompt-cover .prompt-cat{position:absolute;inset-inline-start:10px;bottom:10px;z-index:1;background:color-mix(in srgb,#070815 72%,transparent);border:1px solid color-mix(in srgb,var(--cyan) 36%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#E8FBFF}
+.text-prompt-body{display:grid;gap:8px;padding:12px 14px 14px}
+.text-prompt h3{margin:0;font-size:1.02rem}
+.text-prompt pre{margin:0;white-space:pre-wrap;font:inherit;color:var(--secondary);line-height:1.7}
+.prompt-cat{display:inline-flex;width:max-content;min-height:26px;padding:0 10px;border-radius:var(--r-pill);background:var(--soft);color:var(--cyan);font-size:.78rem;font-weight:800}
+html[data-theme="light"] .prompt-cat{color:var(--violet)}
+html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#E8FBFF}
+@media(min-width:761px){
+  .game-show{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}
+  .badge-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .text-prompt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .home-rest{display:grid;gap:14px}
 .offer-box{display:grid;gap:12px}
 .offer-row{display:grid;gap:10px}
@@ -803,9 +865,9 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   .explore-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 }
 @media(prefers-reduced-motion:reduce){
-  .aura,.hero-slot,.track,.reveal,.panel.on,.auth-card,.tabbar .tab-pill,.mascot-float,.mascot-crest,.mascot-floor,.mascot-aurora,.mascot-orbits i,.mascot-motes i,.mascot-chip,.mascot-gyro,.mascot-card.is-bounce .mascot-float,.mascot-card.is-wave .mascot-arm-r,.shell,.side,.side-toggle,.side-toggle .ico{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
-  .mascot-tilt,.mascot-head,.mascot-pupil,.mascot-bg,.mascot-orbits,.mascot-stage,.mascot-chip-slot,.mascot-preview{transform:none!important}
+  .aura,.hero-slot,.track,.reveal,.reveal-item,.panel.on,.auth-card,.tabbar .tab-pill,.mascot-float,.mascot-glow,.mascot-tilt,.mascot-img,.mascot-crest,.mascot-floor,.mascot-aurora,.mascot-orbits i,.mascot-motes i,.mascot-chip,.mascot-gyro,.mascot-card.is-bounce .mascot-float,.mascot-card.is-wave .mascot-arm-r,.shell,.side,.side-toggle,.side-toggle .ico,.toast,.mission.on,.badge.on,.xp-meter span,.btn,.card,.text-prompt,.text-prompt-cover img{animation:none!important;transition:none!important}
+  .reveal,.reveal-item,html.js .reveal,html.js .reveal-item{opacity:1;transform:none}
+  .mascot-tilt,.mascot-head,.mascot-pupil,.mascot-bg,.mascot-orbits,.mascot-stage,.mascot-chip-slot,.mascot-preview,.mascot-img,.text-prompt,.text-prompt-cover img{transform:none!important}
   .mascot-chip-slot.s3{left:50%!important;transform:translateX(-50%)!important}
 }
 </style>
@@ -848,8 +910,8 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
 <main id="top">
   <div class="wrap hero">
     <div>
-      <h1>هوش مصنوعی را از درس اول تا ساختن با دستیار، همین‌جا یاد بگیر.</h1>
-      <p class="lede">مدرسه‌ای برای ۱۵ تا ۲۰ سال. سه دوره: پرامپت‌نویسی و گفتگو، خلق تصویر با AI، و کدنویسی با دستیار. درس اول هر دوره رایگان است.</p>
+      <h1>فضای کار و آکادمی فارسی برای <em>ادمین‌ها و آنلاین‌شاپ‌ها</em>.</h1>
+      <p class="lede">عکاسی استودیویی محصول، کپشن و سناریو ریلز، پاسخ سریع دایرکت و سیستم‌سازی فروش. درس اول هر مسیر رایگان است.</p>
       <div class="cta-row">
         <button type="button" class="btn mint pill" data-act="show-signup">شروع ثبت‌نام</button>
         <button type="button" class="hero-gift" data-act="watch-first">هدیه‌ی ما به شما</button>
@@ -863,134 +925,24 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
           <div class="mascot-orbits"><i></i><i></i><i></i></div>
           <div class="mascot-motes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
-        <div class="mascot-kicker" id="mascot-status"><i></i><span>رهام AI • همراه هوشمند تو</span></div>
-        <div class="mascot-chip-slot s1"><button type="button" class="mascot-chip" data-chip="chat"><i></i>پرامپت‌نویسی و گفتگو</button></div>
-        <div class="mascot-chip-slot s2"><button type="button" class="mascot-chip" data-chip="image"><i></i>خلق تصویر با AI</button></div>
-        <div class="mascot-chip-slot s3"><button type="button" class="mascot-chip" data-chip="code"><i></i>کدنویسی با دستیار</button></div>
+        <div class="mascot-kicker" id="mascot-status"><i></i><span>رهام AI • همراه ادمین و شاپ</span></div>
+        <div class="mascot-chip-slot s1"><button type="button" class="mascot-chip" data-chip="chat"><i></i>کپشن و ریلز</button></div>
+        <div class="mascot-chip-slot s2"><button type="button" class="mascot-chip" data-chip="image"><i></i>عکاسی محصول</button></div>
+        <div class="mascot-chip-slot s3"><button type="button" class="mascot-chip" data-chip="code"><i></i>سیستم فروش</button></div>
         <div class="mascot-stage">
-          <button type="button" class="mascot-hit" id="mascot-hit" aria-label="با ربات رهام سلام کن">
-            <svg class="mascot-svg" viewBox="0 0 320 360" role="img" aria-hidden="true">
-              <defs>
-                <linearGradient id="mShell" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#3A435C"/>
-                  <stop offset=".38" stop-color="#1A2033"/>
-                  <stop offset=".72" stop-color="#101522"/>
-                  <stop offset="1" stop-color="#070815"/>
-                </linearGradient>
-                <linearGradient id="mEdge" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#8EA0C4" stop-opacity=".55"/>
-                  <stop offset=".45" stop-color="#3A4664" stop-opacity=".2"/>
-                  <stop offset="1" stop-color="#070815" stop-opacity=".9"/>
-                </linearGradient>
-                <linearGradient id="mVisor" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#1B2438"/>
-                  <stop offset=".45" stop-color="#0B1020"/>
-                  <stop offset="1" stop-color="#070815"/>
-                </linearGradient>
-                <linearGradient id="mGlass" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/>
-                  <stop offset=".35" stop-color="#FFFFFF" stop-opacity=".06"/>
-                  <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
-                </linearGradient>
-                <linearGradient id="mFin" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#4B5878"/>
-                  <stop offset=".5" stop-color="#1C2438"/>
-                  <stop offset="1" stop-color="#0B0E1A"/>
-                </linearGradient>
-                <linearGradient id="mPrismL" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#A5F3FC"/>
-                  <stop offset="1" stop-color="#2563EB"/>
-                </linearGradient>
-                <linearGradient id="mPrismR" x1="1" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#22D3EE"/>
-                  <stop offset="1" stop-color="#7C3AED"/>
-                </linearGradient>
-                <linearGradient id="mPrismT" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#F4FCFF"/>
-                  <stop offset="1" stop-color="#22D3EE"/>
-                </linearGradient>
-                <radialGradient id="mGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0" stop-color="var(--mascot-glow-2)" stop-opacity=".7"/>
-                  <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
-                </radialGradient>
-                <filter id="mSoft" x="-30%" y="-30%" width="160%" height="160%">
-                  <feGaussianBlur stdDeviation="3.4"/>
-                </filter>
-                <clipPath id="mVisorClip">
-                  <path d="M112 92c8-22 24-34 48-34s40 12 48 34c6 16 6 40 0 56-8 20-24 32-48 32s-40-12-48-32c-6-16-6-40 0-56z"/>
-                </clipPath>
-              </defs>
-              <ellipse class="mascot-floor" cx="160" cy="334" rx="58" ry="10" fill="var(--mascot-floor)"/>
-              <ellipse cx="160" cy="328" rx="34" ry="6" fill="url(#mGlow)"/>
-              <g class="mascot-float">
-                <g class="mascot-tilt" id="mascot-tilt">
-                  <g class="mascot-arm mascot-arm-l">
-                    <path d="M92 198c-18 8-28 28-24 50 2 10 12 16 20 12 10-6 14-24 12-40z" fill="url(#mFin)"/>
-                    <path d="M96 206c-10 8-14 22-12 36" fill="none" stroke="#8EA0C4" stroke-opacity=".35" stroke-width="1.4"/>
-                    <rect x="86" y="246" width="10" height="3" rx="1.5" fill="var(--mascot-glow-2)" opacity=".7"/>
-                  </g>
-                  <g class="mascot-arm mascot-arm-r">
-                    <path d="M228 198c18 8 28 28 24 50-2 10-12 16-20 12-10-6-14-24-12-40z" fill="url(#mFin)"/>
-                    <path d="M224 206c10 8 14 22 12 36" fill="none" stroke="#8EA0C4" stroke-opacity=".28" stroke-width="1.4"/>
-                    <rect x="224" y="246" width="10" height="3" rx="1.5" fill="var(--mascot-glow-2)" opacity=".7"/>
-                  </g>
-                  <path d="M112 198c8-18 24-28 48-28s40 10 48 28l6 58c2 24-18 46-54 46s-56-22-54-46z" fill="url(#mEdge)"/>
-                  <path d="M118 200c7-15 21-24 42-24s35 9 42 24l5 54c2 20-15 38-47 38s-49-18-47-38z" fill="url(#mShell)"/>
-                  <path d="M128 206c18-8 46-8 64 0" fill="none" stroke="#C9D6F2" stroke-opacity=".22" stroke-width="1.6"/>
-                  <path d="M126 214c-2 28 2 52 10 64" fill="none" stroke="#070815" stroke-opacity=".35" stroke-width="8"/>
-                  <g class="mascot-gyro">
-                    <ellipse cx="160" cy="246" rx="34" ry="12" fill="none" stroke="var(--mascot-glow-2)" stroke-opacity=".55" stroke-width="1.4"/>
-                    <ellipse cx="160" cy="246" rx="22" ry="28" fill="none" stroke="#7C3AED" stroke-opacity=".4" stroke-width="1.2"/>
-                  </g>
-                  <ellipse cx="160" cy="246" rx="18" ry="18" fill="url(#mGlow)"/>
-                  <g transform="translate(160 246)">
-                    <polygon points="0,-16 13,0 0,16 -13,0" fill="url(#mPrismL)"/>
-                    <polygon points="0,-16 13,0 0,4" fill="url(#mPrismT)"/>
-                    <polygon points="0,-16 0,4 -13,0" fill="#A5F3FC"/>
-                    <polygon points="0,4 13,0 0,16" fill="url(#mPrismR)"/>
-                    <polygon points="0,4 -13,0 0,16" fill="#7C3AED"/>
-                    <polygon points="0,-8 5,0 0,3 -5,0" fill="#fff" opacity=".55"/>
-                  </g>
-                  <rect x="148" y="176" width="24" height="14" rx="4" fill="#0B0E1A"/>
-                  <rect x="152" y="180" width="16" height="4" rx="2" fill="var(--mascot-glow-2)" opacity=".7"/>
-                  <g class="mascot-head" id="mascot-head">
-                    <path d="M108 70c14-24 30-34 52-34s38 10 52 34c10 18 12 46 4 68-10 26-28 40-56 40s-46-14-56-40c-8-22-6-50 4-68z" fill="url(#mEdge)"/>
-                    <path d="M114 74c12-20 26-28 46-28s34 8 46 28c9 16 10 42 3 62-9 22-25 34-49 34s-40-12-49-34c-7-20-6-46 3-62z" fill="url(#mShell)"/>
-                    <path d="M128 58c14-8 50-8 64 0" fill="none" stroke="#D7E3FF" stroke-opacity=".32" stroke-width="2"/>
-                    <path d="M112 92c8-22 24-34 48-34s40 12 48 34c6 16 6 40 0 56-8 20-24 32-48 32s-40-12-48-32c-6-16-6-40 0-56z" fill="url(#mVisor)"/>
-                    <path d="M118 96c10-16 24-24 42-24 10 0 18 3 26 8" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M112 92c8-22 24-34 48-34s40 12 48 34c6 16 6 40 0 56-8 20-24 32-48 32s-40-12-48-32c-6-16-6-40 0-56z" fill="url(#mGlass)"/>
-                    <ellipse class="mascot-eye-glow" cx="136" cy="118" rx="22" ry="10" fill="url(#mGlow)"/>
-                    <ellipse class="mascot-eye-glow" cx="184" cy="118" rx="22" ry="10" fill="url(#mGlow)"/>
-                    <g class="mascot-eye mascot-eye-open" clip-path="url(#mVisorClip)">
-                      <g class="mascot-pupil">
-                        <rect x="118" y="112" width="34" height="10" rx="5" transform="rotate(-8 135 117)" fill="var(--mascot-eye)"/>
-                        <rect x="168" y="112" width="34" height="10" rx="5" transform="rotate(8 185 117)" fill="var(--mascot-eye)"/>
-                        <rect x="124" y="114" width="12" height="4" rx="2" transform="rotate(-8 130 116)" fill="var(--mascot-eye-core)" opacity=".9"/>
-                        <rect x="184" y="114" width="12" height="4" rx="2" transform="rotate(8 190 116)" fill="var(--mascot-eye-core)" opacity=".9"/>
-                      </g>
-                      <rect class="mascot-lid" x="114" y="104" width="42" height="28" rx="8" fill="#0B0E1A"/>
-                      <rect class="mascot-lid" x="164" y="104" width="42" height="28" rx="8" fill="#0B0E1A"/>
-                    </g>
-                    <g class="mascot-eye mascot-eye-happy">
-                      <rect x="120" y="114" width="32" height="8" rx="4" transform="rotate(-16 136 118)" fill="var(--mascot-eye)"/>
-                      <rect x="168" y="114" width="32" height="8" rx="4" transform="rotate(16 184 118)" fill="var(--mascot-eye)"/>
-                    </g>
-                    <path d="M112 92c8-22 24-34 48-34s40 12 48 34c6 16 6 40 0 56-8 20-24 32-48 32s-40-12-48-32c-6-16-6-40 0-56z" fill="none" stroke="#8EA0C4" stroke-opacity=".35" stroke-width="1.4"/>
-                  </g>
-                  <g class="mascot-crest" id="mascot-crest">
-                    <rect x="154" y="28" width="12" height="18" rx="3" fill="#1A2033"/>
-                    <rect x="157" y="24" width="6" height="10" rx="2" fill="var(--mascot-glow-2)"/>
-                  </g>
-                </g>
-              </g>
-            </svg>
+          <button type="button" class="mascot-hit" id="mascot-hit" aria-label="با همراه رهام سلام کن">
+            <span class="mascot-float">
+              <span class="mascot-glow" aria-hidden="true"></span>
+              <span class="mascot-tilt" id="mascot-tilt">
+                <img class="mascot-img" src="./assets/mascot-companion.webp" width="653" height="653" alt="همراه سه‌بعدی رهام" decoding="async">
+              </span>
+            </span>
           </button>
         </div>
         <div class="mascot-bubble" id="mascot-bubble" role="status" aria-live="polite"></div>
         <div class="mascot-preview" id="mascot-preview">
           <small>پیش‌نمایش زنده</small>
-          <p id="mascot-preview-text">یک مهارت را انتخاب کن تا رهام همان لحظه نشانت بدهد.</p>
+          <p id="mascot-preview-text">یک مسیر فروش را انتخاب کن تا رهام همان لحظه نشانت بدهد.</p>
         </div>
       </div>
     </div>
@@ -1000,18 +952,9 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   <section class="section" id="features"><div class="wrap reveal">
     <h2 class="display">مسیرهای یادگیری</h2>
     <div class="grid-3">
-      <article class="card pad"><span class="tile"><span class="ico" data-ico="chat"></span></span><h3>پرامپت‌نویسی و گفتگو</h3><p class="course-sub">گفتگو و پرامپت فارسی</p><p class="muted">پرومپت خوب، پرسش دقیق، خلاصه و بازنویسی، استفادهٔ درست، و محدودیت‌های مدل.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="chat">درس‌ها</button></article>
-      <article class="card pad"><span class="tile"><span class="ico" data-ico="image"></span></span><h3>خلق تصویر با AI</h3><p class="course-sub">ساخت و طراحی تصویر</p><p class="muted">توصیف سوژه، سبک و نور، اصلاح تصویر، و استفاده در یک پروژه.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="image">درس‌ها</button></article>
-      <article class="card pad"><span class="tile"><span class="ico" data-ico="code"></span></span><h3>کدنویسی با دستیار</h3><p class="course-sub">کدنویسی و ساخت محصول</p><p class="muted">توضیح کد به فارسی، رفع خطا، ساختن یک صفحهٔ کوچک، و بررسی خروجی دستیار.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="code">درس‌ها</button></article>
-    </div>
-  </div></section>
-
-  <section class="section" id="method"><div class="wrap reveal">
-    <h2 class="display">درس چطور پیش می‌رود</h2>
-    <div class="path">
-      <article><i>۱</i><div><h3>متن درس را بخوان</h3><p class="muted">هر درس یک توضیح فارسی دارد: چه کار می‌کنی و چرا.</p></div></article>
-      <article><i>۲</i><div><h3>نمونه را ببین</h3><p class="muted">درس اول هر دوره باز است. ویدیو یک نمونهٔ مشترک است و زیرش برچسب نمونه دارد.</p></div></article>
-      <article><i>۳</i><div><h3>با دستیار تمرین کن</h3><p class="muted">بعد از درس، همان مهارت را در گفتگو، تصویر یا کد امتحان می‌کنی.</p></div></article>
+      <article class="card pad reveal-item"><span class="tile"><span class="ico" data-ico="chat"></span></span><h3>کپشن، سناریو ریلز و فروش در دایرکت</h3><p class="course-sub">محتوا و تبدیل پیام به سفارش</p><p class="muted">نوشتن کپشن پرفروش، قلاب ۳ ثانیه‌ای ریلز، تقویم محتوایی و تبدیل پیام دایرکت به سفارش.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="chat">درس‌ها</button></article>
+      <article class="card pad reveal-item"><span class="tile"><span class="ico" data-ico="image"></span></span><h3>عکاسی و تبلیغ محصول با AI</h3><p class="course-sub">عکس استودیویی بدون عکاس</p><p class="muted">تبدیل عکس موبایل به عکس استودیویی محصول، بنر تخفیف، استوری فروش و کاور ریلز بدون عکاس.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="image">درس‌ها</button></article>
+      <article class="card pad reveal-item"><span class="tile"><span class="ico" data-ico="code"></span></span><h3>سیستم‌سازی و اتوماسیون آنلاین‌شاپ</h3><p class="course-sub">ادمین چندپیجه و پیگیری سفارش</p><p class="muted">مدیریت هم‌زمان چند پیج برای ادمین‌ها، پاسخ‌گویی سریع، پیگیری سفارش و ساخت صفحه فروش.</p><button class="btn ghost full" type="button" data-act="open-course" data-course="code">درس‌ها</button></article>
     </div>
   </div></section>
 
@@ -1022,9 +965,9 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
         <path class="track" fill="none" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 8" pathLength="100"></path>
         <path class="glow" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 112" pathLength="100"></path>
       </svg>
-      <div class="snake-row to-right"><span class="snake-num">۱</span><p>درس اول را رایگان ببین</p></div>
-      <div class="snake-row to-left"><span class="snake-num">۲</span><p>با دستیار گفتگو و تصویر تمرین کن</p></div>
-      <div class="snake-row to-right"><span class="snake-num">۳</span><p>دوره را با کد فعال‌سازی ادامه بده</p></div>
+      <div class="snake-row to-right"><span class="snake-num">۱</span><p>درس اول مسیر فروش را رایگان ببین</p></div>
+      <div class="snake-row to-left"><span class="snake-num">۲</span><p>کپشن، دایرکت یا عکس محصول را تمرین کن</p></div>
+      <div class="snake-row to-right"><span class="snake-num">۳</span><p>مسیر را با پلن نئون یا تیتانیوم ادامه بده</p></div>
     </div>
   </div></section>
   </div>
@@ -1033,29 +976,51 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   <section class="section" id="after"><div class="wrap reveal">
     <h2 class="display">با چه چیزی بیرون می‌آیی</h2>
     <div class="grid-3">
-      <article class="card pad"><h3>یک درخواست قابل استفاده</h3><p class="muted">می‌توانی موضوع، مخاطب و معیار را در یک درخواست فارسی بنویسی، به‌جای یک جملهٔ کلی.</p></article>
-      <article class="card pad"><h3>یک تصویر قابل اصلاح</h3><p class="muted">سوژه، نور و سبک را جدا می‌نویسی و می‌دانی کدام را باید عوض کنی.</p></article>
-      <article class="card pad"><h3>یک صفحه که خودت باز کردی</h3><p class="muted">کد را به فارسی می‌فهمی، خطا را جدا می‌فرستی، و خروجی را قبل از تحویل اجرا می‌کنی.</p></article>
+      <article class="card pad reveal-item"><h3>یک کپشن آمادهٔ انتشار</h3><p class="muted">محصول، مخاطب، پیشنهاد و دعوت به دایرکت را در یک متن کوتاه می‌نویسی.</p></article>
+      <article class="card pad reveal-item"><h3>یک عکس محصول قابل تبلیغ</h3><p class="muted">عکس موبایل را به قاب استودیویی، استوری فروش یا کاور ریلز تبدیل می‌کنی.</p></article>
+      <article class="card pad reveal-item"><h3>یک پاسخ دایرکت که سفارش می‌سازد</h3><p class="muted">سؤال قیمت، موجودی و ارسال را سریع جواب می‌دهی و مشتری را تا ثبت سفارش همراهی می‌کنی.</p></article>
     </div>
   </div></section>
 
   <section class="section" id="map"><div class="wrap reveal">
     <h2 class="display">بدون محدودیت زمانی</h2>
     <div class="stations">
-      <button type="button" class="card station" data-act="watch-first"><div><h3>درس اول هر دوره</h3><p class="muted">حتی مهمان هم درس اول را باز می‌کند.</p></div><b>ببین</b></button>
-      <button type="button" class="card station" data-act="enter-panel" data-panel="chat"><div><h3>ده گفتگو در ماه</h3><p class="muted">سقف پلن رایگان برای تمرین فارسی.</p></div><b>گفتگو</b></button>
-      <button type="button" class="card station" data-act="enter-panel" data-panel="image"><div><h3>دو تصویر در ماه</h3><p class="muted">برای تمرین توصیف سوژه، نه تولید بی‌حد.</p></div><b>تصویر</b></button>
-      <button type="button" class="card station" data-scroll="notes"><div><h3>یادداشت‌های دوره</h3><p class="muted">شش متن آموزشی، وصل به همان سه دوره.</p></div><span class="ico" data-ico="file"></span></button>
+      <button type="button" class="card station" data-act="watch-first"><div><h3>درس اول هر مسیر</h3><p class="muted">حتی مهمان هم درس اول را باز می‌کند.</p></div><b>ببین</b></button>
+      <button type="button" class="card station" data-act="enter-panel" data-panel="chat"><div><h3>ده گفتگو در ماه</h3><p class="muted">برای تمرین کپشن، ریلز و پاسخ دایرکت.</p></div><b>گفتگو</b></button>
+      <button type="button" class="card station" data-act="enter-panel" data-panel="image"><div><h3>دو تصویر در ماه</h3><p class="muted">برای تمرین عکس استودیویی محصول.</p></div><b>تصویر</b></button>
+      <button type="button" class="card station" data-scroll="notes"><div><h3>یادداشت‌های فروش</h3><p class="muted">شش متن آموزشی برای ادمین و آنلاین‌شاپ.</p></div><span class="ico" data-ico="file"></span></button>
+    </div>
+  </div></section>
+  <section class="section" id="play"><div class="wrap reveal">
+    <h2 class="display">از تازه‌کار پیج تا مدیر رشد آنلاین‌شاپ</h2>
+    <p class="muted">با امتیاز، استریک روزانه، چالش فروشگاهی و نشان مهارت، هر روز یک قدم جلو می‌روی.</p>
+    <div class="game-show">
+      <div class="game-levels">
+        <div class="game-level reveal-item"><b>تازه‌کار پیج</b><span>۰ امتیاز</span></div>
+        <div class="game-level reveal-item"><b>ادمین چابک</b><span>۱۵۰ امتیاز</span></div>
+        <div class="game-level reveal-item"><b>محتواساز حرفه‌ای</b><span>۴۰۰ امتیاز</span></div>
+        <div class="game-level reveal-item"><b>استراتژیست فروش</b><span>۸۰۰ امتیاز</span></div>
+        <div class="game-level reveal-item"><b>مدیر رشد آنلاین‌شاپ</b><span>۱۴۰۰ امتیاز</span></div>
+      </div>
+      <div class="card pad reveal-item">
+        <h3>پیشرفت روزانه</h3>
+        <p class="muted">درس تمام‌شده، چالش آخر درس، کپی پرامپت فروشگاهی و مأموریت امروز امتیاز می‌دهد.</p>
+        <div class="game-pills">
+          <span>🔥 استریک روزانه</span>
+          <span>چالش سریع آخر درس</span>
+          <span>۶ نشان مهارت</span>
+        </div>
+      </div>
     </div>
   </div></section>
   </div>
 
   <section class="section" id="pricing"><div class="wrap reveal">
     <h2 class="display">دو پلن برای ادامه</h2>
-    <p class="muted plan-note">درس اول هر دوره رایگان است. برای درس‌های بعدی یکی از این دو پلن را انتخاب کن.</p>
+    <p class="muted plan-note">درس اول هر مسیر رایگان است. برای درس‌های بعدی یکی از این دو پلن را انتخاب کن.</p>
     <div class="plan-grid">
-      <article class="card pad plan-card"><h3>نئون</h3><div class="price"><span class="price-now" data-base="249000" data-suffix="">۲۴۹٬۰۰۰ تومان</span></div><ul class="features"><li>دسترسی دائمی به یک دوره دلخواه از پرامپت‌نویسی و گفتگو، خلق تصویر با AI، یا کدنویسی با دستیار</li><li>درس‌های بعدی همان دوره</li><li>انتخاب دوره هنگام خرید</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="نئون">خرید</button></article>
-      <article class="card pad plan-card"><h3>تیتانیوم</h3><div class="price"><span class="price-now" data-base="199000" data-lead="" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span></div><ul class="features"><li>دسترسی کامل به هر سه دوره پرامپت‌نویسی و گفتگو، خلق تصویر با AI و کدنویسی با دستیار</li><li>گفتگو و تصویر بدون سقف جدا</li><li>ماهانه، ۳ ماهه یا سالانه</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="تیتانیوم">خرید</button></article>
+      <article class="card pad plan-card"><h3>نئون</h3><div class="price"><span class="price-now" data-base="249000" data-suffix="">۲۴۹٬۰۰۰ تومان</span></div><ul class="features"><li>دسترسی دائمی به یک مسیر دلخواه: کپشن و فروش در دایرکت، عکاسی محصول، یا سیستم‌سازی آنلاین‌شاپ</li><li>درس‌های بعدی همان مسیر</li><li>انتخاب مسیر هنگام خرید</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="نئون">خرید</button></article>
+      <article class="card pad plan-card"><h3>تیتانیوم</h3><div class="price"><span class="price-now" data-base="199000" data-lead="" data-suffix=" در ماه">۱۹۹٬۰۰۰ تومان در ماه</span></div><ul class="features"><li>دسترسی کامل به هر سه مسیر کپشن و ریلز، عکاسی محصول و سیستم‌سازی آنلاین‌شاپ</li><li>گفتگو و تصویر بدون سقف جدا برای کار روزانهٔ پیج</li><li>ماهانه، ۳ ماهه یا سالانه</li></ul><button class="btn mint full" type="button" data-act="open-checkout" data-plan="تیتانیوم">خرید</button></article>
     </div>
     <div class="compare" id="plan-chart">
       <h3 class="compare-head">نمودار تفاوت پلن‌ها</h3>
@@ -1072,7 +1037,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
           </thead>
           <tbody>
             <tr>
-              <th scope="row">درس اول هر سه دوره</th>
+              <th scope="row">درس اول هر سه مسیر</th>
               <td><span class="yes" aria-label="دارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></td>
               <td><span class="yes" aria-label="دارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></td>
               <td><span class="yes" aria-label="دارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></td>
@@ -1080,11 +1045,11 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
             <tr>
               <th scope="row">درس‌های بعدی</th>
               <td><span class="no" aria-label="ندارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></td>
-              <td><span class="yes" aria-label="دارد، همان دورهٔ نئون"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="cell-note">همان دورهٔ نئون</span></span></td>
-              <td><span class="yes" aria-label="دارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="cell-note">هر سه دوره</span></span></td>
+              <td><span class="yes" aria-label="دارد، همان مسیر نئون"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="cell-note">همان مسیر نئون</span></span></td>
+              <td><span class="yes" aria-label="دارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="cell-note">هر سه مسیر</span></span></td>
             </tr>
             <tr>
-              <th scope="row">هر سه دوره با هم</th>
+              <th scope="row">هر سه مسیر با هم</th>
               <td><span class="no" aria-label="ندارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></td>
               <td><span class="no" aria-label="ندارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></td>
               <td><span class="yes" aria-label="دارد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></td>
@@ -1125,22 +1090,22 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     <div class="faq" id="faq-list"></div>
   </div></section>
   <section class="section" id="notes"><div class="wrap">
-    <h2 class="display">یادداشت‌های دوره</h2>
-    <p class="muted">شش یادداشت آموزشی، همان سه دوره. پایین همین صفحه می‌خوانی‌شان.</p>
+    <h2 class="display">یادداشت‌های فروش</h2>
+    <p class="muted">شش یادداشت برای ادمین پیج و آنلاین‌شاپ. پایین همین صفحه می‌خوانی‌شان.</p>
     <article id="land-reader" class="card pad" hidden><img id="land-reader-photo" class="card-photo" alt="" hidden><h2 id="land-reader-title"></h2><p id="land-reader-body" class="muted"></p><button type="button" class="btn ghost" data-act="close-land-reader">بستن</button></article>
     <div id="land-blogs" class="grid-3"></div>
   </div></section>
   </div>
   <section class="section"><div class="wrap reveal">
     <div class="card closing">
-      <h2>هوش مصنوعی را از درس اول تا ساختن با دستیار، همین‌جا یاد بگیر.</h2>
-      <p class="muted">درس اول هر دوره باز است. بقیه با پلن نئون یا تیتانیوم، بعد از کد فعال‌سازی.</p>
+      <h2>پیج و شاپت را با رهام جلو ببر.</h2>
+      <p class="muted">درس اول هر مسیر باز است. بقیه با پلن نئون یا تیتانیوم، بعد از کد فعال‌سازی.</p>
       <div class="cta-row" style="justify-content:center"><button type="button" class="btn mint pill" data-act="watch-first">هدیه‌ی ما به شما</button></div>
     </div>
   </div></section>
 </main>
 <footer class="foot"><div class="wrap foot-grid">
-  <div><a class="brand" href="#top" data-act="go-landing" aria-label="رهام AI"><img class="brand-logo" src="./icon-192.png" width="38" height="38" alt="رهام AI"></a><p class="muted">گفت‌وگو، تصویر و کد در یک جا. حساب‌ها تا آمدن بک‌اند فقط در همین مرورگر می‌مانند.</p></div>
+  <div><a class="brand" href="#top" data-act="go-landing" aria-label="رهام AI"><img class="brand-logo" src="./icon-192.png" width="38" height="38" alt="رهام AI"></a><p class="muted">فضای کار فارسی ادمین و آنلاین‌شاپ. حساب‌ها تا آمدن بک‌اند فقط در همین مرورگر می‌مانند.</p></div>
   <div><h3>محصول</h3><button class="link" type="button" data-scroll="features">دوره‌ها</button><br><button class="link" type="button" data-scroll="steps">شروع در ۳ قدم</button><br><button class="link" type="button" data-scroll="after">پس از درس</button><br><button class="link" type="button" data-scroll="notes">وبلاگ</button><br><button class="link" type="button" data-scroll="pricing">قیمت‌ها</button></div>
   <div><h3>شروع</h3><button class="link" type="button" data-act="show-signup">ثبت‌نام</button><br><button class="link" type="button" data-act="show-signin">ورود</button><br><button class="link" type="button" data-act="guest">ورود مهمان</button><br><button class="link" type="button" data-act="to-top">بازگشت به بالا</button></div>
 </div><div class="wrap foot-note"><p class="muted">© ۲۰۲۶ رهام AI</p><button type="button" class="ver" id="site-version" data-act="open-changelog">نسخه</button></div></footer>
@@ -1220,8 +1185,8 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       <button type="button" class="navitem" data-act="open-panel" data-panel="profile" data-tip="پروفایل" title="پروفایل" aria-label="پروفایل"><span class="ico" data-ico="user"></span><span class="nav-label">پروفایل</span></button>
       <button type="button" class="navitem" data-act="open-panel" data-panel="quiz" data-tip="آزمون" title="آزمون" aria-label="آزمون"><span class="ico" data-ico="help"></span><span class="nav-label">آزمون</span></button>
       <button type="button" class="navitem" id="side-admin" data-act="open-panel" data-panel="admin" data-tip="مدیریت" title="مدیریت" aria-label="مدیریت" hidden><span class="ico" data-ico="users"></span><span class="nav-label">مدیریت</span></button>
-      <button type="button" class="navitem" data-act="open-panel" data-panel="image" data-tip="تصویر" title="تصویر" aria-label="تصویر"><span class="ico" data-ico="image"></span><span class="nav-label">تصویر</span></button>
-      <button type="button" class="navitem" data-act="open-panel" data-panel="code" data-tip="کدنویسی" title="کدنویسی" aria-label="کدنویسی"><span class="ico" data-ico="code"></span><span class="nav-label">کدنویسی</span></button>
+      <button type="button" class="navitem" data-act="open-panel" data-panel="image" data-tip="پرامپت‌ها" title="پرامپت‌ها" aria-label="پرامپت‌ها"><span class="ico" data-ico="image"></span><span class="nav-label">پرامپت‌ها</span></button>
+      <button type="button" class="navitem" data-act="open-panel" data-panel="code" data-tip="صفحه فروش" title="صفحه فروش" aria-label="صفحه فروش"><span class="ico" data-ico="code"></span><span class="nav-label">صفحه فروش</span></button>
       <button type="button" class="navitem" data-act="open-panel" data-panel="settings" data-tip="تنظیمات" title="تنظیمات" aria-label="تنظیمات"><span class="ico" data-ico="settings"></span><span class="nav-label">تنظیمات</span></button>
     </nav>
     <div class="spacer"></div>
@@ -1242,14 +1207,14 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     <section class="panel on" data-panel="home">
       <div class="home-hooks">
         <article class="card pad challenge" id="challenge">
-          <h2>همین حالا یک چیز واقعی بساز</h2>
-          <p class="muted">پوستر، یک تکه کد، یا یک توضیح کوتاه. بعد کارت نتیجه را برای دوستت بفرست تا همان چالش را شروع کند.</p>
+          <h2>همین حالا یک کار فروشگاهی بساز</h2>
+          <p class="muted">کپشن، پاسخ دایرکت، یا ایدهٔ عکس محصول. بعد کارت نتیجه را برای همکارت بفرست.</p>
           <div class="kind-row" id="challenge-kinds">
-            <button type="button" class="btn ghost on" data-act="challenge-kind" data-kind="explain">توضیح</button>
-            <button type="button" class="btn ghost" data-act="challenge-kind" data-kind="poster">پوستر</button>
-            <button type="button" class="btn ghost" data-act="challenge-kind" data-kind="code">کد</button>
+            <button type="button" class="btn ghost on" data-act="challenge-kind" data-kind="explain">کپشن</button>
+            <button type="button" class="btn ghost" data-act="challenge-kind" data-kind="poster">عکس محصول</button>
+            <button type="button" class="btn ghost" data-act="challenge-kind" data-kind="code">دایرکت</button>
           </div>
-          <label class="field"><span>چه بسازم؟</span><textarea id="challenge-brief" placeholder="مثلاً پوستر یک پروژهٔ کلاسی، یا توضیح یک جمله دربارهٔ پرومپت"></textarea></label>
+          <label class="field"><span>چه بسازم؟</span><textarea id="challenge-brief" placeholder="مثلاً کپشن کرم آبرسان، یا جواب دایرکت «قیمت چند؟»"></textarea></label>
           <div class="row-between">
             <span class="clock" id="challenge-clock">۱:۰۰</span>
             <button type="button" class="btn mint" id="challenge-start" data-act="challenge-start">شروع</button>
@@ -1265,22 +1230,31 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
           </div>
         </article>
         <article class="card pad quiz-card">
-          <h2>سواد هوش مصنوعی</h2>
-          <p class="muted">سؤال‌های درست دربارهٔ مدل، تاریخ، و کار با کد. سطح از نمرهٔ خودت می‌آید.</p>
-          <p id="home-level" class="level-pill">هنوز آزمونی ندادی</p>
+          <h2>آزمون فروش پیج</h2>
+          <p class="muted">سؤال‌های کوتاه دربارهٔ کپشن، دایرکت، عکس محصول و پیگیری سفارش.</p>
+          <p id="home-level" class="level-pill">تازه‌کار پیج</p>
           <button type="button" class="btn mint" data-act="open-panel" data-panel="quiz">شروع آزمون</button>
         </article>
       </div>
       <div class="home-rest">
-      <div class="card hello" id="home-hello"><h2 id="greet">به رهام خوش آمدی</h2><p class="muted" id="dash-plan">پلن رایگان</p><p class="muted" id="dash-quota"></p><p id="dash-next">قدم بعد: درس اول گفت‌وگو.</p></div>
-      <div class="card pad" id="home-empty"><h3>هنوز درسی باز نشده</h3><p class="muted">درس اول هر سه دوره رایگان است. از پرامپت‌نویسی و گفتگو شروع کن، بعد همان را در گفتگو تمرین کن.</p><button type="button" class="btn mint" data-act="watch-first">هدیه‌ی ما به شما</button></div>
+      <div class="card hello" id="home-hello"><h2 id="greet">به رهام خوش آمدی</h2><p class="muted" id="dash-plan">پلن رایگان</p><p class="muted" id="dash-quota"></p><p id="dash-next">قدم بعد: درس اول مسیر فروش در دایرکت.</p><p class="streak-pill" id="dash-streak">🔥 ۰ روز پیاپی</p></div>
+      <div class="card pad game-board" id="dash-game">
+        <div class="game-head"><h3 id="dash-level-name">تازه‌کار پیج</h3><span class="xp-pill" id="dash-xp">۰ امتیاز</span></div>
+        <p class="muted" id="dash-level-next">تا سطح بعد</p>
+        <div class="xp-meter" aria-hidden="true"><span id="dash-xp-bar"></span></div>
+        <h3>ماموریت‌های امروز</h3>
+        <div class="mission-list" id="dash-missions"></div>
+        <h3>نشان‌های مهارت</h3>
+        <div class="badge-grid" id="dash-badges"></div>
+      </div>
+      <div class="card pad" id="home-empty"><h3>هنوز درسی باز نشده</h3><p class="muted">درس اول هر سه مسیر رایگان است. از کپشن و فروش در دایرکت شروع کن، بعد همان را در گفتگو تمرین کن.</p><button type="button" class="btn mint" data-act="watch-first">هدیه‌ی ما به شما</button></div>
       <button type="button" class="card pad continue" id="continue-card" data-act="continue-lesson" hidden><h3>ادامهٔ درس قبلی</h3><p class="muted" id="continue-title"></p></button>
       <div id="dash-progress" class="stack"></div>
       <div class="grid-3 mini">
         <button type="button" class="card" data-act="open-panel" data-panel="courses"><span class="tile"><span class="ico" data-ico="book"></span></span><h3>دوره‌ها</h3><p class="muted">درس اول هر دوره باز است.</p></button>
-        <button type="button" class="card" data-act="open-panel" data-panel="chat"><span class="tile"><span class="ico" data-ico="chat"></span></span><h3>گفتگو</h3><p class="muted">سؤال فارسی بپرس.</p></button>
-        <button type="button" class="card" data-act="open-panel" data-panel="image"><span class="tile"><span class="ico" data-ico="image"></span></span><h3>تصویر</h3><p class="muted">یک توصیف بنویس.</p></button>
-        <button type="button" class="card" data-act="open-panel" data-panel="code"><span class="tile"><span class="ico" data-ico="code"></span></span><h3>کد</h3><p class="muted">خطا را این‌جا بیاور.</p></button>
+        <button type="button" class="card" data-act="open-panel" data-panel="chat"><span class="tile"><span class="ico" data-ico="chat"></span></span><h3>گفتگو</h3><p class="muted">کپشن یا جواب دایرکت بخواه.</p></button>
+        <button type="button" class="card" data-act="open-panel" data-panel="image"><span class="tile"><span class="ico" data-ico="image"></span></span><h3>پرامپت‌ها</h3><p class="muted">متن فروش یا عکس محصول را کپی کن.</p></button>
+        <button type="button" class="card" data-act="open-panel" data-panel="code"><span class="tile"><span class="ico" data-ico="code"></span></span><h3>صفحه فروش</h3><p class="muted">متن صفحه یا پیگیری سفارش را بچین.</p></button>
       </div>
       <article class="card invite-callout" id="home-invite">
         <div><h3>دعوت از دوستان</h3><p class="muted" id="home-invite-copy">۰ از ۲ دوست دعوت شده → باز شدن درس ویژه</p></div>
@@ -1290,20 +1264,32 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     </section>
     <section class="panel" data-panel="chat" hidden>
       <div class="chips">
-        <button type="button" data-act="chip" data-text="این درس را ساده توضیح بده">توضیح ساده</button>
-        <button type="button" data-act="chip" data-text="یک سؤال تمرینی از این موضوع بده">سؤال تمرینی</button>
-        <button type="button" data-act="chip" data-text="کمکم کن یک پرومپت خوب بنویسم">نوشتن پرومپت</button>
-        <button type="button" data-act="chip" data-text="کمکم کن یک پروژهٔ کوچک را شروع کنم">شروع پروژه</button>
+        <button type="button" data-act="chip" data-text="یک کپشن فروش برای محصول بنویس">کپشن فروش</button>
+        <button type="button" data-act="chip" data-text="یک سناریو ریلز ۱۵ ثانیه‌ای بده">سناریو ریلز</button>
+        <button type="button" data-act="chip" data-text="جواب دایرکت قیمت چند را بنویس">پاسخ دایرکت</button>
+        <button type="button" data-act="chip" data-text="یک تقویم محتوایی هفته بعد را بچین">تقویم محتوا</button>
         <button type="button" data-act="clear-chat">پاک‌سازی</button>
       </div>
-      <div class="card pad"><div id="log" class="log"><div class="msg bot">دستیار رهام اینجاست. درخواست را با موضوع، مخاطب و طول مشخص بنویس.</div></div>
-        <form id="chat-form" class="composer" action="#chat" onsubmit="return false"><input id="message" placeholder="درخواست خود را بنویسید..."><button class="btn mint" type="submit">ارسال</button></form>
+      <div class="card pad"><div id="log" class="log"><div class="msg bot">دستیار فروش رهام اینجاست. نام محصول، مخاطب و هدف را بنویس: کپشن، ریلز، دایرکت یا پیگیری سفارش.</div></div>
+        <form id="chat-form" class="composer" action="#chat" onsubmit="return false"><input id="message" placeholder="مثلاً کپشن کرم آبرسان برای دایرکت..."><button class="btn mint" type="submit">ارسال</button></form>
       </div>
     </section>
     <section class="panel" data-panel="image" hidden>
-      <div class="image-switch" role="tablist" aria-label="بخش تصویر">
-        <button type="button" class="on" data-act="image-mode" data-mode="explore">اکسپلور پرامپت</button>
+      <div class="image-switch" role="tablist" aria-label="پرامپت‌ها">
+        <button type="button" data-act="image-mode" data-mode="text">متن</button>
+        <button type="button" class="on" data-act="image-mode" data-mode="explore">تصویر</button>
         <button type="button" data-act="image-mode" data-mode="studio">ساخت تصویر</button>
+      </div>
+      <div id="text-prompts-view" hidden>
+        <div class="explore-chips" id="text-prompt-chips" role="tablist" aria-label="دستهٔ پرامپت متنی">
+          <button type="button" class="on" data-act="text-prompt-filter" data-cat="all">همه</button>
+          <button type="button" data-act="text-prompt-filter" data-cat="caption">کپشن و فروش</button>
+          <button type="button" data-act="text-prompt-filter" data-cat="reels">سناریو ریلز</button>
+          <button type="button" data-act="text-prompt-filter" data-cat="dm">پاسخ دایرکت</button>
+          <button type="button" data-act="text-prompt-filter" data-cat="calendar">تقویم محتوایی</button>
+          <button type="button" data-act="text-prompt-filter" data-cat="sale">کمپین تخفیف</button>
+        </div>
+        <div class="text-prompt-grid" id="text-prompt-grid"></div>
       </div>
       <div id="explore-view">
         <div class="explore-top">
@@ -1322,20 +1308,20 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
         <p class="explore-empty" id="explore-empty" hidden>پرامپتی با این جستجو پیدا نشد.</p>
       </div>
       <div id="studio-view" hidden>
-        <div class="chips"><button type="button" data-act="sample-image" data-text="میز مطالعه کنار پنجره، نور عصر، عکس واقع‌گرا">میز مطالعه</button><button type="button" data-act="sample-image" data-text="یک کتاب باز روی میز، نور نرم، پس‌زمینه خلوت">کتاب</button></div>
+        <div class="chips"><button type="button" data-act="sample-image" data-text="عکس استودیویی عطر روی سنگ تیره، نور لبه، بدون متن">عطر استودیویی</button><button type="button" data-act="sample-image" data-text="کاور ریلز کرم آبرسان روی پس‌زمینه روشن، فضای خالی برای تیتر">کاور ریلز</button></div>
         <form id="image-form" class="card pad stack" action="#image" onsubmit="return false">
-          <label class="field"><span>توصیف تصویر</span><input id="image-prompt" placeholder="سوژه، نور، سبک"></label>
+          <label class="field"><span>توصیف تصویر محصول</span><input id="image-prompt" placeholder="محصول، نور، پس‌زمینه، کاربرد"></label>
           <button class="btn mint" type="submit">بساز</button>
           <div class="shot" id="image-shot"><span class="ico" data-ico="image"></span><p class="muted">تصویر این‌جا می‌آید.</p></div>
         </form>
       </div>
     </section>
     <section class="panel" data-panel="code" hidden>
-      <div class="chips"><button type="button" data-act="sample-code" data-text="این HTML را توضیح بده">HTML</button><button type="button" data-act="sample-code" data-text="خطای JavaScript را چطور پیدا کنم؟">رفع خطا</button></div>
+      <div class="chips"><button type="button" data-act="sample-code" data-text="ساختار یک صفحه فروش ساده برای محصول">صفحه فروش</button><button type="button" data-act="sample-code" data-text="چک‌لیست پیگیری سفارش این هفته">پیگیری سفارش</button></div>
       <form id="code-form" class="card pad stack" action="#code" onsubmit="return false">
-        <label class="field"><span>سؤال یا کد</span><textarea id="code-prompt" placeholder="کد را بچسبان"></textarea></label>
-        <button class="btn mint" type="submit">بررسی کن</button>
-        <div id="code-answer" class="msg bot">می‌توانم در HTML، CSS و JavaScript کمکتان کنم.</div>
+        <label class="field"><span>درخواست صفحه فروش یا سیستم پیج</span><textarea id="code-prompt" placeholder="مثلاً صفحه فروش کرم آبرسان با دکمه دایرکت"></textarea></label>
+        <button class="btn mint" type="submit">بساز</button>
+        <div id="code-answer" class="msg bot">صفحه فروش، چک‌لیست سفارش یا متن سیستم پیج را این‌جا می‌چینم.</div>
       </form>
     </section>
     <section class="panel" data-panel="courses" hidden>
@@ -1376,6 +1362,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
         <div id="lesson-about"></div>
         <button type="button" class="btn ghost" id="lesson-practice" data-act="practice-lesson" hidden>تمرین این درس</button>
         <div id="practice-box" class="card pad stack practice" hidden></div>
+        <div id="lesson-quiz" class="mini-quiz" hidden></div>
         <button type="button" class="btn ghost" id="lesson-done" data-act="finish-lesson" hidden>این درس تمام شد</button>
         <div id="syllabus" class="stack"></div>
       </div>
@@ -1398,7 +1385,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     </section>
     <section class="panel" data-panel="quiz" hidden>
       <div class="card pad stack" id="quiz-box">
-        <h2>سواد هوش مصنوعی</h2>
+        <h2>آزمون فروش پیج</h2>
         <div id="quiz-stage"></div>
       </div>
     </section>
@@ -1423,7 +1410,8 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
             <div>
               <h2 id="profile-heading">نام</h2>
               <p class="muted" id="profile-meta"></p>
-              <p id="profile-level" class="level-pill">هنوز آزمونی ندادی</p>
+              <p id="profile-level" class="level-pill">تازه‌کار پیج</p>
+              <p class="streak-pill" id="profile-streak">🔥 ۰ روز پیاپی</p>
               <p class="muted">برای عوض کردن عکس، روی تصویر بزن.</p>
             </div>
           </div>
@@ -1434,6 +1422,13 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
           <p id="profile-error" class="err" role="alert"></p>
         </form>
         <div class="profile-side">
+        <article class="card pad game-board" id="profile-game">
+          <div class="game-head"><h3 id="profile-level-name">تازه‌کار پیج</h3><span class="xp-pill" id="profile-xp">۰ امتیاز</span></div>
+          <p class="muted" id="profile-level-next">تا سطح بعد</p>
+          <div class="xp-meter" aria-hidden="true"><span id="profile-xp-bar"></span></div>
+          <h3>نشان‌های مهارت</h3>
+          <div class="badge-grid" id="profile-badges"></div>
+        </article>
         <article class="card pad grow-card" id="pwa-card">
           <h3>نصب اپلیکیشن روی گوشی</h3>
           <p class="muted" id="pwa-copy">رهام را مثل یک برنامه روی صفحهٔ اصلی بگذار تا بدون نوار مرورگر باز شود.</p>
@@ -1507,7 +1502,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   <button type="button" class="active" data-act="dock" data-dock="home" aria-label="خانه" aria-current="page"><span class="tab-pill"><span class="ico" data-ico="home"></span></span></button>
   <button type="button" data-act="dock" data-dock="courses" aria-label="دوره‌ها"><span class="tab-pill"><span class="ico" data-ico="book"></span></span></button>
   <button type="button" data-act="dock" data-dock="chat" aria-label="گفتگو"><span class="tab-pill"><span class="ico" data-ico="chat"></span><span class="dock-dot" aria-hidden="true"></span></span></button>
-  <button type="button" data-act="dock" data-dock="image" aria-label="تصویر"><span class="tab-pill"><span class="ico" data-ico="image"></span></span></button>
+  <button type="button" data-act="dock" data-dock="image" aria-label="پرامپت‌ها"><span class="tab-pill"><span class="ico" data-ico="image"></span></span></button>
   <button type="button" data-act="dock" data-dock="profile" aria-label="پروفایل"><span class="tab-pill"><span class="dock-ava-wrap"><span class="ava dock-ava" id="dock-ava">ر</span><span class="dock-status" aria-hidden="true"></span></span></span></button>
 </nav>
 <div id="pwa-scrim" class="pwa-scrim" hidden data-act="close-pwa-sheet"></div>
@@ -1588,8 +1583,18 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
 </div>
 <script>
 (function () {
-  const VERSION = "2.6.0";
+  const VERSION = "2.7.0";
   const CHANGELOG = [
+    { version: "2.7.0", notes: [
+      "رهام AI حالا فضای کار و آکادمی ادمین‌ها و آنلاین‌شاپ‌هاست.",
+      "سه مسیر یادگیری: کپشن و فروش در دایرکت، عکاسی محصول، و سیستم‌سازی آنلاین‌شاپ.",
+      "کتابخانهٔ پرامپت متنی برای کپشن، ریلز، دایرکت، تقویم و کمپین تخفیف اضافه شد.",
+      "امتیاز، سطح، استریک روزانه، مأموریت امروز، چالش آخر درس و نشان مهارت اضافه شد.",
+      "بخش «درس چطور پیش می‌رود» از صفحهٔ معرفی برداشته شد.",
+      "مسکات صفحهٔ معرفی با همراه سه‌بعدی شناور عوض شد.",
+      "ورود بخش‌ها، کارت‌ها، نوار امتیاز و نشان‌ها با حرکت نرم همراه شد.",
+      "هر کارت پرامپت متنی یک جلد تصویری ۱۶:۹ از همان دسته دارد."
+    ] },
     { version: "2.6.0", notes: [
       "لوگوی سایت فقط آیکن برنامه است و نوشتهٔ کنار آن برداشته شد.",
       "هر یادداشت وبلاگ یک عکس جلد جدا دارد.",
@@ -1672,44 +1677,44 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   const SESSION = "roham_session";
   const COUNTRIES = [["🇮🇷","ایران","+98"],["🇦🇫","افغانستان","+93"],["🇹🇷","ترکیه","+90"],["🇮🇶","عراق","+964"],["🇦🇪","امارات","+971"],["🇩🇪","آلمان","+49"],["🇬🇧","بریتانیا","+44"],["🇺🇸","آمریکا","+1"]];
   const BLOGS = [
-    ["پرومپت خوب چه شکلی است","یک درخواست خوب با موضوع شروع می‌شود، نه با «یه چیزی بنویس».\n\nاول بگو مخاطب کیست و متن کجا استفاده می‌شود: تکلیف، پیام، یا خلاصهٔ درس. بعد طول را مشخص کن، مثلاً یک پاراگراف یا پنج گلوله. اگر لحن مهم است، همان را بنویس: رسمی، ساده، یا توضیحی برای هم‌کلاسی.\n\nدر پایان یک معیار بده. مثلاً «اگر اصطلاحی آمد، همان‌جا معنی‌اش را بنویس.» این معیار جلوی جواب کلی را می‌گیرد.\n\nاین یادداشت به درس اول دورهٔ پرامپت‌نویسی و گفتگو وصل است. قبل از فرستادن، درخواست را یک بار بلند بخوان و ببین جای خالی دارد یا نه."],
-    ["پرسش دقیق، نه پرسش کلی","«هوش مصنوعی را توضیح بده» یک موضوع است، نه یک پرسش. پرسش دقیق مرز دارد.\n\nبهتر است بپرسی مدل در این تکلیف خاص چه کار می‌کند و چه کار نمی‌کند. مثلاً: «فرق خلاصه و بازنویسی را با یک بند از کتاب درسی نشان بده.» نمونه باعث می‌شود جواب قابل مقایسه باشد.\n\nاگر جواب اول سطحی بود، همان را اصلاح کن. بگو کدام بخش کم است و چه مثالی باید اضافه شود. این دنباله از پرسیدن دوباره از صفر بهتر است.\n\nدر دورهٔ پرامپت‌نویسی و گفتگو، درس پرسش دقیق همین عادت را تمرین می‌کند: مرز، نمونه، و اصلاح."],
-    ["سوژه، نور، سبک","تصویر خوب از سه جمله ساخته می‌شود. سوژه را نام ببر، نور را بگو، سبک را انتخاب کن.\n\n«یک شهر» مبهم است. «خیابان عصر با نور نارنجی و سایه‌های بلند، سبک عکس واقع‌گرا» قابل ساختن است. اگر چیزی نباید در تصویر باشد، آن را هم بنویس.\n\nاصلاح یعنی یک متغیر را عوض کنی. اگر نور غلط است، فقط نور را عوض کن و سوژه را تکرار کن. عوض کردن همه‌چیز با هم، علت تغییر را گم می‌کند.\n\nاین متن کنار دورهٔ خلق تصویر با AI خوانده می‌شود. درس اول همان توصیف سوژه است و رایگان باز می‌شود."],
-    ["خروجی دستیار را باور نکن، بررسی کن","دستیار می‌تواند کد یا متنی بدهد که روان است و غلط. بررسی کار توست.\n\nبرای متن، یک ادعای مشخص را با منبع خودت مقایسه کن. برای کد، همان قطعه را اجرا کن و پیام خطا را بخوان، نه اینکه فقط ظاهر کد را بپذیری.\n\nاگر خروجی را در پروژه می‌گذاری، بگو پروژه چیست: پوستر، صفحهٔ ساده، یا جواب یک تمرین. بدون زمینه، دستیار یک نمونهٔ عمومی می‌سازد.\n\nدورهٔ کدنویسی با دستیار یک درس جدا برای همین بررسی دارد. تا آن درس باز شود، حداقل خروجی را یک بار خودت اجرا کن."],
-    ["سقف رایگان برای تمرین است","پلن رایگان سقف زمانی ندارد. سقف استفاده دارد: ده گفتگو و دو تصویر در هر ماه، به‌علاوهٔ درس اول هر دوره.\n\nاین سقف برای تمرین یک مهارت است، نه برای تولید انبوه. اگر به درس‌های بعدی یک دوره نیاز داری، همان دوره را جدا می‌گیری. اگر هر سه دوره را می‌خواهی، پلن تیتانیوم است.\n\nپرداخت با کارت‌به‌کارت است. شماره کارت رسمی در سایت نوشته نشده. بعد از واریز، کد فعال‌سازی را در همان درخواست وارد می‌کنی.\n\nقبل از خرید، درس اول را ببین تا بدانی لحن دوره به کارت می‌آید یا نه."],
-    ["یک صفحهٔ کوچک را با دستیار بساز","صفحهٔ کوچک یعنی یک عنوان، یک پاراگراف، و یک دکمه. بیشتر از این برای تمرین اول لازم نیست.\n\nاز دستیار بخواه همان سه بخش را با HTML ساده بنویسد و هر بخش را در یک جمله توضیح دهد. بعد خودت فایل را باز کن. اگر دکمه کار نکرد، متن خطا را برگردان، نه اینکه بگویی «درستش کن».\n\nوقتی صفحه باز شد، یک چیز را عوض کن: متن دکمه یا رنگ پس‌زمینه. این تغییر کوچک نشان می‌دهد کد را فهمیده‌ای.\n\nدرس «ساختن یک صفحهٔ کوچک» در دورهٔ کدنویسی با دستیار همین مسیر را قدم‌به‌قدم می‌گوید."]
+    ["کپشن پرفروش از کجا شروع می‌شود","کپشن فروش با نام محصول و یک فایدهٔ مشخص شروع می‌شود، نه با «سلام دوستان».\n\nاول بگو این محصول برای چه کسی است و کدام مشکل را حل می‌کند. بعد یک دلیل اعتماد بده: جنس، ماندگاری، یا نظر مشتری. در پایان دعوت کن به دایرکت یا لینک خرید.\n\nاگر قیمت را می‌نویسی، کنارش شرط ارسال یا موجودی را هم بگو تا پیام‌های تکراری کم شود.\n\nاین یادداشت به مسیر کپشن، سناریو ریلز و فروش در دایرکت وصل است. درس اول همان مسیر رایگان باز می‌شود."],
+    ["قلاب ۳ ثانیه برای ریلز فروش","سه ثانیهٔ اول ریلز باید سؤال یا نتیجه را نشان دهد. «امروز براتون یه محصول آوردم» قلاب نیست.\n\nبهتر است با مشکل مشتری یا نتیجهٔ بعد از استفاده شروع کنی. مثلاً: «اگر کرم بعد از دو ساعت برق می‌اندازد، این را ببین.» بعد محصول را نشان بده و یک دعوت کوتاه بگذار.\n\nمتن روی تصویر را کوتاه نگه دار. جزئیات قیمت و ارسال را در کپشن یا دایرکت بگو.\n\nدر مسیر کپشن و ریلز، درس قلاب همین عادت را تمرین می‌کند: شروع تند، نمایش محصول، دعوت به اقدام."],
+    ["عکس موبایل را استودیویی کن","عکس محصول خوب سه چیز دارد: خود محصول واضح، نور یکدست، و پس‌زمینهٔ خلوت.\n\nعکس موبایل را دور نریز. از دستیار بخواه همان محصول را روی سنگ، پارچه یا سکوی تیره با نور لبه بازسازی کند. اگر لوگو یا متن روی بسته هست، جدا بگو حفظ شود.\n\nبرای استوری فروش، فضای خالی بالای تصویر بگذار تا تیتر تخفیف جا شود. برای کاور ریلز، محصول را کمی درشت‌تر بگیر.\n\nاین متن کنار مسیر عکاسی و تبلیغ محصول با AI خوانده می‌شود."],
+    ["دایرکت را به سفارش تبدیل کن","پیام «قیمت چند؟» را با یک عدد تنها جواب نده. قیمت، موجودی، هزینه ارسال و قدم بعد را در سه خط بگو.\n\nاگر مشتری مردد است، یک سؤال کوتاه بپرس: رنگ، سایز، یا شهر ارسال. بعد لینک یا شماره کارت را فقط وقتی خواست بفرست.\n\nجواب آماده را ذخیره کن، ولی هر بار نام مشتری یا محصول را عوض کن تا پیام ماشینی نشود.\n\nمسیر فروش در دایرکت یک درس جدا برای همین پاسخ سریع دارد."],
+    ["سقف رایگان برای تمرین پیج است","پلن رایگان سقف زمانی ندارد. سقف استفاده دارد: ده گفتگو و دو تصویر در هر ماه، به‌علاوهٔ درس اول هر مسیر.\n\nاین سقف برای تمرین کپشن، دایرکت و عکس محصول است، نه برای تولید انبوه محتوای پیج. اگر درس‌های بعدی یک مسیر را می‌خواهی، پلن نئون همان مسیر را باز می‌کند. اگر هر سه مسیر را می‌خواهی، پلن تیتانیوم است.\n\nپرداخت با کارت‌به‌کارت است. شماره کارت رسمی در سایت نوشته نشده. بعد از واریز، کد فعال‌سازی را وارد می‌کنی.\n\nقبل از خرید، درس اول را ببین تا بدانی لحن مسیر به کار پیجت می‌آید یا نه."],
+    ["صفحه فروش و پیگیری سفارش","صفحه فروش کوچک یعنی نام محصول، یک فایده، قیمت، و دکمهٔ سفارش. بیشتر از این برای شروع لازم نیست.\n\nبرای ادمین چندپیجه، یک جدول ساده کافی است: نام مشتری، محصول، وضعیت پرداخت، و روز ارسال. هر روز همان جدول را چک کن.\n\nاگر سفارش عقب افتاد، پیام پیگیری را کوتاه بنویس: وضعیت، زمان تقریبی، و راه تماس.\n\nمسیر سیستم‌سازی و اتوماسیون آنلاین‌شاپ همین کار را قدم‌به‌قدم می‌گوید."]
   ];
   const PHOTOS = ["assets/blog/prompt.webp","assets/blog/question.webp","assets/blog/image.webp","assets/blog/check.webp","assets/blog/quota.webp","assets/blog/page.webp"];
   const FAQ = [
-    ["درس اول واقعاً رایگان است؟","بله. درس اول هر سه دوره باز است، حتی برای مهمان. بقیهٔ درس‌ها با پلن نئون یا تیتانیوم باز می‌شود."],
-    ["سقف پلن رایگان چیست؟","بدون محدودیت زمانی. در هر ماه ۱۰ گفتگو و ۲ تصویر، به‌علاوهٔ درس اول هر دوره."],
-    ["پلن نئون یعنی چه؟","۲۴۹٬۰۰۰ تومان، یک بار. دسترسی دائمی به یک دوره دلخواه از پرامپت‌نویسی و گفتگو، خلق تصویر با AI، یا کدنویسی با دستیار."],
-    ["پلن تیتانیوم چه فرقی دارد؟","۱۹۹٬۰۰۰ تومان در ماه، ۵۰۷٬۴۵۰ تومان برای ۳ ماه، یا ۱٬۲۹۰٬۰۰۰ تومان در سال. دسترسی کامل به هر سه دوره پرامپت‌نویسی و گفتگو، خلق تصویر با AI و کدنویسی با دستیار، به‌علاوهٔ گفتگو و تصویر بدون سقف جدا."],
+    ["درس اول واقعاً رایگان است؟","بله. درس اول هر سه مسیر باز است، حتی برای مهمان. بقیهٔ درس‌ها با پلن نئون یا تیتانیوم باز می‌شود."],
+    ["سقف پلن رایگان چیست؟","بدون محدودیت زمانی. در هر ماه ۱۰ گفتگو و ۲ تصویر، به‌علاوهٔ درس اول هر مسیر. این سقف برای تمرین کپشن، دایرکت و عکس محصول است."],
+    ["پلن نئون یعنی چه؟","۲۴۹٬۰۰۰ تومان، یک بار. دسترسی دائمی به یک مسیر دلخواه: کپشن و فروش در دایرکت، عکاسی محصول، یا سیستم‌سازی آنلاین‌شاپ."],
+    ["پلن تیتانیوم چه فرقی دارد؟","۱۹۹٬۰۰۰ تومان در ماه، ۵۰۷٬۴۵۰ تومان برای ۳ ماه، یا ۱٬۲۹۰٬۰۰۰ تومان در سال. دسترسی کامل به هر سه مسیر ادمین و آنلاین‌شاپ، به‌علاوهٔ گفتگو و تصویر بدون سقف جدا."],
     ["پرداخت چطور انجام می‌شود؟","از دکمهٔ خرید، تنظیمات پلن و کد تخفیف را انتخاب می‌کنی. فعال‌سازی در همین مرورگر نمایشی است و کارت بانکی واقعی کسر نمی‌شود."],
     ["ثبت‌نام با شماره هم ممکن است؟","بله. ایمیل یا شماره را خودت انتخاب می‌کنی. پیامک جداگانه‌ای از این صفحه فرستاده نمی‌شود."]
   ];
   const COURSES = [
-    { id:"chat", title:"پرامپت‌نویسی و گفتگو", sub:"گفتگو و پرامپت فارسی", blurb:"از یک درخواست مبهم به یک پرسش قابل استفاده برس.", lessons:[
-      { id:"chat-1", title:"پرومپت خوب", free:true, about:"موضوع، مخاطب، طول و معیار را در همان درخواست بنویس. اگر یکی از این چهار تا نباشد، جواب کلی می‌شود.\n\nتمرین: یک تکلیف واقعی را در چهار خط توصیف کن و ببین کدام خط هنوز مبهم است." },
-      { id:"chat-2", title:"پرسش دقیق", free:false, about:"پرسش دقیق مرز دارد و یک نمونه همراهش است. «توضیح بده» مرز نیست. «این بند را در سه جمله خلاصه کن و یک اصطلاح را معنی کن» مرز است.\n\nاگر جواب اول کم بود، همان متن را نقل کن و بگو کدام بخش باید دقیق‌تر شود." },
-      { id:"chat-3", title:"خلاصه و بازنویسی", free:false, about:"خلاصه کوتاه می‌کند و معنی را نگه می‌دارد. بازنویسی لحن یا مخاطب را عوض می‌کند. این دو را با هم قاطی نکن.\n\nیک پاراگراف را یک بار خلاصه کن و یک بار برای هم‌کلاسی بازنویسی کن. فرق را خودت علامت بزن." },
-      { id:"chat-4", title:"استفادهٔ درست", free:false, about:"دستیار جای منبع درسی را نمی‌گیرد. برای واقعیت‌ها به کتاب یا معلم برگرد. برای روشن کردن جمله و ساختن تمرین، از دستیار استفاده کن.\n\nقبل از تحویل هر متن، یک ادعای آن را با منبع خودت مقایسه کن." },
-      { id:"chat-5", title:"محدودیت‌های مدل", free:false, about:"مدل می‌تواند مطمئن و غلط جواب دهد. تاریخ، نقل‌قول و محاسبه را جدا بررسی کن.\n\nاگر جواب بیش از حد صیقلی است، بپرس کدام بخش حدس است و کدام بخش از متن تو آمده." }
+    { id:"chat", title:"کپشن، سناریو ریلز و فروش در دایرکت", sub:"محتوا و تبدیل پیام به سفارش", blurb:"کپشن پرفروش بنویس، ریلز را در ۳ ثانیه قلاب کن، و دایرکت را به سفارش برسان.", lessons:[
+      { id:"chat-1", title:"کپشن پرفروش", free:true, about:"کپشن فروش با نام محصول، مخاطب، یک فایده و دعوت به دایرکت ساخته می‌شود. «محصول جدید رسید» کافی نیست.\n\nتمرین: برای یک محصول واقعی چهار خط بنویس: مشکل مشتری، فایده، دلیل اعتماد، و دعوت به پیام.", quiz:{ q:"مشتری در دایرکت نوشته «قیمت؟». بهترین جواب اول چیست؟", choices:["قیمت، موجودی، ارسال و قدم بعد را کوتاه بگو","فقط بنویس دایرکت بده","یک استیکر بفرست و صبر کن","بگو بعداً استوری می‌گذارم"], a:0, why:"جواب کامل جلوی پیام تکراری را می‌گیرد و مشتری را به سفارش نزدیک می‌کند." } },
+      { id:"chat-2", title:"قلاب ۳ ثانیه‌ای ریلز", free:false, about:"سه ثانیهٔ اول باید مشکل یا نتیجه را نشان دهد. معرفی طولانی، مخاطب را رد می‌کند.\n\nیک قلاب بنویس، بعد محصول را نشان بده، و در پایان دعوت کوتاه بگذار.", quiz:{ q:"کدام شروع برای ریلز فروش قوی‌تر است؟", choices:["اگر کرم بعد از دو ساعت برق می‌اندازد، این را ببین","سلام دوستان امروز یک محصول آوردم","لایک و فالو یادتون نره","توضیح کامل تاریخچه برند"], a:0, why:"قلاب باید در همان ثانیه‌های اول مسئله یا نتیجه را نشان دهد." } },
+      { id:"chat-3", title:"تقویم محتوایی پیج", free:false, about:"تقویم یعنی برای هر روز یک نقش: آموزش، محصول، نظر مشتری، یا پیشنهاد. همهٔ روزها فروش مستقیم نباشد.\n\nهفته را با سه ستون بچین: موضوع، قالب (پست، ریلز، استوری)، و دعوت به اقدام.", quiz:{ q:"در تقویم هفته، کدام ترکیب متعادل‌تر است؟", choices:["آموزش، نمایش محصول، نظر مشتری و یک پیشنهاد","هفت روز فقط تخفیف","فقط عکس محصول بدون متن","هر روز همان کپشن قبلی"], a:0, why:"پیج فروش با ترکیب آموزش و پیشنهاد اعتماد می‌سازد، نه فقط تخفیف پشت‌سرهم." } },
+      { id:"chat-4", title:"پاسخ سریع دایرکت", free:false, about:"جواب آماده برای قیمت، موجودی، ارسال و مرجوعی داشته باش. هر بار نام محصول را عوض کن.\n\nاگر مشتری مردد است، یک سؤال کوتاه بپرس: رنگ، سایز، یا شهر.", quiz:{ q:"مشتری نوشته «ارسال به شیراز دارید؟». قدم درست چیست؟", choices:["هزینه و زمان ارسال شیراز را بگو و بپرس کدام محصول را می‌خواهد","بگو دایرکت شلوغ است","فقط لینک پیج را بفرست","سؤال را بی‌جواب بگذار"], a:0, why:"جواب مشخص دربارهٔ ارسال، گفتگو را به انتخاب محصول می‌رساند." } },
+      { id:"chat-5", title:"تبدیل پیام به سفارش", free:false, about:"بعد از جواب قیمت، قدم بعد را روشن کن: انتخاب رنگ، ثبت آدرس، یا لینک پرداخت.\n\nاگر مشتری ساکت شد، یک پیگیری کوتاه بعد از چند ساعت بفرست، نه پنج پیام پشت‌سرهم.", quiz:{ q:"بعد از اعلام قیمت، کدام پیام سفارش را جلو می‌برد؟", choices:["اگر رنگ مشکی موجود است، آدرس را بفرست تا ثبت کنم","هر وقت خواستی خبر بده","فقط قیمت را دوباره بفرست","بگو برو سایت را بگرد"], a:0, why:"قدم بعد باید مشخص باشد تا گفتگو به ثبت سفارش برسد." } }
     ]},
-    { id:"image", title:"خلق تصویر با AI", sub:"ساخت و طراحی تصویر", blurb:"سوژه، نور و سبک را طوری بنویس که تصویر قابل اصلاح باشد.", lessons:[
-      { id:"image-1", title:"توصیف سوژه", free:true, about:"سوژه را با اسم مشخص کن: شخص، شیء، یا مکان. بعد یک جزئیات دیدنی اضافه کن، نه ده تا.\n\nتمرین: «یک شهر» را به یک جمله با مکان، زمان روز، و یک شیء جلوی تصویر تبدیل کن." },
-      { id:"image-2", title:"سبک و نور", free:false, about:"نور جهت دارد: عصر، ظهر، یا نور پنجره. سبک را یکی انتخاب کن: عکس، طراحی، یا تصویرسازی تخت.\n\nاگر هر دو را با هم عوض کنی، نمی‌فهمی کدام تغییر اثر داشته است." },
-      { id:"image-3", title:"اصلاح تصویر", free:false, about:"اصلاح یعنی یک متغیر. سوژه را تکرار کن و فقط نور، یا فقط پس‌زمینه، را عوض کن.\n\nنتیجهٔ بد را پاک نکن. کنار نتیجهٔ بعدی بگذار تا فرق را ببینی." },
-      { id:"image-4", title:"استفاده در یک پروژه", free:false, about:"بگو تصویر کجا می‌نشیند: جلد جزوه، اسلاید، یا پوستر تمرین. اندازه و خلوتی پس‌زمینه از همین‌جا می‌آید.\n\nیک پروژهٔ واقعی انتخاب کن و فقط همان را توصیف کن." }
+    { id:"image", title:"عکاسی و تبلیغ محصول با AI", sub:"عکس استودیویی بدون عکاس", blurb:"عکس موبایل را به قاب استودیویی، بنر تخفیف، استوری فروش و کاور ریلز تبدیل کن.", lessons:[
+      { id:"image-1", title:"از عکس موبایل تا استودیو", free:true, about:"محصول را واضح نام ببر، نور را بگو، و پس‌زمینه را خلوت کن. عکس موبایل منبع است، نه خروجی نهایی.\n\nتمرین: یک عکس واقعی محصول را توصیف کن و بخواه روی سنگ تیره با نور لبه بازسازی شود.", quiz:{ q:"برای عکس استودیویی محصول، کدام توصیف کامل‌تر است؟", choices:["همان عطر روی سنگ تیره، نور لبه، پس‌زمینه تیره، بدون متن","یک عکس خوشگل بساز","محصول را قشنگ کن","عکس اینستاگرامی"], a:0, why:"نام محصول، سطح، نور و پس‌زمینه تصویر را قابل اصلاح می‌کند." } },
+      { id:"image-2", title:"بنر تخفیف و استوری فروش", free:false, about:"برای استوری، فضای خالی بالا یا پایین بگذار تا درصد تخفیف و دعوت جا شود. محصول نباید زیر متن گم شود.\n\nیک بنر بساز و فقط جای تیتر را عوض کن، نه کل صحنه را.", quiz:{ q:"برای استوری فروش، جای متن را چطور در نظر می‌گیری؟", choices:["فضای خالی برای تیتر تخفیف کنار محصول می‌گذارم","متن را روی خود محصول می‌نویسم","پس‌زمینه را شلوغ می‌کنم تا دیده شود","فقط لوگو را بزرگ می‌کنم"], a:0, why:"استوری فروش به فضای خالی برای تیتر و دعوت نیاز دارد." } },
+      { id:"image-3", title:"کاور ریلز محصول", free:false, about:"کاور باید در یک نگاه محصول را نشان دهد. محصول را درشت بگیر و پس‌زمینه را ساده کن.\n\nاگر کاور شلوغ است، فقط کادر یا فاصله را عوض کن.", quiz:{ q:"کاور ریلز فروش چه ویژگی مهمی دارد؟", choices:["محصول در یک نگاه مشخص است","متن ریز زیادی دارد","پس‌زمینه شلوغ و رنگی است","محصول در گوشه و کوچک است"], a:0, why:"کاور ریلز باید محصول را سریع نشان دهد تا مخاطب بایستد." } },
+      { id:"image-4", title:"یک کمپین تصویری کامل", free:false, about:"یک محصول را برای سه جا آماده کن: پست، استوری، و کاور ریلز. نور و رنگ را ثابت نگه دار تا پیج یکدست بماند.\n\nیک کمپین واقعی انتخاب کن و فقط همان محصول را توصیف کن.", quiz:{ q:"در یک کمپین تصویری، چه چیزی باید ثابت بماند؟", choices:["نور، رنگ و خود محصول در هر سه قاب","هر قاب یک محصول جدا","هر روز یک سبک کاملاً متفاوت","فقط فیلتر تصادفی"], a:0, why:"ثبات نور و محصول باعث می‌شود کمپین در پیج یکدست دیده شود." } }
     ]},
-    { id:"code", title:"کدنویسی با دستیار", sub:"کدنویسی و ساخت محصول", blurb:"کد را به فارسی بفهم، خطا را جدا کن، و خروجی را خودت اجرا کن.", lessons:[
-      { id:"code-1", title:"توضیح کد به فارسی", free:true, about:"از دستیار بخواه هر بخش را در یک جملهٔ فارسی بگوید: این خط چه را نگه می‌دارد و آن خط چه را نشان می‌دهد.\n\nاگر جمله‌ای را نفهمیدی، همان خط را دوباره بپرس. توضیح کلی کافی نیست." },
-      { id:"code-2", title:"رفع خطا", free:false, about:"متن خطا را کامل بفرست، همراه با همان چند خط اطرافش. نگو «خراب است».\n\nبعد از پیشنهاد دستیار، همان قطعه را اجرا کن. اگر خطای تازه آمد، آن را جدا بفرست." },
-      { id:"code-3", title:"ساختن یک صفحهٔ کوچک", free:false, about:"عنوان، پاراگراف، دکمه. از دستیار همین سه بخش را بخواه و خودت فایل را باز کن.\n\nیک تغییر کوچک بده تا مطمئن شوی ساختار را دیدی، نه فقط کپی کردی." },
-      { id:"code-4", title:"بررسی خروجی دستیار", free:false, about:"کدِ روان هنوز ممکن است غلط باشد. اجرا، مقایسه با خواسته، و یک تغییر کوچک سه آزمون ساده‌اند.\n\nاگر خروجی را در تمرین می‌گذاری، بنویس کدام بخش را خودت بررسی کردی." }
+    { id:"code", title:"سیستم‌سازی و اتوماسیون آنلاین‌شاپ", sub:"ادمین چندپیجه و پیگیری سفارش", blurb:"چند پیج را هم‌زمان اداره کن، سریع جواب بده، سفارش را پیگیری کن و صفحه فروش بساز.", lessons:[
+      { id:"code-1", title:"مدیریت چند پیج", free:true, about:"برای هر پیج یک برگه جدا داشته باش: لحن، محصولات پرفروش، و جواب‌های آماده. کار را قاطی نکن.\n\nاگر ادمین چند پیج هستی، اول صف پیام‌ها را خالی کن، بعد محتوا بساز.", quiz:{ q:"ادمین دو پیج هم‌زمان، اول کدام کار را انجام دهد؟", choices:["صف دایرکت و سفارش‌های باز را جدا برای هر پیج چک کند","اول برای هر دو پیج ریلز بسازد","پیام‌ها را قاطی جواب دهد","فقط استوری یک پیج را بگذارد"], a:0, why:"پیام و سفارش باز اولویت دارند؛ محتوا بعد از خالی شدن صف می‌آید." } },
+      { id:"code-2", title:"پاسخ‌گویی سریع", free:false, about:"ده سؤال پرتکرار را با جواب آماده نگه دار. زمان جواب را کوتاه کن، ولی اطلاعات غلط نده.\n\nاگر موجودی تمام شده، همان را بگو و جایگزین پیشنهاد کن.", quiz:{ q:"اگر محصول ناموجود است، جواب درست چیست؟", choices:["ناموجود بودن را بگو و یک جایگزین نزدیک پیشنهاد کن","بگو موجود است تا بعداً درست شود","پیام را نادیده بگیر","فقط بنویس صبر کن"], a:0, why:"صداقت موجودی اعتماد می‌سازد و جایگزین می‌تواند فروش را نگه دارد." } },
+      { id:"code-3", title:"پیگیری سفارش", free:false, about:"جدول سفارش یعنی نام، محصول، پرداخت، و روز ارسال. هر روز وضعیت را به‌روز کن.\n\nپیام پیگیری را کوتاه بنویس: وضعیت، زمان تقریبی، راه تماس.", quiz:{ q:"سفارش دو روز از زمان اعلام‌شده گذشته. پیام درست چیست؟", choices:["وضعیت فعلی، زمان تقریبی جدید و راه تماس را بگو","بگو حتماً امروز می‌رسد حتی اگر مطمئن نیستی","مشتری را مقصر بدان","پیگیری را تا هفته بعد عقب بینداز"], a:0, why:"پیگیری باید وضعیت واقعی و قدم بعد را روشن کند." } },
+      { id:"code-4", title:"ساخت صفحه فروش", free:false, about:"صفحه فروش کوچک: نام محصول، یک فایده، قیمت، و دکمه سفارش. متن را قبل از انتشار یک بار خودت بخوان.\n\nاگر دکمه کار نکرد، همان مشکل را جدا بنویس و درستش کن.", quiz:{ q:"حداقل صفحه فروش قابل استفاده چه چیزهایی دارد؟", choices:["نام محصول، فایده، قیمت و دکمه سفارش","فقط یک عکس بدون توضیح","ده پاراگراف تاریخچه برند","فقط شماره کارت بدون نام محصول"], a:0, why:"مشتری باید محصول، فایده، قیمت و راه سفارش را سریع ببیند." } }
     ]}
   ];
-  const TITLES = {home:"خانه",courses:"دوره‌ها",chat:"گفتگو",image:"اکسپلور پرامپت",code:"کدنویسی",blog:"وبلاگ",profile:"پروفایل",settings:"تنظیمات",admin:"مدیریت",pay:"پرداخت",quiz:"آزمون"};
+  const TITLES = {home:"خانه",courses:"دوره‌ها",chat:"گفتگو",image:"پرامپت‌ها",code:"صفحه فروش",blog:"وبلاگ",profile:"پروفایل",settings:"تنظیمات",admin:"مدیریت",pay:"پرداخت",quiz:"آزمون"};
   const $ = (id) => document.getElementById(id);
   const fa = new Intl.NumberFormat("fa-IR");
   function canonPlan(plan) {
@@ -2030,7 +2035,25 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     { id:"watch-travertine", cat:"luxury", title:"ساعت استیل روی تراورتن", file:"watch-travertine.webp", prompt:"Commercial product photography of a steel wristwatch beside a matte luxury watch box on travertine stone, soft studio light, premium still life, vertical 3:4, no text, no logo." }
   ];
   const EXPLORE_CATS = { beauty:"عطر و آرایشی", gadget:"گجت و ساعت", fashion:"مد و کفش", drink:"نوشیدنی و خوراکی", luxury:"لوکس و استودیویی" };
-  const SPECIAL_LESSON = "این مسئله را در سه پرسش پشت‌سرهم پیش ببر. پرسش اول فقط تعریف را روشن کند. پرسش دوم یک مثال نقض بخواهد. پرسش سوم از من بخواهد جواب خودم را با منبع مقایسه کنم. جواب کامل را یکجا نده؛ هر مرحله را جدا نگه دار.";
+  const TEXT_PROMPT_CATS = { caption:"کپشن و فروش", reels:"سناریو ریلز", dm:"پاسخ دایرکت", calendar:"تقویم محتوایی", sale:"کمپین تخفیف" };
+  const TEXT_PROMPT_COVERS = { caption:"caption.webp", reels:"reels.webp", dm:"dm.webp", calendar:"calendar.webp", sale:"sale.webp" };
+  const TEXT_PROMPTS = [
+    { id:"cap-benefit", cat:"caption", title:"کپشن فایده‌محور", text:"برای [نام محصول] یک کپشن فروش فارسی بنویس. مخاطب: [مخاطب]. فایدهٔ اصلی را در خط اول بگو، یک دلیل اعتماد اضافه کن، و در پایان دعوت به دایرکت بگذار. لحن صمیمی و کوتاه باشد." },
+    { id:"cap-launch", cat:"caption", title:"کپشن معرفی محصول جدید", text:"محصول جدید [نام محصول] را معرفی کن. سه ویژگی قابل دیدن بنویس، قیمت را اگر لازم است بگو، و از مخاطب بخواه برای موجودی دایرکت بدهد. از اغراق پرهیز کن." },
+    { id:"cap-review", cat:"caption", title:"کپشن با نظر مشتری", text:"با این نظر مشتری یک کپشن اعتمادساز بنویس: [نظر مشتری]. محصول: [نام محصول]. نظر را نقل کن، یک فایده را تکرار کن، و دعوت به سفارش بگذار." },
+    { id:"reel-hook", cat:"reels", title:"قلاب ۳ ثانیه‌ای ریلز", text:"برای ریلز [نام محصول] پنج قلاب ۳ ثانیه‌ای بنویس. هر قلاب باید مشکل مشتری یا نتیجهٔ استفاده را نشان دهد. بعد یک سناریوی ۱۵ ثانیه‌ای با نمایش محصول و دعوت به دایرکت بساز." },
+    { id:"reel-demo", cat:"reels", title:"سناریو نمایش محصول", text:"سناریو ریلز ۲۰ ثانیه‌ای برای [نام محصول] بنویس: قلاب، نمایش استفاده، یک نکتهٔ اعتماد، دعوت به اقدام. متن روی تصویر حداکثر شش کلمه در هر نما باشد." },
+    { id:"reel-before", cat:"reels", title:"ریلز قبل و بعد", text:"برای [نام محصول] یک ریلز قبل و بعد طراحی کن. شروع با مشکل، میانه با استفاده، پایان با نتیجه و دعوت به دایرکت. ادعاها را قابل بررسی نگه دار." },
+    { id:"dm-price", cat:"dm", title:"جواب دایرکت قیمت", text:"مشتری نوشته «قیمت چند؟» برای [نام محصول]. یک جواب کوتاه فارسی بنویس که قیمت، موجودی، هزینه ارسال و قدم بعد را بگوید. لحن محترمانه و آمادهٔ کپی باشد." },
+    { id:"dm-ship", cat:"dm", title:"جواب سؤال ارسال", text:"مشتری پرسیده ارسال به [شهر] دارید؟ برای فروشگاه [نام فروشگاه] جواب بده: امکان ارسال، زمان تقریبی، هزینه، و سؤال انتخاب محصول." },
+    { id:"dm-follow", cat:"dm", title:"پیگیری مشتری مردد", text:"مشتری بعد از شنیدن قیمت ساکت شده. یک پیام پیگیری کوتاه برای [نام محصول] بنویس که فشار نیاورد، موجودی را یادآوری کند، و یک سؤال ساده بپرسد." },
+    { id:"cal-week", cat:"calendar", title:"تقویم محتوای یک هفته", text:"برای پیج [نام پیج] یک تقویم ۷ روزه بچین. ستون‌ها: روز، قالب (پست/ریلز/استوری)، موضوع، و دعوت به اقدام. تعادل آموزش، محصول و پیشنهاد را حفظ کن." },
+    { id:"cal-month", cat:"calendar", title:"نقشه محتوای ماه", text:"برای آنلاین‌شاپ [نام فروشگاه] نقشهٔ محتوای یک ماه بساز. هفته‌ها را موضوع‌بندی کن و برای هر هفته دو ریلز، سه استوری فروش و یک پست اعتماد مشخص کن." },
+    { id:"sale-flash", cat:"sale", title:"کمپین تخفیف ۴۸ ساعته", text:"برای [نام محصول] کمپین تخفیف ۴۸ ساعته طراحی کن: تیتر استوری، کپشن پست، متن دایرکت، و پیام یادآوری ساعت آخر. درصد تخفیف: [درصد]." },
+    { id:"sale-bundle", cat:"sale", title:"پیشنهاد بستهٔ محصول", text:"یک پیشنهاد بسته برای [نام محصول] و [محصول مکمل] بنویس. فایدهٔ خرید با هم، قیمت بسته، و متن کوتاه استوری را آماده کن." },
+    { id:"sale-stock", cat:"sale", title:"اعلام موجودی محدود", text:"برای [نام محصول] متن اعلام موجودی محدود بنویس. بدون ایجاد ترس کاذب، تعداد یا زمان را اگر واقعی است بگو و دعوت به سفارش سریع بگذار." }
+  ];
+  const SPECIAL_LESSON = "این گفتگوی فروش را در سه پیام پشت‌سرهم پیش ببر. پیام اول فقط نیاز مشتری را روشن کند. پیام دوم قیمت و ارسال را بگوید. پیام سوم قدم ثبت سفارش را پیشنهاد کند. جواب کامل را یکجا نده؛ هر مرحله را جدا نگه دار.";
   const INVITE_BASE = "https://rohamai.github.io/rohamai/";
   let deferredInstall = null;
   let exploreCat = "all";
@@ -2193,11 +2216,12 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     return ((input && input.value) || "").trim().toLowerCase();
   }
   function paintImageMode() {
-    const explore = imageMode !== "studio";
-    if ($("explore-view")) $("explore-view").hidden = !explore;
-    if ($("studio-view")) $("studio-view").hidden = explore;
-    document.querySelectorAll("[data-act='image-mode']").forEach((b) => b.classList.toggle("on", b.dataset.mode === imageMode));
-    if (activePanel === "image") $("app-title").textContent = explore ? "اکسپلور پرامپت" : "ساخت تصویر";
+    const mode = imageMode === "studio" || imageMode === "text" ? imageMode : "explore";
+    if ($("explore-view")) $("explore-view").hidden = mode !== "explore";
+    if ($("studio-view")) $("studio-view").hidden = mode !== "studio";
+    if ($("text-prompts-view")) $("text-prompts-view").hidden = mode !== "text";
+    document.querySelectorAll("[data-act='image-mode']").forEach((b) => b.classList.toggle("on", b.dataset.mode === mode));
+    if (activePanel === "image") $("app-title").textContent = mode === "studio" ? "ساخت تصویر" : "پرامپت‌ها";
   }
   function renderExplore() {
     const grid = $("explore-grid");
@@ -2268,8 +2292,14 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   function copyExplore(id) {
     const item = exploreById(id);
     if (!item) return;
-    copyText(item.prompt, "پرامپت کپی شد ✓");
+    copyExplorePrompt(item);
     pulseTile(id);
+  }
+  function copyExplorePrompt(item) {
+    const done = () => notePromptCopy("photo");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(item.prompt).then(done).catch(() => fallbackCopy(item.prompt, done));
+    } else fallbackCopy(item.prompt, done);
   }
   function openExploreSheet(id) {
     const item = exploreById(id);
@@ -2301,6 +2331,279 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     writeJson("roham_prompt_saves", list);
     renderExplore();
     toast(i >= 0 ? "از ذخیره‌ها برداشته شد." : "پرامپت ذخیره شد.");
+  }
+
+
+  const GAME_LEVELS = [
+    { name: "تازه‌کار پیج", min: 0 },
+    { name: "ادمین چابک", min: 150 },
+    { name: "محتواساز حرفه‌ای", min: 400 },
+    { name: "استراتژیست فروش", min: 800 },
+    { name: "مدیر رشد آنلاین‌شاپ", min: 1400 }
+  ];
+  const GAME_BADGES = [
+    { id: "first-sale", name: "اولین قدم فروش", hint: "اولین درس را تمام کن" },
+    { id: "prompt-hunter", name: "شکارچی پرامپت", hint: "۵ پرامپت کپی کن" },
+    { id: "studio-photo", name: "عکاس استودیویی", hint: "یک پرامپت عکاسی محصول کپی کن" },
+    { id: "streak-3", name: "رکورددار نظم", hint: "۳ روز پیاپی فعال باش" },
+    { id: "quiz-master", name: "استاد چالش", hint: "۳ چالش آخر درس را درست جواب بده" },
+    { id: "all-round", name: "ادمین همه‌فن‌حریف", hint: "از هر سه مسیر حداقل یک درس تمام کن" }
+  ];
+  const GAME_MISSIONS = [
+    { id: "lesson", title: "۱ درس از مسیر فروش تکمیل کن" },
+    { id: "prompt", title: "۱ پرامپت فروشگاهی یا عکاسی محصول کپی کن" },
+    { id: "quiz", title: "۱ چالش سریع آخر درس رو درست جواب بده" }
+  ];
+  const PROMPT_XP_CAP = 5;
+  let textPromptCat = "all";
+
+  function gameKey() {
+    if (session && session.role === "admin") return "roham_game_admin";
+    if (session && session.role === "user" && session.id) return "roham_game_" + session.id;
+    return "roham_game_guest";
+  }
+  function todayKey() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function yesterdayKey() {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function emptyGame() {
+    return { xp: 0, streak: 0, lastDay: "", lessons: [], quizzes: [], copies: 0, photoCopies: 0, copyDay: "", copyCount: 0, missions: {}, badges: [] };
+  }
+  function readGame() {
+    const raw = readJson(gameKey(), null);
+    const g = emptyGame();
+    if (!raw || typeof raw !== "object") return g;
+    g.xp = Math.max(0, Number(raw.xp) || 0);
+    g.streak = Math.max(0, Number(raw.streak) || 0);
+    g.lastDay = String(raw.lastDay || "");
+    g.lessons = Array.isArray(raw.lessons) ? raw.lessons.map(String) : [];
+    g.quizzes = Array.isArray(raw.quizzes) ? raw.quizzes.map(String) : [];
+    g.copies = Math.max(0, Number(raw.copies) || 0);
+    g.photoCopies = Math.max(0, Number(raw.photoCopies) || 0);
+    g.copyDay = String(raw.copyDay || "");
+    g.copyCount = Math.max(0, Number(raw.copyCount) || 0);
+    g.missions = raw.missions && typeof raw.missions === "object" ? raw.missions : {};
+    g.badges = Array.isArray(raw.badges) ? raw.badges.map(String) : [];
+    return g;
+  }
+  function writeGame(g) { writeJson(gameKey(), g); }
+  function gameLevel(xp) {
+    let cur = GAME_LEVELS[0];
+    let next = GAME_LEVELS[1];
+    for (let i = 0; i < GAME_LEVELS.length; i++) {
+      if (xp >= GAME_LEVELS[i].min) { cur = GAME_LEVELS[i]; next = GAME_LEVELS[i + 1] || null; }
+    }
+    const floor = cur.min;
+    const ceil = next ? next.min : cur.min;
+    const span = Math.max(1, ceil - floor);
+    const pct = next ? Math.min(100, Math.round((xp - floor) / span * 100)) : 100;
+    return { cur: cur, next: next, pct: pct };
+  }
+  function touchStreak(g) {
+    const today = todayKey();
+    if (g.lastDay === today) return g;
+    g.streak = g.lastDay === yesterdayKey() ? (g.streak || 0) + 1 : 1;
+    g.lastDay = today;
+    return g;
+  }
+  function missionState(g) {
+    const today = todayKey();
+    const row = g.missions[today] && typeof g.missions[today] === "object" ? g.missions[today] : { lesson: false, prompt: false, quiz: false, awarded: [] };
+    row.awarded = Array.isArray(row.awarded) ? row.awarded : [];
+    g.missions[today] = row;
+    return row;
+  }
+  function unlockBadges(g) {
+    const have = new Set(g.badges);
+    const prog = readProg();
+    if (g.lessons.length || (prog.done && prog.done.length)) have.add("first-sale");
+    if (g.copies >= 5) have.add("prompt-hunter");
+    if (g.photoCopies >= 1) have.add("studio-photo");
+    if (g.streak >= 3) have.add("streak-3");
+    if (g.quizzes.length >= 3) have.add("quiz-master");
+    const coursesDone = { chat: false, image: false, code: false };
+    (prog.done || []).concat(g.lessons).forEach((id) => {
+      const found = findLesson(id);
+      if (found) coursesDone[found.course.id] = true;
+    });
+    if (coursesDone.chat && coursesDone.image && coursesDone.code) have.add("all-round");
+    g.badges = Array.from(have);
+    return g;
+  }
+  function awardXp(amount, reason) {
+    if (!(amount > 0)) return;
+    let g = readGame();
+    g = touchStreak(g);
+    g.xp += amount;
+    g = unlockBadges(g);
+    writeGame(g);
+    toast("+" + fa.format(amount) + " امتیاز · " + reason);
+    paintGame();
+  }
+  function completeMission(id) {
+    let g = readGame();
+    g = touchStreak(g);
+    const row = missionState(g);
+    if (row[id]) { writeGame(g); paintGame(); return; }
+    row[id] = true;
+    writeGame(g);
+    if (row.awarded.indexOf(id) < 0) {
+      row.awarded.push(id);
+      writeGame(g);
+      awardXp(40, "مأموریت امروز");
+    } else paintGame();
+  }
+  function noteLessonXp(lessonId) {
+    let g = readGame();
+    if (g.lessons.indexOf(lessonId) >= 0) return;
+    g.lessons.push(lessonId);
+    g = touchStreak(g);
+    writeGame(g);
+    awardXp(50, "درس تمام شد");
+    completeMission("lesson");
+  }
+  function noteQuizXp(lessonId) {
+    let g = readGame();
+    if (g.quizzes.indexOf(lessonId) >= 0) return false;
+    g.quizzes.push(lessonId);
+    g = touchStreak(g);
+    writeGame(g);
+    awardXp(30, "چالش درست");
+    completeMission("quiz");
+    return true;
+  }
+  function notePromptCopy(kind) {
+    let g = readGame();
+    g = touchStreak(g);
+    g.copies += 1;
+    if (kind === "photo") g.photoCopies += 1;
+    const today = todayKey();
+    if (g.copyDay !== today) { g.copyDay = today; g.copyCount = 0; }
+    const canXp = g.copyCount < PROMPT_XP_CAP;
+    if (canXp) g.copyCount += 1;
+    g = unlockBadges(g);
+    writeGame(g);
+    if (canXp) awardXp(10, "کپی پرامپت");
+    else { toast("پرامپت کپی شد ✓"); paintGame(); }
+    completeMission("prompt");
+  }
+  function renderBadges(box, g) {
+    if (!box) return;
+    box.replaceChildren();
+    GAME_BADGES.forEach((badge) => {
+      const on = g.badges.indexOf(badge.id) >= 0;
+      const art = document.createElement("article");
+      art.className = "badge" + (on ? " on" : " lock");
+      const b = document.createElement("b"); b.textContent = badge.name;
+      const p = document.createElement("p"); p.textContent = on ? "باز شد" : badge.hint;
+      art.append(b, p); box.append(art);
+    });
+  }
+  function paintGame() {
+    const g = readGame();
+    const level = gameLevel(g.xp);
+    const streakText = "🔥 " + fa.format(g.streak || 0) + " روز پیاپی";
+    const nextText = level.next ? ("تا «" + level.next.name + "»: " + fa.format(Math.max(0, level.next.min - g.xp)) + " امتیاز") : "بالاترین سطح رسیدی";
+    const setText = (id, value) => { const el = $(id); if (el) el.textContent = value; };
+    const setBar = (id) => { const el = $(id); if (el) el.style.setProperty("--xp", String(Math.max(0, Math.min(1, level.pct / 100)))); };
+    setText("dash-level-name", level.cur.name);
+    setText("dash-xp", fa.format(g.xp) + " امتیاز");
+    setText("dash-level-next", nextText);
+    setText("dash-streak", streakText);
+    setBar("dash-xp-bar");
+    setText("profile-level", level.cur.name);
+    setText("profile-level-name", level.cur.name);
+    setText("profile-xp", fa.format(g.xp) + " امتیاز");
+    setText("profile-level-next", nextText);
+    setText("profile-streak", streakText);
+    setBar("profile-xp-bar");
+    setText("home-level", level.cur.name);
+    const missions = $("dash-missions");
+    if (missions) {
+      missions.replaceChildren();
+      const row = missionState(g);
+      GAME_MISSIONS.forEach((item) => {
+        const line = document.createElement("div");
+        line.className = "mission" + (row[item.id] ? " on" : "");
+        const mark = document.createElement("i"); mark.textContent = row[item.id] ? "✓" : "";
+        const span = document.createElement("span"); span.textContent = item.title;
+        line.append(mark, span); missions.append(line);
+      });
+    }
+    renderBadges($("dash-badges"), g);
+    renderBadges($("profile-badges"), g);
+  }
+  function renderLessonQuiz(lesson) {
+    const box = $("lesson-quiz");
+    if (!box) return;
+    if (!lesson || !lesson.quiz) { box.hidden = true; box.replaceChildren(); return; }
+    box.hidden = false;
+    box.replaceChildren();
+    const h = document.createElement("h3"); h.textContent = "چالش سریع آخر درس";
+    const q = document.createElement("p"); q.textContent = lesson.quiz.q;
+    const choices = document.createElement("div"); choices.className = "quiz-choices";
+    const why = document.createElement("p"); why.className = "muted"; why.id = "lesson-quiz-why";
+    const saved = readGame().quizzes.indexOf(lesson.id) >= 0;
+    lesson.quiz.choices.forEach((choice, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn ghost"; b.dataset.act = "lesson-quiz"; b.dataset.i = String(i); b.dataset.lesson = lesson.id; b.textContent = choice;
+      if (saved) b.disabled = true;
+      if (saved && i === lesson.quiz.a) b.classList.add("good");
+      choices.append(b);
+    });
+    if (saved) why.textContent = "این چالش را قبلاً درست جواب دادی.";
+    box.append(h, q, choices, why);
+  }
+  function answerLessonQuiz(lessonId, picked) {
+    const found = findLesson(lessonId);
+    if (!found || !found.lesson.quiz) return;
+    const quiz = found.lesson.quiz;
+    const box = $("lesson-quiz");
+    if (!box) return;
+    box.querySelectorAll(".quiz-choices button").forEach((b) => {
+      const i = Number(b.dataset.i);
+      b.disabled = true;
+      if (i === quiz.a) b.classList.add("good");
+      else if (i === picked) b.classList.add("bad");
+    });
+    const why = $("lesson-quiz-why");
+    const ok = picked === quiz.a;
+    if (why) why.textContent = (ok ? "درست. " : "نادرست. ") + quiz.why;
+    if (ok) noteQuizXp(lessonId);
+  }
+  function renderTextPrompts() {
+    const grid = $("text-prompt-grid");
+    if (!grid) return;
+    document.querySelectorAll("#text-prompt-chips button").forEach((b) => b.classList.toggle("on", b.dataset.cat === textPromptCat));
+    grid.replaceChildren();
+    TEXT_PROMPTS.filter((item) => textPromptCat === "all" || item.cat === textPromptCat).forEach((item) => {
+      const art = document.createElement("article"); art.className = "text-prompt";
+      const cover = document.createElement("div"); cover.className = "text-prompt-cover";
+      const img = document.createElement("img");
+      img.src = "./assets/prompts/" + (TEXT_PROMPT_COVERS[item.cat] || "caption.webp");
+      img.alt = TEXT_PROMPT_CATS[item.cat] || item.title;
+      img.width = 1280; img.height = 720; img.decoding = "async";
+      const cat = document.createElement("span"); cat.className = "prompt-cat"; cat.textContent = TEXT_PROMPT_CATS[item.cat] || "";
+      cover.append(img, cat);
+      const body = document.createElement("div"); body.className = "text-prompt-body";
+      const h = document.createElement("h3"); h.textContent = item.title;
+      const pre = document.createElement("pre"); pre.textContent = item.text;
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn mint"; b.dataset.act = "copy-text-prompt"; b.dataset.id = item.id; b.textContent = "کپی پرامپت";
+      body.append(h, pre, b); art.append(cover, body); grid.append(art);
+    });
+  }
+  function copyTextPrompt(id) {
+    const item = TEXT_PROMPTS.find((row) => row.id === id);
+    if (!item) return;
+    const done = () => notePromptCopy("text");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(item.text).then(done).catch(() => fallbackCopy(item.text, done));
+    } else fallbackCopy(item.text, done);
   }
 
   function paintIcons(root) {
@@ -2414,11 +2717,11 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     paintDock();
     $("side").classList.remove("open");
     if (name === "admin") { renderAdmin(); paintOfferList(); }
-    if (name === "profile") { paintProfile(); paintGrowth(); }
+    if (name === "profile") { paintProfile(); paintGrowth(); paintGame(); }
     if (name === "quiz") renderQuiz(false);
     if (name === "courses") { renderCourseBoard(); paintGrowth(); }
-    if (name === "home") paintGrowth();
-    if (name === "image") renderExplore();
+    if (name === "home") { paintGrowth(); paintGame(); }
+    if (name === "image") { renderExplore(); renderTextPrompts(); }
     if (name === "pay") paintPay();
   }
   function closeOverlays() {
@@ -2564,9 +2867,9 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const note = document.createElement("p"); note.className = "muted"; note.textContent = "این تمرین‌ها داخل خود رهام نوشته شده‌اند.";
     box.append(h, note);
     [
-      "«" + found.lesson.title + "» را در سه جملهٔ ساده توضیح بده.",
-      "یک سؤال کوتاه بده تا «" + found.lesson.title + "» را تمرین کنم.",
-      "یک پروژهٔ کوچک برای درس «" + found.lesson.title + "» پیشنهاد بده."
+      "برای درس «" + found.lesson.title + "» یک کپشن یا جواب دایرکت نمونه بنویس.",
+      "یک سناریوی کوتاه فروش برای «" + found.lesson.title + "» پیشنهاد بده.",
+      "یک اشتباه رایج ادمین در «" + found.lesson.title + "» را بگو و اصلاحش را بنویس."
     ].forEach((text) => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "btn ghost"; b.dataset.act = "practice-go"; b.dataset.text = text; b.textContent = text;
@@ -2650,6 +2953,8 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     try {
       const guestProg = localStorage.getItem("roham_progress_guest");
       if (guestProg && !localStorage.getItem("roham_progress_" + user.id)) localStorage.setItem("roham_progress_" + user.id, guestProg);
+      const guestGame = localStorage.getItem("roham_game_guest");
+      if (guestGame && !localStorage.getItem("roham_game_" + user.id)) localStorage.setItem("roham_game_" + user.id, guestGame);
     } catch (e) {}
     session = { id: user.id, role: "user", name, email, phone, plan: user.plan, billing: "", ownedCourses: [], pending: user.pending };
     saveSession();
@@ -2683,15 +2988,15 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     $("log").append(n); $("log").scrollTop = $("log").scrollHeight;
   }
   function reply(text) {
-    if (/ساده توضیح|ساده بگو/.test(text)) return ["موضوع را در سه بخش بگو: چه کار می‌کنی، یک مثال کوتاه، و یک اشتباه رایج. اگر درس مشخصی گفتی، فقط همان را باز کن."];
-    if (/سؤال تمرینی|تمرین/.test(text)) return ["یک تمرین: همان مهارت را روی یک متن کوتاه خودت امتحان کن و فقط یک بخش را عوض کن. بعد خروجی را با خواسته‌ات مقایسه کن."];
-    if (/پرومپت/.test(text)) return ["موضوع، مخاطب، و معیار را در یک جمله بنویس. بعد یک نمونه از خروجی مطلوب اضافه کن."];
-    if (/پروژه/.test(text)) return ["از یک صفحهٔ کوچک شروع کن: عنوان، یک پاراگراف، و یک دکمه. اول همان سه بخش را بنویس."];
-    if (text.includes("سلام")) return ["سلام! من دستیار رهام هستم."];
-    if (text.includes("کد")) return ["می‌توانم در HTML، CSS و JavaScript کمکتان کنم."];
-    if (text.includes("وبلاگ")) return ["یادداشت‌های دوره پایین صفحهٔ معرفی است."];
+    if (/کپشن/.test(text)) return ["کپشن فروش را در چهار خط بنویس: فایده، دلیل اعتماد، قیمت یا موجودی، و دعوت به دایرکت."];
+    if (/ریلز|قلاب/.test(text)) return ["ریلز را با یک قلاب ۳ ثانیه‌ای شروع کن، محصول را نشان بده، و در پایان دعوت کوتاه بگذار."];
+    if (/دایرکت|قیمت/.test(text)) return ["جواب دایرکت را کامل بگو: قیمت، موجودی، ارسال، و قدم بعد برای ثبت سفارش."];
+    if (/تقویم/.test(text)) return ["تقویم هفته را با آموزش، نمایش محصول، نظر مشتری و یک پیشنهاد بچین."];
+    if (text.includes("سلام")) return ["سلام! من دستیار فروش رهام هستم."];
+    if (/صفحه فروش|سفارش/.test(text)) return ["صفحه فروش کوچک یعنی نام محصول، فایده، قیمت و دکمه سفارش. پیگیری را با وضعیت واقعی بنویس."];
+    if (text.includes("وبلاگ")) return ["یادداشت‌های فروش پایین صفحهٔ معرفی است."];
     if (/عکس|تصویر|بساز/.test(text)) return ["تصویر آماده شد:", "https://image.pollinations.ai/prompt/" + encodeURIComponent(text) + "?width=768&height=512&nologo=true"];
-    return ["درخواست شما دریافت شد. پاسخ آماده می‌شود."];
+    return ["درخواست فروشگاهی دریافت شد. نام محصول و هدف را دقیق‌تر بنویس تا کپشن، ریلز یا دایرکت آماده شود."];
   }
   function sendChat(preset) {
     const text = (preset || $("message").value).trim(); if (!text) return;
@@ -2701,9 +3006,9 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     setTimeout(() => { if (token === chatToken) addMsg(ans[0], "bot", ans[1] || ""); }, 350);
   }
   function codeAnswer(text) {
-    let a = "می‌توانم در HTML، CSS و JavaScript کمکتان کنم.";
-    if (text.includes("خطا")) a = "خطا را از کنسول بخوان، شمارهٔ خط را پیدا کن و همان بخش را جدا امتحان کن.";
-    else if (/HTML|ساختار/.test(text)) a = "ساختار ساده: header برای نوار، main برای محتوا و footer برای پیوندها.";
+    let a = "صفحه فروش کوچک: نام محصول، یک فایده، قیمت، و دکمه سفارش.";
+    if (/سفارش|پیگیری/.test(text)) a = "جدول پیگیری: نام مشتری، محصول، وضعیت پرداخت، روز ارسال. هر روز همان را به‌روز کن.";
+    else if (/صفحه|فروش/.test(text)) a = "ساختار صفحه فروش: عنوان محصول، فایده در یک جمله، قیمت، و دکمهٔ دایرکت یا ثبت سفارش.";
     $("code-answer").textContent = a;
   }
   function makeImage(text) {
@@ -2722,7 +3027,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       const box = $(id); if (!box) return;
       box.replaceChildren();
       BLOGS.forEach((item, i) => {
-        const art = document.createElement("article"); art.className = "card";
+        const art = document.createElement("article"); art.className = "card reveal-item";
         const cover = document.createElement("div"); cover.className = "blog-cover";
         const img = document.createElement("img"); img.src = PHOTOS[i] || ""; img.alt = item[0]; img.width = 1280; img.height = 720;
         cover.append(img);
@@ -2913,13 +3218,15 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const max = Math.max(prevMax, ratio);
     const band = (n) => n >= 0.9 ? "done" : n >= 0.15 ? "half" : n > 0.02 ? "start" : "";
     p.watches[lessonId] = { max: Math.round(max * 100) / 100, at: new Date().toISOString(), course: found.course.title, title: found.lesson.title };
-    if (max >= 0.9 && p.done.indexOf(lessonId) < 0) p.done.push(lessonId);
+    const firstWatchDone = max >= 0.9 && p.done.indexOf(lessonId) < 0;
+    if (firstWatchDone) p.done.push(lessonId);
     if (band(max) && band(max) !== band(prevMax)) {
       const word = band(max) === "done" ? "تماشای کامل" : band(max) === "half" ? "نیمهٔ درس" : "شروع تماشا";
       p.activity.push({ t: p.watches[lessonId].at, kind: "watch", label: word + " · " + found.lesson.title });
       if (p.activity.length > 40) p.activity = p.activity.slice(-40);
     }
     writeProg(p);
+    if (firstWatchDone) noteLessonXp(lessonId);
   }
   function weekStartMs() {
     const shift = 3.5 * 3600 * 1000;
@@ -2949,28 +3256,30 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const p = readProg();
     p.last = lessonId;
     if (p.opened.indexOf(found.course.id) < 0) p.opened.push(found.course.id);
-    if (done && p.done.indexOf(lessonId) < 0) {
+    const firstDone = done && p.done.indexOf(lessonId) < 0;
+    if (firstDone) {
       p.done.push(lessonId);
       p.activity = p.activity || [];
       p.activity.push({ t: new Date().toISOString(), kind: "done", label: "درس تمام شد · " + found.lesson.title });
       if (p.activity.length > 40) p.activity = p.activity.slice(-40);
     }
     writeProg(p);
+    if (firstDone) noteLessonXp(lessonId);
     paintDash();
   }
   const QUIZ = [
-    { q: "چت‌جی‌پی‌تی را کدام سازمان ساخته است؟", choices: ["OpenAI در آمریکا", "گوگل", "متا", "یک آزمایشگاه در ایران"], a: 0, why: "چت‌جی‌پی‌تی را OpenAI ساخته است. دفتر این سازمان در سان‌فرانسیسکو، در آمریکاست." },
-    { q: "چت‌جی‌پی‌تی اولین بار کی برای عموم منتشر شد؟", choices: ["۳۰ نوامبر ۲۰۲۲", "سال ۲۰۱۵", "سال ۲۰۱۰", "سال ۱۹۹۷"], a: 0, why: "OpenAI در ۳۰ نوامبر ۲۰۲۲ چت‌جی‌پی‌تی را به‌عنوان پیش‌نمایش پژوهشی منتشر کرد." },
-    { q: "اصطلاح هوش مصنوعی در کدام برنامهٔ پژوهشی مطرح شد؟", choices: ["کارگاه تابستان ۱۹۵۶ در دارتموث", "انتشار چت‌جی‌پی‌تی", "مسابقهٔ دیپ‌بلو", "اختراع ترانزیستور"], a: 0, why: "جان مک‌کارتی و همکارانش این اصطلاح را برای کارگاه تابستان ۱۹۵۶ در کالج دارتموث به کار بردند." },
-    { q: "مقالهٔ آلن تورینگ با نام Computing Machinery and Intelligence چه سالی چاپ شد؟", choices: ["۱۹۵۰", "۲۰۲۲", "۱۹۹۷", "۲۰۱۶"], a: 0, why: "این مقاله سال ۱۹۵۰ در نشریهٔ Mind چاپ شد و بازی تقلید را پیشنهاد کرد." },
-    { q: "AlphaGo در مارس ۲۰۱۶ در سئول چه کسی را در بازی گو شکست داد؟", choices: ["لی سدول", "گری کاسپاروف", "یک مدل زبانی", "سازندهٔ HTML"], a: 0, why: "AlphaGo ساختهٔ DeepMind بود و در مارس ۲۰۱۶ لی سدول را ۴ بر ۱ برد." },
-    { q: "معماری Transformer در مقالهٔ Attention Is All You Need چه سالی معرفی شد؟", choices: ["۲۰۱۷", "۱۹۵۰", "۲۰۲۲", "۱۹۹۷"], a: 0, why: "این مقاله سال ۲۰۱۷ منتشر شد و معماری را فقط بر پایهٔ توجه، بدون حلقهٔ بازگشتی، پیشنهاد کرد." },
-    { q: "یک مدل زبانی بزرگ معمولاً چه کار می‌کند؟", choices: ["متن محتمل بعدی را حدس می‌زند و ممکن است مطمئن و غلط باشد", "هر عدد را مثل ماشین‌حساب دقیق حساب می‌کند", "همیشه از اینترنت زنده نقل می‌کند", "با دوربین عکس می‌گیرد"], a: 0, why: "مدل، ادامهٔ محتمل متن را می‌سازد. روان بودن جواب دلیل درست بودن آن نیست." },
-    { q: "در یک صفحهٔ وب، HTML و JavaScript هر کدام چه کار می‌کنند؟", choices: ["HTML ساختار را می‌نویسد و JavaScript رفتار را", "هر دو فقط نور تصویر را عوض می‌کنند", "HTML یک مدل زبانی است", "JavaScript فقط تاریخ را ذخیره می‌کند"], a: 0, why: "HTML ساختار صفحه است و JavaScript می‌تواند دکمه و رفتار را در مرورگر اجرا کند." },
-    { q: "HTML چیست؟", choices: ["زبان نشانه‌گذاری برای ساختار صفحه", "سیستم‌عامل", "نام مدل OpenAI", "پایگاه داده"], a: 0, why: "HTML ساختار را مشخص می‌کند. محاسبه و رفتار صفحه کار JavaScript است." },
-    { q: "کدام توصیف برای ساختن تصویر قابل استفاده‌تر است؟", choices: ["سوژه، نور، و یک سبک مشخص", "فقط کلمهٔ شهر", "یک عدد تصادفی", "نام یک کشور بدون سوژه"], a: 0, why: "سوژه، نور و سبک سه بخشی‌اند که تصویر را قابل اصلاح می‌کنند." },
-    { q: "اگر جواب دستیار روان باشد، کار درست چیست؟", choices: ["خودت اجرا کن یا با منبع مقایسه کن", "چون روان است حتماً درست است", "پاک کن و دیگر بررسی نکن", "فقط تعداد واژه‌ها را بشمار"], a: 0, why: "متن روان هنوز ممکن است غلط باشد. اجرا و مقایسه با منبع کار توست." },
-    { q: "DeepMind، سازندهٔ AlphaGo، به کدام مجموعه وابسته است؟", choices: ["گوگل", "OpenAI", "اپل", "کارگاه دارتموث"], a: 0, why: "AlphaGo را DeepMind ساخت که بخشی از گوگل است، نه OpenAI." }
+    { q: "کپشن فروش معمولاً با چه چیزی شروع می‌شود؟", choices: ["فایدهٔ محصول برای مخاطب مشخص", "سلام دوستان", "فقط هشتگ", "تاریخچهٔ طولانی برند"], a: 0, why: "خط اول باید فایده را برای مخاطب مشخص بگوید تا کپشن خوانده شود." },
+    { q: "قلاب ریلز فروش در چند ثانیهٔ اول چه کار می‌کند؟", choices: ["مشکل یا نتیجه را نشان می‌دهد", "از مخاطب لایک می‌خواهد", "کل مشخصات را می‌خواند", "فقط لوگو را نشان می‌دهد"], a: 0, why: "سه ثانیهٔ اول باید دلیل ماندن را نشان دهد." },
+    { q: "جواب درست به «قیمت چند؟» چیست؟", choices: ["قیمت، موجودی، ارسال و قدم بعد", "فقط یک عدد", "برو استوری را ببین", "بعداً جواب می‌دهم"], a: 0, why: "جواب کامل پیام‌های تکراری را کم می‌کند." },
+    { q: "برای عکس استودیویی محصول چه چیزی مهم است؟", choices: ["محصول واضح، نور یکدست، پس‌زمینه خلوت", "فیلتر تصادفی", "متن زیاد روی محصول", "پس‌زمینه شلوغ"], a: 0, why: "عکس محصول باید خود کالا را واضح نشان دهد." },
+    { q: "ادمین چندپیجه اول چه کار کند؟", choices: ["صف دایرکت و سفارش هر پیج را جدا چک کند", "اول برای همه ریلز بسازد", "پیام‌ها را قاطی جواب دهد", "فقط یک پیج را رها کند"], a: 0, why: "پیام و سفارش باز اولویت دارند." },
+    { q: "اگر محصول ناموجود است چه بگویی؟", choices: ["ناموجودی را بگو و جایگزین پیشنهاد کن", "بگو موجود است", "پیام را نادیده بگیر", "فقط استیکر بفرست"], a: 0, why: "صداقت موجودی اعتماد می‌سازد." },
+    { q: "صفحه فروش کوچک حداقل چه دارد؟", choices: ["نام، فایده، قیمت و دکمه سفارش", "فقط عکس", "ده پاراگراف تاریخچه", "فقط شماره کارت"], a: 0, why: "مشتری باید راه سفارش را سریع ببیند." },
+    { q: "تقویم محتوایی متعادل چه ترکیبی دارد؟", choices: ["آموزش، محصول، نظر مشتری و پیشنهاد", "هر روز فقط تخفیف", "فقط عکس بدون متن", "تکرار یک کپشن"], a: 0, why: "ترکیب آموزش و پیشنهاد اعتماد می‌سازد." },
+    { q: "پیگیری سفارش عقب‌افتاده چه می‌گوید؟", choices: ["وضعیت واقعی، زمان جدید و راه تماس", "حتماً امروز می‌رسد حتی اگر مطمئن نیستی", "مشتری مقصر است", "تا هفته بعد صبر کن"], a: 0, why: "پیگیری باید وضعیت واقعی را روشن کند." },
+    { q: "استوری فروش به چه چیزی نیاز دارد؟", choices: ["فضای خالی برای تیتر کنار محصول", "متن روی خود محصول", "پس‌زمینه شلوغ", "فقط لوگوی بزرگ"], a: 0, why: "تیتر و دعوت باید خوانا بمانند." },
+    { q: "بعد از اعلام قیمت، قدم بعد چیست؟", choices: ["انتخاب رنگ یا ثبت آدرس را پیشنهاد کن", "گفتگو را رها کن", "قیمت را دوباره بفرست", "بگو سایت را بگرد"], a: 0, why: "قدم بعد باید مشخص باشد تا سفارش ثبت شود." },
+    { q: "کاور ریلز محصول باید چه کند؟", choices: ["محصول را در یک نگاه نشان دهد", "متن ریز زیاد داشته باشد", "محصول را کوچک در گوشه بگذارد", "پس‌زمینه شلوغ بسازد"], a: 0, why: "کاور باید مخاطب را با دیدن محصول نگه دارد." }
   ];
   function levelFrom(score, total) {
     const ratio = total ? score / total : 0;
@@ -2984,10 +3293,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     return "سطح " + quiz.level + " · " + fa.format(quiz.score || 0) + " از " + fa.format(quiz.total || 0);
   }
   function paintLevel() {
-    const quiz = (!session || session.role === "guest") ? null : readProg().quiz;
-    const text = levelLabel(quiz);
-    const home = $("home-level"); if (home) home.textContent = text;
-    const profile = $("profile-level"); if (profile) profile.textContent = text;
+    paintGame();
   }
   function quotaOpen(kind) {
     if (session && (session.role === "admin" || session.plan === "تیتانیوم")) return true;
@@ -3017,7 +3323,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const p = readProg();
     p.challenge = result;
     p.activity = p.activity || [];
-    p.activity.push({ t: result.at, kind: "challenge", label: "چالش یک‌دقیقه‌ای · " + (result.kind === "poster" ? "پوستر" : result.kind === "code" ? "کد" : "توضیح") });
+    p.activity.push({ t: result.at, kind: "challenge", label: "چالش یک‌دقیقه‌ای · " + (result.kind === "poster" ? "عکس محصول" : result.kind === "code" ? "دایرکت" : "کپشن") });
     if (p.activity.length > 40) p.activity = p.activity.slice(-40);
     writeProg(p);
   }
@@ -3072,16 +3378,16 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
         return;
       }
       if (!takeQuota("images")) return;
-      result.title = "پوستر: " + brief.slice(0, 48);
+      result.title = "عکس محصول: " + brief.slice(0, 48);
       result.image = "https://image.pollinations.ai/prompt/" + encodeURIComponent(brief) + "?width=768&height=512&nologo=true";
       result.text = brief;
     } else if (kind === "code") {
       const safe = brief.replace(/[<>]/g, "");
-      result.title = "یک صفحهٔ کوچک";
-      result.text = "<h1>" + safe + "</h1>\n<p>یک پاراگراف دربارهٔ همین موضوع.</p>\n<button>شروع</button>";
+      result.title = "جواب دایرکت";
+      result.text = "برای «" + safe + "» قیمت، موجودی، ارسال و قدم بعد را در سه خط بگو.";
     } else {
-      result.title = "توضیح کوتاه";
-      result.text = "«" + brief.slice(0, 120) + "» را در سه بخش بگو: چیست، یک مثال، و یک اشتباه رایج. اگر عدد یا تاریخ آوردی، جدا بررسی کن.";
+      result.title = "کپشن فروش";
+      result.text = "کپشن «" + brief.slice(0, 120) + "»: فایده در خط اول، یک دلیل اعتماد، و دعوت به دایرکت.";
     }
     if (session && session.role !== "guest") saveChallenge(result);
     else {
@@ -3200,11 +3506,12 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     if (empty) empty.hidden = !!found;
     const next = $("dash-next");
     if (next) {
-      if (!found) next.textContent = "قدم بعد: درس اول پرامپت‌نویسی و گفتگو.";
+      if (!found) next.textContent = "قدم بعد: درس اول مسیر فروش در دایرکت.";
       else if (prog.done.indexOf(found.lesson.id) < 0) next.textContent = "قدم بعد: ادامهٔ «" + found.lesson.title + "».";
       else next.textContent = "قدم بعد: درس بعدی، یا تمرین همان مهارت در گفتگو.";
     }
     paintLevel();
+    paintGame();
     if (!challengeTimer) rememberChallenge();
     const box = $("dash-progress");
     if (!box) return;
@@ -3296,6 +3603,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       if (doneBtn) doneBtn.hidden = false;
       const prac = $("lesson-practice"); if (prac) prac.hidden = false;
       const pbox = $("practice-box"); if (pbox) { pbox.hidden = true; pbox.replaceChildren(); }
+      renderLessonQuiz(found.lesson);
       video._tick = 0; video._ratio = 0;
       video.src = "assets/demo.mp4";
       video.onended = () => { recordWatch(id, 1); markProgress(id, true); };
@@ -3316,6 +3624,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       if (doneBtn) doneBtn.hidden = true;
       const prac = $("lesson-practice"); if (prac) prac.hidden = true;
       const pbox = $("practice-box"); if (pbox) pbox.hidden = true;
+      const quizBox = $("lesson-quiz"); if (quizBox) { quizBox.hidden = true; quizBox.replaceChildren(); }
       lock.replaceChildren();
       const p = document.createElement("p"); p.textContent = "این درس با خرید همین دوره، یا با پلن تیتانیوم، بعد از کد فعال‌سازی باز می‌شود.";
       const buy = document.createElement("button"); buy.type = "button"; buy.className = "btn mint"; buy.dataset.act = "open-checkout"; buy.dataset.plan = "نئون"; buy.dataset.course = found.course.id; buy.textContent = "خرید";
@@ -3712,6 +4021,9 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       markProgress(currentLessonId, true);
       toast("این درس در پیشرفت ثبت شد.");
     }
+    else if (act === "lesson-quiz") answerLessonQuiz(node.dataset.lesson, Number(node.dataset.i));
+    else if (act === "text-prompt-filter") { textPromptCat = node.dataset.cat || "all"; renderTextPrompts(); }
+    else if (act === "copy-text-prompt") copyTextPrompt(node.dataset.id);
     else if (act === "courses-back") renderCourseBoard();
     else if (act === "request-plan") openCheckout(node.dataset.plan, node.dataset.course || "", node.dataset.billing || "");
     else if (act === "open-checkout") openCheckout(node.dataset.plan, node.dataset.course || "", node.dataset.billing || "");
@@ -3820,7 +4132,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       if (navigator.share) navigator.share(payload).catch(() => copyText(link, "لینک دعوت کپی شد."));
       else copyText(link, "لینک دعوت کپی شد.");
     }
-    else if (act === "image-mode") { imageMode = node.dataset.mode === "studio" ? "studio" : "explore"; paintImageMode(); if (imageMode === "explore") renderExplore(); }
+    else if (act === "image-mode") { imageMode = node.dataset.mode === "studio" || node.dataset.mode === "text" ? node.dataset.mode : "explore"; paintImageMode(); if (imageMode === "explore") renderExplore(); if (imageMode === "text") renderTextPrompts(); }
     else if (act === "explore-filter") { exploreCat = node.dataset.cat || "all"; renderExplore(); }
     else if (act === "explore-saved") { exploreSavedOnly = !exploreSavedOnly; renderExplore(); }
     else if (act === "copy-explore") copyExplore(node.dataset.id);
@@ -3830,7 +4142,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     else if (act === "copy-explore-sheet") {
       const item = exploreById(exploreSheetId);
       if (!item) return;
-      copyText(item.prompt, "پرامپت کپی شد ✓");
+      copyExplorePrompt(item);
     }
     else if (act === "studio-explore-sheet") {
       const item = exploreById(exploreSheetId);
@@ -4020,11 +4332,11 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     const chips = Array.from(card ? card.querySelectorAll(".mascot-chip") : []);
     if (!card || !hit || !hero) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const lines = ["سلام! آماده یادگیری؟", "بزن روی شروع ثبت‌نام!", "اولین درس رایگانه!"];
+    const lines = ["سلام! پیجت آماده‌ست؟", "بزن روی شروع ثبت‌نام!", "اولین درس فروش رایگانه!"];
     const prompts = {
-      chat: "پرامپت‌نویسی و گفتگو: «این درس را خیلی ساده برایم توضیح بده.»",
-      image: "خلق تصویر با AI: «عطر لوکس روی سنگ آتشفشانی خیس، نور لبه.»",
-      code: "کدنویسی با دستیار: «این خطا را به فارسی و قدم‌به‌قدم بگو.»"
+      chat: "کپشن و ریلز: «برای کرم آبرسان یک کپشن فروش و قلاب ریلز بنویس.»",
+      image: "عکاسی محصول: «عطر لوکس روی سنگ آتشفشانی خیس، نور لبه.»",
+      code: "سیستم فروش: «جواب دایرکت قیمت و پیگیری سفارش را آماده کن.»"
     };
     let line = 0;
     let bubbleTimer = 0;
@@ -4102,7 +4414,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
       clearTimeout(happyTimer);
       happyTimer = setTimeout(() => {
         card.classList.remove("is-happy", "is-bounce", "is-wave");
-        setStatus(lookCta ? "نگاه به ثبت‌نام" : lookChip ? "نگاه به مهارت" : "رهام AI • همراه هوشمند تو");
+        setStatus(lookCta ? "نگاه به ثبت‌نام" : lookChip ? "نگاه به مهارت" : "رهام AI • همراه ادمین و شاپ");
       }, 1800);
     }
     function scheduleBlink() {
@@ -4187,7 +4499,7 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
     hero.addEventListener("pointerleave", () => { pointer.on = false; if (!chips.some((c) => c.classList.contains("on"))) lookChip = null; });
     if (cta) {
       const on = () => { lookCta = true; card.classList.add("is-happy"); setStatus("نگاه به ثبت‌نام"); };
-      const off = () => { lookCta = false; if (!card.classList.contains("is-bounce")) card.classList.remove("is-happy"); setStatus(lookChip ? "نگاه به مهارت" : "رهام AI • همراه هوشمند تو"); };
+      const off = () => { lookCta = false; if (!card.classList.contains("is-bounce")) card.classList.remove("is-happy"); setStatus(lookChip ? "نگاه به مهارت" : "رهام AI • همراه ادمین و شاپ"); };
       cta.addEventListener("pointerenter", on);
       cta.addEventListener("pointerleave", off);
       cta.addEventListener("focus", on);
@@ -4254,13 +4566,19 @@ html[data-theme="light"] .update-banner{background:#FFFFFF;border-color:color-mi
   paintSideRail();
   bindSideTips();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawSnake); else drawSnake();
-  const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("in"); }), { threshold: 0.18 });
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  const io = ("IntersectionObserver" in window) ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("in"); }), { threshold: 0.16, rootMargin: "0px 0px -8% 0px" }) : null;
+  function watchReveal(root) {
+    const nodes = (root || document).querySelectorAll(".reveal, .reveal-item");
+    if (!io) { nodes.forEach((el) => el.classList.add("in")); return; }
+    nodes.forEach((el) => io.observe(el));
+  }
+  watchReveal();
 
   initHeroMascot();
   try { renderBlogs(); renderFaq(); setSignupMode("email"); fillCountries("country-list-2", "country-search-2", 2); }
   catch (e) { try { renderBlogs(); } catch (err) {} }
-  setTimeout(() => document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in")), 1200);
+  watchReveal($("land-blogs"));
+  setTimeout(() => document.querySelectorAll(".reveal, .reveal-item").forEach((el) => el.classList.add("in")), 1200);
   function shrinkImage(file) {
     return new Promise((resolve, reject) => {
       const img = new Image();
