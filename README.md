@@ -1,6 +1,6 @@
 # رهام AI
 
-Static Persian site for GitHub Pages: `index.html`, `assets/demo.mp4` (shared lesson sample), and `assets/product-tour.mp4` (kept for the sign-in still). Styles and script live in `index.html`. Headings use Mikhak and body/UI text uses Estedad; both OFL-1.1 variable WOFF2 files are bundled in `assets/fonts/` for offline PWA use. The landing hero shows a local 3D companion mascot (`assets/mascot-companion.webp`) on a navy `#0c1424` card. Sign-in and sign-up share one `#0c1424` card with a sliding switch.
+Static Persian site for GitHub Pages: `index.html`, `assets/demo.mp4` (shared lesson sample), and `assets/product-tour.mp4` (kept for the sign-in still). Styles and script live in `index.html`. Headings use Mikhak and body/UI text uses Estedad; both OFL-1.1 variable WOFF2 files are bundled in `assets/fonts/` for offline PWA use. The landing hero shows a local studio product photo (`assets/hero-studio.webp`) in a navy `#0c1424` card, with a sliding selector for product photography, captions, and shop systems. Sign-in and sign-up share one `#0c1424` card with a sliding switch.
 
 Roham AI is the Persian workspace and academy for online shops and page admins: captions, Reels, DMs, product photography, and shop systems. Progress, XP, streaks, daily missions, and badges stay in `localStorage`.
 

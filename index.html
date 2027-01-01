@@ -109,68 +109,18 @@ html[data-theme="light"] .sky-motif{opacity:.14}
 .lede{color:var(--secondary);font-size:1.08rem;max-width:38rem;line-height:1.7}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .hero-stage{position:relative;min-height:0;display:grid;place-items:center}
-.hero-slot{width:min(480px,100%);aspect-ratio:5/5.35;border-radius:var(--r-xl);position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.mascot-card{
-  --mascot-pearl:#1b2b44;--mascot-silver:#0c1424;--mascot-shade:#050914;--mascot-deep:#050914;
-  --mascot-face:#050914;--mascot-eye:#70baff;--mascot-eye-core:#f5f8ff;--mascot-glow:#156cf4;--mascot-glow-2:#70baff;
-  --mascot-cobalt:#156cf4;--mascot-glass:#0c1424;--mascot-glass-line:#25334c;
-  --mascot-floor:rgba(5,9,20,.58);--mascot-pill:#0c1424;--mascot-bubble:#f5f8ff;--mascot-bubble-text:#050914;
-  --mascot-ink:#f5f8ff;--mascot-soft:#a4b1c9;
-  background:var(--card);border-color:var(--line);color:var(--mascot-ink);
-}
-html[data-theme="light"] .mascot-card{
-  --mascot-pearl:#dbe4f3;--mascot-silver:#eef2f8;--mascot-shade:#0c1424;--mascot-deep:#0c1424;
-  --mascot-face:#0c1424;--mascot-eye:#2454d6;--mascot-eye-core:#f5f8ff;--mascot-glow:#2454d6;--mascot-glow-2:#2454d6;
-  --mascot-cobalt:#2454d6;--mascot-glass:#ffffff;--mascot-glass-line:#e2e8f0;
-  --mascot-floor:rgba(5,9,20,.2);--mascot-pill:#ffffff;--mascot-bubble:#0c1424;--mascot-bubble-text:#ffffff;
-  --mascot-ink:#101522;--mascot-soft:#606978;
-  background:#0c1424;color:#f5f8ff;
-}
-.mascot-bg,.mascot-aurora,.mascot-grid,.mascot-orbits,.mascot-motes{position:absolute;inset:0;pointer-events:none}
-.mascot-aurora,.mascot-motes,.mascot-orbits,.mascot-glow{display:none}
-.mascot-grid{
-  inset:52% -10% -8%;
-  background-image:linear-gradient(color-mix(in srgb,#70baff 16%,transparent) 1px, transparent 1px),linear-gradient(90deg, color-mix(in srgb,#70baff 12%,transparent) 1px, transparent 1px);
-  background-size:28px 28px;
-  transform:perspective(460px) rotateX(62deg);
-  transform-origin:center top;
-  -webkit-mask-image:linear-gradient(to bottom, transparent, #000 28%, transparent 94%);
-  mask-image:linear-gradient(to bottom, transparent, #000 28%, transparent 94%);
-  opacity:.35;
-}
-.mascot-kicker,.mascot-chip,.mascot-preview,.mascot-bubble{position:absolute;z-index:3}
-.mascot-kicker{top:14px;left:50%;transform:translate3d(-50%,0,0);display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--text);font-family:var(--font-display);font-size:.82rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
-.mascot-kicker i{width:7px;height:7px;border-radius:50%;background:var(--badge-ico);display:block}
-.mascot-chip-slot{position:absolute;z-index:3}
-.mascot-chip-slot.s1{top:62px;inset-inline-start:12px}
-.mascot-chip-slot.s2{top:78px;inset-inline-end:12px}
-.mascot-chip-slot.s3{bottom:86px;inset-inline-start:14px}
-.mascot-chip{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:36px;max-width:min(46vw,168px);padding:6px 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);font-family:var(--font);font-size:.72rem;font-weight:700;line-height:1.3;text-align:start;white-space:normal;transition:border-color .18s,background .18s,transform .18s}
-.mascot-chip i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
-.mascot-chip.on i{background:var(--badge-ico)}
-.mascot-chip.on,.mascot-chip:hover,.mascot-chip:focus-visible{border-color:var(--line-strong);background:var(--pill)}
-.mascot-chip:active{transform:scale(.98)}
-.mascot-stage{position:absolute;inset:48px 18px 92px;z-index:2;display:grid;place-items:center}
-.mascot-hit{appearance:none;border:0;background:transparent;padding:0;width:min(100%,340px);height:100%;max-height:360px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;border-radius:28px}
-.mascot-hit:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.mascot-float{position:relative;display:grid;place-items:center;width:min(100%,320px)}
-.mascot-tilt{display:grid;place-items:center;width:100%;transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotate(var(--tilt,0deg));transform-origin:center}
-.mascot-img{position:relative;z-index:1;width:100%;height:auto;display:block;background:transparent;border:0}
-.mascot-head{transform:translate3d(var(--hx,0px),var(--hy,0px),0) rotate(var(--htilt,0deg))}
-.mascot-arm-l{transform-origin:80% 20%}
-.mascot-arm-r{transform-origin:20% 20%}
-.mascot-pupil{transform:translate3d(var(--ex,0px),var(--ey,0px),0)}
-.mascot-lid{transform:scaleY(var(--blink,0));transform-origin:center top}
-.mascot-card.is-happy .mascot-eye-open{opacity:0}
-.mascot-card.is-happy .mascot-eye-happy{opacity:1}
-.mascot-eye-happy{opacity:0}
-.mascot-eye-glow{opacity:.42;transition:opacity .2s var(--ease);pointer-events:none}
-.mascot-lid{fill:#0B0E1A}
-.mascot-bubble{left:50%;bottom:78px;z-index:4;transform:translate3d(-50%,8px,0);max-width:min(86%,260px);padding:9px 14px;border-radius:16px;background:var(--mascot-bubble);color:var(--mascot-bubble-text);font-family:var(--font);font-size:.86rem;font-weight:700;line-height:1.55;opacity:0;pointer-events:none;transition:opacity .22s var(--ease),transform .22s var(--ease)}
-.mascot-bubble.show{opacity:1;transform:translate3d(-50%,0,0)}
-.mascot-preview{left:12px;right:12px;bottom:12px;min-height:62px;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.mascot-preview small{display:block;color:var(--link);font-family:var(--font-display);font-size:.72rem;font-weight:800;margin-bottom:2px}
-.mascot-preview p{margin:0;color:var(--text);font-family:var(--font);font-size:.8rem;line-height:1.55;font-weight:600}
+.hero-slot{width:min(520px,100%);border-radius:26px;overflow:hidden;background:#0c1424;border:1px solid #25334c;display:flex;flex-direction:column}
+html[data-theme="light"] .hero-slot{background:#ffffff;border-color:#e2e8f0}
+.studio-photo{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:26px 26px 0 0;background:#050914}
+.studio-photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .45s ease-out;animation:studio-drift 14s ease-in-out infinite alternate}
+.hero-slot:hover .studio-photo img{animation:none;transform:scale(1.045)}
+@keyframes studio-drift{from{transform:scale(1)}to{transform:scale(1.035)}}
+.studio-body{display:grid;gap:12px;padding:14px 14px 16px}
+.studio-switch{margin:0}
+.studio-switch button{font-size:.82rem;min-height:40px;padding:0 8px}
+.studio-preview{margin:0;padding:12px 14px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.studio-preview small{display:block;color:var(--link);font-family:var(--font-display);font-size:.72rem;font-weight:800;margin-bottom:4px}
+.studio-preview p{margin:0;color:var(--text);font-size:.88rem;line-height:1.6;font-weight:600}
 .auth-brand{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:8px}
 .auth-still{display:none}
 .auth-card .brand-logo{width:28px;height:28px}
@@ -315,8 +265,8 @@ button,.btn{touch-action:manipulation}
 .auth-mode{margin:0 0 22px}
 .su-mode{margin:0 0 12px}
 .slide-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);border-radius:10px;background:var(--pill);z-index:0;transition:transform .32s cubic-bezier(.2,.85,.25,1),width .32s cubic-bezier(.2,.85,.25,1),opacity .18s;pointer-events:none}
-.auth-mode button,.su-mode button,.image-switch button{position:relative;z-index:1;flex:1;min-height:41px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:700;transition:color .18s}
-.auth-mode button.on,.su-mode button.on,.image-switch button.on,.auth-mode button[aria-pressed="true"]{color:var(--text)}
+.auth-mode button,.su-mode button,.image-switch button,.studio-switch button,.slide-track button{position:relative;z-index:1;flex:1;min-height:41px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:700;transition:color .18s}
+.auth-mode button.on,.su-mode button.on,.image-switch button.on,.studio-switch button.on,.auth-mode button[aria-pressed="true"],.studio-switch button[aria-pressed="true"]{color:var(--text)}
 .stack{display:grid;gap:12px}
 .field{display:grid;gap:6px}.field span{color:var(--secondary);font-size:.92rem}
 input,textarea{width:100%;min-height:48px;border-radius:13px;border:1px solid var(--line-strong);background:var(--input);color:var(--text);padding:12px 14px;outline:none;transition:border-color .2s,background .2s}
@@ -481,18 +431,9 @@ input:focus,textarea:focus{border-color:var(--input-focus-line);background:var(-
   .hero .cta-row{flex-direction:column;align-items:stretch;gap:10px}
   .hero .cta-row .btn.mint,.hero .cta-row .hero-gift{width:100%;min-height:52px}
   .hero-stage{order:2;min-height:0;margin-top:28px;width:100%}
-  .hero-slot{width:100%;aspect-ratio:4/5.15;height:auto;max-height:none;border-radius:var(--r-xl)}
-  .mascot-kicker{top:10px;font-size:.74rem;min-height:30px;padding:0 11px}
-  .mascot-chip{min-height:32px;max-width:min(44vw,148px);padding:5px 9px;font-size:.64rem}
-  .mascot-chip-slot.s1{top:50px;inset-inline-start:8px}
-  .mascot-chip-slot.s2{top:50px;inset-inline-end:8px}
-  .mascot-chip-slot.s3{bottom:78px;left:50%;right:auto;inset-inline:auto;transform:translateX(-50%)}
-  .mascot-stage{inset:86px 8px 108px}
-  .mascot-hit{width:min(100%,280px);max-height:300px}
-  .mascot-float{width:min(100%,270px)}
-  .mascot-bubble{bottom:86px;font-size:.8rem}
-  .mascot-preview{left:8px;right:8px;bottom:8px;min-height:64px;padding:8px 10px}
-  .mascot-preview p{font-size:.74rem}
+  .hero-slot{width:100%;border-radius:26px}
+  .studio-switch button{font-size:.74rem;min-height:38px;padding:0 4px}
+  .studio-preview p{font-size:.8rem}
   .chip{display:none}
   .panel[data-panel="profile"] .card{border-radius:var(--r-xl)}
   #profile-form .btn,#guest-prompt .btn,.phone-more .btn{width:100%;min-height:52px}
@@ -778,8 +719,7 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#f5f8ff}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}
   .reveal,.reveal-item,html.js .reveal,html.js .reveal-item{opacity:1;transform:none}
-  .mascot-tilt,.mascot-head,.mascot-pupil,.mascot-bg,.mascot-stage,.mascot-chip-slot,.mascot-preview,.mascot-img,.text-prompt,.text-prompt-cover img{transform:none!important}
-  .mascot-chip-slot.s3{left:50%!important;transform:translateX(-50%)!important}
+  .studio-photo img,.text-prompt,.text-prompt-cover img{transform:none!important;animation:none!important}
 }
 </style>
 </head>
@@ -850,31 +790,21 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#f5f8ff}
       </div>
     </div>
     <div class="hero-stage">
-      <div class="hero-slot mascot-card" id="hero-slot">
-        <div class="mascot-bg" aria-hidden="true">
-          <div class="mascot-aurora"></div>
-          <div class="mascot-grid"></div>
-          <div class="mascot-orbits"><i></i><i></i><i></i></div>
-          <div class="mascot-motes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero-slot" id="hero-slot">
+        <div class="studio-photo">
+          <img src="./assets/hero-studio.webp" width="1152" height="864" alt="عکاسی استودیویی سرم و عطر روی سنگ بازالت" decoding="async">
         </div>
-        <div class="mascot-kicker" id="mascot-status"><i></i><span>رهام AI • همراه ادمین و شاپ</span></div>
-        <div class="mascot-chip-slot s1"><button type="button" class="mascot-chip" data-chip="chat"><i></i>کپشن و ریلز</button></div>
-        <div class="mascot-chip-slot s2"><button type="button" class="mascot-chip" data-chip="image"><i></i>عکاسی محصول</button></div>
-        <div class="mascot-chip-slot s3"><button type="button" class="mascot-chip" data-chip="code"><i></i>سیستم فروش</button></div>
-        <div class="mascot-stage">
-          <button type="button" class="mascot-hit" id="mascot-hit" aria-label="با همراه رهام سلام کن">
-            <span class="mascot-float">
-              <span class="mascot-glow" aria-hidden="true"></span>
-              <span class="mascot-tilt" id="mascot-tilt">
-                <img class="mascot-img" src="./assets/mascot-companion.webp" width="653" height="653" alt="همراه سه‌بعدی رهام" decoding="async">
-              </span>
-            </span>
-          </button>
-        </div>
-        <div class="mascot-bubble" id="mascot-bubble" role="status" aria-live="polite"></div>
-        <div class="mascot-preview" id="mascot-preview">
-          <small>پیش‌نمایش زنده</small>
-          <p id="mascot-preview-text">یک مسیر فروش را انتخاب کن تا رهام همان لحظه نشانت بدهد.</p>
+        <div class="studio-body">
+          <div class="studio-switch slide-track" id="studio-switch" role="tablist" aria-label="مسیر فروش">
+            <span class="slide-pill" aria-hidden="true"></span>
+            <button type="button" class="on" data-studio="image" aria-pressed="true">عکاسی محصول</button>
+            <button type="button" data-studio="chat" aria-pressed="false">کپشن و ریلز</button>
+            <button type="button" data-studio="code" aria-pressed="false">سیستم فروش</button>
+          </div>
+          <div class="studio-preview" id="studio-preview">
+            <small>پیش‌نمایش زنده</small>
+            <p id="studio-preview-text">عکاسی محصول: «عطر لوکس روی سنگ آتشفشانی خیس، نور لبه.»</p>
+          </div>
         </div>
       </div>
     </div>
@@ -1525,8 +1455,12 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#f5f8ff}
 </div>
 <script>
 (function () {
-  const VERSION = "2.8.0";
+  const VERSION = "2.8.1";
   const CHANGELOG = [
+    { version: "2.8.1", notes: [
+      "مسکات صفحهٔ معرفی برداشته شد و جایش عکس استودیویی محصول نشست.",
+      "سه مسیر فروش زیر همان عکس با کلید کشویی انتخاب می‌شوند."
+    ] },
     { version: "2.8.0", notes: [
       "ظاهر سایت با زمینهٔ سرمه‌ای آرام، کارت‌های خط‌دار و دکمه‌های آبی یکدست شد.",
       "ورود و ثبت‌نام در یک کارت با کلید کشویی جمع شد.",
@@ -2080,7 +2014,7 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#f5f8ff}
     pill.style.transform = "translateX(" + (br.left - tr.left) + "px)";
   }
   function paintSlides() {
-    ["auth-mode", "su-mode", "image-switch"].forEach((id) => paintSlide($(id)));
+    ["auth-mode", "su-mode", "image-switch", "studio-switch"].forEach((id) => paintSlide($(id)));
     document.querySelectorAll(".checkout-picks.billing").forEach(paintSlide);
   }
   function succeedThen(btn, label, next) {
@@ -4342,195 +4276,27 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#f5f8ff}
     scrubSnake();
     if (!$("landing").hidden) paintDock();
   }, { passive: true });
-  function initHeroMascot() {
-    const card = $("hero-slot");
-    const hit = $("mascot-hit");
-    const bubble = $("mascot-bubble");
-    const status = $("mascot-status");
-    const preview = $("mascot-preview-text");
-    const hero = document.querySelector(".hero");
-    const cta = document.querySelector('.hero [data-act="show-signup"]');
-    const chips = Array.from(card ? card.querySelectorAll(".mascot-chip") : []);
-    if (!card || !hit || !hero) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const lines = ["سلام! پیجت آماده‌ست؟", "بزن روی شروع ثبت‌نام!", "اولین درس فروش رایگانه!"];
+  function initHeroStudio() {
+    const track = $("studio-switch");
+    const preview = $("studio-preview-text");
+    if (!track || !preview) return;
     const prompts = {
-      chat: "کپشن و ریلز: «برای کرم آبرسان یک کپشن فروش و قلاب ریلز بنویس.»",
       image: "عکاسی محصول: «عطر لوکس روی سنگ آتشفشانی خیس، نور لبه.»",
+      chat: "کپشن و ریلز: «برای کرم آبرسان یک کپشن فروش و قلاب ریلز بنویس.»",
       code: "سیستم فروش: «جواب دایرکت قیمت و پیگیری سفارش را آماده کن.»"
     };
-    let line = 0;
-    let bubbleTimer = 0;
-    let happyTimer = 0;
-    let blinkTimer = 0;
-    let waveTimer = 0;
-    let raf = 0;
-    let running = false;
-    let lookCta = false;
-    let lookChip = null;
-    let pointer = { x: 0, y: 0, on: false };
-    const state = { tx: 0, ty: 0, tilt: 0, hx: 0, hy: 0, htilt: 0, ex: 0, ey: 0, blink: 0, px: 0, py: 0 };
-    const target = { tx: 0, ty: 0, tilt: 0, hx: 0, hy: 0, htilt: 0, ex: 0, ey: 0, blink: 0, px: 0, py: 0 };
-    const lerp = (a, b, t) => a + (b - a) * t;
-    const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
-    function setStatus(text) { if (status) status.querySelector("span").textContent = text; }
-    function setVars() {
-      card.style.setProperty("--tx", state.tx.toFixed(2) + "px");
-      card.style.setProperty("--ty", state.ty.toFixed(2) + "px");
-      card.style.setProperty("--tilt", state.tilt.toFixed(2) + "deg");
-      card.style.setProperty("--hx", state.hx.toFixed(2) + "px");
-      card.style.setProperty("--hy", state.hy.toFixed(2) + "px");
-      card.style.setProperty("--htilt", state.htilt.toFixed(2) + "deg");
-      card.style.setProperty("--ex", state.ex.toFixed(2) + "px");
-      card.style.setProperty("--ey", state.ey.toFixed(2) + "px");
-      card.style.setProperty("--blink", state.blink.toFixed(3));
-      card.style.setProperty("--px", state.px.toFixed(3));
-      card.style.setProperty("--py", state.py.toFixed(3));
-    }
-    function aimFromPoint(x, y) {
-      const box = hit.getBoundingClientRect();
-      const cx = box.left + box.width / 2;
-      const cy = box.top + box.height * 0.42;
-      const nx = clamp((x - cx) / Math.max(box.width * 0.7, 1), -1, 1);
-      const ny = clamp((y - cy) / Math.max(box.height * 0.7, 1), -1, 1);
-      target.ex = nx * 5.5;
-      target.ey = ny * 4.2;
-      target.hx = nx * 5;
-      target.hy = ny * 3.4;
-      target.htilt = nx * 5.5;
-      target.tx = nx * 4;
-      target.ty = ny * 2.4;
-      target.tilt = nx * 3.2;
-      target.px = nx;
-      target.py = ny;
-    }
-    function aimNode(node) {
-      if (!node) return;
-      const b = node.getBoundingClientRect();
-      aimFromPoint(b.left + b.width / 2, b.top + b.height / 2);
-      target.ex *= 1.15;
-      target.ey *= 1.1;
-    }
-    function idleAim() {
-      target.tx = 0; target.ty = 0; target.tilt = 0;
-      target.hx = 0; target.hy = 0; target.htilt = 0;
-      target.ex = 0; target.ey = 0; target.px = 0; target.py = 0;
-    }
-    function showBubble(text) {
-      if (!bubble) return;
-      bubble.textContent = text;
-      bubble.classList.add("show");
-      clearTimeout(bubbleTimer);
-      bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 2400);
-    }
-    function react(fromChip) {
-      card.classList.remove("is-bounce", "is-wave");
-      void card.offsetWidth;
-      card.classList.add("is-happy", "is-bounce", "is-wave");
-      setStatus(fromChip ? "نگاه به مهارت" : "خوشحال");
-      if (!fromChip) {
-        showBubble(lines[line % lines.length]);
-        line += 1;
-      }
-      clearTimeout(happyTimer);
-      happyTimer = setTimeout(() => {
-        card.classList.remove("is-happy", "is-bounce", "is-wave");
-        setStatus(lookCta ? "نگاه به ثبت‌نام" : lookChip ? "نگاه به مهارت" : "رهام AI • همراه ادمین و شاپ");
-      }, 1800);
-    }
-    function scheduleBlink() {
-      clearTimeout(blinkTimer);
-      if (reduce.matches) return;
-      blinkTimer = setTimeout(() => {
-        if (!card.classList.contains("is-happy")) {
-          target.blink = 1;
-          setTimeout(() => { target.blink = 0; }, 120);
-        }
-        scheduleBlink();
-      }, 2600 + Math.random() * 2800);
-    }
-    function scheduleWave() {
-      clearTimeout(waveTimer);
-      if (reduce.matches) return;
-      waveTimer = setTimeout(() => {
-        if (!lookCta && !card.classList.contains("is-bounce")) {
-          card.classList.remove("is-wave");
-          void card.offsetWidth;
-          card.classList.add("is-happy", "is-wave");
-          target.blink = 1;
-          setTimeout(() => { target.blink = 0; }, 120);
-          setTimeout(() => {
-            if (!lookCta && !lookChip) card.classList.remove("is-happy", "is-wave");
-          }, 900);
-        }
-        scheduleWave();
-      }, 5200 + Math.random() * 2800);
-    }
-    function tick() {
-      if (!running) return;
-      if (lookCta) aimNode(cta);
-      else if (lookChip) aimNode(lookChip);
-      else if (pointer.on) aimFromPoint(pointer.x, pointer.y);
-      else idleAim();
-      const k = reduce.matches ? 1 : 0.14;
-      state.tx = lerp(state.tx, target.tx, k);
-      state.ty = lerp(state.ty, target.ty, k);
-      state.tilt = lerp(state.tilt, target.tilt, k);
-      state.hx = lerp(state.hx, target.hx, k);
-      state.hy = lerp(state.hy, target.hy, k);
-      state.htilt = lerp(state.htilt, target.htilt, k);
-      state.ex = lerp(state.ex, target.ex, k);
-      state.ey = lerp(state.ey, target.ey, k);
-      state.blink = lerp(state.blink, target.blink, reduce.matches ? 1 : 0.45);
-      state.px = lerp(state.px, target.px, k);
-      state.py = lerp(state.py, target.py, k);
-      if (!reduce.matches) setVars();
-      raf = requestAnimationFrame(tick);
-    }
-    function start() {
-      if (running || $("landing").hidden || document.hidden) return;
-      running = true;
-      raf = requestAnimationFrame(tick);
-      scheduleBlink();
-      scheduleWave();
-    }
-    function stop() {
-      running = false;
-      cancelAnimationFrame(raf);
-      clearTimeout(blinkTimer);
-      clearTimeout(waveTimer);
-    }
-    hit.addEventListener("click", () => react(false));
-    chips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        chips.forEach((c) => c.classList.toggle("on", c === chip));
-        lookChip = chip;
-        card.classList.remove("mode-chat", "mode-image", "mode-code");
-        if (chip.dataset.chip) card.classList.add("mode-" + chip.dataset.chip);
-        if (preview) preview.textContent = prompts[chip.dataset.chip] || preview.textContent;
-        react(true);
+    track.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        track.querySelectorAll("button").forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        preview.textContent = prompts[btn.dataset.studio] || preview.textContent;
+        paintSlide(track);
       });
-      chip.addEventListener("pointerenter", () => { lookChip = chip; });
-      chip.addEventListener("focus", () => { lookChip = chip; });
     });
-    hero.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "touch") return;
-      pointer.x = e.clientX; pointer.y = e.clientY; pointer.on = true;
-    }, { passive: true });
-    hero.addEventListener("pointerleave", () => { pointer.on = false; if (!chips.some((c) => c.classList.contains("on"))) lookChip = null; });
-    if (cta) {
-      const on = () => { lookCta = true; card.classList.add("is-happy"); setStatus("نگاه به ثبت‌نام"); };
-      const off = () => { lookCta = false; if (!card.classList.contains("is-bounce")) card.classList.remove("is-happy"); setStatus(lookChip ? "نگاه به مهارت" : "رهام AI • همراه ادمین و شاپ"); };
-      cta.addEventListener("pointerenter", on);
-      cta.addEventListener("pointerleave", off);
-      cta.addEventListener("focus", on);
-      cta.addEventListener("blur", off);
-    }
-    document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else start(); });
-    const landingWatch = new MutationObserver(() => { if ($("landing").hidden) stop(); else start(); });
-    landingWatch.observe($("landing"), { attributes: true, attributeFilter: ["hidden"] });
-    if (reduce.addEventListener) reduce.addEventListener("change", () => { if (reduce.matches) { idleAim(); setVars(); } });
-    start();
+    paintSlide(track);
   }
   function sideRailOn() { return document.documentElement.dataset.side === "rail"; }
   function hideSideTip() { const tip = $("side-tip"); if (tip) tip.hidden = true; }
@@ -4595,7 +4361,7 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#f5f8ff}
   }
   watchReveal();
 
-  initHeroMascot();
+  initHeroStudio();
   try { renderBlogs(); renderFaq(); setSignupMode("email"); fillCountries("country-list-2", "country-search-2", 2); paintSlides(); }
   catch (e) { try { renderBlogs(); } catch (err) {} }
   watchReveal($("land-blogs"));
