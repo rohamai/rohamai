@@ -7,7 +7,7 @@ Roham AI is a clear two-surface workspace for online shops and page admins:
 1. **Landing** — hero, three learning tracks, two plans, FAQ.
 2. **App** — four labeled tabs: خانه، دوره‌ها، پرامپت‌ها، حساب من.
 
-The default look is a bright white canvas with a subtle dot grid, a floating pill header, and a dark-mode toggle. Paths are relative so GitHub Pages can serve them from `/rohamai/`. Product-photo prompt images live in `assets/explore/` and text-prompt covers live in `assets/prompts/`.
+The default look is an ultra-minimal white canvas with a whisper-subtle 28px dot grid, a floating pill header, and a dark-mode toggle. On phones, a floating Instagram-style pill dock sits above the bottom edge. Paths are relative so GitHub Pages can serve them from `/rohamai/`. Product-photo prompt images live in `assets/explore/` and text-prompt covers live in `assets/prompts/`.
 
 `manifest.webmanifest`, `sw.js`, and the prism icons make the site installable.
 

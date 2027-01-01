@@ -1,4 +1,4 @@
-const CACHE = "roham-ai-v30";
+const CACHE = "roham-ai-v31";
 const PRECACHE = [
   "./",
   "./index.html",
