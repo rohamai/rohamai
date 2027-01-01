@@ -10,7 +10,7 @@ Sections change with the URL hash (`#home`, `#chat`, `#image`, `#code`, `#assist
 
 On a phone, a floating pill dock sits above the bottom edge for خانه، دوره‌ها، گفتگو، پرامپت‌ها، and پروفایل. Laptop navigation stays in the header and the side column. On a laptop, a small button at the top of that side column collapses it to a slim icon rail; the choice is kept in `localStorage`.
 
-The landing header is open on a laptop: خانه، دوره‌ها، ۳ قدم، قیمت‌ها، پرسش‌ها، and وبلاگ sit in a horizontal bar, with the theme button and هدیه‌ی ما به شما. On a phone that bar collapses to the three-line menu, which opens the same landing sheet.
+The landing header is a floating frosted bar: on a laptop خانه، دوره‌ها، ۳ قدم، قیمت‌ها، پرسش‌ها، and وبلاگ sit in that bar, with the theme button and هدیه‌ی ما به شما. On a phone the three-line menu opens a top-down frosted sheet under the bar.
 
 ## Preview
 

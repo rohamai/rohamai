@@ -721,6 +721,95 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#f5f8ff}
   .reveal,.reveal-item,html.js .reveal,html.js .reveal-item{opacity:1;transform:none}
   .studio-photo img,.text-prompt,.text-prompt-cover img{transform:none!important;animation:none!important}
 }
+/* Landing: MUI marketing dark */
+body:has(#landing:not([hidden])){background:#05070a}
+body:has(#landing:not([hidden])) .sky{background:radial-gradient(80% 50% at 50% -20%,#002952,transparent),#05070a}
+body:has(#landing:not([hidden])) .sky:before{background:none}
+body:has(#landing:not([hidden])) .sky-motif{opacity:.08}
+#landing .land-header{position:sticky;top:20px;z-index:40;height:auto;border:0;background:transparent;padding:0 16px}
+#landing .land-inner{width:min(1152px,100%);height:54px;margin-inline:auto;padding:0 10px 0 12px;display:flex;align-items:center;gap:10px;border-radius:16px;background:rgba(5,7,10,.55);border:1px solid rgba(51,60,77,.6);box-shadow:0 4px 16px rgba(9,11,17,.7),0 8px 16px -5px rgba(19,23,32,.8);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+#landing .header-spacer{flex:1}
+#landing .land-nav a{border-radius:10px;font-size:14px;min-height:36px;padding:0 10px}
+#landing .theme-icon,#landing .header-menu{width:36px;height:36px;border-radius:12px;border:1px solid rgba(51,60,77,.7);background:rgba(11,14,20,.55)}
+#landing .header-cta{min-height:36px;padding:0 14px;border-radius:10px;background:#f5f6fa;color:#05070a;font-size:.86rem}
+#landing .header-cta:hover{background:#ffffff}
+#landing .brand-logo{width:32px;height:32px;border-radius:10px}
+#landing .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:36px 0 18px}
+#landing .hero h1{font-size:clamp(52px,4.4vw,56px);line-height:1.25;max-width:18em;margin:0;color:#f5f8ff}
+#landing .hero h1 em{color:#4da6ff}
+#landing .lede{color:#94a0b8;max-width:620px;margin:0 auto;font-size:1.05rem}
+#landing .hero .cta-row{justify-content:center;margin-top:8px}
+#landing .hero .btn.mint{background:#f5f6fa;color:#05070a;border-radius:10px;min-height:46px;padding:0 20px}
+#landing .hero .btn.mint:hover{background:#ffffff}
+#landing .hero .btn.mint:active{background:#e7eaf2}
+#landing .hero-gift{border-radius:10px;background:transparent;border:1px solid rgba(51,60,77,.8);color:#f5f8ff;min-height:46px}
+#landing .hero-showcase{width:min(1152px,calc(100% - 32px));margin:8px auto 12px}
+#landing .hero-slot{width:100%;border-radius:16px;background:#0b0e14;border:1px solid #333c4d;box-shadow:0 0 28px 12px rgba(0,64,128,.22);overflow:hidden}
+#landing .studio-top{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid rgba(51,60,77,.55)}
+#landing .studio-dots{display:flex;gap:6px;flex:none}
+#landing .studio-dots i{width:8px;height:8px;border-radius:50%;background:#333c4d;display:block}
+#landing .studio-switch{flex:1;margin:0;background:#060d19}
+#landing .studio-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;padding:14px}
+#landing .studio-photo{aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1px solid rgba(51,60,77,.55)}
+#landing .studio-side{display:grid;gap:10px;align-content:start}
+#landing .studio-kpis{display:flex;flex-wrap:wrap;gap:8px}
+#landing .studio-kpis span,#landing .studio-chip{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border-radius:10px;background:#060d19;border:1px solid rgba(51,60,77,.7);color:#f5f8ff;font-size:.78rem;font-weight:700}
+#landing .studio-preview{background:#060d19;border-color:rgba(51,60,77,.7)}
+#landing .studio-preview small{color:#4da6ff}
+#landing .card,#landing .text-prompt,#landing .faq details,#landing .compare-scroll,#landing .game-level{background:#0b0e14;border:1px solid rgba(48,58,80,.35);border-radius:16px}
+#landing .card:hover,#landing .station:hover{border-color:rgba(77,166,255,.45);box-shadow:0 0 0 1px rgba(77,166,255,.12)}
+#landing .section{scroll-margin-top:96px}
+#landing .land-scrim{background:rgba(5,7,10,.46);backdrop-filter:blur(2px)}
+#landing .land-sheet{top:82px;inset-inline:16px;max-height:min(78dvh,680px);overflow:auto;padding:8px;border-radius:16px;background:rgba(11,14,20,.94);border:1px solid rgba(51,60,77,.65);box-shadow:0 16px 32px rgba(0,0,0,.75);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);display:grid;gap:2px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity 300ms cubic-bezier(.4,0,.2,1),transform 300ms cubic-bezier(.4,0,.2,1)}
+#landing .land-sheet.is-open{opacity:1;transform:none;pointer-events:auto}
+#landing .menu-acc{border:0;border-radius:12px;background:transparent}
+#landing .menu-acc summary{list-style:none;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 10px;font-weight:700;cursor:pointer}
+#landing .menu-acc summary::-webkit-details-marker{display:none}
+#landing .menu-acc summary:after{content:"";width:8px;height:8px;border-inline-end:2px solid #94a0b8;border-bottom:2px solid #94a0b8;transform:rotate(45deg);transition:transform 300ms cubic-bezier(.4,0,.2,1)}
+#landing .menu-acc[open] summary:after{transform:rotate(225deg)}
+#landing .menu-acc-body{display:grid;gap:2px;margin:0 10px 8px;padding-inline-start:12px;border-inline-start:1px solid rgba(51,60,77,.8)}
+#landing .menu-acc-body button,#landing .land-sheet .sheet-row{min-height:38px;border:0;border-bottom:0;border-radius:10px;background:transparent;color:#f5f8ff;text-align:start;padding:0 10px;font-weight:600}
+#landing .menu-acc-body button:hover,#landing .land-sheet .sheet-row:hover{background:rgba(77,166,255,.08)}
+#landing .menu-divider{height:1px;background:rgba(51,60,77,.7);margin:6px 4px}
+#landing .menu-cta{display:grid;gap:8px;margin-top:6px}
+#landing .menu-cta .btn{width:100%;min-height:46px;border-radius:10px}
+#landing .menu-cta .btn.mint{background:#f5f6fa;color:#05070a}
+#landing .header-menu .ico-close{display:none;color:#4da6ff}
+#landing .header-menu[aria-expanded="true"] .ico-menu{display:none}
+#landing .header-menu[aria-expanded="true"] .ico-close{display:grid}
+#landing .header-menu[aria-expanded="true"]{color:#4da6ff;border-color:rgba(77,166,255,.55)}
+html[data-theme="light"] body:has(#landing:not([hidden])){background:#f7f9fc}
+html[data-theme="light"] body:has(#landing:not([hidden])) .sky{background:radial-gradient(80% 50% at 50% -20%,#d6e6ff,transparent),#f7f9fc}
+html[data-theme="light"] #landing .land-inner{background:rgba(255,255,255,.72);border-color:rgba(180,190,206,.8);box-shadow:0 8px 20px rgba(16,21,34,.08)}
+html[data-theme="light"] #landing .hero h1{color:#101522}
+html[data-theme="light"] #landing .lede{color:#5c677a}
+html[data-theme="light"] #landing .hero-slot,html[data-theme="light"] #landing .card,html[data-theme="light"] #landing .faq details{background:#ffffff;border-color:#e2e8f0;box-shadow:none}
+html[data-theme="light"] #landing .land-sheet{background:rgba(255,255,255,.94);border-color:#d5deea;color:#101522}
+html[data-theme="light"] #landing .menu-acc-body button,html[data-theme="light"] #landing .land-sheet .sheet-row{color:#101522}
+html[data-theme="light"] #landing .hero .btn.mint,html[data-theme="light"] #landing .menu-cta .btn.mint{background:#101522;color:#f5f6fa}
+@media(max-width:900px){
+  #landing .land-header{top:16px;padding:0 16px}
+  #landing .land-inner{height:58px}
+  #landing .land-nav,.land-actions .theme-icon,#landing .header-cta{display:none}
+  #landing .header-menu{display:grid}
+  #landing .hero{padding:22px 0 14px;gap:12px}
+  #landing .hero .cta-row{width:min(100%,320px)}
+  #landing .hero .cta-row .btn.mint,#landing .hero .cta-row .hero-gift{width:100%}
+  #landing .hero h1{font-size:clamp(36px,9vw,40px);max-width:14em}
+  #landing .studio-grid{grid-template-columns:1fr}
+  #landing .studio-top{flex-wrap:wrap}
+}
+@media(min-width:901px){
+  #landing .land-inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px}
+  #landing .land-nav{justify-self:center}
+  #landing .land-actions{justify-self:end}
+  #landing .header-spacer{display:none}
+  #landing .hero{grid-template-columns:none;padding-top:36px}
+  #landing .header-menu{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #landing .land-sheet,#landing .menu-acc summary:after{transition:none}
+}
 </style>
 </head>
 <body>
@@ -764,46 +853,73 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#f5f8ff}
       <button type="button" class="theme-icon" data-act="theme-flip" aria-label="پوسته"><span class="ico" data-ico="sun" data-theme-ico="1"></span></button>
       <button type="button" class="btn mint header-cta" data-act="watch-first"><span class="cta-short">هدیه‌ی ما به شما</span><span class="cta-long">هدیه‌ی ما به شما</span></button>
     </div>
-    <button type="button" class="header-menu" data-act="toggle-land-nav" aria-label="منو" aria-expanded="false" aria-controls="land-sheet"><span class="ico" data-ico="menu"></span></button>
+    <button type="button" class="header-menu" data-act="toggle-land-nav" aria-label="منو" aria-expanded="false" aria-controls="land-sheet"><span class="ico ico-menu" data-ico="menu"></span><span class="ico ico-close" data-ico="close"></span></button>
   </div>
 </header>
 <div id="land-scrim" class="land-scrim" hidden data-act="close-sheet"></div>
-<nav id="land-sheet" class="land-sheet" hidden aria-label="منوی صفحه">
-  <div class="sheet-head"><a class="brand" href="#top" data-act="go-landing" aria-label="رهام AI"><img class="brand-logo" src="./icon-192.png" width="38" height="38" alt="رهام AI"></a><button type="button" class="icon-btn ring" data-act="close-sheet" aria-label="بستن"><span class="ico" data-ico="close"></span></button></div>
-  <button type="button" class="sheet-row" data-scroll="features"><span class="ico" data-ico="book"></span><span>دوره‌ها</span></button>
-  <button type="button" class="sheet-row" data-scroll="steps"><span class="ico" data-ico="route"></span><span>شروع در ۳ قدم</span></button>
-  <button type="button" class="sheet-row" data-scroll="pricing"><span class="ico" data-ico="tag"></span><span>قیمت‌ها</span></button>
-  <button type="button" class="sheet-row" data-scroll="faq"><span class="ico" data-ico="help"></span><span>پرسش‌ها</span></button>
-  <button type="button" class="sheet-row" data-scroll="notes"><span class="ico" data-ico="file"></span><span>وبلاگ</span></button>
+<nav id="land-sheet" class="land-sheet" aria-label="منوی صفحه" aria-hidden="true">
+  <details class="menu-acc" id="menu-paths">
+    <summary>مسیرهای یادگیری</summary>
+    <div class="menu-acc-body">
+      <button type="button" data-act="open-course" data-course="chat">کپشن، سناریو ریلز و فروش در دایرکت</button>
+      <button type="button" data-act="open-course" data-course="image">عکاسی و تبلیغ محصول با AI</button>
+      <button type="button" data-act="open-course" data-course="code">سیستم‌سازی و اتوماسیون آنلاین‌شاپ</button>
+    </div>
+  </details>
+  <details class="menu-acc" id="menu-site">
+    <summary>امکانات سایت</summary>
+    <div class="menu-acc-body">
+      <button type="button" data-act="enter-panel" data-panel="image">گالری پرامپت</button>
+      <button type="button" data-act="enter-panel" data-panel="home">تمرین روزانه</button>
+      <button type="button" data-scroll="play">گیمیفیکیشن</button>
+    </div>
+  </details>
+  <button type="button" class="sheet-row" data-scroll="pricing"><span>قیمت‌ها</span></button>
+  <button type="button" class="sheet-row" data-scroll="faq"><span>پرسش‌ها</span></button>
+  <button type="button" class="sheet-row" data-scroll="notes"><span>وبلاگ</span></button>
+  <button type="button" class="sheet-row" data-scroll="steps"><span>شروع در ۳ قدم</span></button>
   <button type="button" class="sheet-row" data-act="theme-flip"><span class="ico" data-ico="sun" data-theme-ico="1"></span><span>پوسته</span></button>
   <button type="button" class="sheet-row" data-act="pwa-install" id="land-install"><span class="ico" data-ico="download"></span><span>نصب اپلیکیشن</span></button>
-  <button type="button" class="btn ghost sheet-login" data-act="show-signin"><span class="ico" data-ico="login"></span>ورود</button>
+  <button type="button" class="sheet-row" data-act="show-signin"><span class="ico" data-ico="login"></span><span>ورود</span></button>
+  <div class="menu-divider"></div>
+  <div class="menu-cta">
+    <button type="button" class="btn mint" data-act="show-signup">شروع ثبت‌نام</button>
+    <button type="button" class="btn ghost" data-act="watch-first">هدیه‌ی ما به شما</button>
+  </div>
 </nav>
 <main id="top">
   <div class="wrap hero">
-    <div>
-      <h1>فضای کار و آکادمی فارسی برای <em>ادمین‌ها و آنلاین‌شاپ‌ها</em>.</h1>
-      <p class="lede">عکاسی استودیویی محصول، کپشن و سناریو ریلز، پاسخ سریع دایرکت و سیستم‌سازی فروش. درس اول هر مسیر رایگان است.</p>
-      <div class="cta-row">
-        <button type="button" class="btn mint pill" data-act="show-signup">شروع ثبت‌نام</button>
-        <button type="button" class="hero-gift" data-act="watch-first">هدیه‌ی ما به شما</button>
-      </div>
+    <h1>فضای کار و آکادمی فارسی برای <em>ادمین‌ها و آنلاین‌شاپ‌ها.</em></h1>
+    <p class="lede">عکاسی استودیویی محصول، کپشن و سناریو ریلز، پاسخ سریع دایرکت و سیستم‌سازی فروش. درس اول هر مسیر رایگان است.</p>
+    <div class="cta-row">
+      <button type="button" class="btn mint pill" data-act="show-signup">شروع ثبت‌نام</button>
+      <button type="button" class="hero-gift" data-act="watch-first">هدیه‌ی ما به شما</button>
     </div>
-    <div class="hero-stage">
-      <div class="hero-slot" id="hero-slot">
+  </div>
+  <div class="hero-showcase">
+    <div class="hero-slot" id="hero-slot">
+      <div class="studio-top">
+        <div class="studio-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="studio-switch slide-track" id="studio-switch" role="tablist" aria-label="مسیر فروش">
+          <span class="slide-pill" aria-hidden="true"></span>
+          <button type="button" class="on" data-studio="image" aria-pressed="true">عکاسی محصول</button>
+          <button type="button" data-studio="chat" aria-pressed="false">کپشن و ریلز</button>
+          <button type="button" data-studio="code" aria-pressed="false">سیستم فروش</button>
+        </div>
+      </div>
+      <div class="studio-grid">
         <div class="studio-photo">
           <img src="./assets/hero-studio.webp" width="1152" height="864" alt="عکاسی استودیویی سرم و عطر روی سنگ بازالت" decoding="async">
         </div>
-        <div class="studio-body">
-          <div class="studio-switch slide-track" id="studio-switch" role="tablist" aria-label="مسیر فروش">
-            <span class="slide-pill" aria-hidden="true"></span>
-            <button type="button" class="on" data-studio="image" aria-pressed="true">عکاسی محصول</button>
-            <button type="button" data-studio="chat" aria-pressed="false">کپشن و ریلز</button>
-            <button type="button" data-studio="code" aria-pressed="false">سیستم فروش</button>
+        <div class="studio-side">
+          <div class="studio-kpis">
+            <span id="studio-kpi">پیش‌نمایش زنده</span>
+            <span>۰ امتیاز</span>
+            <span class="studio-chip" id="studio-chip">عکاسی محصول</span>
           </div>
           <div class="studio-preview" id="studio-preview">
-            <small>پیش‌نمایش زنده</small>
-            <p id="studio-preview-text">عکاسی محصول: «عطر لوکس روی سنگ آتشفشانی خیس، نور لبه.»</p>
+            <small id="studio-preview-label">خروجی فضای کار</small>
+            <p id="studio-preview-text">عطر لوکس روی سنگ آتشفشانی خیس، نور لبه، پس‌زمینه تیره، بدون متن.</p>
           </div>
         </div>
       </div>
@@ -1455,8 +1571,12 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#f5f8ff}
 </div>
 <script>
 (function () {
-  const VERSION = "2.8.1";
+  const VERSION = "2.8.2";
   const CHANGELOG = [
+    { version: "2.8.2", notes: [
+      "صفحهٔ معرفی با نوار شناور شیشه‌ای، تیتر وسط‌چین و قاب پیش‌نمایش فضای کار بازطراحی شد.",
+      "منوی گوشی از بالا و به‌صورت شیشه‌ای باز می‌شود و مسیرها داخل آن جمع می‌شوند."
+    ] },
     { version: "2.8.1", notes: [
       "مسکات صفحهٔ معرفی برداشته شد و جایش عکس استودیویی محصول نشست.",
       "سه مسیر فروش زیر همان عکس با کلید کشویی انتخاب می‌شوند."
@@ -2648,11 +2768,26 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#f5f8ff}
     if (name === "image") { renderExplore(); renderTextPrompts(); }
     if (name === "pay") paintPay();
   }
+  function setLandMenu(open) {
+    const sheet = $("land-sheet");
+    const scrim = $("land-scrim");
+    const menuBtn = document.querySelector(".header-menu");
+    if (sheet) {
+      sheet.classList.toggle("is-open", !!open);
+      sheet.setAttribute("aria-hidden", open ? "false" : "true");
+    }
+    if (scrim) scrim.hidden = !open;
+    document.body.classList.toggle("land-menu-open", !!open);
+    if (menuBtn) {
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "بستن منو" : "منو");
+    }
+  }
   function closeOverlays() {
     const side = $("side"); if (side) side.classList.remove("open");
-    ["land-sheet", "land-scrim", "ver-sheet", "ver-scrim", "pwa-sheet", "pwa-scrim", "explore-sheet", "explore-scrim", "checkout-modal", "checkout-scrim"].forEach((id) => { const el = $(id); if (el) el.hidden = true; });
+    setLandMenu(false);
+    ["ver-sheet", "ver-scrim", "pwa-sheet", "pwa-scrim", "explore-sheet", "explore-scrim", "checkout-modal", "checkout-scrim"].forEach((id) => { const el = $(id); if (el) el.hidden = true; });
     document.body.classList.remove("overlay-open");
-    const menuBtn = document.querySelector(".header-menu"); if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
     closeCountries();
   }
   function enterApp() {
@@ -4007,13 +4142,10 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#f5f8ff}
       document.body.classList.toggle("calm");
       if ($("set-calm")) $("set-calm").checked = document.body.classList.contains("calm");
     }
-    else if (act === "close-sheet") { $("land-sheet").hidden = true; $("land-scrim").hidden = true; document.body.classList.remove("overlay-open"); const menuBtn = document.querySelector(".header-menu"); if (menuBtn) menuBtn.setAttribute("aria-expanded", "false"); }
+    else if (act === "close-sheet") { setLandMenu(false); }
     else if (act === "toggle-land-nav") {
-      const open = $("land-sheet").hidden;
-      $("land-sheet").hidden = !open; $("land-scrim").hidden = !open;
-      document.body.classList.toggle("overlay-open", open);
+      setLandMenu(!$("land-sheet").classList.contains("is-open"));
       document.querySelector(".land-header").classList.remove("hide");
-      node.setAttribute("aria-expanded", open ? "true" : "false");
     }
     else if (act === "toggle-side") { if (window.innerWidth < 901) $("side").classList.toggle("open"); }
     else if (act === "toggle-side-rail") { if (window.innerWidth >= 761) setSideRail(document.documentElement.dataset.side !== "rail"); }
@@ -4162,10 +4294,11 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#f5f8ff}
     const countryPanel2 = $("country-panel-2");
     if (countryPanel2 && !event.target.closest("#country2")) countryPanel2.hidden = true;
     const scroll = event.target.closest("[data-scroll]");
-    if (scroll) { event.preventDefault(); const nav = $("land-nav"); if (nav) nav.classList.remove("open"); $("land-sheet").hidden = true; $("land-scrim").hidden = true; document.body.classList.remove("overlay-open"); const menuBtn = document.querySelector(".header-menu"); if (menuBtn) menuBtn.setAttribute("aria-expanded", "false"); scrollToSection(scroll.getAttribute("data-scroll")); return; }
+    if (scroll) { event.preventDefault(); const nav = $("land-nav"); if (nav) nav.classList.remove("open"); setLandMenu(false); scrollToSection(scroll.getAttribute("data-scroll")); return; }
     const act = event.target.closest("[data-act]");
     if (act) {
       if (act.getAttribute("data-act") !== "do-login") event.preventDefault();
+      if (act.closest("#land-sheet")) setLandMenu(false);
       run(act.getAttribute("data-act"), act);
     }
   });
@@ -4225,7 +4358,7 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#f5f8ff}
   $("user-search").addEventListener("input", renderAdmin);
   $("set-calm").addEventListener("change", () => document.body.classList.toggle("calm", $("set-calm").checked));
   $("set-tips").addEventListener("change", () => { try { localStorage.setItem("roham_tips", $("set-tips").checked ? "1" : "0"); } catch (e) {} toast($("set-tips").checked ? "نکته‌ها روشن شد." : "نکته‌ها خاموش شد."); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeCountries(); const nav = $("land-nav"); if (nav) nav.classList.remove("open"); if ($("checkout-modal") && !$("checkout-modal").hidden) closeCheckout(); if ($("land-sheet") && !$("land-sheet").hidden) { $("land-sheet").hidden = true; $("land-scrim").hidden = true; document.body.classList.remove("overlay-open"); const menuBtn = document.querySelector(".header-menu"); if (menuBtn) menuBtn.setAttribute("aria-expanded", "false"); } } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeCountries(); const nav = $("land-nav"); if (nav) nav.classList.remove("open"); if ($("checkout-modal") && !$("checkout-modal").hidden) closeCheckout(); if ($("land-sheet") && $("land-sheet").classList.contains("is-open")) setLandMenu(false); } });
   document.addEventListener("focusin", (e) => {
     const el = e.target;
     if (!el || window.innerWidth > 980) return;
@@ -4263,11 +4396,11 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#f5f8ff}
     nums.forEach((n, i) => n.classList.toggle("on", head >= i * 100 / (nums.length - 1)));
   }
   let lastY = 0;
-  window.addEventListener("resize", () => { drawSnake(); paintSlides(); if (window.innerWidth >= 901 && $("land-sheet") && !$("land-sheet").hidden) { $("land-sheet").hidden = true; $("land-scrim").hidden = true; document.body.classList.remove("overlay-open"); const menuBtn = document.querySelector(".header-menu"); if (menuBtn) menuBtn.setAttribute("aria-expanded", "false"); } });
+  window.addEventListener("resize", () => { drawSnake(); paintSlides(); if (window.innerWidth >= 901 && $("land-sheet") && $("land-sheet").classList.contains("is-open")) setLandMenu(false); });
   window.addEventListener("scroll", () => {
     const header = document.querySelector(".land-header");
     const y = window.scrollY || 0;
-    const sheetOpen = $("land-sheet") && !$("land-sheet").hidden;
+    const sheetOpen = $("land-sheet") && $("land-sheet").classList.contains("is-open");
     if (header && !$("landing").hidden) {
       const focused = header.contains(document.activeElement);
       header.classList.remove("hide");
@@ -4281,10 +4414,11 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#f5f8ff}
     const preview = $("studio-preview-text");
     if (!track || !preview) return;
     const prompts = {
-      image: "عکاسی محصول: «عطر لوکس روی سنگ آتشفشانی خیس، نور لبه.»",
-      chat: "کپشن و ریلز: «برای کرم آبرسان یک کپشن فروش و قلاب ریلز بنویس.»",
-      code: "سیستم فروش: «جواب دایرکت قیمت و پیگیری سفارش را آماده کن.»"
+      image: "عطر لوکس روی سنگ آتشفشانی خیس، نور لبه، پس‌زمینه تیره، بدون متن.",
+      chat: "کرم آبرسان بعد از دو ساعت برق نمی‌اندازد. یک فایده، یک دلیل اعتماد، و دعوت به دایرکت.",
+      code: "قیمت، موجودی و ارسال را کوتاه بگو و قدم بعد را برای ثبت سفارش روشن کن."
     };
+    const chips = { image: "عکاسی محصول", chat: "کپشن و ریلز", code: "سیستم فروش" };
     track.querySelectorAll("button").forEach((btn) => {
       btn.addEventListener("click", () => {
         track.querySelectorAll("button").forEach((b) => {
@@ -4293,6 +4427,7 @@ html[data-theme="light"] .text-prompt-cover .prompt-cat{color:#f5f8ff}
           b.setAttribute("aria-pressed", on ? "true" : "false");
         });
         preview.textContent = prompts[btn.dataset.studio] || preview.textContent;
+        if ($("studio-chip")) $("studio-chip").textContent = chips[btn.dataset.studio] || $("studio-chip").textContent;
         paintSlide(track);
       });
     });
