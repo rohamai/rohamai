@@ -1,12 +1,12 @@
 # رهام AI
 
-Static Persian site for GitHub Pages: `index.html`, `assets/demo.mp4` (shared lesson sample), and `assets/product-tour.mp4` (kept for the sign-in still). Styles and script live in `index.html`. Headings use Mikhak and body/UI text uses Estedad; both OFL-1.1 variable WOFF2 files are bundled in `assets/fonts/` for offline PWA use. The landing hero shows a local studio product photo (`assets/hero-studio.webp`) in a navy `#0c1424` card, with a sliding selector for product photography, captions, and shop systems. Sign-in and sign-up share one `#0c1424` card with a sliding switch.
+Static Persian site for GitHub Pages: `index.html`, `assets/demo.mp4` (shared lesson sample), and `assets/product-tour.mp4` (kept for the sign-in still). Styles and script live in `index.html`. Headings use Mikhak and body/UI text uses Estedad; both OFL-1.1 variable WOFF2 files are bundled in `assets/fonts/` for offline PWA use. The landing hero shows a local studio product photo (`assets/hero-studio.webp`) in a `#0b0f18` card, with a sliding selector for product photography, captions, and shop systems. Sign-in and sign-up share one `#0b0f18` card with a sliding switch.
 
 Roham AI is the Persian workspace and academy for online shops and page admins: captions, Reels, DMs, product photography, and shop systems. Progress, XP, streaks, daily missions, and badges stay in `localStorage`.
 
 `manifest.webmanifest`, `sw.js`, and the prism icons make the site installable. Paths are relative so GitHub Pages can serve them from `/rohamai/`. Product-photo prompt images live in `assets/explore/`, text-prompt category covers live in `assets/prompts/`, and blog covers live in `assets/blog/`; all are cached with the app shell.
 
-Sections change with the URL hash (`#home`, `#chat`, `#image`, `#code`, `#assistant`, `#blogs`, `#plans`, `#admin`). That does not reload the page. The canvas stays a calm `#050914` field with a faint line motif.
+Sections change with the URL hash (`#home`, `#chat`, `#image`, `#code`, `#assistant`, `#blogs`, `#plans`, `#admin`). That does not reload the page. The canvas stays a calm `#05070a` field with a faint line motif.
 
 On a phone, a floating pill dock sits above the bottom edge for خانه، دوره‌ها، گفتگو، پرامپت‌ها، and پروفایل. Laptop navigation stays in the header and the side column. On a laptop, a small button at the top of that side column collapses it to a slim icon rail; the choice is kept in `localStorage`.
 
