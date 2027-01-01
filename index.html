@@ -904,6 +904,59 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
   .card:hover,.text-prompt:hover,.station:hover,.mini button.card:hover,.btn:active,.hero-gift:active{transform:none}
   .checkout-modal:not([hidden]),.checkout-modal.is-leaving,.explore-sheet:not([hidden]),.pwa-sheet:not([hidden]),.ver-sheet:not([hidden]){animation:none}
 }
+.hero-proof{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.proof-avatars{display:flex;align-items:center}
+.proof-avatars span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;margin-inline-start:-8px;border:2px solid var(--bg);background:var(--badge);color:var(--badge-ico);font-size:.68rem;font-weight:800}
+.proof-avatars span:first-child{margin-inline-start:0}
+.proof-line{margin:0;color:var(--secondary);font-size:.86rem;font-weight:700}
+.demo-try{padding-top:28px}
+.demo-card{display:grid;gap:14px;max-width:760px;margin-inline:auto}
+.demo-block{display:grid;gap:8px}
+.demo-label{color:var(--secondary);font-size:.92rem;font-weight:700}
+.demo-chips{display:flex;flex-wrap:wrap;gap:8px}
+.demo-chips button{min-height:44px;padding:0 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--heading);font-weight:700;transition:transform 120ms ease-out,background 200ms cubic-bezier(.2,.8,.2,1),border-color 200ms cubic-bezier(.2,.8,.2,1)}
+.demo-chips button:active{transform:scale(.97)}
+.demo-chips button.on{background:var(--accent);color:#fff;border-color:transparent}
+.demo-tries{margin:0}
+.demo-skel{display:grid;gap:8px}
+.demo-skel i{display:block;height:14px;border-radius:999px;background:linear-gradient(90deg,var(--soft),var(--pill),var(--soft));background-size:200% 100%;animation:demo-shimmer 600ms linear infinite}
+.demo-skel i:nth-child(2){width:86%}
+.demo-skel i:nth-child(3){width:64%}
+@keyframes demo-shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+.demo-result{display:grid;gap:10px;padding:14px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.demo-result small{color:var(--link);font-family:var(--font-display);font-weight:800}
+.demo-result p{margin:0;color:var(--heading);line-height:1.75;white-space:pre-wrap}
+.demo-nudge{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.demo-nudge p{margin:0;font-weight:700;color:var(--heading)}
+.demo-nudge .btn{flex:none;min-height:44px}
+.proof-strip{padding:8px 0 4px}
+.proof-grid{display:grid;gap:10px}
+.proof-card{display:grid;gap:6px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);min-height:100%}
+.proof-card header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.proof-card b{color:var(--heading)}
+.proof-card .sample-badge{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:999px;background:var(--badge);color:var(--badge-ico);font-size:.72rem;font-weight:800}
+.proof-card p{margin:0;color:var(--text);line-height:1.75}
+.proof-card small{color:var(--secondary);font-weight:700}
+.signup-more{display:grid;gap:12px}
+.signup-more-btn{justify-self:start;min-height:44px}
+.signup-note{margin:0;font-size:.86rem}
+.onboard{display:grid;gap:10px}
+.onboard-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.onboard-head h3{margin:0}
+.onboard-head span{font-weight:800;color:var(--link)}
+.onboard-meter span{width:28%}
+.onboard-steps{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.onboard-steps li{display:flex;align-items:center;gap:8px;min-height:32px;color:var(--secondary);font-weight:700}
+.onboard-steps li.done{color:var(--heading)}
+.prog-next,.course-next{margin:0;color:var(--link);font-weight:700;font-size:.86rem}
+@media(min-width:761px){.proof-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+  .demo-nudge{flex-direction:column;align-items:stretch}
+  .demo-nudge .btn,.demo-card .btn.mint{width:100%;min-height:48px}
+  .demo-chips button{flex:1 1 calc(50% - 8px)}
+}
+html[data-theme="light"] .demo-result,html[data-theme="light"] .proof-card,html[data-theme="light"] .demo-nudge{background:#ffffff;border-color:rgba(15,23,42,.08)}
+@media(prefers-reduced-motion:reduce){.demo-skel i{animation:none}}
 </style>
 </head>
 <body>
@@ -989,7 +1042,18 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
       <button type="button" class="btn mint pill" data-act="show-signup">شروع ثبت‌نام</button>
       <button type="button" class="hero-gift" data-act="watch-first">هدیه‌ی ما به شما</button>
     </div>
+    <!-- replace with real testimonials -->
+    <div class="hero-proof" id="hero-proof" aria-label="نظرهای نمونه">
+      <div class="proof-avatars" id="proof-avatars" aria-hidden="true"></div>
+      <p class="proof-line" id="proof-line">نمونه‌ی نظر فروشنده‌ها — هنوز واقعی نیست</p>
+    </div>
   </div>
+  <!-- replace with real testimonials -->
+  <section class="proof-strip" id="proof-strip">
+    <div class="wrap">
+      <div class="proof-grid" id="proof-grid"></div>
+    </div>
+  </section>
   <div class="hero-showcase">
     <div class="hero-slot" id="hero-slot">
       <div class="studio-top">
@@ -1024,6 +1088,47 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
       </div>
     </div>
   </div>
+
+  <section class="section demo-try" id="try-demo">
+    <div class="wrap">
+      <h2 class="display">همین الان امتحانش کن — بدون ثبت‌نام</h2>
+      <p class="muted">نوع فروشگاه را انتخاب کن، نام محصول را بنویس و یک خروجی کوتاه بگیر. سه بار رایگان است.</p>
+      <div class="card pad demo-card">
+        <div class="demo-block">
+          <span class="demo-label">نوع فروشگاه</span>
+          <div class="demo-chips" id="demo-shops" role="group" aria-label="نوع فروشگاه">
+            <button type="button" class="on" data-act="demo-shop" data-shop="پوشاک">پوشاک</button>
+            <button type="button" data-act="demo-shop" data-shop="آرایشی">آرایشی</button>
+            <button type="button" data-act="demo-shop" data-shop="کافه/غذا">کافه/غذا</button>
+            <button type="button" data-act="demo-shop" data-shop="زیورآلات">زیورآلات</button>
+            <button type="button" data-act="demo-shop" data-shop="دیجیتال">دیجیتال</button>
+          </div>
+        </div>
+        <label class="field"><span>نام محصول</span><input id="demo-product" value="مانتو لینن کرم" autocomplete="off"></label>
+        <div class="demo-block">
+          <span class="demo-label">هدف</span>
+          <div class="demo-chips" id="demo-goals" role="group" aria-label="هدف خروجی">
+            <button type="button" class="on" data-act="demo-goal" data-goal="caption">کپشن اینستاگرام</button>
+            <button type="button" data-act="demo-goal" data-goal="reels">ایده ریلز</button>
+            <button type="button" data-act="demo-goal" data-goal="dm">پاسخ دایرکت</button>
+            <button type="button" data-act="demo-goal" data-goal="photo">پرامپت عکاسی محصول</button>
+          </div>
+        </div>
+        <button type="button" class="btn mint" id="demo-build" data-act="demo-build">بساز</button>
+        <p class="muted demo-tries" id="demo-tries">۳ تلاش رایگان مانده</p>
+        <div class="demo-skel" id="demo-skel" hidden aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="demo-result" id="demo-result" hidden>
+          <small id="demo-result-label">خروجی نمونه</small>
+          <p id="demo-result-text"></p>
+          <button type="button" class="btn ghost" data-act="demo-copy">کپی نتیجه</button>
+        </div>
+        <div class="demo-nudge" id="demo-nudge" hidden>
+          <p>نتیجه رو دوست داشتی؟ درس اول رایگانه</p>
+          <button type="button" class="btn mint" data-act="show-signup">شروع ثبت‌نام</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <div class="land-band">
   <section class="section" id="features"><div class="wrap reveal">
@@ -1224,15 +1329,18 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
       <a class="brand" href="#top" data-act="go-landing" aria-label="رهام AI"><img class="brand-logo" src="./icon-192.png" width="38" height="38" alt="رهام AI"></a>
     </div>
     <h1>حسابت را بساز</h1>
-    <div class="su-mode" id="su-mode" role="tablist" aria-label="ایمیل یا شماره">
-      <span class="slide-pill" aria-hidden="true"></span>
-      <button type="button" class="on" id="su-tab-email" data-act="su-email">ایمیل</button>
-      <button type="button" id="su-tab-phone" data-act="su-phone">شماره</button>
-    </div>
     <form id="signup-form" class="stack" action="#signup" novalidate onsubmit="return false">
-      <label class="field"><span>نام</span><input id="su-name" autocomplete="name" placeholder="مثلاً سارا"></label>
-      <label class="field" id="su-email-field"><span>ایمیل</span><input id="su-email" class="ltr" type="text" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
-      <div class="field" id="su-phone-wrap" hidden><span>شمارهٔ موبایل</span>
+      <label class="field"><span>نام کامل</span><input id="su-name" autocomplete="name" placeholder="مثلاً سارا محمدی"></label>
+      <label class="field"><span>ایمیل یا موبایل</span><input id="su-id" class="ltr" type="text" inputmode="text" autocomplete="username" placeholder="you@example.com یا 0912..."></label>
+      <input id="su-email" type="hidden">
+      <input id="su-phone" type="hidden">
+      <div class="su-mode" id="su-mode" hidden role="tablist" aria-label="ایمیل یا شماره">
+        <span class="slide-pill" aria-hidden="true"></span>
+        <button type="button" class="on" id="su-tab-email" data-act="su-email">ایمیل</button>
+        <button type="button" id="su-tab-phone" data-act="su-phone">شماره</button>
+      </div>
+      <div id="su-email-field" hidden></div>
+      <div class="field" id="su-phone-wrap" hidden>
         <div class="phone-row">
           <div class="country" id="country2">
             <button type="button" class="country-btn" data-act="toggle-country2" aria-expanded="false"><span id="country-label-2">🇮🇷 +98</span><span>▾</span></button>
@@ -1241,15 +1349,18 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
               <ul class="country-list" id="country-list-2"></ul>
             </div>
           </div>
-          <input id="su-phone" class="ltr" inputmode="tel" placeholder="912 123 4567">
         </div>
       </div>
       <label class="field"><span>رمز عبور</span><span class="pass"><input id="su-pass" type="password" autocomplete="new-password"><button type="button" class="eye" data-act="toggle-pass" data-target="su-pass" aria-label="نمایش رمز"><span class="ico" data-ico="eye"></span></button></span></label>
-      <ul class="rules" id="rules"><li data-rule="len">حداقل ۸ نویسه</li><li data-rule="letter">حداقل یک حرف</li><li data-rule="digit">حداقل یک رقم</li><li data-rule="phone">شبیه شماره نباشد</li></ul>
-      <label class="field"><span>تکرار رمز عبور</span><input id="su-pass2" type="password" autocomplete="new-password"></label>
-      <label class="check"><input id="su-terms" type="checkbox"> <span>قوانین استفاده از نسخهٔ نمایشی رهام را خوانده‌ام.</span></label>
-      <button type="button" class="linkish" data-act="show-terms">خواندن قوانین</button>
-      <div id="terms-box" class="terms" hidden><p>حساب فقط در همین مرورگر می‌ماند. پرداخت با کارت‌به‌کارت است و بعد از آن یک کد فعال‌سازی وارد می‌کنی. شماره کارت رسمی در این صفحه منتشر نشده است.</p><button type="button" class="btn ghost" data-act="hide-terms">بستن قوانین</button></div>
+      <button type="button" class="linkish signup-more-btn" data-act="toggle-signup-more" aria-expanded="false" aria-controls="signup-more">اطلاعات بیشتر (اختیاری)</button>
+      <div id="signup-more" class="signup-more" hidden>
+        <ul class="rules" id="rules"><li data-rule="len">حداقل ۸ نویسه</li><li data-rule="letter">حداقل یک حرف</li><li data-rule="digit">حداقل یک رقم</li><li data-rule="phone">شبیه شماره نباشد</li></ul>
+        <label class="field"><span>تکرار رمز عبور</span><input id="su-pass2" type="password" autocomplete="new-password"></label>
+        <label class="check"><input id="su-terms" type="checkbox"> <span>قوانین استفاده از نسخهٔ نمایشی رهام را خوانده‌ام.</span></label>
+        <button type="button" class="linkish" data-act="show-terms">خواندن قوانین</button>
+        <div id="terms-box" class="terms" hidden><p>حساب فقط در همین مرورگر می‌ماند. پرداخت با کارت‌به‌کارت است و بعد از آن یک کد فعال‌سازی وارد می‌کنی. شماره کارت رسمی در این صفحه منتشر نشده است.</p><button type="button" class="btn ghost" data-act="hide-terms">بستن قوانین</button></div>
+      </div>
+      <p class="muted signup-note">با ساخت حساب، قوانین نسخهٔ نمایشی را می‌پذیری.</p>
       <button class="btn mint full" type="button" id="signup-submit" data-act="do-signup">ادامه و ساخت حساب</button>
       <p class="muted" style="text-align:center">قبلاً ثبت‌نام کرده‌ای؟ <button type="button" class="linkish" data-act="show-signin">وارد شو</button></p>
       <p id="signup-error" class="err" role="alert"></p>
@@ -1323,6 +1434,11 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
         </article>
       </div>
       <div class="home-rest">
+      <div class="card pad onboard" id="onboard-card">
+        <div class="onboard-head"><h3>شروع کار با رهام</h3><span id="onboard-pct">۲۵٪</span></div>
+        <div class="meter onboard-meter" aria-hidden="true"><span id="onboard-bar"></span></div>
+        <ol class="onboard-steps" id="onboard-steps"></ol>
+      </div>
       <div class="card hello" id="home-hello"><h2 id="greet">به رهام خوش آمدی</h2><p class="muted" id="dash-plan">پلن رایگان</p><p class="muted" id="dash-quota"></p><p id="dash-next">قدم بعد: درس اول مسیر فروش در دایرکت.</p><p class="streak-pill" id="dash-streak">🔥 ۰ روز پیاپی</p></div>
       <div class="card pad game-board" id="dash-game">
         <div class="game-head"><h3 id="dash-level-name">تازه‌کار پیج</h3><span class="xp-pill" id="dash-xp">۰ امتیاز</span></div>
@@ -1670,8 +1786,12 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
 </div>
 <script>
 (function () {
-  const VERSION = "2.8.3";
+  const VERSION = "2.8.4";
   const CHANGELOG = [
+    { version: "2.8.4", notes: [
+      "قبل از ثبت‌نام می‌شود یک خروجی نمونه ساخت و سه بار رایگان امتحان کرد.",
+      "فرم ثبت‌نام کوتاه‌تر شد و نوار پیشرفت شروع کار از همان اول کمی پر است."
+    ] },
     { version: "2.8.3", notes: [
       "خوانایی متن در پوستهٔ تیره و روشن بالاتر رفت و تیترها با فاصلهٔ خطی متعادل‌تر دیده می‌شوند.",
       "پیش‌نمایش فضای کار دو ستون هم‌تراز دارد و دکمه‌ها با بازخورد کوتاه لمسی پاسخ می‌دهند."
@@ -3056,7 +3176,7 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
   }
   function ruleState() {
     const pass = $("su-pass").value || "";
-    const phone = ($("su-phone").value || "").replace(/\D/g, "");
+    const phone = (($("su-phone") && $("su-phone").value) || ($("su-id") && $("su-id").value) || "").replace(/\D/g, "");
     return { len: pass.length >= 8, letter: /[A-Za-zآ-ی]/.test(pass), digit: /\d/.test(pass), phone: pass.length > 0 && pass.replace(/\D/g,"") !== phone };
   }
   function paintRules() {
@@ -3066,15 +3186,21 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
   }
   function setSignupMode(mode) {
     signupMode = mode === "phone" ? "phone" : "email";
-    $("su-tab-email").classList.toggle("on", signupMode === "email");
-    $("su-tab-phone").classList.toggle("on", signupMode === "phone");
-    $("su-tab-email").classList.remove("mint");
-    $("su-tab-phone").classList.remove("mint");
-    paintSlide($("su-mode"));
-    $("su-email-field").hidden = signupMode !== "email";
-    $("su-phone-wrap").hidden = signupMode !== "phone";
-    if ($("su-email")) $("su-email").disabled = signupMode !== "email";
-    if ($("su-phone")) $("su-phone").disabled = signupMode !== "phone";
+    if ($("su-tab-email")) $("su-tab-email").classList.toggle("on", signupMode === "email");
+    if ($("su-tab-phone")) $("su-tab-phone").classList.toggle("on", signupMode === "phone");
+    if ($("su-tab-email")) $("su-tab-email").classList.remove("mint");
+    if ($("su-tab-phone")) $("su-tab-phone").classList.remove("mint");
+    if ($("su-mode")) paintSlide($("su-mode"));
+    if ($("su-email-field")) $("su-email-field").hidden = true;
+    if ($("su-phone-wrap")) $("su-phone-wrap").hidden = true;
+  }
+  function syncSignupId() {
+    const raw = (($("su-id") && $("su-id").value) || "").trim();
+    const emailLike = raw.indexOf("@") >= 0;
+    signupMode = emailLike ? "email" : "phone";
+    if ($("su-email")) $("su-email").value = emailLike ? raw : "";
+    if ($("su-phone")) $("su-phone").value = emailLike ? "" : raw;
+    return raw;
   }
   let signupTask = null;
   function submitSignup() {
@@ -3089,10 +3215,12 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
     try {
     await usersReady;
     const name = $("su-name").value.trim();
-    const email = signupMode === "email" ? $("su-email").value.trim() : "";
-    const phone = signupMode === "phone" ? canonPhone($("su-phone").value, dial2) : "";
+    const rawId = syncSignupId();
+    const email = signupMode === "email" ? rawId : "";
+    const phone = signupMode === "phone" ? canonPhone(rawId, dial2 || "+98") : "";
     const pass = ($("su-pass").value || "").trim();
-    const pass2 = ($("su-pass2").value || "").trim();
+    const moreOpen = $("signup-more") && !$("signup-more").hidden;
+    const pass2 = moreOpen ? (($("su-pass2") && $("su-pass2").value) || "").trim() : pass;
     const err = $("signup-error"); err.textContent = "";
     if (email.toLowerCase() === ADMIN_EMAIL) {
       if ($("login-id")) $("login-id").value = email;
@@ -3103,11 +3231,12 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
     }
     const rules = paintRules();
     if (!name) { err.textContent = "نام را بنویس."; return; }
+    if (!rawId) { err.textContent = "ایمیل یا موبایل را بنویس."; return; }
     if (signupMode === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "ایمیل معتبر نیست."; return; }
     if (signupMode === "phone" && !phone) { err.textContent = "شماره را وارد کن."; return; }
     if (!rules.len || !rules.letter || !rules.digit || !rules.phone) { err.textContent = "رمز هنوز شرط‌ها را رد نکرده است."; return; }
     if (pass !== pass2) { err.textContent = "تکرار رمز یکسان نیست."; return; }
-    if (!$("su-terms").checked) { err.textContent = "اول قوانین را بپذیر."; return; }
+    if (moreOpen && $("su-terms") && !$("su-terms").checked) { err.textContent = "اول قوانین را بپذیر."; return; }
     if (email && byEmail(email)) { err.textContent = "این ایمیل قبلاً ثبت شده است."; return; }
     if (phone && byPhone(phone)) { err.textContent = "این شماره قبلاً ثبت شده است."; return; }
     const user = { id: uid(), name, email, phone, plan: "رایگان", billing: "", ownedCourses: [], pending: pendingPlan ? { plan: pendingPlan, courseId: pendingCourse || "", billing: pendingBilling || "", at: new Date().toISOString() } : null, createdAt: new Date().toISOString(), passwordHash: await sha256Hex(pass), avatar: "" };
@@ -3698,6 +3827,7 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
     }
     paintLevel();
     paintGame();
+    paintOnboard();
     if (!challengeTimer) rememberChallenge();
     const box = $("dash-progress");
     if (!box) return;
@@ -3712,9 +3842,13 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
       const meta = document.createElement("p"); meta.className = "muted";
       meta.textContent = (courseOpen(course) ? "دوره باز است" : "فقط درس اول باز است") + (started ? " · شروع شده" : " · هنوز شروع نشده") + " · " + fa.format(done) + " از " + fa.format(course.lessons.length);
       const meter = document.createElement("div"); meter.className = "meter";
-      const fill = document.createElement("span"); fill.style.width = Math.round(done / course.lessons.length * 100) + "%";
+      const fill = document.createElement("span");
+      const pct = Math.max(12, Math.round(done / course.lessons.length * 100));
+      fill.style.width = pct + "%";
       meter.append(fill);
-      art.append(title, sub, meta, meter); box.append(art);
+      const nextStep = document.createElement("p"); nextStep.className = "prog-next";
+      nextStep.textContent = done ? "قدم بعد: درس بعدی همین مسیر" : "قدم بعد: درس اول رایگان همین مسیر";
+      art.append(title, sub, meta, meter, nextStep); box.append(art);
     });
   }
   function findCourse(id) { return COURSES.find((c) => c.id === id) || null; }
@@ -3748,10 +3882,13 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
       const done = course.lessons.filter((lesson) => prog.done.indexOf(lesson.id) >= 0).length;
       const meta = document.createElement("p"); meta.textContent = fa.format(done) + " از " + fa.format(course.lessons.length) + " درس تمام‌شده";
       const meter = document.createElement("div"); meter.className = "meter";
-      const fill = document.createElement("span"); fill.style.width = Math.round(done / course.lessons.length * 100) + "%";
+      const fill = document.createElement("span");
+      fill.style.width = Math.max(12, Math.round(done / course.lessons.length * 100)) + "%";
       meter.append(fill);
+      const nextStep = document.createElement("p"); nextStep.className = "course-next";
+      nextStep.textContent = done ? "قدم بعد: ادامهٔ همین مسیر" : "قدم بعد: درس اول رایگان";
       const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.dataset.act = "open-course"; b.dataset.course = course.id; b.textContent = "درس‌ها";
-      art.append(h, sub, p, meta, meter, b); board.append(art);
+      art.append(h, sub, p, meta, meter, nextStep, b); board.append(art);
     });
   }
   let currentLessonId = "";
@@ -4246,6 +4383,18 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
     else if (act === "checkout-go-courses") { closeCheckout(); if ($("app").hidden) enterApp(); openPanel("courses"); }
     else if (act === "su-email") setSignupMode("email");
     else if (act === "su-phone") setSignupMode("phone");
+    else if (act === "toggle-signup-more") {
+      const box = $("signup-more");
+      const btn = node;
+      if (box) {
+        box.hidden = !box.hidden;
+        btn.setAttribute("aria-expanded", box.hidden ? "false" : "true");
+      }
+    }
+    else if (act === "demo-shop") setDemoShop(node);
+    else if (act === "demo-goal") setDemoGoal(node);
+    else if (act === "demo-build") buildDemo();
+    else if (act === "demo-copy") copyDemoResult();
     else if (act === "issue-code") {
       const list = readCodes();
       const code = "RH" + Math.random().toString(36).slice(2, 8).toUpperCase();
@@ -4468,7 +4617,8 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
     saveSession(); paintWho(); paintProfile(); toast("پروفایل ذخیره شد.");
   });
   $("su-pass").addEventListener("input", paintRules);
-  $("su-phone").addEventListener("input", paintRules);
+  if ($("su-phone")) $("su-phone").addEventListener("input", paintRules);
+  if ($("su-id")) $("su-id").addEventListener("input", () => { syncSignupId(); paintRules(); });
   const countrySearch = $("country-search");
   if (countrySearch) countrySearch.addEventListener("input", () => fillCountries("country-list", "country-search", 1));
   const countrySearch2 = $("country-search-2");
@@ -4620,7 +4770,175 @@ html[data-theme="light"] .btn.mint{color:#ffffff}
   }
   watchReveal();
 
+  const DEMO_LIMIT = 3;
+  const DEMO_KEY = "roham_demo_tries";
+  const DEMO_DONE_KEY = "roham_demo_done";
+  const PROOF_AVATARS = ["نم", "صف", "آز", "کا"];
+  const PROOF_CARDS = [
+    { handle: "@page_name", shop: "پوشاک", result: "نمونه: کپشن کوتاه برای یک مانتو، با دعوت به دایرکت." },
+    { handle: "@page_name", shop: "آرایشی", result: "نمونه: ایدهٔ ریلز ۱۵ ثانیه‌ای برای معرفی یک سرم." },
+    { handle: "@page_name", shop: "کافه/غذا", result: "نمونه: پاسخ دایرکت برای سؤال قیمت و ساعت ارسال." }
+  ];
+  const DEMO_COPY = {
+    "پوشاک": {
+      caption: (p) => p + " امروز روی تن نشست، سبک و مرتب.\nاگر سایز یا رنگ دیگری می‌خواهی، در دایرکت بپرس.",
+      reels: (p) => "ایده ریلز: ۳ ثانیه قلاب با نمای نزدیک " + p + "، بعد چرخش روی تن، آخر دعوت به دایرکت برای موجودی.",
+      dm: (p) => "سلام، " + p + " موجود است. سایز و رنگ را بگو تا قیمت و زمان ارسال را دقیق بفرستم.",
+      photo: (p) => "عکاسی محصول از " + p + " روی سطح خنثی، نور نرم پنجره، پس‌زمینه خلوت، بدون متن و لوگو."
+    },
+    "آرایشی": {
+      caption: (p) => p + " برای روتین صبحگاهی؛ بافت سبک، بدون حس سنگینی.\nاگر پوستت حساس است، قبل از خرید در دایرکت بپرس.",
+      reels: (p) => "ایده ریلز: قطرهٔ " + p + " روی دست، پخش آرام، یک فایده در متن روی تصویر، دعوت به دایرکت.",
+      dm: (p) => "سلام، " + p + " برای استفادهٔ روزانه است. نوع پوست را بگو تا روش مصرف کوتاه را بفرستم.",
+      photo: (p) => "عکاسی محصول از " + p + " روی سنگ روشن، نور لبه، بازتاب ملایم شیشه، پس‌زمینه تیره، بدون متن."
+    },
+    "کافه/غذا": {
+      caption: (p) => p + " تازه آماده شده؛ گرم، مرتب، مناسب همین امروز.\nبرای سفارش یا ارسال، در دایرکت پیام بده.",
+      reels: (p) => "ایده ریلز: بخار " + p + " در ۳ ثانیه اول، بعد نمای میز، آخر ساعت کاری و دعوت به سفارش.",
+      dm: (p) => "سلام، " + p + " امروز موجود است. ارسال یا حضوری را بگو تا زمان آماده‌سازی را اعلام کنم.",
+      photo: (p) => "عکاسی غذا از " + p + " از زاویه ۴۵ درجه، نور طبیعی کنار پنجره، ظرف ساده، بدون متن روی تصویر."
+    },
+    "زیورآلات": {
+      caption: (p) => p + " با جزئیات ظریف و درخشش آرام.\nاگر اندازه یا هدیه مدنظرت است، در دایرکت بپرس.",
+      reels: (p) => "ایده ریلز: برق " + p + " در نور، نمای نزدیک قفل، بعد روی دست، دعوت به دایرکت برای موجودی.",
+      dm: (p) => "سلام، " + p + " موجود است. اندازه و رنگ فلز را بگو تا قیمت نهایی را بفرستم.",
+      photo: (p) => "عکاسی محصول از " + p + " روی مخمل تیره، نور نقطه‌ای نرم، پس‌زمینه خلوت، بدون متن و لوگو."
+    },
+    "دیجیتال": {
+      caption: (p) => p + " برای کار روزانه؛ ساده، سریع، بدون شلوغی اضافه.\nاگر مدل یا گارانتی مهم است، در دایرکت بپرس.",
+      reels: (p) => "ایده ریلز: باز کردن جعبهٔ " + p + "، یک قابلیت اصلی، بعد دعوت به دایرکت برای موجودی.",
+      dm: (p) => "سلام، " + p + " موجود است. مدل و رنگ را بگو تا قیمت و زمان ارسال را بفرستم.",
+      photo: (p) => "عکاسی محصول از " + p + " روی میز تیره، نور کنترل‌شده، بازتاب کم، پس‌زمینه خلوت، بدون متن."
+    }
+  };
+  let demoShop = "پوشاک";
+  let demoGoal = "caption";
+  function demoTries() {
+    try { return Math.max(0, Number(localStorage.getItem(DEMO_KEY) || "0") || 0); } catch (e) { return 0; }
+  }
+  function demoDone() {
+    try { return localStorage.getItem(DEMO_DONE_KEY) === "1" || demoTries() > 0; } catch (e) { return demoTries() > 0; }
+  }
+  function paintDemoTries() {
+    const left = Math.max(0, DEMO_LIMIT - demoTries());
+    const el = $("demo-tries");
+    if (el) el.textContent = left ? fa.format(left) + " تلاش رایگان مانده" : "سه تلاش رایگان تمام شد. برای ادامه ثبت‌نام کن.";
+    const btn = $("demo-build");
+    if (btn) btn.disabled = left <= 0;
+  }
+  function setDemoShop(node) {
+    demoShop = node.dataset.shop || "پوشاک";
+    document.querySelectorAll("#demo-shops button").forEach((b) => b.classList.toggle("on", b === node));
+    const input = $("demo-product");
+    if (input && (!input.value.trim() || input.dataset.auto === "1")) {
+      const samples = { "پوشاک": "مانتو لینن کرم", "آرایشی": "سرم آبرسان", "کافه/غذا": "لاته کارامل", "زیورآلات": "انگشتر نقره", "دیجیتال": "هدفون بی‌سیم" };
+      input.value = samples[demoShop] || "محصول فروشگاه";
+      input.dataset.auto = "1";
+    }
+  }
+  function setDemoGoal(node) {
+    demoGoal = node.dataset.goal || "caption";
+    document.querySelectorAll("#demo-goals button").forEach((b) => b.classList.toggle("on", b === node));
+  }
+  function demoTemplate(shop, goal, product) {
+    const pack = DEMO_COPY[shop] || DEMO_COPY["پوشاک"];
+    const fn = pack[goal] || pack.caption;
+    return fn(product);
+  }
+  function buildDemo() {
+    const left = DEMO_LIMIT - demoTries();
+    const nudge = $("demo-nudge");
+    if (left <= 0) {
+      if (nudge) { nudge.hidden = false; nudge.querySelector("p").textContent = "سه تلاش رایگان تمام شد. درس اول رایگانه"; }
+      toast("برای ادامه ثبت‌نام کن.");
+      return;
+    }
+    const product = (($("demo-product") && $("demo-product").value) || "").trim() || "محصول فروشگاه";
+    const skel = $("demo-skel");
+    const result = $("demo-result");
+    const btn = $("demo-build");
+    if (btn) btn.disabled = true;
+    if (result) result.hidden = true;
+    if (skel) skel.hidden = false;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = reduce ? 0 : 600;
+    setTimeout(() => {
+      const text = demoTemplate(demoShop, demoGoal, product);
+      if ($("demo-result-text")) $("demo-result-text").textContent = text;
+      if ($("demo-result-label")) $("demo-result-label").textContent = demoShop + " · خروجی نمونه";
+      if (skel) skel.hidden = true;
+      if (result) result.hidden = false;
+      try {
+        localStorage.setItem(DEMO_KEY, String(demoTries() + 1));
+        localStorage.setItem(DEMO_DONE_KEY, "1");
+      } catch (e) {}
+      paintDemoTries();
+      if (nudge) {
+        nudge.hidden = false;
+        nudge.querySelector("p").textContent = demoTries() >= DEMO_LIMIT ? "سه تلاش رایگان تمام شد. درس اول رایگانه" : "نتیجه رو دوست داشتی؟ درس اول رایگانه";
+      }
+    }, wait);
+  }
+  function copyDemoResult() {
+    const text = ($("demo-result-text") && $("demo-result-text").textContent) || "";
+    if (!text) return;
+    const done = () => toast("کپی شد.");
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    else fallbackCopy(text, done);
+  }
+  function paintProof() {
+    const avatars = $("proof-avatars");
+    if (avatars) {
+      avatars.replaceChildren();
+      PROOF_AVATARS.forEach((ch) => { const s = document.createElement("span"); s.textContent = ch; avatars.append(s); });
+    }
+    const grid = $("proof-grid");
+    if (!grid) return;
+    grid.replaceChildren();
+    PROOF_CARDS.forEach((item) => {
+      const art = document.createElement("article");
+      art.className = "proof-card";
+      art.innerHTML = "<header><b></b><span class=\"sample-badge\">نمونه</span></header><small></small><p></p>";
+      art.querySelector("b").textContent = item.handle;
+      art.querySelector("small").textContent = item.shop;
+      art.querySelector("p").textContent = item.result;
+      grid.append(art);
+    });
+  }
+  function paintOnboard() {
+    const stepsEl = $("onboard-steps");
+    const bar = $("onboard-bar");
+    const pctEl = $("onboard-pct");
+    if (!stepsEl) return;
+    const prog = readProg();
+    const steps = [
+      { done: true, label: "حساب ساخته شد ✓" },
+      { done: demoDone(), label: demoDone() ? "اولین خروجی ساخته شد ✓" : "اولین خروجی را بساز" },
+      { done: (prog.done || []).length > 0, label: (prog.done || []).length > 0 ? "درس اول دیده شد ✓" : "درس اول رایگان را باز کن" },
+      { done: false, label: "یک تمرین در گفتگو انجام بده" }
+    ];
+    if (session && session.role === "guest") steps[0].label = "ورود انجام شد ✓";
+    const doneCount = steps.filter((s) => s.done).length;
+    const pct = Math.max(28, Math.round(doneCount / steps.length * 100));
+    stepsEl.replaceChildren();
+    steps.forEach((step) => {
+      const li = document.createElement("li");
+      if (step.done) li.className = "done";
+      li.textContent = step.label;
+      stepsEl.append(li);
+    });
+    if (bar) bar.style.width = pct + "%";
+    if (pctEl) pctEl.textContent = fa.format(pct) + "٪";
+  }
+  function initConversionProto() {
+    paintProof();
+    paintDemoTries();
+    const input = $("demo-product");
+    if (input) input.dataset.auto = "1";
+    if (input) input.addEventListener("input", () => { input.dataset.auto = "0"; });
+  }
   initHeroStudio();
+  initConversionProto();
   try { renderBlogs(); renderFaq(); setSignupMode("email"); fillCountries("country-list-2", "country-search-2", 2); paintSlides(); }
   catch (e) { try { renderBlogs(); } catch (err) {} }
   watchReveal($("land-blogs"));
