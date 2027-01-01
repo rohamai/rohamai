@@ -9,7 +9,7 @@
   "orientation": "portrait-primary",
   "background_color": "#070815",
   "theme_color": "#070815",
-  "description": "مدرسهٔ هوش مصنوعی برای ۱۵ تا ۲۰ سال. گفت‌وگو، تصویر و کدنویسی.",
+  "description": "فضای کار و آکادمی فارسی برای ادمین‌ها و آنلاین‌شاپ‌ها. کپشن، ریلز، دایرکت، عکاسی محصول و سیستم‌سازی فروش.",
   "icons": [
     { "src": "./favicon-64.png", "sizes": "64x64", "type": "image/png", "purpose": "any" },
     { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

@@ -1,14 +1,16 @@
 # رهام AI
 
-Static Persian site for GitHub Pages: `index.html`, `assets/demo.mp4` (shared lesson sample), and `assets/product-tour.mp4` (kept for the sign-in still). Styles and script live in `index.html`. Headings use Mikhak and body/UI text uses Estedad; both OFL-1.1 variable WOFF2 files are bundled in `assets/fonts/` for offline PWA use. The landing hero shows an original interactive Roham mascot on a layered showcase stage. Sign-in uses a still of the product page.
+Static Persian site for GitHub Pages: `index.html`, `assets/demo.mp4` (shared lesson sample), and `assets/product-tour.mp4` (kept for the sign-in still). Styles and script live in `index.html`. Headings use Mikhak and body/UI text uses Estedad; both OFL-1.1 variable WOFF2 files are bundled in `assets/fonts/` for offline PWA use. The landing hero shows a local 3D companion mascot (`assets/mascot-companion.webp`) on a dark `#070815` stage. Sign-in uses a still of the product page.
 
-`manifest.webmanifest`, `sw.js`, and the `ر` icons make the site installable. Paths are relative so GitHub Pages can serve them from `/rohamai/`. Explore prompt photos live in `assets/explore/` and are cached with the app shell.
+Roham AI is the Persian workspace and academy for online shops and page admins: captions, Reels, DMs, product photography, and shop systems. Progress, XP, streaks, daily missions, and badges stay in `localStorage`.
+
+`manifest.webmanifest`, `sw.js`, and the prism icons make the site installable. Paths are relative so GitHub Pages can serve them from `/rohamai/`. Product-photo prompt images live in `assets/explore/` and blog covers live in `assets/blog/`; both are cached with the app shell.
 
 Sections change with the URL hash (`#home`, `#chat`, `#image`, `#code`, `#assistant`, `#blogs`, `#plans`, `#admin`). That does not reload the page, so the aura and dot-field background keep running.
 
-On a phone, a floating pill dock sits above the bottom edge for خانه، دوره‌ها، گفتگو، تصویر، and پروفایل. Laptop navigation stays in the header and the side column. On a laptop, a small button at the top of that side column collapses it to a slim icon rail; the choice is kept in `localStorage`.
+On a phone, a floating pill dock sits above the bottom edge for خانه، دوره‌ها، گفتگو، پرامپت‌ها، and پروفایل. Laptop navigation stays in the header and the side column. On a laptop, a small button at the top of that side column collapses it to a slim icon rail; the choice is kept in `localStorage`.
 
-The landing header is open on a laptop: خانه، دوره‌ها، ۳ قدم، قیمت‌ها، پرسش‌ها، and وبلاگ sit in a horizontal bar, with the theme button and درس اول را رایگان ببین. On a phone that bar collapses to the three-line menu, which opens the same landing sheet.
+The landing header is open on a laptop: خانه، دوره‌ها، ۳ قدم، قیمت‌ها، پرسش‌ها، and وبلاگ sit in a horizontal bar, with the theme button and هدیه‌ی ما به شما. On a phone that bar collapses to the three-line menu, which opens the same landing sheet.
 
 ## Preview
 

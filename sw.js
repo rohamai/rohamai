@@ -1,4 +1,4 @@
-const CACHE = "roham-ai-v18";
+const CACHE = "roham-ai-v19";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -29,7 +29,8 @@ const PRECACHE = [
   "./assets/blog/image.webp",
   "./assets/blog/check.webp",
   "./assets/blog/quota.webp",
-  "./assets/blog/page.webp"
+  "./assets/blog/page.webp",
+  "./assets/mascot-companion.webp"
 ];
 
 self.addEventListener("install", (event) => {
